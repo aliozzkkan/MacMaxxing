@@ -3635,3 +3635,12 @@
 "Klasör Çöp Sepeti'ne taşınır. Uygulama ve içindeki tüm verisi gider." = "Der Ordner wird in den Papierkorb gelegt. Die App und alle ihre Daten sind dann weg.";
 "Uygulama bu klasörde bulunamadı." = "Die App wurde in diesem Ordner nicht gefunden.";
 "Yarıda kalan bir oturum onarılamadı. Klasörü kontrol edip tekrar dene." = "Eine unterbrochene Sitzung konnte nicht repariert werden. Prüfe den Ordner und versuche es erneut.";
+"Kilit ekranı" = "Sperrbildschirm";
+"Canlı aktivite görünümü" = "Darstellung der Live-Aktivitäten";
+"Çentik altına taşma" = "Überstand unter der Notch";
+"0 pt'de hap menü çubuğunun siyah şeridiyle aynı yükseklikte kalır" = "Bei 0 pt bleibt die Kapsel so hoch wie der schwarze Menüleistenstreifen";
+"Kulakçık genişliği" = "Seitenbreite";
+"Çentiğin iki yanındaki alanın genişliği" = "Breite des Bereichs links und rechts der Notch";
+"İçerik ölçeği" = "Inhaltsgröße";
+"Yazı ve simgeleri hapın içinde küçültür ya da büyütür" = "Verkleinert oder vergrößert Text und Symbole in der Kapsel";
+"Bulunamadı" = "Nicht gefunden";

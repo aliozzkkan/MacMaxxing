@@ -6,25 +6,31 @@
           "id": "p1",
           "name": "Firefox",
           "version": "128.0",
-          "location": "",
+          "location": "USB Bellek",
           "state": "ready",
-          "warning": ""
+          "warning": "",
+          "stateText": "",
+          "icon": ""
         },
         {
           "id": "p2",
           "name": "Codex",
           "version": "2.1.4",
-          "location": "",
+          "location": "USB Bellek",
           "state": "running",
-          "warning": ""
+          "warning": "",
+          "stateText": "Çalışıyor",
+          "icon": ""
         },
         {
           "id": "p3",
           "name": "Discord",
           "version": "0.0.78",
-          "location": "",
+          "location": "USB Bellek",
           "state": "missing",
-          "warning": ""
+          "warning": "",
+          "stateText": "Bulunamadı",
+          "icon": ""
         }
       ],
       "jobs": [

@@ -8,24 +8,11 @@
     "type": "vstack",
     "children": [
       {
-        "type": "when",
-        "condition": "state.hasRunning",
-        "then": {
-          "type": "symbol",
-          "name": "hourglass"
-        }
-      },
-      {
-        "type": "when",
-        "condition": "state.idle",
-        "then": {
-          "type": "button",
-          "title": "",
-          "action": "choose",
-          "symbol": "externaldrive.badge.plus"
-        }
+        "type": "value",
+        "label": "{{t.appsLabel}}",
+        "value": "{{state.count}}"
       }
     ],
-    "spacing": 0
+    "spacing": 4
   }
 }

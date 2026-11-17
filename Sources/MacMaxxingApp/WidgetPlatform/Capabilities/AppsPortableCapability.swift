@@ -94,6 +94,7 @@ final class AppsPortableCapability: WidgetCapability {
     private let events = EventBox()
     private var registry = Registry()
     private var jobList: [PortableJob] = []
+    private var iconHandles: [String: String] = [:]
     private var tasks: [String: Task<Void, Never>] = [:]
     private var queueTail: Task<Void, Never>?
 
@@ -304,6 +305,26 @@ final class AppsPortableCapability: WidgetCapability {
         return children.first { $0.pathExtension == "app" && $0.lastPathComponent.hasSuffix(" Portable.app") }
     }
 
+    /// Row status for states that need words; a ready app shows its version and place instead.
+    static func stateText(_ state: PortableFolder.State) -> String {
+        switch state {
+        case .ready: return ""
+        case .running: return L10n.tr("Çalışıyor")
+        case .missing: return L10n.tr("Bulunamadı")
+        }
+    }
+
+    /// The app's own icon as a content handle, cached per folder; empty while the app is missing.
+    private func iconHandle(for folder: PortableFolder) -> String {
+        guard folder.state != .missing else { return "" }
+        let app = folder.url.appendingPathComponent(folder.appPath)
+        let key = app.standardizedFileURL.path
+        if let handle = iconHandles[key], content.owner(of: handle) != nil { return handle }
+        let handle = content.register(.image(NSWorkspace.shared.icon(forFile: app.path)), owner: .capability(Self.name))
+        iconHandles[key] = handle
+        return handle
+    }
+
     private func location(of folder: URL) -> String {
         folder.deletingLastPathComponent().lastPathComponent
     }
@@ -313,7 +334,8 @@ final class AppsPortableCapability: WidgetCapability {
             .object([
                 "id": .string(Self.identifier(for: folder.url)), "name": .string(folder.name),
                 "version": .string(folder.version), "location": .string(location(of: folder.url)),
-                "state": .string(folder.state.rawValue), "warning": .string(folder.warning)
+                "state": .string(folder.state.rawValue), "stateText": .string(Self.stateText(folder.state)),
+                "warning": .string(folder.warning), "icon": .string(iconHandle(for: folder))
             ])
         }
         return .object(["apps": .array(apps), "jobs": .array(jobList.map(\.json))])

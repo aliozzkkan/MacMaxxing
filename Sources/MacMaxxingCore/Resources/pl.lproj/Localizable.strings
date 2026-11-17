@@ -3640,3 +3640,12 @@
 "Klasör Çöp Sepeti'ne taşınır. Uygulama ve içindeki tüm verisi gider." = "Folder zostanie przeniesiony do Kosza. Aplikacja i wszystkie jej dane znikną.";
 "Uygulama bu klasörde bulunamadı." = "Nie znaleziono aplikacji w tym folderze.";
 "Yarıda kalan bir oturum onarılamadı. Klasörü kontrol edip tekrar dene." = "Nie udało się naprawić przerwanej sesji. Sprawdź folder i spróbuj ponownie.";
+"Kilit ekranı" = "Ekran blokady";
+"Canlı aktivite görünümü" = "Wygląd aktywności na żywo";
+"Çentik altına taşma" = "Wysunięcie pod notch";
+"0 pt'de hap menü çubuğunun siyah şeridiyle aynı yükseklikte kalır" = "Przy 0 pt pigułka ma tę samą wysokość co czarny pasek menu";
+"Kulakçık genişliği" = "Szerokość boków";
+"Çentiğin iki yanındaki alanın genişliği" = "Szerokość obszaru po obu stronach notcha";
+"İçerik ölçeği" = "Skala zawartości";
+"Yazı ve simgeleri hapın içinde küçültür ya da büyütür" = "Zmniejsza lub powiększa tekst i ikony w pigułce";
+"Bulunamadı" = "Nie znaleziono";

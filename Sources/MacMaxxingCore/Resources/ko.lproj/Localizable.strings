@@ -3640,3 +3640,12 @@
 "Klasör Çöp Sepeti'ne taşınır. Uygulama ve içindeki tüm verisi gider." = "폴더가 휴지통으로 이동됩니다. 앱과 모든 데이터가 사라집니다.";
 "Uygulama bu klasörde bulunamadı." = "이 폴더에서 앱을 찾을 수 없습니다.";
 "Yarıda kalan bir oturum onarılamadı. Klasörü kontrol edip tekrar dene." = "중단된 세션을 복구하지 못했습니다. 폴더를 확인하고 다시 시도하세요.";
+"Kilit ekranı" = "잠금 화면";
+"Canlı aktivite görünümü" = "라이브 활동 모양";
+"Çentik altına taşma" = "노치 아래 확장";
+"0 pt'de hap menü çubuğunun siyah şeridiyle aynı yükseklikte kalır" = "0pt에서는 알약이 검은 메뉴 막대 띠와 같은 높이를 유지합니다";
+"Kulakçık genişliği" = "측면 너비";
+"Çentiğin iki yanındaki alanın genişliği" = "노치 양쪽 영역의 너비";
+"İçerik ölçeği" = "콘텐츠 배율";
+"Yazı ve simgeleri hapın içinde küçültür ya da büyütür" = "알약 안의 텍스트와 아이콘을 축소하거나 확대합니다";
+"Bulunamadı" = "찾을 수 없음";

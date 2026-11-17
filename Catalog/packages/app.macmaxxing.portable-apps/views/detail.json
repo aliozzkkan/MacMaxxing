@@ -6,9 +6,11 @@
   "action": "dropped",
   "child": {
     "type": "vstack",
+    "spacing": 10,
     "children": [
       {
         "type": "hstack",
+        "spacing": 8,
         "children": [
           {
             "type": "text",
@@ -27,19 +29,25 @@
               "tone": "accent"
             }
           }
-        ],
-        "spacing": 8
+        ]
       },
       {
         "type": "hstack",
+        "spacing": 10,
         "children": [
           {
-            "type": "symbol",
-            "name": "externaldrive.badge.plus"
-          },
-          {
             "type": "vstack",
+            "spacing": 2,
             "children": [
+              {
+                "type": "when",
+                "condition": "state.hasJob",
+                "then": {
+                  "type": "text",
+                  "text": "{{state.latest}}",
+                  "style": "body"
+                }
+              },
               {
                 "type": "when",
                 "condition": "state.stReading",
@@ -159,15 +167,6 @@
               },
               {
                 "type": "when",
-                "condition": "state.hasJobs",
-                "then": {
-                  "type": "text",
-                  "text": "{{state.latest}}",
-                  "style": "body"
-                }
-              },
-              {
-                "type": "when",
                 "condition": "state.noJobs",
                 "then": {
                   "type": "text",
@@ -175,8 +174,7 @@
                   "style": "body"
                 }
               }
-            ],
-            "spacing": 2
+            ]
           },
           {
             "type": "spacer"
@@ -185,7 +183,7 @@
             "type": "button",
             "title": "{{t.choose}}",
             "action": "choose",
-            "symbol": "doc.badge.plus"
+            "symbol": "plus"
           },
           {
             "type": "button",
@@ -203,13 +201,23 @@
               "symbol": "xmark.circle"
             }
           }
-        ],
-        "spacing": 10
+        ]
       },
       {
-        "type": "text",
-        "text": "{{t.apps}}",
-        "style": "caption"
+        "type": "vstack",
+        "spacing": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "{{t.infoData}}",
+            "style": "caption"
+          },
+          {
+            "type": "text",
+            "text": "{{t.infoLimits}}",
+            "style": "caption"
+          }
+        ]
       },
       {
         "type": "list",
@@ -218,6 +226,7 @@
         "title": "name",
         "detail": "detail",
         "symbol": "sym",
+        "image": "icon",
         "action": "launch",
         "menu": [
           {
@@ -247,38 +256,7 @@
           }
         ],
         "emptyText": "{{t.empty}}"
-      },
-      {
-        "type": "text",
-        "text": "{{t.infoTitle}}",
-        "style": "caption"
-      },
-      {
-        "type": "text",
-        "text": "{{t.infoData}}",
-        "style": "body"
-      },
-      {
-        "type": "text",
-        "text": "{{t.infoSandbox}}",
-        "style": "caption"
-      },
-      {
-        "type": "text",
-        "text": "{{t.infoKeychain}}",
-        "style": "caption"
-      },
-      {
-        "type": "text",
-        "text": "{{t.infoPermissions}}",
-        "style": "caption"
-      },
-      {
-        "type": "text",
-        "text": "{{t.infoExfat}}",
-        "style": "caption"
       }
-    ],
-    "spacing": 10
+    ]
   }
 }

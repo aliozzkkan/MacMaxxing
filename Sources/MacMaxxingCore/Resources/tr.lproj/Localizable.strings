@@ -1137,6 +1137,8 @@
 /* Sources/MacMaxxingApp/ScreenshotAnnotationEditor.swift */
 "Bulanıklaştır" = "Bulanıklaştır";
 /* Sources/MacMaxxingApp/WidgetPlatform/Capabilities/AppsPortableCapability.swift */
+"Bulunamadı" = "Bulunamadı";
+/* Sources/MacMaxxingApp/WidgetPlatform/Capabilities/AppsPortableCapability.swift */
 "Buraya Kur" = "Buraya Kur";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift, Sources/MacMaxxingApp/WidgetPlatform/WidgetAppearanceSettingsSection.swift */
 "Buton ve vurgu rengi" = "Buton ve vurgu rengi";
@@ -1194,9 +1196,9 @@
 "Camın üstündeki koyu/açık perde ve seçilen ton; okunurluk için sınırlanır" = "Camın üstündeki koyu/açık perde ve seçilen ton; okunurluk için sınırlanır";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/PackageDetailAvailability.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/ShelfDetailSupport.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/StatusDetailSupport.swift */
 "Canlı" = "Canlı";
-/* Sources/MacMaxxingApp/Settings/SettingsPanelView+Appearance.swift */
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Canlı aktivite görünümü" = "Canlı aktivite görünümü";
-/* Sources/MacMaxxingApp/OnboardingWindowController.swift, Sources/MacMaxxingApp/Settings/SettingsPanelView+DynamicIsland.swift */
+/* Sources/MacMaxxingApp/OnboardingWindowController.swift, Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Canlı aktiviteler" = "Canlı aktiviteler";
 /* Sources/MacMaxxingApp/Features/MenuBarCenter/MenuBarCenterFeature.swift */
 "Canlı kontrol panelini göster" = "Canlı kontrol panelini göster";
@@ -2570,9 +2572,9 @@
 "Kilidi aç" = "Kilidi aç";
 /* Sources/MacMaxxingCore/WidgetPackage.swift */
 "Kilidini açtığınızda kasadaki dosya ve notları gösterebilir; içerik widget betiğine verilmez." = "Kilidini açtığınızda kasadaki dosya ve notları gösterebilir; içerik widget betiğine verilmez.";
-/* Sources/MacMaxxingApp/Settings/SettingsPanelView+Appearance.swift */
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Kilit ekranı" = "Kilit ekranı";
-/* Sources/MacMaxxingApp/Settings/SettingsPanelView+DynamicIsland.swift */
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Kilit ekranı oynatıcısı" = "Kilit ekranı oynatıcısı";
 /* Sources/MacMaxxingApp/Settings/SettingsPanelView+DynamicIsland.swift */
 "Kilit ekranı widgetları" = "Kilit ekranı widgetları";
@@ -4442,7 +4444,7 @@
 "Varsayılan listeye dön" = "Varsayılan listeye dön";
 /* Sources/MacMaxxingApp/QuickEntry/QuickEntryWriter.swift */
 "Varsayılan takvim yok" = "Varsayılan takvim yok";
-/* Sources/MacMaxxingApp/CameraStudioConsoleView.swift, Sources/MacMaxxingApp/Customization/IslandCustomizationSettingsCards.swift, Sources/MacMaxxingApp/Customization/ShortcutsSettingsView.swift, Sources/MacMaxxingApp/Features/CommandPalette/CommandPaletteHotkey.swift, Sources/MacMaxxingApp/LiveActivities/LiveActivityAppearancePreferences.swift, Sources/MacMaxxingApp/Settings/SettingsPanelView+Appearance.swift, Sources/MacMaxxingApp/Settings/SettingsPanelView+Widgets.swift, Sources/MacMaxxingApp/WidgetPlatform/PackageWidgetTile.swift */
+/* Sources/MacMaxxingApp/Features/CommandPalette/CommandPaletteHotkey.swift, Sources/MacMaxxingApp/LiveActivities/LiveActivityAppearancePreferences.swift, Sources/MacMaxxingApp/MirrorWindowController.swift, Sources/MacMaxxingApp/SettingsWindowController.swift, Sources/MacMaxxingApp/WidgetPlatform/PackageWidgetTile.swift */
 "Varsayılana dön" = "Varsayılana dön";
 /* Sources/MacMaxxingApp/Settings/SettingsPanelView+Appearance.swift */
 "Varsayılanlar" = "Varsayılanlar";
@@ -5170,7 +5172,7 @@
 "Çalışmaya devam edebilirsin. Sıradaki limit:" = "Çalışmaya devam edebilirsin. Sıradaki limit:";
 /* Sources/MacMaxxingCore/WidgetPackage.swift */
 "Çalıştırılabilir indirmeler" = "Çalıştırılabilir indirmeler";
-/* Sources/MacMaxxingApp/Features/PaletteApps/PaletteAppsFeature.swift, Sources/MacMaxxingApp/Features/QuickTerminal/QuickTerminalView.swift, Sources/MacMaxxingApp/Island/IslandFocusTimerTile.swift, Sources/MacMaxxingApp/LiveActivities/AgentDetailCard.swift, Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift, Sources/MacMaxxingApp/LiveActivities/LiveActivityAgentsSource.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/TeleprompterDetailView.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/TimeMachineDetailView.swift */
+/* Sources/MacMaxxingApp/Features/PaletteApps/PaletteAppsFeature.swift, Sources/MacMaxxingApp/Features/QuickTerminal/QuickTerminalView.swift, Sources/MacMaxxingApp/Island/IslandFocusTimerTile.swift, Sources/MacMaxxingApp/LiveActivities/LiveActivityAgentsSource.swift, Sources/MacMaxxingApp/WidgetPlatform/Capabilities/AppsPortableCapability.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/TeleprompterDetailView.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/TimeMachineDetailView.swift */
 "Çalışıyor" = "Çalışıyor";
 /* Sources/MacMaxxingApp/Features/MCPServer/MCPServerFeature.swift */
 "Çalışıyor · 127.0.0.1:%1$@" = "Çalışıyor · 127.0.0.1:%1$@";
@@ -5178,7 +5180,7 @@
 "Çentik" = "Çentik";
 /* Sources/MacMaxxingApp/LiveActivities/LiveActivityAppearancePreferences.swift */
 "Çentik altına taşma" = "Çentik altına taşma";
-/* Sources/MacMaxxingApp/Settings/SettingsPanelView+DynamicIsland.swift */
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Çentik bağlantısı genişliği" = "Çentik bağlantısı genişliği";
 /* Sources/MacMaxxingApp/Settings/SettingsPanelView+Appearance.swift */
 "Çentik bağlantısı stili" = "Çentik bağlantısı stili";

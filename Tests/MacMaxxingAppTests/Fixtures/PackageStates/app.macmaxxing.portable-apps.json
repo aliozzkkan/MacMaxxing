@@ -4,32 +4,37 @@
       {
         "id": "p1",
         "name": "Firefox",
-        "detail": "128.0",
-        "sym": "app"
+        "detail": "128.0 · USB Bellek",
+        "sym": "app.dashed",
+        "icon": ""
       },
       {
         "id": "p2",
         "name": "Codex",
-        "detail": "2.1.4",
-        "sym": "play.circle"
+        "detail": "Çalışıyor",
+        "sym": "play.circle",
+        "icon": ""
       },
       {
         "id": "p3",
         "name": "Discord",
-        "detail": "0.0.78",
-        "sym": "questionmark.folder"
+        "detail": "Bulunamadı",
+        "sym": "questionmark.folder",
+        "icon": ""
       },
       {
         "id": "p4",
         "name": "Obsidian",
-        "detail": "1.7.4",
-        "sym": "app"
+        "detail": "1.7.4 · USB Bellek",
+        "sym": "app.dashed",
+        "icon": ""
       },
       {
         "id": "p5",
         "name": "VLC",
-        "detail": "3.0.21",
-        "sym": "app"
+        "detail": "3.0.21 · Masaüstü",
+        "sym": "app.dashed",
+        "icon": ""
       }
     ],
     "count": 5,
@@ -52,7 +57,10 @@
     "errDamaged": false,
     "errDifferentApp": false,
     "errRunning": false,
-    "errFailed": false
+    "errFailed": false,
+    "hasJob": true,
+    "idleApps": false,
+    "idleEmpty": false
   },
   "empty": {
     "apps": [],
@@ -76,39 +84,47 @@
     "errDamaged": false,
     "errDifferentApp": false,
     "errRunning": false,
-    "errFailed": false
+    "errFailed": false,
+    "hasJob": false,
+    "idleApps": false,
+    "idleEmpty": true
   },
   "longText": {
     "apps": [
       {
         "id": "p1",
         "name": "Çok uzun bir taşınabilir uygulama adı Çok uzun bir taşınabilir uygulama adı Çok uzun bir taşınabilir uygulama adı",
-        "detail": "128.0.3 beta ve çok uzun sürüm etiketi",
-        "sym": "app"
+        "detail": "128.0.3 beta ve çok uzun sürüm etiketi · Çok uzun bir USB bellek adı",
+        "sym": "app.dashed",
+        "icon": ""
       },
       {
         "id": "p2",
         "name": "Codex",
-        "detail": "2.1.4",
-        "sym": "play.circle"
+        "detail": "Çalışıyor",
+        "sym": "play.circle",
+        "icon": ""
       },
       {
         "id": "p3",
         "name": "Discord",
-        "detail": "0.0.78",
-        "sym": "questionmark.folder"
+        "detail": "Bulunamadı",
+        "sym": "questionmark.folder",
+        "icon": ""
       },
       {
         "id": "p4",
         "name": "Obsidian",
-        "detail": "1.7.4",
-        "sym": "app"
+        "detail": "1.7.4 · USB Bellek",
+        "sym": "app.dashed",
+        "icon": ""
       },
       {
         "id": "p5",
         "name": "VLC",
-        "detail": "3.0.21",
-        "sym": "app"
+        "detail": "3.0.21 · Masaüstü",
+        "sym": "app.dashed",
+        "icon": ""
       }
     ],
     "count": 5,
@@ -131,6 +147,9 @@
     "errDamaged": false,
     "errDifferentApp": false,
     "errRunning": false,
-    "errFailed": false
+    "errFailed": false,
+    "hasJob": true,
+    "idleApps": false,
+    "idleEmpty": false
   }
 }

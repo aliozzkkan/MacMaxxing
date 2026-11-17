@@ -3640,3 +3640,12 @@
 "Klasör Çöp Sepeti'ne taşınır. Uygulama ve içindeki tüm verisi gider." = "フォルダはゴミ箱に移動されます。アプリとそのデータはすべて失われます。";
 "Uygulama bu klasörde bulunamadı." = "このフォルダにアプリが見つかりません。";
 "Yarıda kalan bir oturum onarılamadı. Klasörü kontrol edip tekrar dene." = "中断されたセッションを修復できませんでした。フォルダを確認してもう一度お試しください。";
+"Kilit ekranı" = "ロック画面";
+"Canlı aktivite görünümü" = "ライブアクティビティの外観";
+"Çentik altına taşma" = "ノッチ下のはみ出し";
+"0 pt'de hap menü çubuğunun siyah şeridiyle aynı yükseklikte kalır" = "0 ptではピルがメニューバーの黒い帯と同じ高さになります";
+"Kulakçık genişliği" = "サイド幅";
+"Çentiğin iki yanındaki alanın genişliği" = "ノッチ両側の領域の幅";
+"İçerik ölçeği" = "コンテンツの拡大率";
+"Yazı ve simgeleri hapın içinde küçültür ya da büyütür" = "ピル内のテキストとアイコンを縮小・拡大します";
+"Bulunamadı" = "見つかりません";

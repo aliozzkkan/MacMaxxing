@@ -3640,3 +3640,12 @@
 "Klasör Çöp Sepeti'ne taşınır. Uygulama ve içindeki tüm verisi gider." = "Папка будет перемещена в Корзину. Приложение и все его данные исчезнут.";
 "Uygulama bu klasörde bulunamadı." = "Приложение не найдено в этой папке.";
 "Yarıda kalan bir oturum onarılamadı. Klasörü kontrol edip tekrar dene." = "Не удалось восстановить прерванный сеанс. Проверь папку и попробуй снова.";
+"Kilit ekranı" = "Экран блокировки";
+"Canlı aktivite görünümü" = "Вид live-активностей";
+"Çentik altına taşma" = "Выступ под вырезом";
+"0 pt'de hap menü çubuğunun siyah şeridiyle aynı yükseklikte kalır" = "При 0 pt капсула той же высоты, что и чёрная полоса строки меню";
+"Kulakçık genişliği" = "Ширина сторон";
+"Çentiğin iki yanındaki alanın genişliği" = "Ширина области по обе стороны выреза";
+"İçerik ölçeği" = "Масштаб содержимого";
+"Yazı ve simgeleri hapın içinde küçültür ya da büyütür" = "Уменьшает или увеличивает текст и значки в капсуле";
+"Bulunamadı" = "Не найдено";

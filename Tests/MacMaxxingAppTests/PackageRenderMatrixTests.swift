@@ -135,6 +135,7 @@ final class PackageRenderMatrixTests: LocalizedTestCase {
 
     func testPortableApps() throws {
         try assertPackageRenders("app.macmaxxing.portable-apps")
+        try assertPackageRenders("app.macmaxxing.portable-apps", surfaceStyle: .glass)
     }
 
     // Liquid Glass "Sade kartlar": quiet headers, no passive fills, calm states; same safe-inset budget.
@@ -315,6 +316,7 @@ func assertPackageRenders(_ id: String, requiresDetail: Bool = true, mediaArtwor
                 .environment(\.widgetCardSurfaceStyle, surfaceStyle)),
             size: PackageTestSupport.detailSize
         )
+        writePackagePreview(image, name: "\(id.split(separator: ".").last ?? "")-\(surfaceStyle == .glass ? "glass" : "solid")-detail-\(name)")
         let scale = CGFloat(image.pixelsWide) / PackageTestSupport.detailSize.width
         // 3 pt: the popup's own border stroke is surface, not content.
         let edge = PackageTestSupport.foregroundPixels(image, inset: Int(12 * scale), border: Int((3 * scale).rounded(.up)), minAlpha: surfaceStyle == .glass ? 0.8 : 0.5)

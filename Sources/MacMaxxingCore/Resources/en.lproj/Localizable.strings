@@ -3647,3 +3647,12 @@
 "Klasör Çöp Sepeti'ne taşınır. Uygulama ve içindeki tüm verisi gider." = "The folder is moved to the Trash. The app and all its data are gone.";
 "Uygulama bu klasörde bulunamadı." = "The app was not found in this folder.";
 "Yarıda kalan bir oturum onarılamadı. Klasörü kontrol edip tekrar dene." = "An interrupted session could not be repaired. Check the folder and try again.";
+"Kilit ekranı" = "Lock screen";
+"Canlı aktivite görünümü" = "Live activity appearance";
+"Çentik altına taşma" = "Extend below notch";
+"0 pt'de hap menü çubuğunun siyah şeridiyle aynı yükseklikte kalır" = "At 0 pt the pill stays the same height as the black menu bar strip";
+"Kulakçık genişliği" = "Side width";
+"Çentiğin iki yanındaki alanın genişliği" = "Width of the area on each side of the notch";
+"İçerik ölçeği" = "Content scale";
+"Yazı ve simgeleri hapın içinde küçültür ya da büyütür" = "Shrinks or enlarges text and icons inside the pill";
+"Bulunamadı" = "Not found";

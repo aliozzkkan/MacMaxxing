@@ -5,159 +5,173 @@
   ],
   "action": "dropped",
   "child": {
-    "type": "hstack",
+    "type": "vstack",
+    "spacing": 0,
     "children": [
       {
-        "type": "vstack",
-        "children": [
-          {
-            "type": "when",
-            "condition": "state.stReading",
-            "then": {
-              "type": "text",
-              "text": "{{t.reading}}",
-              "style": "caption"
-            }
-          },
-          {
-            "type": "when",
-            "condition": "state.stCopying",
-            "then": {
-              "type": "text",
-              "text": "{{t.copying}}",
-              "style": "caption"
-            }
-          },
-          {
-            "type": "when",
-            "condition": "state.stVerifying",
-            "then": {
-              "type": "text",
-              "text": "{{t.verifying}}",
-              "style": "caption"
-            }
-          },
-          {
-            "type": "when",
-            "condition": "state.stWorking",
-            "then": {
-              "type": "text",
-              "text": "{{t.working}}",
-              "style": "caption"
-            }
-          },
-          {
-            "type": "when",
-            "condition": "state.stDone",
-            "then": {
-              "type": "text",
-              "text": "{{t.done}}",
-              "style": "caption"
-            }
-          },
-          {
-            "type": "when",
-            "condition": "state.errUnsupported",
-            "then": {
-              "type": "text",
-              "text": "{{t.errUnsupported}}",
-              "style": "caption"
-            }
-          },
-          {
-            "type": "when",
-            "condition": "state.errSandboxed",
-            "then": {
-              "type": "text",
-              "text": "{{t.errSandboxed}}",
-              "style": "caption"
-            }
-          },
-          {
-            "type": "when",
-            "condition": "state.errNoApp",
-            "then": {
-              "type": "text",
-              "text": "{{t.errNoApp}}",
-              "style": "caption"
-            }
-          },
-          {
-            "type": "when",
-            "condition": "state.errReadOnly",
-            "then": {
-              "type": "text",
-              "text": "{{t.errReadOnly}}",
-              "style": "caption"
-            }
-          },
-          {
-            "type": "when",
-            "condition": "state.errDamaged",
-            "then": {
-              "type": "text",
-              "text": "{{t.errDamaged}}",
-              "style": "caption"
-            }
-          },
-          {
-            "type": "when",
-            "condition": "state.errDifferentApp",
-            "then": {
-              "type": "text",
-              "text": "{{t.errDifferentApp}}",
-              "style": "caption"
-            }
-          },
-          {
-            "type": "when",
-            "condition": "state.errRunning",
-            "then": {
-              "type": "text",
-              "text": "{{t.errRunning}}",
-              "style": "caption"
-            }
-          },
-          {
-            "type": "when",
-            "condition": "state.errFailed",
-            "then": {
-              "type": "text",
-              "text": "{{t.errFailed}}",
-              "style": "caption"
-            }
-          },
-          {
-            "type": "when",
-            "condition": "state.hasJobs",
-            "then": {
+        "type": "when",
+        "condition": "state.hasJob",
+        "then": {
+          "type": "vstack",
+          "children": [
+            {
               "type": "text",
               "text": "{{state.latest}}",
               "style": "body"
+            },
+            {
+              "type": "when",
+              "condition": "state.stReading",
+              "then": {
+                "type": "text",
+                "text": "{{t.reading}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.stCopying",
+              "then": {
+                "type": "text",
+                "text": "{{t.copying}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.stVerifying",
+              "then": {
+                "type": "text",
+                "text": "{{t.verifying}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.stWorking",
+              "then": {
+                "type": "text",
+                "text": "{{t.working}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.stDone",
+              "then": {
+                "type": "text",
+                "text": "{{t.done}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.errUnsupported",
+              "then": {
+                "type": "text",
+                "text": "{{t.errUnsupported}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.errSandboxed",
+              "then": {
+                "type": "text",
+                "text": "{{t.errSandboxed}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.errNoApp",
+              "then": {
+                "type": "text",
+                "text": "{{t.errNoApp}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.errReadOnly",
+              "then": {
+                "type": "text",
+                "text": "{{t.errReadOnly}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.errDamaged",
+              "then": {
+                "type": "text",
+                "text": "{{t.errDamaged}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.errDifferentApp",
+              "then": {
+                "type": "text",
+                "text": "{{t.errDifferentApp}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.errRunning",
+              "then": {
+                "type": "text",
+                "text": "{{t.errRunning}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.errFailed",
+              "then": {
+                "type": "text",
+                "text": "{{t.errFailed}}",
+                "style": "caption"
+              }
             }
-          },
-          {
-            "type": "when",
-            "condition": "state.noJobs",
-            "then": {
+          ],
+          "spacing": 2
+        }
+      },
+      {
+        "type": "when",
+        "condition": "state.idleApps",
+        "then": {
+          "type": "hstack",
+          "spacing": 8,
+          "children": [
+            {
               "type": "text",
-              "text": "{{t.drop}}",
-              "style": "body"
+              "text": "{{t.dropShort}}",
+              "style": "caption"
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "value",
+              "label": "{{t.appsLabel}}",
+              "value": "{{state.count}}"
             }
-          }
-        ],
-        "spacing": 2
+          ]
+        }
       },
       {
-        "type": "spacer"
-      },
-      {
-        "type": "button",
-        "title": "{{t.choose}}",
-        "action": "choose",
-        "symbol": "doc.badge.plus"
+        "type": "when",
+        "condition": "state.idleEmpty",
+        "then": {
+          "type": "text",
+          "text": "{{t.dropShort}}",
+          "style": "body"
+        }
       }
-    ],
-    "spacing": 8
+    ]
   }
 }
