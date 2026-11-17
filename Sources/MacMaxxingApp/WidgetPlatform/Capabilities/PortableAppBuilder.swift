@@ -1,4 +1,6 @@
+import AppKit
 import Foundation
+import ImageIO
 import MacMaxxingCore
 
 /// Why a portable folder could not be built, updated or read. `code` is what jobs expose to packages.
@@ -352,11 +354,45 @@ struct PortableAppBuilder: Sendable {
                 plist["CFBundleIconFile"] = file
             }
         }
+        // Apps whose icon lives only in an asset catalog: render the icon macOS shows into an .icns.
+        if plist["CFBundleIconFile"] == nil, Self.writeIcon(of: app, to: resources.appendingPathComponent("AppIcon.icns")) {
+            plist["CFBundleIconFile"] = "AppIcon.icns"
+        }
         try PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0)
             .write(to: bundle.appendingPathComponent("Contents/Info.plist"))
         let launcher = macOS.appendingPathComponent("launcher")
         try PortableAppLauncherScript.source.write(to: launcher, atomically: true, encoding: .utf8)
         try fileManager.setAttributes([.posixPermissions: 0o755], ofItemAtPath: launcher.path)
+    }
+
+    /// Writes the app's Finder icon as an `.icns` (ImageIO), so the launcher looks like the app.
+    static func writeIcon(of app: URL, to destination: URL) -> Bool {
+        let icon = NSWorkspace.shared.icon(forFile: app.path)
+        guard let target = CGImageDestinationCreateWithURL(destination as CFURL, "com.apple.icns" as CFString, 5, nil) else { return false }
+        var added = 0
+        for side in [16, 32, 128, 256, 512] {
+            var rect = CGRect(x: 0, y: 0, width: side, height: side)
+            guard let image = icon.cgImage(forProposedRect: &rect, context: nil, hints: nil) else { continue }
+            CGImageDestinationAddImage(target, image, nil)
+            added += 1
+        }
+        guard added > 0, CGImageDestinationFinalize(target) else {
+            try? FileManager.default.removeItem(at: destination)
+            return false
+        }
+        return true
+    }
+
+    /// Rewrites the launcher script in an existing folder, so older folders get launcher fixes.
+    static func refreshLauncherScript(in folder: URL) {
+        let fileManager = FileManager.default
+        guard let items = try? fileManager.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil) else { return }
+        for bundle in items where bundle.pathExtension == "app" {
+            let launcher = bundle.appendingPathComponent("Contents/MacOS/launcher")
+            guard fileManager.fileExists(atPath: launcher.path) else { continue }
+            try? PortableAppLauncherScript.source.write(to: launcher, atomically: true, encoding: .utf8)
+            try? fileManager.setAttributes([.posixPermissions: 0o755], ofItemAtPath: launcher.path)
+        }
     }
 
     static func shellQuoted(_ value: String) -> String {
@@ -495,6 +531,7 @@ struct PortableAppBuilder: Sendable {
                 throw PortableAppError.readOnly
             }
             try? fileManager.removeItem(at: aside)
+            Self.refreshLauncherScript(in: folder)
             let appPath = "App/\(name).app"
             do {
                 try writeConfiguration(in: folder, name: info.name, bundleID: bundleID, executable: executable, appPath: appPath)

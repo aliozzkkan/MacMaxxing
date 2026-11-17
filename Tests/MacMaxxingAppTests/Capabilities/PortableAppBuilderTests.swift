@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 @testable import MacMaxxingApp
 import XCTest
@@ -120,6 +121,44 @@ final class PortableAppBuilderTests: PortableTestCase {
         XCTAssertNotNil(ISO8601DateFormatter().date(from: json["createdAt"] as? String ?? ""))
         let readme = try String(contentsOf: folder.url.appendingPathComponent("Oku Beni.txt"), encoding: .utf8)
         XCTAssertTrue(readme.contains("Keychain") && readme.contains("Anahtar Zinciri"))
+    }
+
+    func testAppWithoutIcnsGetsARenderedIcon() throws {
+        let app = try PortableFixtures.makeApp(in: work, name: "NoIcon", bundleID: newBundleID())
+        let folder = try builder.create(from: app, in: destination)
+        let contents = folder.url.appendingPathComponent("NoIcon Portable.app/Contents")
+        let info = try XCTUnwrap(NSDictionary(contentsOf: contents.appendingPathComponent("Info.plist")) as? [String: Any])
+        XCTAssertEqual(info["CFBundleIconFile"] as? String, "AppIcon.icns")
+        let icon = try XCTUnwrap(NSImage(contentsOf: contents.appendingPathComponent("Resources/AppIcon.icns")))
+        XCTAssertGreaterThanOrEqual(icon.representations.count, 1)
+    }
+
+    func testUpdateRefreshesAnOlderLauncher() throws {
+        let id = newBundleID()
+        let folder = try builder.create(from: try PortableFixtures.makeApp(in: work, name: "Old", bundleID: id), in: destination)
+        let launcher = folder.url.appendingPathComponent("Old Portable.app/Contents/MacOS/launcher")
+        try "#!/bin/bash\n# old launcher\n".write(to: launcher, atomically: true, encoding: .utf8)
+        let newer = work.appendingPathComponent("v2", isDirectory: true)
+        try FileManager.default.createDirectory(at: newer, withIntermediateDirectories: true)
+        _ = try builder.update(folder.url, from: try PortableFixtures.makeApp(in: newer, name: "Old", bundleID: id, version: "2.0"))
+        XCTAssertEqual(try String(contentsOf: launcher, encoding: .utf8), PortableAppLauncherScript.source)
+    }
+
+    /// Opt-in: `MACMAXXING_PORTABLE_REAL_APP=/Applications/Some.app swift test --filter testRealSignedApp`.
+    /// Copies a real, signed app and checks that the copy still verifies and the launcher is complete.
+    func testRealSignedApp() throws {
+        guard let path = ProcessInfo.processInfo.environment["MACMAXXING_PORTABLE_REAL_APP"] else {
+            throw XCTSkip("set MACMAXXING_PORTABLE_REAL_APP to run")
+        }
+        let folder = try PortableAppBuilder().create(from: URL(fileURLWithPath: path), in: destination)
+        let copy = folder.url.appendingPathComponent(folder.appPath)
+        XCTAssertEqual(try PortableFixtures.run("/usr/bin/codesign", ["--verify", "--deep", "--strict", copy.path]), 0)
+        let launcher = try XCTUnwrap(try FileManager.default.contentsOfDirectory(atPath: folder.url.path).first { $0.hasSuffix(" Portable.app") })
+        let info = try XCTUnwrap(NSDictionary(contentsOf: folder.url.appendingPathComponent("\(launcher)/Contents/Info.plist")) as? [String: Any])
+        XCTAssertNotNil(info["CFBundleIconFile"])
+        if let keep = ProcessInfo.processInfo.environment["MACMAXXING_PORTABLE_KEEP"] {
+            _ = try PortableFixtures.run("/usr/bin/ditto", [folder.url.path, URL(fileURLWithPath: keep).appendingPathComponent(folder.url.lastPathComponent).path])
+        }
     }
 
     func testConfigurationQuotesApostrophesAndCanBeSourced() throws {
