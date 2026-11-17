@@ -190,6 +190,8 @@
 "%1$@ takıldı" = "%1$@ takıldı";
 /* Sources/MacMaxxingApp/LiveActivities/ConnectivityActivities.swift */
 "%1$@ takıldı, çıkarmak için dokunun" = "%1$@ takıldı, çıkarmak için dokunun";
+/* Sources/MacMaxxingApp/WidgetPlatform/Capabilities/AppsPortableCapability.swift */
+"%1$@ taşınabilir klasörü silinsin mi?" = "%1$@ taşınabilir klasörü silinsin mi?";
 /* Sources/MacMaxxingApp/LiveActivities/LiveActivityMeetingsSource.swift */
 "%1$@ toplantısı" = "%1$@ toplantısı";
 /* Sources/MacMaxxingApp/LiveActivities/LiveActivityMeetingsSource.swift */
@@ -220,6 +222,8 @@
 "%1$@ widgetını kaldır" = "%1$@ widgetını kaldır";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NextMeetingDetailView.swift */
 "%1$@ yaklaşıyor" = "%1$@ yaklaşıyor";
+/* Sources/MacMaxxingApp/WidgetPlatform/Capabilities/PortableAppBuilder.swift */
+"%1$@ zaten açık. Taşınabilir sürümü açmadan önce onu kapat." = "%1$@ zaten açık. Taşınabilir sürümü açmadan önce onu kapat.";
 /* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
 "%1$@ · %2$@" = "%1$@ · %2$@";
 /* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift */
@@ -1064,8 +1068,8 @@
 "Bu kartın yüzey rengini değiştirir" = "Bu kartın yüzey rengini değiştirir";
 /* Sources/MacMaxxingWidgetTooling/KeyTool.swift */
 "Bu klasörde zaten bir imza anahtarı var; üzerine yazılmaz." = "Bu klasörde zaten bir imza anahtarı var; üzerine yazılmaz.";
-/* Sources/MacMaxxingApp/Customization/ShortcutsSettingsView.swift */
-"Bu kısayol \"%1$@\" tarafından kullanılıyor" = "Bu kısayol \"%1$@\" tarafından kullanılıyor";
+/* Sources/MacMaxxingApp/WidgetPlatform/Capabilities/PortableAppBuilder.swift */
+"Bu klasöre yazılamıyor. Disk salt okunur olabilir." = "Bu klasöre yazılamıyor. Disk salt okunur olabilir.";
 /* Sources/MacMaxxingApp/QuickSettings/QuickSettingsService.swift */
 "Bu macOS sürümünde Bluetooth buradan değiştirilemiyor" = "Bu macOS sürümünde Bluetooth buradan değiştirilemiyor";
 /* Sources/MacMaxxingApp/Features/NotchNotifications/NotchNotificationsFeature.swift */
@@ -1132,9 +1136,9 @@
 "Bugünün etkinlikleri başladı" = "Bugünün etkinlikleri başladı";
 /* Sources/MacMaxxingApp/ScreenshotAnnotationEditor.swift */
 "Bulanıklaştır" = "Bulanıklaştır";
-/* Sources/MacMaxxingApp/Customization/IslandCustomizationSettingsCards.swift */
-"Bulanıklık yoğunluğu" = "Bulanıklık yoğunluğu";
-/* Sources/MacMaxxingApp/Settings/SettingsPanelView+Appearance.swift, Sources/MacMaxxingApp/WidgetPlatform/WidgetAppearanceSettingsSection.swift */
+/* Sources/MacMaxxingApp/WidgetPlatform/Capabilities/AppsPortableCapability.swift */
+"Buraya Kur" = "Buraya Kur";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift, Sources/MacMaxxingApp/WidgetPlatform/WidgetAppearanceSettingsSection.swift */
 "Buton ve vurgu rengi" = "Buton ve vurgu rengi";
 /* Sources/MacMaxxingApp/Settings/SettingsPanelView+Appearance.swift */
 "Butonlar, aktif ikonlar ve seçim vurguları" = "Butonlar, aktif ikonlar ve seçim vurguları";
@@ -2604,6 +2608,8 @@
 "Klasör seç…" = "Klasör seç…";
 /* Sources/MacMaxxingApp/Features/QuickTerminal/TerminalModels.swift */
 "Klasör tam yol olmalı." = "Klasör tam yol olmalı.";
+/* Sources/MacMaxxingApp/WidgetPlatform/Capabilities/AppsPortableCapability.swift */
+"Klasör Çöp Sepeti'ne taşınır. Uygulama ve içindeki tüm verisi gider." = "Klasör Çöp Sepeti'ne taşınır. Uygulama ve içindeki tüm verisi gider.";
 /* Sources/MacMaxxingApp/Features/AppUninstaller/AppUninstallerView.swift */
 "Klasörler taranıyor…" = "Klasörler taranıyor…";
 /* Sources/MacMaxxingApp/SecureShelfStorage.swift */
@@ -4306,6 +4312,8 @@
 "Uygulama başlatma" = "Uygulama başlatma";
 /* Sources/MacMaxxingApp/Features/AppUninstaller/AppUninstallerModels.swift */
 "Uygulama betikleri" = "Uygulama betikleri";
+/* Sources/MacMaxxingApp/WidgetPlatform/Capabilities/PortableAppBuilder.swift */
+"Uygulama bu klasörde bulunamadı." = "Uygulama bu klasörde bulunamadı.";
 /* Sources/MacMaxxingApp/Features/AppUninstaller/AppUninstallerView.swift */
 "Uygulama bulunamadı. Bir .app dosyasını pencereye bırakabilirsiniz." = "Uygulama bulunamadı. Bir .app dosyasını pencereye bırakabilirsiniz.";
 /* Sources/MacMaxxingApp/Features/AppUninstaller/AppUninstallerModels.swift */
@@ -4438,7 +4446,7 @@
 "Varsayılana dön" = "Varsayılana dön";
 /* Sources/MacMaxxingApp/Settings/SettingsPanelView+Appearance.swift */
 "Varsayılanlar" = "Varsayılanlar";
-/* Sources/MacMaxxingApp/App/AppDelegate+Screenshots.swift, Sources/MacMaxxingApp/App/AppDelegate.swift, Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift, Sources/MacMaxxingApp/Features/AgentApprovals/AgentApprovalsFeature.swift, Sources/MacMaxxingApp/Features/AppUninstaller/AppUninstallerModel.swift, Sources/MacMaxxingApp/Features/CallControls/CallControlCard.swift, Sources/MacMaxxingApp/Features/Dictation/DictationFileTranscription.swift, Sources/MacMaxxingApp/Features/ElementCapture/ElementCaptureFeature.swift, Sources/MacMaxxingApp/Features/ElementCapture/ElementCaptureViews.swift, Sources/MacMaxxingApp/Features/FloatingShelf/FileShelfRenameService.swift, Sources/MacMaxxingApp/Features/LocalNetworkSend/LocalNetworkSendFeature.swift, Sources/MacMaxxingApp/Features/LocalNetworkSend/LocalSendViews.swift, Sources/MacMaxxingApp/Features/ScreenRecorder/ScreenRecorderAlerts.swift, Sources/MacMaxxingApp/Features/WindowSnap/WindowSnapService.swift, Sources/MacMaxxingApp/Island/IslandShelfActionMenu.swift, Sources/MacMaxxingApp/LocalServerStopService.swift, Sources/MacMaxxingApp/SettingsTransferService.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/ClipboardHistoryDetailView.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/PowerStatusLiveDetails.swift, Sources/MacMaxxingApp/WidgetPlatform/PackageConsentView.swift, Sources/MacMaxxingApp/WidgetPlatform/PackageUpdateAllView.swift, Sources/MacMaxxingApp/WidgetPlatform/PackageWidgetHostBridges.swift */
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift, Sources/MacMaxxingApp/Features/AgentApprovals/AgentApprovalsFeature.swift, Sources/MacMaxxingApp/Features/AppUninstaller/AppUninstallerModel.swift, Sources/MacMaxxingApp/Features/CallControls/CallControlCard.swift, Sources/MacMaxxingApp/Features/Dictation/DictationFileTranscription.swift, Sources/MacMaxxingApp/Features/ElementCapture/ElementCaptureFeature.swift, Sources/MacMaxxingApp/Features/ElementCapture/ElementCaptureViews.swift, Sources/MacMaxxingApp/Features/FloatingShelf/FileShelfRenameService.swift, Sources/MacMaxxingApp/Features/LocalNetworkSend/LocalNetworkSendFeature.swift, Sources/MacMaxxingApp/Features/LocalNetworkSend/LocalSendViews.swift, Sources/MacMaxxingApp/Features/ScreenRecorder/ScreenRecorderAlerts.swift, Sources/MacMaxxingApp/Features/WindowSnap/WindowSnapService.swift, Sources/MacMaxxingApp/Island/IslandShelfActionMenu.swift, Sources/MacMaxxingApp/LocalServerStopService.swift, Sources/MacMaxxingApp/SettingsTransferService.swift, Sources/MacMaxxingApp/WidgetPlatform/Capabilities/AppsPortableCapability.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/ClipboardHistoryDetailView.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/PowerStatusLiveDetails.swift, Sources/MacMaxxingApp/WidgetPlatform/PackageConsentView.swift, Sources/MacMaxxingApp/WidgetPlatform/PackageUpdateAllView.swift, Sources/MacMaxxingApp/WidgetPlatform/PackageWidgetHostBridges.swift, Sources/MacMaxxingApp/main.swift */
 "Vazgeç" = "Vazgeç";
 /* Sources/MacMaxxingWidgetFoundation/ComponentKit/ComponentKitInputParts.swift, Sources/MacMaxxingWidgetFoundation/ComponentKit/ComponentKitParts.swift */
 "Veri hazırlanıyor" = "Veri hazırlanıyor";
@@ -4774,6 +4782,8 @@
 "Yardımcı ajan çalışıyor" = "Yardımcı ajan çalışıyor";
 /* Sources/MacMaxxingApp/Settings/SettingsPanelView+LiquidGlass.swift */
 "Yarı saydam yüzey ve ince ışık kenarı; ağır kontur yok" = "Yarı saydam yüzey ve ince ışık kenarı; ağır kontur yok";
+/* Sources/MacMaxxingApp/WidgetPlatform/Capabilities/PortableAppBuilder.swift */
+"Yarıda kalan bir oturum onarılamadı. Klasörü kontrol edip tekrar dene." = "Yarıda kalan bir oturum onarılamadı. Klasörü kontrol edip tekrar dene.";
 /* Sources/MacMaxxingApp/SecureShelfStore.swift */
 "Yarım kalan dışa aktarma temizlenemedi. Hedef klasörü yeniden bağlayıp Güvenli Raf'ı açın." = "Yarım kalan dışa aktarma temizlenemedi. Hedef klasörü yeniden bağlayıp Güvenli Raf'ı açın.";
 /* Sources/MacMaxxingApp/QuickEntry/QuickEntryPresentation.swift */
@@ -5248,7 +5258,7 @@
 "Çoğunlukla açık" = "Çoğunlukla açık";
 /* Sources/MacMaxxingApp/Features/SelectionBar/SelectionBarFeature.swift */
 "Çubuğun çıkmadığı uygulamalar" = "Çubuğun çıkmadığı uygulamalar";
-/* Sources/MacMaxxingApp/Features/ScreenRecorder/ScreenRecorderAlerts.swift */
+/* Sources/MacMaxxingApp/Features/ScreenRecorder/ScreenRecorderAlerts.swift, Sources/MacMaxxingApp/WidgetPlatform/Capabilities/AppsPortableCapability.swift */
 "Çöp Sepeti'ne Taşı" = "Çöp Sepeti'ne Taşı";
 /* Sources/MacMaxxingApp/Features/AppUninstaller/AppUninstallerModel.swift, Sources/MacMaxxingApp/Features/AppUninstaller/AppUninstallerView.swift, Sources/MacMaxxingApp/Features/ElementCapture/ElementCaptureFeature.swift, Sources/MacMaxxingApp/ScreenshotShelfController.swift */
 "Çöp Sepeti'ne taşı" = "Çöp Sepeti'ne taşı";
