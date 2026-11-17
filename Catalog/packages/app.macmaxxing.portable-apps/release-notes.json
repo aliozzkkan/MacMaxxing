@@ -1,0 +1,4 @@
+{
+  "tr": "İlk sürüm: bir uygulamayı (.app, .dmg, .zip, .pkg) sürükleyip bırak; kendi klasörüne, verileriyle birlikte kurulur. Klasör USB'ye taşınabilir, silince Mac'te iz kalmaz. App Store (sandbox) uygulamaları desteklenmez.",
+  "en": "First release: drop an app (.app, .dmg, .zip, .pkg) and it is installed into its own folder together with its data. The folder can move to a USB drive, and deleting it leaves no trace on the Mac. App Store (sandboxed) apps are not supported."
+}

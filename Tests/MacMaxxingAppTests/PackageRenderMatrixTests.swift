@@ -133,6 +133,10 @@ final class PackageRenderMatrixTests: LocalizedTestCase {
         try assertPackageRenders("app.macmaxxing.password-generator")
     }
 
+    func testPortableApps() throws {
+        try assertPackageRenders("app.macmaxxing.portable-apps")
+    }
+
     // Liquid Glass "Sade kartlar": quiet headers, no passive fills, calm states; same safe-inset budget.
     func testGlassRepresentativePackages() throws {
         for id in ["system-health", "internet-health", "media", "current-power", "ai-usage", "file-shelf", "weather"] {

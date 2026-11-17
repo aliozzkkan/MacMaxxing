@@ -121,7 +121,7 @@ final class CatalogEndToEndTests: XCTestCase {
         let refreshed = await client.refreshIndex()
         XCTAssertEqual(refreshed, .updated)
         let snapshot = await client.snapshot()
-        XCTAssertEqual(snapshot?.index.packages.count, 37)
+        XCTAssertEqual(snapshot?.index.packages.count, 38)
         XCTAssertEqual(snapshot?.index.keyID, keyID)
 
         let store = makeStore(client: client)
@@ -187,7 +187,7 @@ final class CatalogEndToEndTests: XCTestCase {
                 checked += 1
             }
         }
-        XCTAssertEqual(checked, 37)
+        XCTAssertEqual(checked, 38)
     }
 
     /// Both envelopes go through the same Swift decode + canonical encode, so key order, formatting and default-valued
@@ -196,7 +196,7 @@ final class CatalogEndToEndTests: XCTestCase {
         let sources = try FileManager.default.contentsOfDirectory(
             at: Self.repositoryRoot.appendingPathComponent("Catalog/packages"), includingPropertiesForKeys: nil)
             .filter { FileManager.default.fileExists(atPath: $0.appendingPathComponent("manifest.json").path) }
-        XCTAssertEqual(sources.count, 37)
+        XCTAssertEqual(sources.count, 38)
         for folder in sources {
             let id = folder.lastPathComponent
             let packed = try WidgetPackageDirectoryReader.pack(try WidgetPackageDirectoryReader.read(directory: folder))

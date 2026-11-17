@@ -12,47 +12,11 @@ Bu dosya, yeni özellikleri ve kullanıcıya belirgin fayda sağlayan iyileştir
 
 ## Yeni özellikler ve iyileştirmeler
 
-### 2026-12-01 — Görünüm setleri, bağlam profilleri ve adayı gizleme
+### 2026-11-16 — Taşınabilir Uygulamalar widgetı
 
-- **Kısa tanıtım:** Ayarlar > Görünüm'de "Minimal", "Berrak cam" ve "Yüksek kontrast" gibi hazır görünüm setleri tek tıkla uygulanır; mevcut görünümü kendi setin olarak kaydedebilir, yeniden adlandırabilir, silebilir ve küçük bir dosya (.mxpreset) olarak başkasına verebilirsin. Set uygulanınca panel, ada, widgetlar, detay pencereleri ve oynatıcılar aynı görünümü kullanır.
-- **Durum:** Geliştirme sürümünde, henüz yayımlanmadı.
-- **Not:** İçe aktarılan dosyada yalnızca bilinen görünüm değerleri alınır, sayılar geçerli aralığa çekilir; düzen, widget ve hesap verisi bir sete girmez.
-
-### 2026-12-01 — Bağlama göre otomatik görünüm
-
-- **Kısa tanıtım:** Ayarlar > Davranış > Bağlam profilleri'nde pil ile çalışırken, Düşük Güç Modu'nda, harici ekran bağlıyken (ya da ana ekranken), bir Odak modu açıkken veya seçtiğin uygulamalar öndeyken hangi görünüm setinin uygulanacağını belirlersin; koşul bitince eski görünümüne dönülür. Kurallar yukarıdan aşağıya denenir, ilk eşleşen kazanır; "Değişiklik yok" seçilen kural altındakileri engeller.
-- **Durum:** Geliştirme sürümünde, henüz yayımlanmadı. Varsayılan kapalıdır.
-- **Not:** Sürekli yoklama yapılmaz; pil, ekran ve uygulama değişimi sistem bildirimleriyle izlenir. Odak durumu macOS'ta Tam Disk Erişimi ya da Odak izni gerektirebilir; okunamıyorsa Odak kuralları etkisiz kalır ve ayarlarda uyarı çıkar. Profil açıkken elle değiştirdiğin görünüm değerleri, profil bitince geri alınmaz.
-
-### 2026-12-01 — Tam ekran ve seçili uygulamalarda adayı gizle
-
-- **Kısa tanıtım:** Ayarlar > Davranış > Adayı gizle'den "Tam ekran uygulamalarda gizle" açılırsa bir uygulama ekranı tam ekran kapladığında ada, hap ve canlı aktivite yalnızca o ekranda gizlenir; "Şu uygulamalar öndeyken gizle" listesindeki uygulamalar öndeyken tüm ekranlarda gizlenir. Tam ekrandan çıkınca ya da başka uygulamaya geçince ada geri gelir.
-- **Durum:** Geliştirme sürümünde, henüz yayımlanmadı. İkisi de varsayılan olarak kapalıdır.
-- **Not:** Menü çubuğu simgesiyle ada yine elle açılabilir. Tam ekran algısı pencere boyutuna dayanır; menü çubuğunu hep gizleyen kullanıcılarda ekranı kaplayan büyütülmüş pencere de tam ekran sayılabilir.
-
-### 2026-12-01 — Kişiselleştirme: hareket, vurgu rengi, şekil, yoğunluk, dokunuş, kısayollar ve cam ince ayarı
-
-- **Kısa tanıtım:** Ayarlar > Görünüm'den adanın hareketini ve görünümünü kendine göre ayarlayabilirsin: "Animasyon hızı" (0,5×–1,5×) ve "Animasyon stili" (Yaylı, Yumuşak, Anında); ada vurgu rengi (Sistem, albüm kapağından ya da özel renk); köşe yuvarlaklığı, üst kıvrım yarıçapı ve Kompakt / Normal / Geniş yoğunluk; "Dokunsal geri bildirim", "Arayüz sesleri" (ada açılışı, rafa bırakma, zamanlayıcı bitişi) ve ikisini birden kapatan "Sessiz kip"; Liquid Glass için "Bulanıklık yoğunluğu", "Renk tonu yoğunluğu" ve (macOS 26 ve üstünde) "Kırılma efekti". Yeni Ayarlar > Kısayollar sayfasında tüm genel kısayollar bir arada listelenir; her biri kaydedilir, temizlenir ya da varsayılana döndürülür, uygulama içi çakışmalar engellenir, bilinen macOS kısayollarıyla çakışma uyarılır. Dynamic Island > Ekranlar'da her ekran için kapsül boyutu ve cam türü ayrıca seçilebilir.
-- **Durum:** Geliştirme sürümünde, henüz yayımlanmadı.
-- **Not:** Varsayılanlar bugünkü görünüm ve davranıştır; "Hareketi azalt" her zaman animasyon ayarının önüne geçer. Vurgu rengi ada yüzeylerini, canlı aktivite hapını ve yüzen oynatıcıyı etkiler; widget kartı yüzey renkleri ayrıdır. Tüm değerler ayar yedeğine girer. Kısayol sayfasında değiştirilen bir kısayol, özelliğin kendi ayar kartı bir sonraki açılışa kadar eski değeri gösterebilir.
-
-### 2026-12-01 — Daha okunabilir ada: kontrast, metin boyutu ve klavye ile gezinme
-
-- **Kısa tanıtım:** macOS'ta "Kontrastı artır" açıkken ada ve çentik yüzeylerindeki çizgiler, ince yazılar ve ayırıcılar belirgin hâle gelir; seçili sekme ve açık/kapalı düğmeler "Renk olmadan ayırt et" açıkken bir çerçeveyle de gösterilir. Ayarlar > Görünüm > Okunabilirlik'ten "Arayüz metin boyutu" Küçük, Normal veya Büyük seçilebilir (Normal mevcut boyutlardır; widget başlıkları değişmez). Raf öğeleri, sekmeler, ses karıştırıcı satırları, takvim günleri ve oynatıcı denetimleri klavyeyle gezilebilir: odaktaki öğe belirgin bir halkayla gösterilir, Return veya Boşluk çalıştırır; ses ve ilerleme çubukları ok tuşlarıyla ve VoiceOver ile ayarlanır. Boş ve yükleniyor durumları (sözler, ses karıştırıcı, raf) aynı sade görünümü kullanır; "Hareketi azalt" açıkken yükleniyor parıltısı durağan kalır.
-- **Durum:** Geliştirme sürümünde, henüz yayımlanmadı.
-- **Not:** Cam yüzeyler "Saydamlığı azalt", Düşük Güç Modu ve Artırılmış Kontrast ayarlarına tek yerden uyar; varsayılan Liquid Glass görünümü değişmez. Metin boyutu şimdilik ada ve dashboard panelinde geçerlidir; sabit boyutlu yüzen oynatıcı, kilit ekranı ve canlı aktivite hapı varsayılan boyutta kalır.
-
-### 2026-12-01 — Ajan kartı ne yapıldığını anlatıyor; onayda komutun tamamı
-
-- **Kısa tanıtım:** Claude Code veya Codex çalışırken çentikteki kart, ajanın o an ne yaptığını kısa bir cümleyle, görev listesindeki ilerlemeyi ve değişen satırları gösterir. İzin istendiğinde kartta komutun ya da dosya yolunun tamamı görünür; neyi onayladığınızı bilerek karar verirsiniz.
-- **Durum:** 2.0.3 ile yayımlandı (1 Aralık 2026).
-- **Not:** Uzun komutlar en fazla altı satırda gösterilir; metin seçilip kopyalanabilir.
-
-### 2026-11-24 — Arka planda daha az pil ve işlemci kullanımı
-
-- **Kısa tanıtım:** MacMaxxing panel kapalıyken artık çok daha az iş yapar: widgetlar gizliyken beklemeye geçer, çalan medya yalnızca gerektiğinde sorgulanır ve pil bilgisi ayrı bir program çalıştırmadan okunur. Kamera Stüdyosu'nda kamerayı veya mikrofonu kapatmak artık gerçekten kapatır; gösterge ışığı söner.
-- **Durum:** 2.0.3 ile yayımlandı (1 Aralık 2026).
-- **Not:** Kazanç kod incelemesine ve günlük kayıtlarına dayanır; pil ölçümü yapılmadı. Kayıt sürerken kapatılan kamera veya mikrofon, kayıt bitince kapanır.
+- **Kısa tanıtım:** Bir uygulamayı (.app, .dmg, .zip veya .pkg) widgetın üzerine bırakınca kendi klasörüne, verileriyle birlikte kurulur. Klasörü USB'ye alıp başka bir Mac'te çalıştırabilirsin; uygulama kendi güncelleyicisiyle güncellenir, klasörü silince Mac'te iz kalmaz. Listeden aç, Finder'da göster, yeni sürümle güncelle, listeden kaldır veya Çöp Sepeti'ne gönder.
+- **Durum:** Geliştirme sürümünde; henüz yayımlanmadı (minimum sürüm 2.0.2).
+- **Not:** App Store (sandbox) uygulamaları desteklenmez ve oluşturulurken reddedilir. Keychain girişleri taşınmaz, izinler her Mac'te yeniden sorulur; exFAT diskte kopya bozulursa uyarılır ve APFS önerilir.
 
 ### 2026-11-16 — Parola Üretici widgetı
 

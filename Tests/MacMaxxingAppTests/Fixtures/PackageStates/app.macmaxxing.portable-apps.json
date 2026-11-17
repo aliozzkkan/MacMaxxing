@@ -1,0 +1,136 @@
+{
+  "full": {
+    "apps": [
+      {
+        "id": "p1",
+        "name": "Firefox",
+        "detail": "128.0",
+        "sym": "app"
+      },
+      {
+        "id": "p2",
+        "name": "Codex",
+        "detail": "2.1.4",
+        "sym": "play.circle"
+      },
+      {
+        "id": "p3",
+        "name": "Discord",
+        "detail": "0.0.78",
+        "sym": "questionmark.folder"
+      },
+      {
+        "id": "p4",
+        "name": "Obsidian",
+        "detail": "1.7.4",
+        "sym": "app"
+      },
+      {
+        "id": "p5",
+        "name": "VLC",
+        "detail": "3.0.21",
+        "sym": "app"
+      }
+    ],
+    "count": 5,
+    "hasApps": true,
+    "noApps": false,
+    "hasJobs": true,
+    "noJobs": false,
+    "hasRunning": true,
+    "idle": false,
+    "latest": "Obsidian.zip",
+    "stReading": false,
+    "stCopying": true,
+    "stVerifying": false,
+    "stWorking": false,
+    "stDone": false,
+    "errUnsupported": false,
+    "errSandboxed": false,
+    "errNoApp": false,
+    "errReadOnly": false,
+    "errDamaged": false,
+    "errDifferentApp": false,
+    "errRunning": false,
+    "errFailed": false
+  },
+  "empty": {
+    "apps": [],
+    "count": 0,
+    "hasApps": false,
+    "noApps": true,
+    "hasJobs": false,
+    "noJobs": true,
+    "hasRunning": false,
+    "idle": true,
+    "latest": "",
+    "stReading": false,
+    "stCopying": false,
+    "stVerifying": false,
+    "stWorking": false,
+    "stDone": false,
+    "errUnsupported": false,
+    "errSandboxed": false,
+    "errNoApp": false,
+    "errReadOnly": false,
+    "errDamaged": false,
+    "errDifferentApp": false,
+    "errRunning": false,
+    "errFailed": false
+  },
+  "longText": {
+    "apps": [
+      {
+        "id": "p1",
+        "name": "Çok uzun bir taşınabilir uygulama adı Çok uzun bir taşınabilir uygulama adı Çok uzun bir taşınabilir uygulama adı",
+        "detail": "128.0.3 beta ve çok uzun sürüm etiketi",
+        "sym": "app"
+      },
+      {
+        "id": "p2",
+        "name": "Codex",
+        "detail": "2.1.4",
+        "sym": "play.circle"
+      },
+      {
+        "id": "p3",
+        "name": "Discord",
+        "detail": "0.0.78",
+        "sym": "questionmark.folder"
+      },
+      {
+        "id": "p4",
+        "name": "Obsidian",
+        "detail": "1.7.4",
+        "sym": "app"
+      },
+      {
+        "id": "p5",
+        "name": "VLC",
+        "detail": "3.0.21",
+        "sym": "app"
+      }
+    ],
+    "count": 5,
+    "hasApps": true,
+    "noApps": false,
+    "hasJobs": true,
+    "noJobs": false,
+    "hasRunning": false,
+    "idle": true,
+    "latest": "Çok uzun bir taşınabilir uygulama adı Çok uzun bir taşınabilir uygulama adı Çok uzun bir taşınabilir uygulama adı.dmg",
+    "stReading": false,
+    "stCopying": false,
+    "stVerifying": false,
+    "stWorking": false,
+    "stDone": false,
+    "errUnsupported": false,
+    "errSandboxed": true,
+    "errNoApp": false,
+    "errReadOnly": false,
+    "errDamaged": false,
+    "errDifferentApp": false,
+    "errRunning": false,
+    "errFailed": false
+  }
+}

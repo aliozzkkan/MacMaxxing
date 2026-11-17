@@ -1,0 +1,50 @@
+{
+  "capabilities": {
+    "apps.portable.list": {
+      "apps": [
+        {
+          "id": "p1",
+          "name": "Firefox",
+          "version": "128.0",
+          "location": "",
+          "state": "ready",
+          "warning": ""
+        },
+        {
+          "id": "p2",
+          "name": "Codex",
+          "version": "2.1.4",
+          "location": "",
+          "state": "running",
+          "warning": ""
+        },
+        {
+          "id": "p3",
+          "name": "Discord",
+          "version": "0.0.78",
+          "location": "",
+          "state": "missing",
+          "warning": ""
+        }
+      ],
+      "jobs": [
+        {
+          "id": "j1",
+          "title": "Signal.dmg",
+          "kind": "create",
+          "state": "failed",
+          "step": "",
+          "error": "sandboxed"
+        },
+        {
+          "id": "j2",
+          "title": "Obsidian.zip",
+          "kind": "create",
+          "state": "running",
+          "step": "copying",
+          "error": ""
+        }
+      ]
+    }
+  }
+}

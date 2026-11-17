@@ -249,6 +249,7 @@ onay ister. Tablo `Sources/MacMaxxingApp/WidgetPlatform/Capabilities/` içindeki
 | `notes.scratchpad` | `notes` |
 | `dev.tools` | — |
 | `files.archive` | `fileRead` |
+| `apps.portable` | `shellCommand` |
 
 İzin kategorileri (`WidgetPackageCapability`): `network`, `shellCommand`, `calendar`, `reminders`,
 `bluetooth`, `microphone`, `camera`, `fileRead`, `processRead`, `accessibility`, `notifications`,
