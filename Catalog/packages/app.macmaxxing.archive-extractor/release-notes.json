@@ -1,0 +1,4 @@
+{
+  "tr": "İlk sürüm: ZIP, RAR, 7z, TAR (.tar.gz, .tgz, .tar.bz2, .tar.xz), XAR ve CPIO arşivlerini sürükle-bırak veya dosya seçerek cihazında aç. Parolalı arşivler bu sürümde desteklenmez.",
+  "en": "First release: open ZIP, RAR, 7z, TAR (.tar.gz, .tgz, .tar.bz2, .tar.xz), XAR and CPIO archives on your Mac by drag and drop or file picker. Password-protected archives are not supported in this version."
+}

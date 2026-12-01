@@ -1,0 +1,397 @@
+{
+  "type": "vstack",
+  "spacing": 8,
+  "children": [
+    {
+      "type": "hstack",
+      "spacing": 8,
+      "children": [
+        {
+          "type": "panel",
+          "spacing": 8,
+          "children": [
+            {
+              "type": "vstack",
+              "spacing": 6,
+              "children": [
+                {
+                  "type": "hstack",
+                  "spacing": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "{{t.status}}",
+                      "style": "caption"
+                    },
+                    {
+                      "type": "spacer"
+                    },
+                    {
+                      "type": "when",
+                      "condition": "state.isActive",
+                      "then": {
+                        "type": "text",
+                        "text": "{{t.active}}",
+                        "style": "body"
+                      }
+                    },
+                    {
+                      "type": "when",
+                      "condition": "state.isIdle",
+                      "then": {
+                        "type": "text",
+                        "text": "{{t.off}}",
+                        "style": "body"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "hstack",
+                  "spacing": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "{{t.remaining}}",
+                      "style": "caption"
+                    },
+                    {
+                      "type": "spacer"
+                    },
+                    {
+                      "type": "when",
+                      "condition": "state.isTimed",
+                      "then": {
+                        "type": "countdown",
+                        "until": "state.endsAt",
+                        "style": "body"
+                      }
+                    },
+                    {
+                      "type": "when",
+                      "condition": "state.isIndefinite",
+                      "then": {
+                        "type": "text",
+                        "text": "{{t.indef}}",
+                        "style": "body"
+                      }
+                    },
+                    {
+                      "type": "when",
+                      "condition": "state.isIdle",
+                      "then": {
+                        "type": "text",
+                        "text": "{{t.dash}}",
+                        "style": "body"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "title": "{{t.session}}"
+        },
+        {
+          "type": "panel",
+          "spacing": 8,
+          "children": [
+            {
+              "type": "vstack",
+              "spacing": 6,
+              "children": [
+                {
+                  "type": "hstack",
+                  "spacing": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "{{t.lowBatteryShort}}",
+                      "style": "caption"
+                    },
+                    {
+                      "type": "spacer"
+                    },
+                    {
+                      "type": "when",
+                      "condition": "state.lowBatteryOn",
+                      "then": {
+                        "type": "text",
+                        "text": "{{t.batteryStops}}",
+                        "style": "body"
+                      }
+                    },
+                    {
+                      "type": "when",
+                      "condition": "state.lowBatteryOff",
+                      "then": {
+                        "type": "text",
+                        "text": "{{t.batteryOff}}",
+                        "style": "body"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "hstack",
+                  "spacing": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "{{t.lidShort}}",
+                      "style": "caption"
+                    },
+                    {
+                      "type": "spacer"
+                    },
+                    {
+                      "type": "when",
+                      "condition": "state.lidOn",
+                      "then": {
+                        "type": "text",
+                        "text": "{{t.lidAwake}}",
+                        "style": "body"
+                      }
+                    },
+                    {
+                      "type": "when",
+                      "condition": "state.lidOff",
+                      "then": {
+                        "type": "text",
+                        "text": "{{t.lidSleeps}}",
+                        "style": "body"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "title": "{{t.protection}}"
+        }
+      ]
+    },
+    {
+      "type": "spacer"
+    },
+    {
+      "type": "when",
+      "condition": "state.isTimed",
+      "then": {
+        "type": "progress",
+        "value": "state.progress",
+        "label": ""
+      }
+    },
+    {
+      "type": "panel",
+      "spacing": 10,
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.isActive",
+          "then": {
+            "type": "hstack",
+            "spacing": 6,
+            "children": [
+              {
+                "type": "when",
+                "condition": "state.isActive",
+                "then": {
+                  "type": "hstack",
+                  "spacing": 6,
+                  "children": [
+                    {
+                      "type": "button",
+                      "title": "{{t.minus15s}}",
+                      "action": "minus15"
+                    },
+                    {
+                      "type": "button",
+                      "title": "{{t.plus15s}}",
+                      "action": "plus15"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "spacer"
+              },
+              {
+                "type": "hstack",
+                "spacing": 6,
+                "children": [
+                  {
+                    "type": "button",
+                    "title": "{{t.m15}}",
+                    "action": "start15"
+                  },
+                  {
+                    "type": "button",
+                    "title": "{{t.h1s}}",
+                    "action": "start60"
+                  },
+                  {
+                    "type": "button",
+                    "title": "{{t.indef}}",
+                    "action": "startIndefinite"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isIdle",
+          "then": {
+            "type": "hstack",
+            "spacing": 6,
+            "children": [
+              {
+                "type": "hstack",
+                "spacing": 6,
+                "children": [
+                  {
+                    "type": "button",
+                    "title": "{{t.m15}}",
+                    "action": "start15"
+                  },
+                  {
+                    "type": "button",
+                    "title": "{{t.h1s}}",
+                    "action": "start60"
+                  },
+                  {
+                    "type": "button",
+                    "title": "{{t.indef}}",
+                    "action": "startIndefinite"
+                  }
+                ]
+              },
+              {
+                "type": "spacer"
+              }
+            ]
+          }
+        }
+      ],
+      "title": "{{t.plan}}"
+    },
+    {
+      "type": "spacer"
+    },
+    {
+      "type": "panel",
+      "spacing": 8,
+      "children": [
+        {
+          "type": "vstack",
+          "spacing": 8,
+          "children": [
+            {
+              "type": "hstack",
+              "spacing": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "text": "{{t.rulePowerShort}}",
+                  "style": "caption"
+                },
+                {
+                  "type": "spacer"
+                },
+                {
+                  "type": "when",
+                  "condition": "state.powerRuleOn",
+                  "then": {
+                    "type": "text",
+                    "text": "{{t.ruleAuto}}",
+                    "style": "body"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.powerRuleOff",
+                  "then": {
+                    "type": "text",
+                    "text": "{{t.ruleManual}}",
+                    "style": "body"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "hstack",
+              "spacing": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "text": "{{t.ruleDisplayShort}}",
+                  "style": "caption"
+                },
+                {
+                  "type": "spacer"
+                },
+                {
+                  "type": "when",
+                  "condition": "state.displayRuleOn",
+                  "then": {
+                    "type": "text",
+                    "text": "{{t.ruleAuto}}",
+                    "style": "body"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.displayRuleOff",
+                  "then": {
+                    "type": "text",
+                    "text": "{{t.ruleManual}}",
+                    "style": "body"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "title": "{{t.automatic}}"
+    },
+    {
+      "type": "spacer"
+    },
+    {
+      "type": "hstack",
+      "spacing": 8,
+      "children": [
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "when",
+          "condition": "state.isActive",
+          "then": {
+            "type": "button",
+            "title": "{{t.stop}}",
+            "action": "stop",
+            "symbol": "stop.fill"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isIdle",
+          "then": {
+            "type": "button",
+            "title": "{{t.start}}",
+            "action": "start15",
+            "symbol": "play.fill"
+          }
+        },
+        {
+          "type": "spacer"
+        }
+      ]
+    }
+  ]
+}

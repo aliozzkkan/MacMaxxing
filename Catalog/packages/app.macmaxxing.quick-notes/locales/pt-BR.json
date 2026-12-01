@@ -1,0 +1,20 @@
+{
+  "addPlaceholder": "Escreva uma nota…",
+  "deleteConfirm": "Excluir",
+  "deleteMessage": "Esta nota será excluída permanentemente.",
+  "deleteNote": "Excluir nota",
+  "deleteTitle": "Excluir esta nota?",
+  "edit": "Editar",
+  "emptyHint": "Ainda sem notas. Digite e pressione Return.",
+  "emptyNote": "Esta nota está vazia",
+  "emptyShort": "Ainda sem notas",
+  "newNote": "Nova nota",
+  "noteList": "Notas",
+  "notes": "Notas",
+  "notesCount": "{{state.count}} notas",
+  "openWindow": "Abrir na janela",
+  "preview": "Pré-visualização",
+  "renderMarkdown": "Mostrar notas como Markdown",
+  "widget.summary": "Escreva, edite e visualize suas notas rápidas em Markdown; são as mesmas notas da janela de notas.",
+  "widget.title": "Notas rápidas"
+}

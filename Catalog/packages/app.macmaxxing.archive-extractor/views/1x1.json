@@ -1,0 +1,31 @@
+{
+  "type": "dropTarget",
+  "accepts": [
+    "file"
+  ],
+  "action": "dropped",
+  "child": {
+    "type": "vstack",
+    "children": [
+      {
+        "type": "when",
+        "condition": "state.stRunning",
+        "then": {
+          "type": "symbol",
+          "name": "hourglass"
+        }
+      },
+      {
+        "type": "when",
+        "condition": "state.idle",
+        "then": {
+          "type": "button",
+          "title": "",
+          "action": "choose",
+          "symbol": "archivebox"
+        }
+      }
+    ],
+    "spacing": 0
+  }
+}

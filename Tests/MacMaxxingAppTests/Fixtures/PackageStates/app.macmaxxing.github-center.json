@@ -1,0 +1,228 @@
+{
+  "full": {
+    "hasUnread": true,
+    "isCalm": false,
+    "isMissing": false,
+    "isSignedOut": false,
+    "isFailed": false,
+    "unread": 7,
+    "firstTitle": "Widget platformunu genişlet",
+    "firstRepo": "appnor/macmaxxing",
+    "rows": [
+      {
+        "title": "Widget platformunu genişlet",
+        "value": "İnceleme",
+        "detail": "appnor/macmaxxing"
+      },
+      {
+        "title": "Takvim hatası",
+        "value": "Mention/Atama",
+        "detail": "appnor/macmaxxing"
+      },
+      {
+        "title": "Derleme",
+        "value": "Diğer",
+        "detail": "appnor/site"
+      }
+    ],
+    "items": [
+      {
+        "id": "1",
+        "title": "Widget platformunu genişlet",
+        "detail": "appnor/macmaxxing · İnceleme",
+        "symbol": "bell.fill"
+      },
+      {
+        "id": "2",
+        "title": "Takvim hatası",
+        "detail": "appnor/macmaxxing · Mention/Atama",
+        "symbol": "bell.fill"
+      },
+      {
+        "id": "3",
+        "title": "Derleme",
+        "detail": "appnor/site · Diğer",
+        "symbol": "bell.fill"
+      }
+    ],
+    "chart": [
+      {
+        "label": "İnceleme",
+        "value": 43
+      },
+      {
+        "label": "Mention/Atama",
+        "value": 29
+      },
+      {
+        "label": "Diğer",
+        "value": 29
+      }
+    ]
+  },
+  "empty": {
+    "hasUnread": false,
+    "isCalm": true,
+    "isMissing": false,
+    "isSignedOut": false,
+    "isFailed": false,
+    "unread": 0,
+    "firstTitle": "",
+    "firstRepo": "",
+    "rows": [],
+    "items": [],
+    "chart": []
+  },
+  "longText": {
+    "hasUnread": true,
+    "isCalm": false,
+    "isMissing": false,
+    "isSignedOut": false,
+    "isFailed": false,
+    "unread": 99,
+    "firstTitle": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+    "firstRepo": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir",
+    "rows": [
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "Mention/Atama",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "Mention/Atama",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "Mention/Atama",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "Mention/Atama",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "Mention/Atama",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "Mention/Atama",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "Mention/Atama",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "Mention/Atama",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "Mention/Atama",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "Mention/Atama",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "Mention/Atama",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "Mention/Atama",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir"
+      }
+    ],
+    "items": [
+      {
+        "id": "0",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir · Mention/Atama",
+        "symbol": "bell.fill"
+      },
+      {
+        "id": "1",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir · Mention/Atama",
+        "symbol": "bell.fill"
+      },
+      {
+        "id": "2",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir · Mention/Atama",
+        "symbol": "bell.fill"
+      },
+      {
+        "id": "3",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir · Mention/Atama",
+        "symbol": "bell.fill"
+      },
+      {
+        "id": "4",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir · Mention/Atama",
+        "symbol": "bell.fill"
+      },
+      {
+        "id": "5",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir · Mention/Atama",
+        "symbol": "bell.fill"
+      },
+      {
+        "id": "6",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir · Mention/Atama",
+        "symbol": "bell.fill"
+      },
+      {
+        "id": "7",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir · Mention/Atama",
+        "symbol": "bell.fill"
+      },
+      {
+        "id": "8",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir · Mention/Atama",
+        "symbol": "bell.fill"
+      },
+      {
+        "id": "9",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir · Mention/Atama",
+        "symbol": "bell.fill"
+      },
+      {
+        "id": "10",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir · Mention/Atama",
+        "symbol": "bell.fill"
+      },
+      {
+        "id": "11",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": "bir-kuruluş-adı-çok-uzun/bir-depo-adı-da-oldukça-uzun-olabilir · Mention/Atama",
+        "symbol": "bell.fill"
+      }
+    ],
+    "chart": [
+      {
+        "label": "Mention/Atama",
+        "value": 100
+      }
+    ]
+  }
+}

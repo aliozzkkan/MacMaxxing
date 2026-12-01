@@ -1,0 +1,168 @@
+{
+  "type": "hstack",
+  "children": [
+    {
+      "type": "vstack",
+      "children": [
+        {
+          "type": "text",
+          "text": "{{t.noteList}}",
+          "style": "caption"
+        },
+        {
+          "type": "list",
+          "items": "state.notes",
+          "id": "id",
+          "title": "title",
+          "emptyText": "{{t.emptyShort}}",
+          "detail": "detail",
+          "action": "select",
+          "selection": "state.selectedId",
+          "menu": [
+            {
+              "title": "{{t.openWindow}}",
+              "action": "openWindow",
+              "symbol": "macwindow"
+            },
+            {
+              "title": "{{t.deleteNote}}",
+              "action": "delete",
+              "symbol": "trash",
+              "confirm": {
+                "title": "{{t.deleteTitle}}",
+                "message": "{{t.deleteMessage}}",
+                "destructiveTitle": "{{t.deleteConfirm}}"
+              }
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "title": "{{t.newNote}}",
+          "action": "new",
+          "symbol": "plus"
+        }
+      ],
+      "spacing": 6
+    },
+    {
+      "type": "vstack",
+      "children": [
+        {
+          "type": "text",
+          "text": "{{state.selTitle}}",
+          "style": "title"
+        },
+        {
+          "type": "when",
+          "condition": "state.showEditor",
+          "then": {
+            "type": "textEditor",
+            "handle": "{{state.editorHandle}}",
+            "action": "saved",
+            "autosave": true
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.showPreview",
+          "then": {
+            "type": "vstack",
+            "children": [
+              {
+                "type": "when",
+                "condition": "state.selHas",
+                "then": {
+                  "type": "vstack",
+                  "children": [
+                    {
+                      "type": "when",
+                      "condition": "state.mdOn",
+                      "then": {
+                        "type": "text",
+                        "text": "{{state.selText}}",
+                        "style": "body",
+                        "markdown": true
+                      }
+                    },
+                    {
+                      "type": "when",
+                      "condition": "state.mdOff",
+                      "then": {
+                        "type": "text",
+                        "text": "{{state.selText}}",
+                        "style": "body"
+                      }
+                    }
+                  ],
+                  "spacing": 0
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.selEmpty",
+                "then": {
+                  "type": "text",
+                  "text": "{{t.emptyNote}}",
+                  "style": "caption"
+                }
+              }
+            ],
+            "spacing": 4
+          }
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "hstack",
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.isEditing",
+              "then": {
+                "type": "button",
+                "title": "{{t.preview}}",
+                "action": "togglePreview",
+                "symbol": "eye"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.showPreview",
+              "then": {
+                "type": "button",
+                "title": "{{t.edit}}",
+                "action": "togglePreview",
+                "symbol": "pencil"
+              }
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "button",
+              "title": "{{t.openWindow}}",
+              "action": "openWindow",
+              "symbol": "macwindow"
+            },
+            {
+              "type": "button",
+              "title": "{{t.deleteNote}}",
+              "action": "delete",
+              "symbol": "trash",
+              "confirm": {
+                "title": "{{t.deleteTitle}}",
+                "message": "{{t.deleteMessage}}",
+                "destructiveTitle": "{{t.deleteConfirm}}"
+              }
+            }
+          ],
+          "spacing": 6
+        }
+      ],
+      "spacing": 8
+    }
+  ],
+  "spacing": 14
+}

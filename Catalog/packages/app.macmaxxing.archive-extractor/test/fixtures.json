@@ -1,0 +1,32 @@
+{
+  "capabilities": {
+    "files.archive.jobs": {
+      "jobs": [
+        {
+          "id": "a1",
+          "title": "Tatil fotoğrafları.zip",
+          "state": "running",
+          "error": "",
+          "progress": -1,
+          "itemCount": 0
+        },
+        {
+          "id": "a2",
+          "title": "proje.tar.gz",
+          "state": "done",
+          "error": "",
+          "progress": 1,
+          "itemCount": 42
+        },
+        {
+          "id": "a3",
+          "title": "eski.rar",
+          "state": "failed",
+          "error": "encrypted",
+          "progress": -1,
+          "itemCount": 0
+        }
+      ]
+    }
+  }
+}

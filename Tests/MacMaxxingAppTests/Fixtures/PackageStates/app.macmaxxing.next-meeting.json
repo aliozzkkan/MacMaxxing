@@ -1,0 +1,241 @@
+{
+  "full": {
+    "hasMeeting": true,
+    "isUpcoming": true,
+    "isLive": false,
+    "isNone": false,
+    "needsAccess": false,
+    "isDenied": false,
+    "startEpoch": 1793040207,
+    "title": "Tasarım gözden geçirme",
+    "timeRange": "10:00",
+    "service": "Google Meet",
+    "hasService": true,
+    "canJoin": true,
+    "joinId": "m1",
+    "rows": [
+      {
+        "title": "Tasarım gözden geçirme",
+        "value": "10:00",
+        "detail": "Google Meet"
+      },
+      {
+        "title": "Haftalık planlama",
+        "value": "14:00",
+        "detail": "Zoom"
+      },
+      {
+        "title": "Birebir görüşme",
+        "value": "16:30"
+      }
+    ],
+    "busyChart": [
+      {
+        "label": "11:00",
+        "value": 28
+      },
+      {
+        "label": "12:00",
+        "value": 72
+      },
+      {
+        "label": "13:00",
+        "value": 0
+      },
+      {
+        "label": "14:00",
+        "value": 31
+      },
+      {
+        "label": "15:00",
+        "value": 69
+      },
+      {
+        "label": "16:00",
+        "value": 50
+      },
+      {
+        "label": "17:00",
+        "value": 0
+      },
+      {
+        "label": "18:00",
+        "value": 0
+      },
+      {
+        "label": "19:00",
+        "value": 0
+      },
+      {
+        "label": "20:00",
+        "value": 0
+      },
+      {
+        "label": "21:00",
+        "value": 0
+      },
+      {
+        "label": "22:00",
+        "value": 0
+      }
+    ]
+  },
+  "empty": {
+    "hasMeeting": false,
+    "isUpcoming": false,
+    "isLive": false,
+    "isNone": true,
+    "needsAccess": false,
+    "isDenied": false,
+    "startEpoch": 0,
+    "title": "",
+    "timeRange": "",
+    "service": "",
+    "hasService": false,
+    "canJoin": false,
+    "joinId": "",
+    "rows": [],
+    "busyChart": [
+      {
+        "label": "11:00",
+        "value": 0
+      },
+      {
+        "label": "12:00",
+        "value": 0
+      },
+      {
+        "label": "13:00",
+        "value": 0
+      },
+      {
+        "label": "14:00",
+        "value": 0
+      },
+      {
+        "label": "15:00",
+        "value": 0
+      },
+      {
+        "label": "16:00",
+        "value": 0
+      },
+      {
+        "label": "17:00",
+        "value": 0
+      },
+      {
+        "label": "18:00",
+        "value": 0
+      },
+      {
+        "label": "19:00",
+        "value": 0
+      },
+      {
+        "label": "20:00",
+        "value": 0
+      },
+      {
+        "label": "21:00",
+        "value": 0
+      },
+      {
+        "label": "22:00",
+        "value": 0
+      }
+    ]
+  },
+  "longText": {
+    "hasMeeting": true,
+    "isUpcoming": false,
+    "isLive": true,
+    "isNone": false,
+    "needsAccess": false,
+    "isDenied": false,
+    "startEpoch": 1793039787,
+    "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+    "timeRange": "10:00",
+    "service": "Microsoft Teams",
+    "hasService": true,
+    "canJoin": true,
+    "joinId": "x0",
+    "rows": [
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "10:00",
+        "detail": "Microsoft Teams"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "10:00",
+        "detail": "Microsoft Teams"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "10:00",
+        "detail": "Microsoft Teams"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "10:00",
+        "detail": "Microsoft Teams"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "10:00",
+        "detail": "Microsoft Teams"
+      }
+    ],
+    "busyChart": [
+      {
+        "label": "11:00",
+        "value": 68
+      },
+      {
+        "label": "12:00",
+        "value": 100
+      },
+      {
+        "label": "13:00",
+        "value": 0
+      },
+      {
+        "label": "14:00",
+        "value": 0
+      },
+      {
+        "label": "15:00",
+        "value": 0
+      },
+      {
+        "label": "16:00",
+        "value": 0
+      },
+      {
+        "label": "17:00",
+        "value": 0
+      },
+      {
+        "label": "18:00",
+        "value": 0
+      },
+      {
+        "label": "19:00",
+        "value": 0
+      },
+      {
+        "label": "20:00",
+        "value": 0
+      },
+      {
+        "label": "21:00",
+        "value": 0
+      },
+      {
+        "label": "22:00",
+        "value": 0
+      }
+    ]
+  }
+}

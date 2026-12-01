@@ -1,0 +1,382 @@
+{
+  "full": {
+    "isLoading": false,
+    "hasData": true,
+    "noLocation": false,
+    "needsLocation": false,
+    "denied": false,
+    "notFound": false,
+    "offline": false,
+    "isStale": false,
+    "isFresh": true,
+    "symbol": "cloud.sun",
+    "tempText": "21°",
+    "feelsText": "18°",
+    "highText": "24°",
+    "lowText": "15°",
+    "condText": "Parçalı bulutlu",
+    "placeText": "İstanbul",
+    "windText": "14 km/h",
+    "humidityText": "58%",
+    "unitSymbol": "°C",
+    "updatedText": "07:13",
+    "minHourlyText": "16°",
+    "maxHourlyText": "21°",
+    "feelsDelta": "3",
+    "trendDelta": "5",
+    "hourlyChart": [
+      {
+        "t": 1790000000,
+        "temp": 21
+      },
+      {
+        "t": 1790003600,
+        "temp": 21
+      },
+      {
+        "t": 1790007200,
+        "temp": 20
+      },
+      {
+        "t": 1790010800,
+        "temp": 20
+      },
+      {
+        "t": 1790014400,
+        "temp": 19
+      },
+      {
+        "t": 1790018000,
+        "temp": 19
+      },
+      {
+        "t": 1790021600,
+        "temp": 18
+      },
+      {
+        "t": 1790025200,
+        "temp": 18
+      },
+      {
+        "t": 1790028800,
+        "temp": 17
+      },
+      {
+        "t": 1790032400,
+        "temp": 17
+      },
+      {
+        "t": 1790036000,
+        "temp": 16
+      },
+      {
+        "t": 1790039600,
+        "temp": 16
+      }
+    ],
+    "nextList2": [
+      {
+        "id": "14-0",
+        "title": "14:00",
+        "detail": "21°",
+        "sym": "cloud.rain"
+      },
+      {
+        "id": "15-1",
+        "title": "15:00",
+        "detail": "20°",
+        "sym": "sun.max"
+      }
+    ],
+    "nextList3": [
+      {
+        "id": "14-0",
+        "title": "14:00",
+        "detail": "21°",
+        "sym": "cloud.rain"
+      },
+      {
+        "id": "15-1",
+        "title": "15:00",
+        "detail": "20°",
+        "sym": "sun.max"
+      },
+      {
+        "id": "16-2",
+        "title": "16:00",
+        "detail": "20°",
+        "sym": "cloud.heavyrain"
+      }
+    ],
+    "insightRainNow": false,
+    "insightRain": true,
+    "insightFeelsLower": false,
+    "insightFeelsHigher": false,
+    "insightWarming": false,
+    "insightCooling": false,
+    "insightSteady": false,
+    "n1": {
+      "hour": "14",
+      "temp": "21°",
+      "symbol": "cloud.rain"
+    },
+    "n2": {
+      "hour": "15",
+      "temp": "20°",
+      "symbol": "sun.max"
+    },
+    "n3": {
+      "hour": "16",
+      "temp": "20°",
+      "symbol": "cloud.heavyrain"
+    },
+    "n4": {
+      "hour": "17",
+      "temp": "19°",
+      "symbol": "cloud.sun"
+    },
+    "n5": {
+      "hour": "18",
+      "temp": "19°",
+      "symbol": "cloud.rain"
+    },
+    "n6": {
+      "hour": "19",
+      "temp": "18°",
+      "symbol": "sun.max"
+    },
+    "n7": {
+      "hour": "20",
+      "temp": "18°",
+      "symbol": "cloud.heavyrain"
+    },
+    "n8": {
+      "hour": "21",
+      "temp": "17°",
+      "symbol": "cloud.sun"
+    },
+    "n9": {
+      "hour": "22",
+      "temp": "17°",
+      "symbol": "cloud.rain"
+    },
+    "n10": {
+      "hour": "23",
+      "temp": "16°",
+      "symbol": "sun.max"
+    },
+    "n11": {
+      "hour": "00",
+      "temp": "16°",
+      "symbol": "cloud.heavyrain"
+    }
+  },
+  "empty": {
+    "isLoading": false,
+    "hasData": false,
+    "noLocation": false,
+    "needsLocation": false,
+    "denied": false,
+    "notFound": false,
+    "offline": true,
+    "isStale": false,
+    "isFresh": false,
+    "symbol": "cloud.slash",
+    "tempText": "--",
+    "feelsText": "--",
+    "highText": "--",
+    "lowText": "--",
+    "condText": "",
+    "placeText": "",
+    "windText": "--",
+    "humidityText": "--",
+    "unitSymbol": "°C",
+    "updatedText": "--",
+    "minHourlyText": "--",
+    "maxHourlyText": "--",
+    "feelsDelta": "0",
+    "trendDelta": "0",
+    "hourlyChart": [],
+    "nextList2": [],
+    "nextList3": [],
+    "insightRainNow": false,
+    "insightRain": false,
+    "insightFeelsLower": false,
+    "insightFeelsHigher": false,
+    "insightWarming": false,
+    "insightCooling": false,
+    "insightSteady": false
+  },
+  "longText": {
+    "isLoading": false,
+    "hasData": true,
+    "noLocation": false,
+    "needsLocation": false,
+    "denied": false,
+    "notFound": false,
+    "offline": false,
+    "isStale": true,
+    "isFresh": false,
+    "symbol": "cloud.sun",
+    "tempText": "-12°",
+    "feelsText": "-19°",
+    "highText": "-3°",
+    "lowText": "-18°",
+    "condText": "Gök gürültülü fırtına ve dolu",
+    "placeText": "Villeneuve-d’Ascq-sur-Mer-et-Environs",
+    "windText": "128 km/h",
+    "humidityText": "100%",
+    "unitSymbol": "°C",
+    "updatedText": "07:13",
+    "minHourlyText": "-12°",
+    "maxHourlyText": "-1°",
+    "feelsDelta": "7",
+    "trendDelta": "11",
+    "hourlyChart": [
+      {
+        "t": 1790000000,
+        "temp": -12
+      },
+      {
+        "t": 1790003600,
+        "temp": -11
+      },
+      {
+        "t": 1790007200,
+        "temp": -10
+      },
+      {
+        "t": 1790010800,
+        "temp": -9
+      },
+      {
+        "t": 1790014400,
+        "temp": -8
+      },
+      {
+        "t": 1790018000,
+        "temp": -7
+      },
+      {
+        "t": 1790021600,
+        "temp": -6
+      },
+      {
+        "t": 1790025200,
+        "temp": -5
+      },
+      {
+        "t": 1790028800,
+        "temp": -4
+      },
+      {
+        "t": 1790032400,
+        "temp": -3
+      },
+      {
+        "t": 1790036000,
+        "temp": -2
+      },
+      {
+        "t": 1790039600,
+        "temp": -1
+      }
+    ],
+    "nextList2": [
+      {
+        "id": "14-0",
+        "title": "14:00",
+        "detail": "-11°",
+        "sym": "cloud.rain"
+      },
+      {
+        "id": "15-1",
+        "title": "15:00",
+        "detail": "-10°",
+        "sym": "sun.max"
+      }
+    ],
+    "nextList3": [
+      {
+        "id": "14-0",
+        "title": "14:00",
+        "detail": "-11°",
+        "sym": "cloud.rain"
+      },
+      {
+        "id": "15-1",
+        "title": "15:00",
+        "detail": "-10°",
+        "sym": "sun.max"
+      },
+      {
+        "id": "16-2",
+        "title": "16:00",
+        "detail": "-9°",
+        "sym": "cloud.heavyrain"
+      }
+    ],
+    "insightRainNow": false,
+    "insightRain": true,
+    "insightFeelsLower": false,
+    "insightFeelsHigher": false,
+    "insightWarming": false,
+    "insightCooling": false,
+    "insightSteady": false,
+    "n1": {
+      "hour": "14",
+      "temp": "-11°",
+      "symbol": "cloud.rain"
+    },
+    "n2": {
+      "hour": "15",
+      "temp": "-10°",
+      "symbol": "sun.max"
+    },
+    "n3": {
+      "hour": "16",
+      "temp": "-9°",
+      "symbol": "cloud.heavyrain"
+    },
+    "n4": {
+      "hour": "17",
+      "temp": "-8°",
+      "symbol": "cloud.sun"
+    },
+    "n5": {
+      "hour": "18",
+      "temp": "-7°",
+      "symbol": "cloud.rain"
+    },
+    "n6": {
+      "hour": "19",
+      "temp": "-6°",
+      "symbol": "sun.max"
+    },
+    "n7": {
+      "hour": "20",
+      "temp": "-5°",
+      "symbol": "cloud.heavyrain"
+    },
+    "n8": {
+      "hour": "21",
+      "temp": "-4°",
+      "symbol": "cloud.sun"
+    },
+    "n9": {
+      "hour": "22",
+      "temp": "-3°",
+      "symbol": "cloud.rain"
+    },
+    "n10": {
+      "hour": "23",
+      "temp": "-2°",
+      "symbol": "sun.max"
+    },
+    "n11": {
+      "hour": "00",
+      "temp": "-1°",
+      "symbol": "cloud.heavyrain"
+    }
+  }
+}

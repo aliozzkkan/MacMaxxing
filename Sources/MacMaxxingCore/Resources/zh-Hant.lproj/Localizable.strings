@@ -1,0 +1,3644 @@
+/* Kaynak metinler. Çeviri eklerken anahtarları koruyun. */
+"actionDetails" = "詳細資訊";
+"actionPaste" = "貼上";
+"actionWidgetSettings" = "小工具設定";
+"categoryMedia" = "媒體";
+"categoryPlanning" = "規劃";
+"categoryPower" = "電源";
+"categoryProductivity" = "生產力";
+"categoryTools" = "工具";
+"settingsSectionAppearance" = "自訂";
+"settingsSectionBehavior" = "行為";
+"settingsSectionGeneral" = "一般";
+"settingsSectionLogs" = "記錄";
+"settingsSectionPanel" = "面板";
+"settingsSectionPermissions" = "權限";
+"settingsSectionUpdates" = "更新";
+"settingsSectionWidgets" = "小工具";
+"settingsSubtitle" = "在此自訂面板、小工具與行為";
+"settingsTitle" = "設定";
+"widgetClipboardHistorySummary" = "以快速存取列表形式顯示最近拷貝的文字、檔案與影像。";
+"widgetClipboardHistoryTitle" = "剪貼簿歷程記錄";
+"widgetFileShelfSummary" = "讓暫存檔案可從頂部面板快速存取。";
+"widgetFileShelfTitle" = "檔案架";
+"widgetNowPlayingSummary" = "顯示音樂或影片資訊以及播放控制項目。";
+"widgetNowPlayingTitle" = "媒體";
+"widgetScreenshotsSummary" = "當「行為」中的架子啟用時，堆疊顯示、開啟並拖移最近的螢幕快照。";
+"widgetScreenshotsTitle" = "螢幕快照架";
+
+/* %1$lld: seçili sayısı; %2$lld: üst sınır. Sıra değiştirilebilir. */
+"selection.count" = "%1$lld/%2$lld 已選取";
+
+/* BEGIN EXTRACTED MESSAGES */
+/* Sources/MacMaxxingApp/Dashboard/Details/AIUsage/AIUsageDetailViews.swift, Sources/MacMaxxingApp/Dashboard/Details/Awake/AwakeControlDetailView.swift, Sources/MacMaxxingApp/Dashboard/Details/SystemHealth/SystemHealthDetailView.swift, Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/SettingsWindowController.swift, Sources/MacMaxxingApp/SonyHeadphonesWidgetViews.swift, Sources/MacMaxxingCore/PanelSection.swift, Sources/MacMaxxingCore/PowerMetricsFormatter.swift, Sources/MacMaxxingDataWidgets/Shared/AdaptiveSpecialWidgetViews.swift, Sources/MacMaxxingDataWidgets/Shared/AdaptiveVideoDownloaderWidget.swift */
+"%%%1$@" = "%1$@%%";
+/* Sources/MacMaxxingApp/Dashboard/Details/AIUsage/AIUsageDetailViews.swift, Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift, Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"%%%1$@ kaldı" = "剩餘 %1$@%%";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"%%%1$@ · %2$@ k/d%3$@" = "%1$@%% · %2$@ 字/分%3$@";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"%0 düz seçili renk, %100 tamamen cam ve blur görünümü" = "0% 為純所選顏色，100% 為完全毛玻璃與模糊外觀";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"%0 düz widget rengi, %100 tamamen cam ve blur görünümü" = "0% 為純小工具顏色，100% 為完全毛玻璃與模糊外觀";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift */
+"%1$@ / %2$@ aktif" = "%1$@ / %2$@ 啟用中";
+/* Sources/MacMaxxingCore/PanelSection.swift, Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
+"%1$@ W" = "%1$@ W";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift */
+"%1$@ artır" = "增加 %1$@";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"%1$@ ayarları" = "%1$@ 設定";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift */
+"%1$@ azalt" = "減少 %1$@";
+/* Sources/MacMaxxingApp/SystemHealthDataReader.swift */
+"%1$@ boş" = "剩餘 %1$@";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"%1$@ dB" = "%1$@ dB";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift, Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift, Sources/MacMaxxingCore/PowerMetricsFormatter.swift, Sources/MacMaxxingCore/WidgetSnapshots.swift */
+"%1$@ dk" = "%1$@ 分鐘";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"%1$@ dk sonra" = "%1$@ 分鐘後";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"%1$@ dk önce" = "%1$@ 分鐘前";
+/* Sources/MacMaxxingApp/ScreenshotShelfController.swift */
+"%1$@ görüntü" = "%1$@ 張圖片";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"%1$@ görünürlüğü" = "%1$@ 可見性";
+/* Sources/MacMaxxingApp/SystemHealthDataReader.swift */
+"%1$@ gün %2$@ sa" = "%1$@ 天 %2$@ 小時";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"%1$@ gün sonra" = "%1$@ 天後";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"%1$@ gün önce" = "%1$@ 天前";
+/* Sources/MacMaxxingApp/main.swift */
+"%1$@ güvenlik nedeniyle videonun zamanını değiştirmeye izin vermiyor.\n\n%2$@ menü çubuğunda Görünüm (View) > Geliştirici (Developer) > Apple Events'ten JavaScript'e İzin Ver seçeneğini bir kez açın. Ardından medya widgetındaki ileri veya geri düğmesini tekrar kullanabilirsiniz." = "%1$@ 出於安全性考量不允許變更影片播放時間。\n\n請在 %2$@ 選單列中啟用一次「顯示方式」（View）>「開發人員」（Developer）>「允許來自 Apple Events 的 JavaScript」。之後您就可以再次使用媒體小工具中的快轉或倒轉按鈕。";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"%1$@ ile çalışan yerel geliştirme servisi." = "使用 %1$@ 執行的本機開發服務。";
+/* Sources/MacMaxxingCore/NotchPanelPresentation.swift, Sources/MacMaxxingCore/PowerMetricsFormatter.swift, Sources/MacMaxxingDataWidgets/Shared/AdaptiveSpecialWidgetViews.swift */
+"%1$@ kaldı" = "剩餘 %1$@";
+/* Sources/MacMaxxingApp/ClipboardHistoryStore.swift */
+"%1$@ karakter" = "%1$@ 個字元";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"%1$@ konumunu 1 piksel artır" = "將 %1$@ 位置增加 1 像素";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"%1$@ konumunu 1 piksel azalt" = "將 %1$@ 位置減少 1 像素";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"%1$@ pili düşük" = "%1$@ 電量偏低";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"%1$@ projesinde %2$@ dosyasının çalıştırdığı %3$@ yerel geliştirme servisi." = "在專案 %1$@ 中由 %2$@ 執行的 %3$@ 本機開發服務。";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"%1$@ projesinde çalışan %2$@ yerel geliştirme servisi." = "在專案 %1$@ 中執行的 %2$@ 本機開發服務。";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"%1$@ px" = "%1$@ px";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"%1$@ px/sn" = "%1$@ px/秒";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift, Sources/MacMaxxingApp/SystemHealthDataReader.swift, Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
+"%1$@ sa" = "%1$@ 小時";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift, Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
+"%1$@ sa %2$@ dk" = "%1$@ 小時 %2$@ 分鐘";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"%1$@ sa %2$@ dk sonra" = "%1$@ 小時 %2$@ 分鐘後";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"%1$@ saat önce" = "%1$@ 小時前";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"%1$@ sn" = "%1$@ 秒";
+/* Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
+"%1$@ sonra dolu" = "%1$@ 後充滿";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"%1$@ uygulamasının bağlantı bekleyen yerel TCP servisi. Kesin işlevi çalıştırma komutu ve proje klasöründen anlaşılabilir." = "%1$@ 正在等待連線的本機 TCP 服務。具體功能可從執行指令與專案檔案夾中確認。";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift */
+"%1$@ widget boyutu" = "%1$@ 小工具大小";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift */
+"%1$@ widget kategorisi" = "%1$@ 個小工具類別";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift */
+"%1$@ widget kategorisini göster" = "顯示 %1$@ 小工具類別";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift */
+"%1$@ widgetı canvas dolu olduğu için eklenemez" = "由於畫布已滿，無法新增 %1$@ 小工具";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift */
+"%1$@ widgetını ekle" = "新增 %1$@ 小工具";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift */
+"%1$@ widgetını kaldır" = "移除 %1$@ 小工具";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift, Sources/MacMaxxingDataWidgets/Shared/AdaptiveFileShelfWidget.swift, Sources/MacMaxxingDataWidgets/Shared/AdaptiveSpecialWidgetViews.swift */
+"%1$@ · %2$@" = "%1$@ · %2$@";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift */
+"%1$@ · Dashboard alanı" = "%1$@ · 儀表板區域";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"%1$@ · Eski veri" = "%1$@ · 舊資料";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift */
+"%1$@, %2$@ önizlemesi" = "%1$@，%2$@ 的預覽";
+/* Sources/MacMaxxingApp/Dashboard/Details/Shared/WidgetDetailPopup.swift, Sources/MacMaxxingApp/ScreenshotShelfController.swift */
+"%1$@, ekran görüntüsü" = "%1$@，螢幕快照";
+/* Sources/MacMaxxingApp/SystemHealthDataReader.swift */
+"%1$@/sn" = "%1$@/秒";
+/* Sources/MacMaxxingCore/WidgetSnapshots.swift */
+"%1$@:%2$@'a kadar" = "直到 %1$@:%2$@";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+/* Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
+"+%1$@ W" = "+%1$@ W";
+/* Sources/MacMaxxingCore/WidgetSnapshots.swift */
+"+%1$@ dk" = "+%1$@ 分鐘";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"+%1$@ px" = "+%1$@ px";
+/* Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
+"-%1$@ W" = "-%1$@ W";
+/* Sources/MacMaxxingApp/ScreenshotAnnotationService.swift */
+"-İşaretli" = "-已標記";
+/* Sources/MacMaxxingApp/Dashboard/Details/Awake/AwakeControlDetailView.swift, Sources/MacMaxxingCore/WidgetSnapshots.swift */
+"1 saat" = "1 小時";
+/* Sources/MacMaxxingApp/PersistentMediaPlayerController.swift */
+"10 saniye geri" = "倒轉 10 秒";
+/* Sources/MacMaxxingApp/PersistentMediaPlayerController.swift */
+"10 saniye ileri" = "快轉 10 秒";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"10 sn" = "10 秒";
+/* Sources/MacMaxxingApp/Dashboard/Details/Awake/AwakeControlDetailView.swift, Sources/MacMaxxingCore/NotchPanelPresentation.swift, Sources/MacMaxxingCore/WidgetSnapshots.swift, Sources/MacMaxxingDataWidgets/Shared/AdaptiveSpecialWidgetViews.swift */
+"15 dk" = "15 分鐘";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"3 sn" = "3 秒";
+/* Sources/MacMaxxingApp/Dashboard/Details/Awake/AwakeControlDetailView.swift, Sources/MacMaxxingCore/WidgetSnapshots.swift */
+"30 dk" = "30 分鐘";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"5 sn" = "5 秒";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift, Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"<1 dk sonra" = "<1 分鐘後";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"AI kredileri" = "AI 點數";
+/* Sources/MacMaxxingApp/NativeAIUsageDataReader.swift */
+"AI oturumu bulunamadı" = "找不到 AI 工作階段";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"API" = "API";
+/* Sources/MacMaxxingCore/PowerInsight.swift */
+"Adaptör Mac'i besliyor ve bataryaya net güç gidiyor." = "電源轉接器正為 Mac 供電，且有多餘電量為電池充電。";
+/* Sources/MacMaxxingCore/PowerInsight.swift */
+"Adaptör bağlı değil" = "未連接電源轉接器";
+/* Sources/MacMaxxingCore/PowerInsight.swift */
+"Adaptör yetmiyor" = "電源轉接器供電不足";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Adsız metin" = "未命名文字";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift, Sources/MacMaxxingApp/SonyHeadphonesWidgetViews.swift */
+"Aktif" = "使用中";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Aktif kontroller ve widget vurguları" = "作用中控制項目與小工具重點色";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Algılanan dil: %1$@" = "偵測到的語言：%1$@";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Ana Sayfa" = "首頁";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Ana ekrandaki sayfa göstergesinde görünür" = "在主畫面頁面指示器中顯示";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Ana panelin arka plan rengi" = "主面板背景顏色";
+/* Sources/MacMaxxingCore/NotchPanelPresentation.swift */
+"Anlık" = "即時";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Anlık watt" = "即時瓦數";
+/* Sources/MacMaxxingApp/OnboardingWindowController.swift */
+/* Sources/MacMaxxingCore/Teleprompter.swift */
+"Anında geçiş" = "即時切換";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Apple cihazlarının birbirini yakında bulması, Handoff ve benzeri devamlılık özellikleri için çalışan macOS servisi." = "用於讓 Apple 裝置就近探索彼此、支援 Handoff 與接續互通功能所執行的 macOS 服務。";
+/* Sources/MacMaxxingApp/SystemHealthDataReader.swift */
+"Apple grafik birimi" = "Apple 圖形處理單元";
+/* Sources/MacMaxxingApp/Dashboard/Details/Shared/WidgetDetailPopup.swift, Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift */
+"Aramayı temizle" = "清除搜尋";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Arka plan" = "背景";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Arka plan bulanıklığı" = "背景模糊";
+/* Sources/SonyHeadphonesKit/SonyAdvancedProtocol.swift */
+"Asla" = "永不";
+/* Sources/MacMaxxingApp/TeleprompterSpeechRecognizer.swift */
+"Audio engine failed: %1$@" = "音訊引擎失敗：%1$@";
+/* Sources/MacMaxxingApp/TeleprompterSpeechRecognizer.swift */
+"Audio input is unavailable." = "音訊輸入無法使用。";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"Auto" = "自動";
+/* Sources/MacMaxxingApp/Dashboard/Details/Shared/WidgetDetailPopup.swift, Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift, Sources/MacMaxxingApp/DynamicIslandDashboardView.swift, Sources/MacMaxxingApp/MacMaxxingNotchPanelView.swift, Sources/MacMaxxingCore/CapsulePresentation.swift */
+"Ayarlar" = "設定";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Ayarlar panelini taşımak için sürükle" = "拖移以移動設定面板";
+/* Sources/MacMaxxingApp/Dashboard/Details/Shared/WidgetDetailPopup.swift */
+"Ayarları aç" = "開啟設定";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Ayarları kapat" = "關閉設定";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Ayarları sıfırla" = "重設設定";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"Aylık" = "每月";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift, Sources/MacMaxxingDataWidgets/Shared/AdaptiveMirrorWidget.swift */
+"Ayna" = "鏡像";
+/* Sources/MacMaxxingCore/DashboardLayoutTemplate.swift */
+"Ayrıntılı 4x3 widget kartları" = "詳細的 4x3 小工具卡片";
+/* Sources/MacMaxxingCore/DashboardLayoutTemplate.swift */
+"Az sayıda, yüksek ayrıntılı 4x4 widget" = "少數、高度詳細的 4x4 小工具";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift, Sources/MacMaxxingApp/SettingsWindowController.swift, Sources/MacMaxxingApp/SonyHeadphonesWidgetViews.swift, Sources/MacMaxxingCore/NotchPanelPresentation.swift, Sources/MacMaxxingCore/PanelSection.swift, Sources/MacMaxxingCore/WidgetSnapshots.swift, Sources/MacMaxxingDataWidgets/Shared/AdaptiveSpecialWidgetViews.swift */
+"Açık" = "開啟";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Açık sunucu yok" = "沒有開啟的伺服器";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Açılış animasyonu" = "啟動動畫";
+/* Sources/MacMaxxingApp/SystemHealthDataReader.swift */
+"Ağ" = "網路";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Aşağı Süzülme" = "向下漂浮";
+/* Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
+"Batarya alıyor: %1$@" = "電池正在充電：%1$@";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Bağlantı bekleyen TCP portu bulunamadı" = "找不到監聽連線的 TCP 連接埠";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Bağlantı iyi" = "連線良好";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Bağlantı yavaş" = "連線緩慢";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Bağlantı zayıf" = "連線微弱";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Bağlı bir kamera algılanamadı." = "未偵測到已連接的攝影機。";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Başa dön" = "回到開頭";
+/* Sources/MacMaxxingApp/OnboardingWindowController.swift */
+"Başla" = "開始";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Başlatınca kamera kaydı al" = "啟動時錄製攝影機";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/SettingsWindowController.swift, Sources/MacMaxxingApp/SystemHealthDataReader.swift */
+"Bellek" = "記憶體";
+/* Sources/MacMaxxingCore/DashboardLayoutTemplate.swift */
+"Bilgi Şeritleri" = "資訊帶";
+/* Sources/SonyHeadphonesKit/SonyAdvancedProtocol.swift */
+"Bilinmeyen cihaz" = "未知裝置";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Bilinmeyen işlem" = "未知程序";
+/* Sources/MacMaxxingApp/SystemHealthDataReader.swift, Sources/MacMaxxingCore/NotchPanelPresentation.swift, Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift, Sources/MacMaxxingCore/PanelSection.swift, Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
+"Bilinmiyor" = "未知";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift */
+"Bir boyut seçtiğinde anında uygulanır." = "選取大小後將立即套用。";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Bir görseli Codex, Finder, Mail veya başka bir uygulamaya sürükleyebilirsin." = "您可以將影像拖移至 Codex、Finder、郵件或其他應用程式。";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift, Sources/MacMaxxingApp/DashboardWidgetCanvas.swift */
+"Bitti" = "完成";
+/* Sources/SonyHeadphonesKit/SonyRFCOMMTransport.swift */
+"Bluetooth bağlantısı açılamadı (%1$@)." = "無法建立藍牙連線（%1$@）。";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Boyut" = "大小";
+/* Sources/MacMaxxingCore/WidgetPreferences.swift */
+"Boyut Stüdyosu" = "大小工作室";
+/* Sources/MacMaxxingApp/DashboardWidgetCanvas.swift */
+"Boyutlandır" = "調整大小";
+/* Sources/MacMaxxingApp/DashboardWidgetCanvas.swift */
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Boş sayfa" = "空白頁面";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Boş sayfa ekle" = "新增空白頁面";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift */
+"Bu alana ekle" = "新增至此區域";
+/* Sources/MacMaxxingApp/DashboardWidgetCanvas.swift */
+"Bu alana widget ekle" = "在此區域新增小工具";
+/* Sources/MacMaxxingApp/DynamicIslandDashboardView.swift */
+"Bu dashboard sayfası boş" = "此儀表板頁面為空白";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Bu kartın yüzey rengini değiştirir" = "變更此卡片的表面顏色";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Bu mod mikrofon kullanmıyor" = "此模式不使用麥克風";
+/* Sources/MacMaxxingApp/VideoDownloadService.swift */
+"Bu site veya bağlantı henüz desteklenmiyor." = "此網站或連結尚不支援。";
+/* Sources/MacMaxxingApp/VideoDownloadService.swift */
+"Bu video DRM ile korunuyor ve indirilemiyor." = "此影片受 DRM 保護，無法下載。";
+/* Sources/MacMaxxingApp/VideoDownloadService.swift */
+"Bu video için oturum açmak gerekiyor." = "觀看此影片需要登入。";
+/* Sources/MacMaxxingApp/VideoDownloadService.swift */
+"Bu video özel olduğu için indirilemiyor." = "由於此影片為私人影片，無法下載。";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Bu widget'ı özelleştir" = "自訂此小工具";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift, Sources/MacMaxxingApp/SystemEventKitReaders.swift, Sources/MacMaxxingCore/PanelSection.swift */
+"Bugün" = "今天";
+/* Sources/MacMaxxingApp/PermissionCenter.swift */
+"Bugünkü etkinlikleri göstermek için kullanılır." = "用於顯示今天的行程。";
+/* Sources/MacMaxxingApp/PermissionCenter.swift */
+"Bugünkü görevleri göstermek için kullanılır." = "用於顯示今天的任務。";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Buton ve vurgu rengi" = "按鈕與重點顏色";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Butonlar, aktif ikonlar ve seçim vurguları" = "按鈕、作用中圖示與選取重點色";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Bütün widget kartlarının yüzey opaklığını birlikte ayarlar" = "同時調整所有小工具卡片的表面不透明度";
+/* Sources/MacMaxxingCore/DashboardLayoutTemplate.swift */
+"Büyük Kartlar" = "大型卡片";
+/* Sources/MacMaxxingApp/PersistentMediaPlayerController.swift */
+"Büyüt" = "放大";
+/* Sources/MacMaxxingApp/ScreenshotShelfController.swift */
+"Büyütmek için tıkla veya başka bir uygulamaya sürükle" = "按一下以放大或拖移至另一個應用程式";
+/* Sources/MacMaxxingApp/TopBarHandleController.swift */
+"Bırak" = "放置";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/SettingsWindowController.swift, Sources/MacMaxxingApp/SystemHealthDataReader.swift */
+"CPU" = "CPU";
+/* Sources/MacMaxxingApp/SystemHealthDataReader.swift */
+"CPU %1$@" = "CPU %1$@";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Cam Katmanı" = "毛玻璃層";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Canvas boyutu" = "畫布大小";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift */
+"Canvas dolu. Yer açınca eklenebilir." = "畫布已滿。釋放空間後即可新增。";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"Cascade mesajları" = "Cascade 訊息";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Cihaz bulunamadı" = "找不到裝置";
+/* Sources/MacMaxxingCore/Teleprompter.swift */
+"Classic" = "經典";
+/* Sources/MacMaxxingCore/WidgetPreferences.swift */
+"Claude" = "Claude";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Claude · %1$@" = "Claude · %1$@";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Claude · Ek kullanım" = "Claude · 額外用量";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Claude · Haftalık" = "Claude · 每週";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Claude · Oturum" = "Claude · 工作階段";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Claude · Sonnet" = "Claude · Sonnet";
+/* Sources/MacMaxxingApp/InternetSpeedTestService.swift */
+"Cloudflare yedek ölçüm" = "Cloudflare 備用測試";
+/* Sources/MacMaxxingCore/WidgetPreferences.swift */
+"Codex" = "Codex";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Codex · Krediler" = "Codex · 點數";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Codex · Limit sıfırlama hakkı" = "Codex · 額度重設權益";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift, Sources/MacMaxxingCore/WidgetPreferences.swift */
+"Cursor" = "Cursor";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"Cursor · API" = "Cursor · API";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"Cursor · Auto" = "Cursor · Auto";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"Cursor · Aylık" = "Cursor · 每月";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"Cursor · Ek kullanım" = "Cursor · 隨選用量";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Dahili veya harici kamerayla video kaydı aç" = "使用內建或外接攝影機開始錄影";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Dashboard Sayfaları" = "儀表板頁面";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Dashboard aşağıdan hafifçe yükselerek yerine oturur." = "儀表板從下方緩緩升起就位。";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Dashboard cam yoğunluğu" = "儀表板毛玻璃強度";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Dashboard ekranın üstünden yumuşakça aşağı iner." = "儀表板從螢幕頂部柔和向下滑動。";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Dashboard esnekçe büyür, sınırı hafifçe aşıp yerine oturur." = "儀表板彈性放大，稍微超出邊界後回縮就位。";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Dashboard ince bir merkez şeridinden iki yana doğru açılır." = "儀表板從細長的中心帶狀區域向兩側展開。";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Dashboard kapalıyken de üst çubukta kompakt oynatıcı görünür" = "即使儀表板關閉，精簡播放器仍會在選單列中顯示";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Dashboard konumu" = "儀表板位置";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Dashboard konumu değişmeden görünür olur." = "儀表板在原位置直接顯示，不改變位置。";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Dashboard kısa bir taşma hareketiyle yerine oturur." = "儀表板以微幅過衝動畫回彈就位。";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Dashboard merkezinden hafifçe büyüyerek açılır." = "儀表板從中心稍微放大展開。";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Dashboard rengi" = "儀表板顏色";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Dashboard soldan akıcı bir hareketle sahneye girer." = "儀表板從左側流暢滑入畫面。";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Dashboard yakından geriye çekilerek yumuşakça netleşir." = "儀表板從近處拉遠，柔和地變得清晰。";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Dashboard çentikten aşağı ve yanlara doğru genişler." = "儀表板從瀏海向下與兩側展開。";
+/* Sources/MacMaxxingApp/MacMaxxingNotchPanelView.swift */
+"Dashboard'u Kapat" = "關閉儀表板";
+/* Sources/MacMaxxingApp/PersistentMediaPlayerController.swift */
+"Dashboard'u aç" = "開啟儀表板";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Dashboard'un dış ve iç kenar çizgileri" = "儀表板外部與內部邊框線條";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Davranış" = "行為";
+/* Sources/MacMaxxingCore/DashboardLayoutTemplate.swift, Sources/MacMaxxingCore/WidgetPreferences.swift */
+"Dengeli" = "平衡";
+/* Sources/MacMaxxingApp/NativeAIUsageDataReader.swift */
+"Desteklenen bir AI aracında hesabınızla giriş yapın" = "在支援的 AI 工具中登入您的帳號";
+/* Sources/MacMaxxingApp/NotchHiderService.swift, Sources/MacMaxxingApp/SystemHealthDataReader.swift */
+"Desteklenmiyor" = "不支援";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Detay içeriklerini değiştirmeden bütün detay sayfası arka planlarını birlikte ayarlar" = "一起調整所有詳細資訊頁面的背景，而不變更詳細內容";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Detay penceresi cam yoğunluğu" = "詳細資訊視窗毛玻璃強度";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Detay sayfası opaklığı" = "詳細資訊頁面不透明度";
+/* Sources/MacMaxxingCore/WidgetPreferences.swift */
+"Detaylı" = "詳細";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Devam" = "繼續";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Devam ediyor" = "進行中";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Değişiklikler anında uygulanır." = "變更將立即套用。";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift */
+"Dikey" = "垂直";
+/* Sources/MacMaxxingCore/Teleprompter.swift */
+"Dikey ayna" = "垂直鏡像";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Dili otomatik algıla" = "自動偵測語言";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/SettingsWindowController.swift, Sources/MacMaxxingApp/SystemHealthDataReader.swift */
+"Disk" = "磁碟";
+/* Sources/MacMaxxingApp/Dashboard/Details/Shared/WidgetDetailPopup.swift */
+"Diğer" = "其他";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Dosya aç" = "開啟檔案";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Dosya açılamadı" = "無法開啟檔案";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Dosya kaydedilemedi" = "無法儲存檔案";
+/* Sources/MacMaxxingApp/MacMaxxingNotchPanelView.swift */
+"Dosya rafına eklemek için bırak" = "拖放以加入至檔案架";
+/* Sources/MacMaxxingApp/MacMaxxingNotchPanelView.swift */
+"Dosyaları Rafa Bırak" = "將檔案放置到架上";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Dosyayı kaydet" = "儲存檔案";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Doygunluk" = "飽和度";
+/* Sources/MacMaxxingApp/PersistentMediaPlayerController.swift, Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Duraklat" = "暫停";
+/* Sources/MacMaxxingApp/VideoDownloadService.swift, Sources/MacMaxxingCore/NotchPanelPresentation.swift, Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift, Sources/MacMaxxingCore/PanelSection.swift */
+"Durum" = "狀態";
+/* Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
+"Durum: %1$@" = "狀態：%1$@";
+/* Sources/MacMaxxingApp/NotchHiderService.swift */
+/* Sources/MacMaxxingApp/NotchHiderService.swift */
+/* Sources/MacMaxxingApp/NotchHiderService.swift */
+/* Sources/MacMaxxingApp/NotchHiderService.swift */
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Dynamic Island" = "動態島";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Döndür" = "旋轉";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Düzenlenen sayfa" = "已編輯頁面";
+/* Sources/SonyHeadphonesKit/SonyAdvancedProtocol.swift */
+"Düşük" = "低";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Düşük değer daha canlı, yüksek değer daha sakin çalışır" = "較低的值反應更靈敏，較高的值更沉穩";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Efekt Yok" = "無效果";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift, Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Ek kullanım" = "額外用量";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"Ek kullanım bakiyesi" = "額外用量餘額";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift */
+"Ekle" = "加入";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift, Sources/MacMaxxingCore/PanelSection.swift */
+"Ekran" = "顯示器";
+/* Sources/MacMaxxingApp/ScreenshotShelfController.swift */
+"Ekran Görüntüsü" = "螢幕快照";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Ekran Görüntüsü Rafı" = "截圖架";
+/* Sources/MacMaxxingApp/main.swift */
+"Ekran görüntüsü taşınamadı" = "無法移動螢幕快照";
+/* Sources/MacMaxxingApp/main.swift */
+"Ekran görüntüsü Çöp Sepeti'ne taşınamadı: " = "無法將截圖移至垃圾桶：";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Ekran paylaşımında gizle" = "螢幕共享時隱藏";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Ekran seçimi" = "顯示器選取";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Ekran ve Ses" = "顯示器與聲音";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"En Boy Oranı" = "外觀比例";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift, Sources/MacMaxxingDataWidgets/Shared/AdaptiveSpecialWidgetViews.swift */
+"En az %%%1$@ kaldı" = "至少剩餘 %1$@%%";
+/* Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
+"En çok kullananlar:" = "最耗電項目：";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift, Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Eski veri" = "舊資料";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Esnek Belirme" = "彈性浮現";
+/* Sources/SonyHeadphonesKit/SonyHeadphonesController.swift */
+"Eşlenmiş WH-1000XM6 bulunamadı" = "找不到已配對的 WH-1000XM6";
+/* Sources/SonyHeadphonesKit/SonyRFCOMMTransport.swift */
+"Eşlenmiş WH-1000XM6 bulunamadı." = "找不到已配對的 WH-1000XM6。";
+/* Sources/MacMaxxingApp/InternetSpeedTestService.swift */
+"FAST yedek ölçüm" = "FAST 備用測試";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift */
+"Farklı bir kelime ara veya kategori seçimini değiştir." = "搜尋其他字詞或更改分類篩選。";
+/* Sources/MacMaxxingApp/InternetSpeedTestService.swift */
+"Fast.com testi başlatılamadı." = "無法啟動 Fast.com 測試。";
+/* Sources/MacMaxxingApp/InternetSpeedTestService.swift */
+"Fast.com testi zaman aşımına uğradı." = "Fast.com 測試逾時。";
+/* Sources/MacMaxxingApp/Dashboard/Details/Shared/WidgetDetailPopup.swift, Sources/MacMaxxingDataWidgets/Shared/AdaptiveFileShelfWidget.swift, Sources/MacMaxxingDataWidgets/Shared/DataWidgetViews.swift */
+"Finder'da Göster" = "在 Finder 中顯示";
+/* Sources/MacMaxxingApp/ScreenshotShelfController.swift, Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Finder'da göster" = "在 Finder 中顯示";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"Flex kredileri" = "Flex 點數";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"Flow işlemleri" = "Flow 操作";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/SettingsWindowController.swift, Sources/MacMaxxingApp/SystemHealthDataReader.swift */
+"GPU" = "GPU";
+/* Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
+"Gelen güç: %1$@" = "輸入功率：%1$@";
+/* Sources/MacMaxxingApp/WidgetMarketplaceWindowController.swift */
+"Geliştirici modu" = "開發者模式";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift, Sources/MacMaxxingCore/WidgetPreferences.swift */
+"Gemini Code Assist" = "Gemini Code Assist";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"Gemini Code Assist · %1$@" = "Gemini Code Assist · %1$@";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Genel" = "一般";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Genel widget renklerini kullan" = "使用全域小工具顏色";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift */
+"Geniş" = "寬";
+/* Sources/MacMaxxingApp/ScreenshotShelfController.swift */
+"Geri al" = "還原";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Geri sayım" = "倒數計時";
+/* Sources/MacMaxxingApp/VideoDownloadService.swift */
+"Geçerli bir http veya https video bağlantısı bırakın." = "拖放有效的 http 或 https 影片連結。";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Geçiş" = "轉場";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Geçiş yönü" = "轉場方向";
+/* Sources/MacMaxxingPowerWidgets/PowerCenter/PowerCenterWidgetView.swift */
+"Giren" = "流入";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift, Sources/MacMaxxingCore/WidgetPreferences.swift */
+"GitHub Copilot" = "GitHub Copilot";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"GitHub Copilot · %1$@" = "GitHub Copilot · %1$@";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"GitHub Copilot · AI kredileri" = "GitHub Copilot · AI 點數";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"GitHub Copilot · Sohbet" = "GitHub Copilot · 聊天";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"GitHub Copilot · Tamamlama" = "GitHub Copilot · 代碼補全";
+/* Sources/MacMaxxingApp/NotchHiderService.swift */
+"Gizlendi" = "已隱藏";
+/* Sources/MacMaxxingApp/OnboardingWindowController.swift, Sources/MacMaxxingCore/OfficialDownloadableWidgets.swift */
+/* Sources/MacMaxxingApp/main.swift */
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Global kısayollar" = "全域快速鍵";
+/* Sources/MacMaxxingApp/ClipboardHistoryStore.swift, Sources/MacMaxxingApp/Dashboard/Details/Shared/WidgetDetailPopup.swift, Sources/MacMaxxingCore/PanelSection.swift, Sources/MacMaxxingDataWidgets/Shared/AdaptiveFileShelfWidget.swift */
+"Görsel" = "視覺";
+/* Sources/MacMaxxingApp/ScreenshotShelfController.swift */
+"Görseli kopyala" = "拷貝影像";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Görünüm" = "外觀";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift, Sources/MacMaxxingApp/DynamicIslandDashboardView.swift, Sources/MacMaxxingApp/NotchHiderService.swift */
+"Görünüyor" = "可見";
+/* Sources/MacMaxxingApp/main.swift */
+"Güncel sürüm kullanılıyor" = "正在使用最新版本";
+/* Sources/MacMaxxingApp/main.swift */
+"Güncelleme adresi yapılandırılmamış" = "未設定更新位址";
+/* Sources/MacMaxxingApp/UpdateChecker.swift */
+"Güncelleme kanalı henüz yayınlanmamış" = "更新管道尚未發布";
+/* Sources/MacMaxxingApp/UpdateChecker.swift */
+"Güncelleme sunucusu geçersiz yanıt verdi" = "更新伺服器回傳無效回應";
+/* Sources/MacMaxxingApp/UpdateChecker.swift */
+"Güncelleme sunucusuna ulaşılamadı (HTTP %1$@)" = "無法連線至更新伺服器（HTTP %1$@）";
+/* Sources/MacMaxxingApp/UpdateChecker.swift */
+"Güncelleme sunucusuna şu anda ulaşılamıyor" = "目前無法連線至更新伺服器";
+/* Sources/MacMaxxingApp/DashboardWidgetMediaViews.swift, Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Güncellemeler" = "更新";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"Günlük" = "每日";
+/* Sources/MacMaxxingApp/main.swift, Sources/MacMaxxingPowerWidgets/AppPower/AppPowerWidgetFeature.swift, Sources/MacMaxxingPowerWidgets/PowerCenter/PowerCenterWidgetFeature.swift, Sources/MacMaxxingPowerWidgets/PowerCenter/PowerCenterWidgetView.swift */
+"Güç" = "電源";
+/* Sources/MacMaxxingApp/OnboardingWindowController.swift */
+"Güç Merkezi" = "電源中心";
+/* Sources/MacMaxxingCore/PowerInsight.swift */
+"Güç dengede" = "電源平衡";
+/* Sources/SonyHeadphonesKit/SonyAdvancedProtocol.swift */
+"Güçlü" = "強";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"HTTP / web servisi olabilir" = "可能是 HTTP / 網路服務";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Hafif Büyütme" = "輕微縮放";
+/* Sources/MacMaxxingApp/SystemHealthDataReader.swift */
+"Hafif termal baskı var" = "出現輕微散熱壓力";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift, Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Haftalık" = "每週";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Harcanan watt" = "消耗瓦數";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Harici ekran" = "外接顯示器";
+/* Sources/MacMaxxingApp/PermissionCenter.swift */
+"Hatırlatıcılar" = "提醒事項";
+/* Sources/MacMaxxingApp/Dashboard/Details/Awake/AwakeControlDetailView.swift, Sources/MacMaxxingApp/Dashboard/Details/Shared/WidgetDetailPopup.swift, Sources/MacMaxxingApp/DashboardWidgetMediaViews.swift, Sources/MacMaxxingApp/MirrorWindowController.swift, Sources/MacMaxxingApp/PermissionCenter.swift, Sources/MacMaxxingCore/NotchPanelPresentation.swift, Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift, Sources/MacMaxxingCore/PanelSection.swift, Sources/MacMaxxingMediaWidgets/NowPlaying/NowPlayingWidgetView.swift */
+"Hazır" = "就緒";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Hazır şablonda kutular sabit kalır; yalnızca içindeki widget değişir" = "範本中的插槽保持固定；僅內部的微件會變更";
+/* Sources/MacMaxxingApp/NotchHiderService.swift, Sources/MacMaxxingApp/VideoDownloadService.swift, Sources/MacMaxxingDataWidgets/Shared/AdaptiveVideoDownloaderWidget.swift */
+"Hazırlanıyor" = "正在準備";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Henüz kayıt yok" = "尚無錄製項目";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Her Zaman Üstte" = "永遠在最上層";
+/* Sources/MacMaxxingApp/InternetSpeedTestService.swift */
+"Hız testi sunucusu bulunamadı." = "找不到測速伺服器。";
+/* Sources/MacMaxxingApp/InternetSpeedTestService.swift */
+"Hız testi sunucusu geçersiz yanıt verdi." = "測速伺服器回傳無效的回應。";
+/* Sources/MacMaxxingApp/InternetSpeedTestService.swift */
+"Hız testi veri indiremedi." = "測速無法下載資料。";
+/* Sources/MacMaxxingCore/WidgetPreferences.swift */
+"Hızlı Palet" = "快速選擇區";
+/* Sources/MacMaxxingApp/ScreenshotShelfController.swift */
+"Hızlı işaretleme" = "快速標記";
+/* Sources/MacMaxxingApp/Dashboard/Details/SystemHealth/SystemHealthDetailView.swift, Sources/MacMaxxingApp/SystemHealthDataReader.swift */
+"Ilık" = "微溫";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift, Sources/MacMaxxingApp/WidgetMarketplaceWindowController.swift */
+"Kaldır" = "移除";
+/* Sources/MacMaxxingApp/ScreenshotShelfController.swift */
+/* Sources/MacMaxxingApp/MirrorWindowController.swift, Sources/MacMaxxingApp/PermissionCenter.swift, Sources/MacMaxxingApp/TeleprompterWindowController.swift, Sources/MacMaxxingCore/PanelSection.swift, Sources/MacMaxxingDataWidgets/Shared/AdaptiveMirrorWidget.swift, Sources/MacMaxxingSystemWidgets/Mirror/MirrorWidgetFeature.swift */
+"Kamera" = "攝影機";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Kamera Ayarlarını Aç" = "開啟攝影機設定";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift, Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Kamera Stüdyosu" = "攝影機工作室";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Kamera açılamadı" = "無法開啟攝影機";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Kamera bulunamadı" = "找不到攝影機";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Kamera erişim durumu okunamadı." = "無法讀取攝影機存取狀態。";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Kamera hazırlanıyor" = "正在準備攝影機";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift, Sources/MacMaxxingCore/PanelSection.swift */
+"Kamera izni gerekiyor" = "需要攝影機權限";
+/* Sources/MacMaxxingApp/PermissionCenter.swift */
+"Kamera widget ve ayna önizlemesi için kullanılır." = "用於攝影機小工具與鏡像預覽。";
+/* Sources/MacMaxxingApp/OnboardingWindowController.swift */
+"Kamerayı dene" = "測試攝影機";
+/* Sources/MacMaxxingApp/main.swift */
+"Kapak modu kullanılamıyor" = "闔蓋模式無法使用";
+/* Sources/MacMaxxingApp/Dashboard/Details/Awake/AwakeControlDetailView.swift, Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift, Sources/MacMaxxingApp/DynamicIslandDashboardView.swift, Sources/MacMaxxingApp/SonyHeadphonesWidgetViews.swift, Sources/MacMaxxingCore/NotchPanelPresentation.swift, Sources/MacMaxxingCore/PanelSection.swift, Sources/MacMaxxingCore/Teleprompter.swift, Sources/MacMaxxingCore/WidgetSnapshots.swift, Sources/MacMaxxingDataWidgets/Shared/AdaptiveSpecialWidgetViews.swift, Sources/SonyHeadphonesKit/SonyAdvancedProtocol.swift */
+"Kapalı" = "關閉";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Kapalıyken bu widget için ayrı yüzey ve vurgu renkleri seçebilirsin" = "關閉時，您可以為此小工具選取自訂表面與重點顏色";
+/* Sources/MacMaxxingApp/Dashboard/Details/Awake/AwakeControlDetailView.swift, Sources/MacMaxxingApp/Dashboard/Details/GoogleHealth/GoogleHealthSetupDetailView.swift, Sources/MacMaxxingApp/Dashboard/Details/Shared/WidgetDetailPopup.swift, Sources/MacMaxxingApp/Dashboard/Details/SystemHealth/SystemHealthDetailView.swift, Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift, Sources/MacMaxxingApp/MirrorWindowController.swift, Sources/MacMaxxingApp/PowerDashboardWidgets.swift, Sources/MacMaxxingApp/ScreenshotShelfController.swift, Sources/MacMaxxingDataWidgets/Shared/AdaptiveSpecialWidgetViews.swift */
+"Kapat" = "關閉";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Kapsül %1$@ konumunu 1 piksel artır" = "將膠囊 %1$@ 位置增加 1 像素";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Kapsül %1$@ konumunu 1 piksel azalt" = "將膠囊 %1$@ 位置減少 1 像素";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Kapsül bilgisi" = "膠囊資訊";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Kapsül boyutu" = "膠囊大小";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Kapsül genişliği" = "膠囊寬度";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Kapsül genişliğini 1 piksel artır" = "將膠囊寬度增加 1 像素";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Kapsül genişliğini 1 piksel azalt" = "將膠囊寬度減少 1 像素";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Kapsül konumu" = "膠囊位置";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Kapsülü büyüt" = "放大膠囊";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Kapsülü küçült" = "縮小膠囊";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift */
+"Kare" = "正方形";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Kartın dashboard üzerinde ne kadar görünür olacağını ayarlar" = "調整卡片在儀表板上的可見程度";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Karışık" = "混合";
+/* Sources/MacMaxxingApp/ScreenshotShelfController.swift */
+"Kaydedildi" = "已儲存";
+/* Sources/MacMaxxingApp/ScreenshotAnnotationService.swift */
+"Kaydedilecek işaretleme yok." = "沒有要儲存的標記。";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Kaydediliyor" = "正在錄製";
+/* Sources/MacMaxxingApp/ScreenshotShelfController.swift */
+"Kaydet" = "儲存";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Kaydı başlat" = "開始錄製";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Kaydı durdur" = "停止錄製";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Kaydırma hızı" = "捲動速度";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Kaydırmayı duraklat" = "暫停捲動";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Kaydırmayı sürdür" = "繼續捲動";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Kayıt başarısız: %1$@" = "錄製失敗：%1$@";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Kayıt klasörü oluşturulamadı." = "無法建立錄製檔案夾。";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Kayıt süresi" = "錄製時間";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Kayıt tamamlandı" = "錄製已完成";
+/* Sources/MacMaxxingCore/Teleprompter.swift */
+"Kelime Takibi" = "字詞追蹤";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Klasik mod mikrofon kullanmaz" = "傳統模式不使用麥克風";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift, Sources/MacMaxxingCore/WidgetPreferences.swift */
+"Kompakt" = "精簡";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Kontrast" = "對比度";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Kontrol Konsolu" = "控制台";
+/* Sources/MacMaxxingApp/main.swift */
+"Kontrol başarısız: %1$@" = "檢查失敗：%1$@";
+/* Sources/MacMaxxingApp/DashboardWidgetMediaViews.swift, Sources/MacMaxxingApp/UpdateChecker.swift */
+"Kontrol ediliyor" = "正在檢查";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Kontrol et" = "檢查";
+/* Sources/SonyHeadphonesKit/SonyRFCOMMTransport.swift */
+"Kontrol profili açılamadı. Telefon bağlantısını kapatıp kulaklığı Mac Bluetooth menüsünden yeniden bağlayın." = "無法開啟控制設定檔。請關閉手機連線並從 Mac 藍牙選單重新連線耳機。";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Kontroller" = "控制項目";
+/* Sources/MacMaxxingCore/Teleprompter.swift */
+"Konuşurken Kaydır" = "說話時捲動";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Konuşurken kaydırır, sustuğunda otomatik duraklar." = "說話時自動捲動，安靜時自動暫停。";
+/* Sources/MacMaxxingApp/ScreenshotShelfController.swift */
+/* Sources/MacMaxxingApp/Dashboard/Details/GoogleHealth/GoogleHealthSetupDetailView.swift, Sources/MacMaxxingApp/Dashboard/Details/Shared/WidgetDetailPopup.swift */
+"Kopyala" = "拷貝";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Koyu dashboard katmanı" = "深色儀表板疊層";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Krediler" = "點數";
+/* Sources/MacMaxxingApp/Dashboard/Details/SystemHealth/SystemHealthDetailView.swift, Sources/MacMaxxingApp/SystemHealthDataReader.swift */
+"Kritik" = "嚴重";
+/* Sources/SonyHeadphonesKit/SonyHeadphonesController.swift */
+"Kulaklık yanıt vermedi. Bluetooth bağlantısını yenileyin." = "耳機未回應。請重新整理藍牙連線。";
+/* Sources/SonyHeadphonesKit/SonyRFCOMMTransport.swift */
+"Kulaklığa bağlanılamadı (%1$@)." = "無法連線至耳機（%1$@）。";
+/* Sources/SonyHeadphonesKit/SonyRFCOMMTransport.swift */
+"Kulaklığa komut gönderilemedi (%1$@)." = "無法向耳機傳送指令（%1$@）。";
+/* Sources/MacMaxxingApp/PermissionCenter.swift */
+"Kullanılamıyor" = "無法使用";
+/* Sources/MacMaxxingApp/Dashboard/Details/Shared/WidgetDetailPopup.swift, Sources/MacMaxxingApp/Dashboard/Details/SystemHealth/SystemHealthDetailView.swift, Sources/MacMaxxingCore/CapsulePresentation.swift */
+"Kullanım" = "用量";
+/* Sources/MacMaxxingApp/PersistentMediaPlayerController.swift */
+"Küçült" = "縮小";
+/* Sources/SonyHeadphonesKit/SonyAdvancedProtocol.swift */
+"Kısa" = "短";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Kısayol" = "快速鍵";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Kısayollar" = "快速鍵";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Limit sıfırlama hakkı" = "額度重設權益";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Log yolu hazırlanıyor" = "正在準備記錄路徑";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Logitech G HUB’ın mouse, klavye ve diğer Logitech cihazlarıyla yerel iletişim kurmak için kullandığı yardımcı servis." = "Logitech G HUB 用於與滑鼠、鍵盤及其他 Logitech 裝置進行本機通訊的輔助服務。";
+/* Sources/MacMaxxingApp/DashboardWidgetMediaViews.swift, Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Loglar" = "記錄";
+/* Sources/MacMaxxingApp/VideoDownloadService.swift */
+"MP3 dönüştürme motoru hazırlanıyor" = "正在準備 MP3 轉換引擎";
+/* Sources/MacMaxxingApp/main.swift */
+"Mac %1$@ uyanık tutulacak." = "Mac 將保持喚醒 %1$@。";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Mac açılınca başlat" = "登入時啟動";
+/* Sources/MacMaxxingCore/PowerInsight.swift */
+"Mac gelen gücün çoğunu kullanıyor, bataryaya az pay kalıyor." = "Mac 正消耗大部分輸入電源，留給電池充電的電量極少。";
+/* Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
+"Mac kullanıyor: %1$@" = "Mac 正在消耗：%1$@";
+/* Sources/MacMaxxingApp/main.swift */
+"Mac normal şekilde uyanık tutuluyor; kapak kapatılırsa uyuyabilir." = "Mac 正常保持喚醒；闔上螢幕時可進入睡眠。";
+/* Sources/MacMaxxingApp/main.swift */
+"Mac siz kapatana kadar uyanık tutulacak." = "Mac 將保持喚醒直到您手動關閉。";
+/* Sources/MacMaxxingCore/PowerInsight.swift */
+"Mac yük altında bataryadan da destek alıyor olabilir." = "Mac 在高負載下可能也會由電池輔助供電。";
+/* Sources/MacMaxxingCore/PowerInsight.swift */
+"Mac şu anda batarya üzerinden çalışıyor." = "Mac 目前使用電池運作。";
+/* Sources/MacMaxxingCore/PowerInsight.swift */
+"Mac'in güç kullanımı normal aralıkta görünüyor." = "Mac 的電源用量看似在正常範圍內。";
+/* Sources/MacMaxxingApp/OnboardingWindowController.swift */
+"Mac'in güç, medya ve günlük kontrol paneli" = "Mac 的電源、媒體與日常控制面板";
+/* Sources/MacMaxxingApp/SystemHealthDataReader.swift */
+"Mac'in soğuması gerekiyor" = "Mac 需要冷卻";
+/* Sources/MacMaxxingApp/OnboardingWindowController.swift, Sources/MacMaxxingApp/PowerDashboardWidgets.swift, Sources/MacMaxxingApp/TopBarHandleController.swift, Sources/MacMaxxingApp/main.swift */
+"MacMaxxing" = "MacMaxxing";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"MacMaxxing Kayıtları" = "MacMaxxing 記錄";
+/* Sources/MacMaxxingCore/CapsulePresentation.swift */
+"MacMaxxing anlık watt %1$@" = "MacMaxxing 即時瓦數 %1$@";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"MacMaxxing arka planda hazır başlar" = "MacMaxxing 在背景啟動並就緒";
+/* Sources/MacMaxxingApp/TopBarHandleController.swift */
+"MacMaxxing panelini aç" = "開啟 MacMaxxing 面板";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"MacMaxxing rafını sistem önizlemesinin yerine kullan" = "使用 MacMaxxing 檔案架取代系統預覽";
+/* Sources/MacMaxxingApp/OnboardingWindowController.swift */
+"MacMaxxing'e Hoş Geldin" = "歡迎使用 MacMaxxing";
+/* Sources/MacMaxxingApp/main.swift */
+/* Sources/MacMaxxingApp/PersistentMediaPlayerController.swift, Sources/MacMaxxingApp/main.swift, Sources/MacMaxxingCore/NotchPanelPresentation.swift, Sources/MacMaxxingCore/PanelSection.swift, Sources/MacMaxxingMediaWidgets/NowPlaying/NowPlayingWidgetFeature.swift, Sources/MacMaxxingMediaWidgets/NowPlaying/NowPlayingWidgetView.swift */
+"Medya" = "媒體";
+/* Sources/MacMaxxingMediaWidgets/NowPlaying/NowPlayingWidgetView.swift */
+"Medya kontrolü" = "媒體控制";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Medya oynatıcı opaklığı" = "媒體播放器不透明度";
+/* Sources/MacMaxxingApp/PersistentMediaPlayerController.swift */
+"Medya oynatıcısını büyüt" = "放大媒體播放器";
+/* Sources/MacMaxxingApp/PersistentMediaPlayerController.swift */
+"Medya oynatıcısını küçült" = "縮小媒體播放器";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Medya oynatıcıyı hep göster" = "一律顯示媒體播放器";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Mention/Atama" = "提及/指派";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Menü çubuğu altındaki mini island görünümü" = "選單列下方的迷你島外觀";
+/* Sources/MacMaxxingApp/ClipboardHistoryStore.swift, Sources/MacMaxxingCore/PanelSection.swift, Sources/MacMaxxingSystemWidgets/Teleprompter/TeleprompterWidgetFeature.swift */
+"Metin" = "文字";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Metin ve ayarlar otomatik kaydedilir." = "文字與設定將自動儲存。";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Metni baştan oynat" = "從頭播放文字";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Metni düzenle" = "編輯文字";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Metni ekleyip kaydırmayı başlat" = "加入文字並開始捲動";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Metni ve ayarları düzenle" = "編輯文字與設定";
+/* Sources/MacMaxxingDataWidgets/Shared/DataWidgetViews.swift */
+"Metrik" = "指標";
+/* Sources/MacMaxxingApp/TeleprompterSpeechRecognizer.swift */
+/* Sources/MacMaxxingApp/TeleprompterSpeechRecognizer.swift */
+"Microphone authorization is unavailable." = "麥克風授權無法使用。";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift, Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Mikrofon" = "麥克風";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Mikrofon bulunamadı" = "找不到麥克風";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Mikrofon dinliyor" = "麥克風聆聽中";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Mikrofon kapalı" = "麥克風已關閉";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Mikrofon kullanmadan seçtiğin hızda otomatik kaydırır." = "不使用麥克風，以您所選的速度自動捲動。";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Mikrofonu aç" = "取消麥克風靜音";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Mikrofonu sessize al" = "將麥克風靜音";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Mini island içinde hangi veri görünsün" = "在迷你島中顯示哪些資料";
+/* Sources/MacMaxxingCore/Teleprompter.swift */
+"Mono" = "單聲道";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Mouse üzerine geldiğinde görsel değişiklik yapılmaz." = "滑鼠懸停時不產生視覺變化。";
+/* Sources/MacMaxxingApp/PersistentMediaPlayerController.swift, Sources/MacMaxxingApp/main.swift */
+"Müzik veya video başlatın" = "開始播放音樂或影片";
+/* Sources/SonyHeadphonesKit/SonyAdvancedProtocol.swift */
+"Net" = "淨值";
+/* Sources/MacMaxxingApp/SystemHealthDataReader.swift, Sources/MacMaxxingCore/Teleprompter.swift */
+"Normal" = "標準";
+/* Sources/MacMaxxingCore/Teleprompter.swift */
+"Notch" = "瀏海";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Okuyacağın metni yaz veya buraya yapıştır." = "在此輸入或貼上要朗讀的文字。";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Okuyacağın metni yaz veya buraya yapıştır…" = "在此輸入或貼上要朗讀的文字…";
+/* Sources/MacMaxxingApp/WidgetPackageStore.swift */
+"Onaylanan yetkiler pakette bildirilmemiş: %1$@." = "套件中未宣告已核准的權限：%1$@。";
+/* Sources/MacMaxxingCore/WidgetPreferences.swift */
+"Orijinal biçim" = "原始格式";
+/* Sources/MacMaxxingApp/NotchHiderService.swift */
+"Orijinal duvar kâğıdı bulunamadı" = "找不到原始桌布";
+/* Sources/MacMaxxingApp/NotchHiderService.swift */
+/* Sources/MacMaxxingCore/DashboardLayoutTemplate.swift */
+"Orta ve geniş kartlardan oluşan düzenli görünüm" = "由中型和大型卡片構成的整齊外觀";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Ortala" = "居中";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Otomasyon" = "自動化";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift, Sources/SonyHeadphonesKit/SonyAdvancedProtocol.swift */
+"Otomatik" = "自動";
+/* Sources/MacMaxxingApp/main.swift */
+"Otomatik başlatma ayarlanamadı" = "無法設定自動啟動";
+/* Sources/SonyHeadphonesKit/SonyAdvancedProtocol.swift */
+"Otomatik kapatma yok" = "無自動關閉";
+/* Sources/MacMaxxingApp/Dashboard/Details/Awake/AwakeControlDetailView.swift, Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Oturum" = "工作階段";
+/* Sources/MacMaxxingApp/PersistentMediaPlayerController.swift */
+"Oynat" = "播放";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Panel" = "面板";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Panelde widgetlar için ayrılan alan" = "面板中為小工具預留的區域";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Panele dön" = "返回面板";
+/* Sources/MacMaxxingCore/CapsulePresentation.swift */
+"Paneli Aç" = "開啟面板";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift */
+"Panelini ihtiyacına göre düzenle" = "根據您的需求自訂面板";
+/* Sources/MacMaxxingCore/PanelSection.swift, Sources/MacMaxxingHistoryWidgets/ClipboardHistory/ClipboardHistoryWidgetFeature.swift */
+"Pano" = "剪貼簿";
+/* Sources/MacMaxxingApp/ClipboardHistoryStore.swift */
+"Panodan görsel" = "來自剪貼簿的影像";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift, Sources/MacMaxxingCore/AppSettings.swift */
+"Parlaklık" = "亮度";
+/* Sources/MacMaxxingApp/ScreenshotShelfController.swift */
+"Paylaş" = "分享";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Pencere" = "視窗";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Pencere genişliği" = "視窗寬度";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Pencere yüksekliği" = "視窗高度";
+/* Sources/MacMaxxingApp/SystemHealthDataReader.swift */
+"Performans düşebilir" = "效能可能會降低";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift, Sources/MacMaxxingApp/SonyHeadphonesWidgetViews.swift, Sources/MacMaxxingCore/CapsulePresentation.swift, Sources/MacMaxxingCore/PanelSection.swift, Sources/MacMaxxingPowerWidgets/PowerCenter/PowerCenterWidgetView.swift */
+"Pil" = "電池";
+/* Sources/MacMaxxingApp/main.swift */
+"Pil %%%1$@ seviyesine düştüğü için oturum kapatıldı." = "由於電池電量降至 %1$@%%，已登出工作階段。";
+/* Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
+"Pil dolu" = "電池已充滿";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Pil düşük" = "電量偏低";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Pil yüzdesi" = "電池百分比";
+/* Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
+"Pil: %1$@" = "電池：%1$@";
+/* Sources/MacMaxxingApp/ScreenshotShelfController.swift */
+"Rafta %1$@ ekran görüntüsü var" = "架上有 %1$@ 張螢幕快照";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Sadece Çerçeve" = "僅邊框";
+/* Sources/MacMaxxingApp/ScreenshotShelfController.swift */
+"Sakla" = "保留";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Sakla dosyayı yerinde bırakır; Sil Çöp Sepeti'ne taşır." = "「保留」會將檔案留在原地；「刪除」會將其移至垃圾桶。";
+/* Sources/MacMaxxingCore/Teleprompter.swift */
+"Sans" = "Sans";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift, Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Satır" = "橫列";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift, Sources/MacMaxxingCore/AppSettings.swift */
+"Sayfa %1$@" = "頁面 %1$@";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Sayfa %1$@ / %2$@" = "頁面 %1$@ / %2$@";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Sayfa adı" = "頁面名稱";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Sayfa ekle" = "新增頁面";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Sayfa yönetimi" = "頁面管理";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Sayfalar" = "頁面";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Sayfaları otomatik geçir" = "自動切換頁面";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Sayfayı sil" = "刪除頁面";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Sağdan sola" = "由右至左";
+/* Sources/MacMaxxingCore/Teleprompter.swift */
+"Serbest Pencere" = "自由視窗";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Serbest düzen" = "自由排列";
+/* Sources/MacMaxxingPowerWidgets/PowerCenter/PowerCenterWidgetView.swift */
+"Seri" = "系列";
+/* Sources/MacMaxxingCore/Teleprompter.swift */
+"Serif" = "Serif";
+/* Sources/SonyHeadphonesKit/SonyAdvancedProtocol.swift */
+"Sert" = "硬朗";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Ses Seviyesi" = "音量";
+/* Sources/MacMaxxingApp/VideoDownloadService.swift */
+"Ses indiriliyor" = "正在下載音訊";
+/* Sources/MacMaxxingApp/Dashboard/Details/Shared/WidgetDetailPopup.swift, Sources/MacMaxxingApp/MirrorWindowController.swift, Sources/MacMaxxingCore/NotchPanelPresentation.swift, Sources/MacMaxxingCore/PanelSection.swift */
+"Sessiz" = "靜音";
+/* Sources/MacMaxxingApp/VideoDownloadService.swift */
+"Seçilen kalite bu videoda bulunamadı; başka bir kalite deneyin." = "此影片中找不到所選畫質；請嘗試其他畫質。";
+/* Sources/MacMaxxingApp/main.swift */
+"Seçilen süre doldu." = "所選時間已結束。";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Seçili sayfayı sil" = "刪除所選頁面";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Seçili vurgu rengi widget yüzeyine uygulanır." = "所選重點顏色將套用至小工具表面。";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift */
+"Seçtiğin boş alana bir widget yerleştir" = "在所選空白區域放置小工具";
+/* Sources/MacMaxxingApp/ScreenshotShelfController.swift, Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Sil" = "刪除";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Sinematik Yakınlaşma" = "劇院級縮放";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift, Sources/MacMaxxingCore/OfficialDownloadableWidgets.swift, Sources/MacMaxxingSystemWidgets/SystemControls/SystemControlsWidgetFeature.swift */
+"Sistem" = "系統";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Sistem Ayarları’ndan MacMaxxing için kamera erişimini aç." = "在「系統設定」中開啟 MacMaxxing 的攝影機存取權限。";
+/* Sources/MacMaxxingApp/SystemHealthDataReader.swift */
+"Sistem rahat çalışıyor" = "系統運作順暢";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Sistem varsayılanı" = "系統預設";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Sistem önizlemesini kapatır; görüntüler MacMaxxing rafına daha hızlı gelir" = "停用系統預覽；螢幕擷取畫面將更快顯示在 MacMaxxing 架上";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"Sohbet" = "聊天";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Soluklaşma" = "淡入淡出";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Son Kayıt" = "上次錄製";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Son başarılı yedekleme" = "上次成功備份";
+/* Sources/MacMaxxingApp/SystemHealthDataReader.swift */
+"Son yeniden başlatmadan beri" = "自上次重新開機以來";
+/* Sources/MacMaxxingApp/PersistentMediaPlayerController.swift */
+"Sonraki" = "下一個";
+/* Sources/MacMaxxingApp/PersistentMediaPlayerController.swift */
+"Sonraki parça" = "下一首";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Sonraki sayfa" = "下一頁";
+/* Sources/MacMaxxingApp/Dashboard/Details/Shared/WidgetDetailPopup.swift */
+"Sonuç bulunamadı" = "找不到結果";
+/* Sources/SonyHeadphonesKit/SonyRFCOMMTransport.swift */
+"Sony Bluetooth servisi aranamadı (%1$@)." = "無法搜尋 Sony 藍牙服務（%1$@）。";
+/* Sources/SonyHeadphonesKit/SonyRFCOMMTransport.swift */
+"Sony kontrol kanalı açık değil." = "Sony 控制管道未開啟。";
+/* Sources/SonyHeadphonesKit/SonyRFCOMMTransport.swift */
+"Sony kontrol kanalı bulunamadı." = "找不到 Sony 控制管道。";
+/* Sources/SonyHeadphonesKit/SonyRFCOMMTransport.swift */
+"Sony kontrol servisi bulunamadı. Kulaklığı Bluetooth menüsünden yeniden bağlayın." = "找不到 Sony 控制服務。請從藍牙選單重新連線耳機。";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Spark · %1$@" = "Spark · %1$@";
+/* Sources/MacMaxxingApp/UpdateChecker.swift */
+"Sparkle hazır" = "Sparkle 就緒";
+/* Sources/MacMaxxingApp/TeleprompterSpeechRecognizer.swift */
+"Speech recognition isn't supported for the selected language." = "所選語言不支援語音辨識。";
+/* Sources/MacMaxxingApp/TeleprompterSpeechRecognizer.swift */
+/* Sources/MacMaxxingApp/TeleprompterSpeechRecognizer.swift */
+"Speech recognition stopped: %1$@" = "語音辨識已停止：%1$@";
+/* Sources/MacMaxxingApp/TeleprompterSpeechRecognizer.swift */
+"Speech recognizer is not available." = "語音辨識器無法使用。";
+/* Sources/SonyHeadphonesKit/SonyAdvancedProtocol.swift */
+"Standart" = "標準";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Söylediğin kelimeleri dinler, okunan bölümü renklendirir." = "聆聽您說出的單詞，並反白標示正在朗讀的區段。";
+/* Sources/MacMaxxingCore/NotchPanelPresentation.swift, Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
+"Süre belirlenemedi" = "無法確定時長";
+/* Sources/MacMaxxingApp/Dashboard/Details/Awake/AwakeControlDetailView.swift, Sources/MacMaxxingCore/WidgetSnapshots.swift */
+"Süresiz" = "無限期";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Sürüm durumu" = "版本狀態";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift, Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Sütun" = "直欄";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Sıcaklık" = "溫度";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift, Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Sıfırlanma: %1$@" = "重設時間：%1$@";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift */
+"Sınırda" = "邊界";
+/* Sources/MacMaxxingApp/PersistentMediaPlayerController.swift, Sources/MacMaxxingCore/NotchPanelPresentation.swift */
+"Sıradaki" = "即將到來";
+/* Sources/MacMaxxingApp/PermissionCenter.swift, Sources/MacMaxxingSystemWidgets/Calendar/CalendarWidgetFeature.swift */
+"Takvim" = "行事曆";
+/* Sources/MacMaxxingApp/OnboardingWindowController.swift */
+/* Sources/MacMaxxingApp/MirrorWindowController.swift, Sources/MacMaxxingCore/Teleprompter.swift */
+"Tam Ekran" = "全螢幕";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift, Sources/MacMaxxingApp/main.swift */
+"Tamam" = "好";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"Tamamlama" = "代碼補全";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Tanılama dosyası" = "診斷檔案";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Tarayıcı medya kontrolleri" = "瀏覽器媒體控制項目";
+/* Sources/MacMaxxingApp/main.swift */
+"Tarayıcıda sarma izni kapalı" = "瀏覽器快轉/倒轉權限已停用";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift, Sources/MacMaxxingCore/WidgetCatalog.swift, Sources/MacMaxxingDataWidgets/Shared/AdaptiveSpecialWidgetViews.swift */
+"Teleprompter" = "讀稿機";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Teleprompter Metni Aç" = "開啟讀稿機文字";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Teleprompter Metnini Kaydet" = "儲存讀稿機文字";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Teleprompter başladığında Kamera Stüdyosu'nu açar ve kaydı otomatik başlatır" = "讀稿機啟動時開啟攝影機工作室並自動開始錄製";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Teleprompter'ı Başlat" = "啟動讀稿機";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Teleprompter'ı kapat" = "關閉讀稿機";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Tema" = "主題";
+/* Sources/MacMaxxingApp/Dashboard/Details/SystemHealth/SystemHealthDetailView.swift, Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/SettingsWindowController.swift, Sources/MacMaxxingApp/SystemHealthDataReader.swift */
+"Termal durum" = "溫度狀態";
+/* Sources/MacMaxxingApp/SystemHealthDataReader.swift */
+"Termal veri kullanılamıyor" = "溫度資料無法使用";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Time Machine çalışıyor" = "Time Machine 正在執行";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Trackpad veya mouse sürüklemesinin yönü" = "觸控板或滑鼠拖移方向";
+/* Sources/MacMaxxingCore/PowerInsight.swift */
+"Tüketim düşüyor" = "消耗正在下降";
+/* Sources/MacMaxxingCore/PowerInsight.swift */
+"Tüketim stabil" = "消耗平穩";
+/* Sources/MacMaxxingCore/PowerInsight.swift */
+"Tüketim yükseliyor" = "消耗正在上升";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Tüm ağ arayüzleri" = "所有網路介面";
+/* Sources/MacMaxxingApp/ScreenshotShelfController.swift */
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Tüm widget detaylarının opaklığı" = "所有小工具詳細資訊的不透明度";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Tüm widgetların opaklığı" = "所有小工具的不透明度";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Tüm widgetların rengi" = "所有小工具的顏色";
+/* Sources/MacMaxxingApp/Dashboard/Details/AIUsage/AIUsageDetailViews.swift, Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift, Sources/MacMaxxingApp/WidgetMarketplaceWindowController.swift */
+"Tümü" = "全部";
+/* Sources/MacMaxxingApp/TeleprompterSpeechRecognizer.swift */
+"Unable to create a speech recognition request." = "無法建立語音辨識請求。";
+/* Sources/MacMaxxingApp/ScreenProfileProvider.swift */
+"Unknown Display" = "未知的顯示器";
+/* Sources/MacMaxxingApp/main.swift */
+"Uyanık Tut başladı" = "「保持喚醒」已開始";
+/* Sources/MacMaxxingApp/main.swift */
+"Uyanık Tut başlatılamadı" = "無法啟動保持喚醒";
+/* Sources/MacMaxxingApp/main.swift */
+"Uyanık Tut durduruldu" = "「保持喚醒」已停止";
+/* Sources/MacMaxxingApp/main.swift */
+"Uyanık Tut güncellendi" = "「保持喚醒」已更新";
+/* Sources/MacMaxxingApp/main.swift */
+"Uyanık Tut pilinizi korudu" = "「保持喚醒」已保護您的電池";
+/* Sources/MacMaxxingApp/main.swift */
+"Uyanık Tut sona erdi" = "「保持喚醒」已結束";
+/* Sources/MacMaxxingApp/main.swift */
+"Uyanık Tut uzatıldı" = "保持喚醒已延長";
+/* Sources/MacMaxxingApp/Dashboard/Details/Awake/AwakeControlDetailView.swift, Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift */
+"Uygula" = "套用";
+/* Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
+"Uygulama tahmini yok" = "無應用程式預估";
+/* Sources/MacMaxxingCore/PanelSection.swift, Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
+"Uygulama watt değerleri tahminidir" = "應用程式瓦數數值為預估值";
+/* Sources/MacMaxxingApp/MacMaxxingNotchPanelView.swift */
+"Uygulamadan Çık" = "結束應用程式";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Uygulamaların veri saklamak için bağlandığı yerel PostgreSQL veritabanı servisi." = "應用程式連接以儲存資料的本機 PostgreSQL 資料庫服務。";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Uygulamanın açık/koyu görünümü" = "應用程式的淺色/深色外觀";
+/* Sources/MacMaxxingCore/WidgetPreferences.swift */
+"Uyumlu MP4" = "相容 MP4";
+/* Sources/SonyHeadphonesKit/SonyAdvancedProtocol.swift */
+"Uzun" = "長";
+/* Sources/MacMaxxingCore/DashboardLayoutTemplate.swift */
+"Uzun Kartlar" = "長卡片";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Varsayılan boyuta dön" = "重設為預設大小";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Varsayılan genişliğe dön" = "重設為預設寬度";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Varsayılan görünüm" = "預設外觀";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/MirrorWindowController.swift, Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Varsayılana dön" = "回復預設值";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Varsayılanlar" = "預設值";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift, Sources/MacMaxxingApp/VideoDownloadRequestPrompt.swift, Sources/MacMaxxingApp/main.swift */
+"Vazgeç" = "取消";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift, Sources/MacMaxxingApp/DynamicIslandDashboardView.swift, Sources/MacMaxxingDataWidgets/Shared/DataWidgetViews.swift */
+"Veri hazırlanıyor" = "正在準備資料";
+/* Sources/MacMaxxingApp/OnboardingWindowController.swift */
+/* Sources/MacMaxxingApp/VideoDownloadService.swift, Sources/MacMaxxingDataWidgets/Shared/AdaptiveVideoDownloaderWidget.swift */
+"Video bağlantısını buraya bırak" = "將影片連結拖放至此";
+/* Sources/MacMaxxingApp/VideoDownloadService.swift */
+"Video birleştirme motoru hazırlanıyor" = "正在準備影片合併引擎";
+/* Sources/MacMaxxingApp/VideoDownloadService.swift */
+"Video indirilemedi." = "無法下載影片。";
+/* Sources/MacMaxxingApp/VideoDownloadService.swift */
+"Video indirilemedi; bağlantıyı ve erişim iznini kontrol edin." = "無法下載影片；請檢查連結與存取權限。";
+/* Sources/MacMaxxingApp/VideoDownloadService.swift */
+"Video indiriliyor" = "正在下載影片";
+/* Sources/MacMaxxingApp/VideoDownloadService.swift */
+"Video indirme motoru hazırlanamadı." = "無法準備影片下載引擎。";
+/* Sources/MacMaxxingApp/VideoDownloadService.swift */
+"Video motoru hazırlanamadı: %1$@" = "無法準備影片引擎：%1$@";
+/* Sources/MacMaxxingCore/DashboardLayoutTemplate.swift */
+"Vitrin" = "展示區";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Vurgu Rengi" = "重點顏色";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Vurgu rengi" = "重點顏色";
+/* Sources/MacMaxxingApp/main.swift, Sources/MacMaxxingCore/CapsulePresentation.swift, Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
+"W" = "W";
+/* Sources/MacMaxxingApp/DynamicIslandDashboardView.swift */
+"Widget Detayı" = "小工具詳細資訊";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift, Sources/MacMaxxingApp/DynamicIslandDashboardView.swift, Sources/MacMaxxingApp/MacMaxxingNotchPanelView.swift, Sources/MacMaxxingCore/CapsulePresentation.swift */
+"Widget Kütüphanesi" = "小工具資料庫";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift, Sources/MacMaxxingApp/WidgetMarketplaceWindowController.swift */
+"Widget ara" = "搜尋小工具";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Widget ayarları" = "小工具設定";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"Widget ağ adresini izin listesinde belirtmemiş." = "小工具未在權限列表中指定網路位址。";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"Widget ağ izin listesinde yalnızca geçerli alan adları bulunabilir." = "小工具網路權限列表只能包含有效的網域名稱。";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"Widget boyut listesinde aynı boyut birden fazla kez bulunamaz." = "小工具大小列表中不能重複出現相同的大小。";
+/* Sources/MacMaxxingApp/DashboardWidgetCanvas.swift */
+"Widget boyutlandırma modu" = "小工具大小調整模式";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift */
+"Widget bulunamadı" = "找不到小工具";
+/* Sources/MacMaxxingWidgetFoundation/WidgetSurface.swift */
+"Widget detaylarını aç" = "開啟小工具詳細資訊";
+/* Sources/MacMaxxingApp/DynamicIslandDashboardView.swift */
+"Widget ekle" = "新增小工具";
+/* Sources/MacMaxxingApp/DashboardWidgetCanvas.swift */
+"Widget genişlik ve yüksekliğini değiştir" = "變更小工具寬度與高度";
+/* Sources/MacMaxxingApp/DashboardWidgetCanvas.swift */
+"Widget genişliğini değiştir" = "變更小工具寬度";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"Widget gerekli %1$@ yetkisini bildirmemiş." = "小工具未宣告所需的 %1$@ 功能權限。";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"Widget geçerli bir SF Symbol kullanmalı." = "小工具必須使用有效的 SF Symbol。";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"Widget görünüm bilgileri geçersiz." = "小工具外觀資訊無效。";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Widget hafifçe yukarı çıkar ve gölge kazanır." = "小工具稍微上移並獲得陰影效果。";
+/* Sources/MacMaxxingApp/OfficialWidgetDataReader.swift */
+"Widget hazırlanıyor" = "正在準備小工具";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Widget hover efekti" = "小工具懸停效果";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"Widget içeriği boş, çok uzun veya desteklenen düzene uygun değil." = "小工具內容為空、過長或不符合支援的版面配置。";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"Widget kimliği geçersiz." = "小工具識別碼無效。";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"Widget komutu mutlak ve güvenli bir çalıştırılabilir dosya yolu kullanmalı." = "小工具指令必須使用絕對且安全的可執行檔路徑。";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Widget opaklığı" = "小工具不透明度";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"Widget paket sürümü desteklenmiyor." = "不支援該小工具套件版本。";
+/* Sources/MacMaxxingApp/WidgetPackageStore.swift */
+"Widget paketi izin verilen boyuttan büyük." = "小工具套件超過允許的大小。";
+/* Sources/MacMaxxingApp/WidgetPackageStore.swift */
+"Widget paketinin bütünlük kontrolü başarısız oldu." = "小工具套件完整性檢查失敗。";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Widget rengi" = "小工具顏色";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"Widget sürümü geçersiz." = "小工具版本無效。";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"Widget tanınabilir bir host yeteneği adı kullanmalı." = "小工具必須使用可識別的宿主功能名稱。";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Widget ve canvas ayarları seçili sayfaya uygulanır" = "小工具與畫布設定將套用至所選頁面";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"Widget vurgu rengi #RRGGBB biçiminde olmalı." = "小工具重點顏色必須為 #RRGGBB 格式。";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"Widget yalnızca gerçekten kullandığı ağ alanını bildirmeli." = "小工具應僅回報其真正使用的網路範圍。";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"Widget yalnızca güvenli HTTPS bağlantısı kullanabilir." = "小工具僅能使用安全的 HTTPS 連線。";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"Widget yenileme aralığı geçersiz." = "小工具重新整理間隔無效。";
+/* Sources/MacMaxxingApp/DashboardWidgetCanvas.swift */
+"Widget yüksekliğini değiştir" = "變更小工具高度";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Widget çok az büyür." = "小工具略微放大。";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"Widget üreticisi bilgisi eksik veya çok uzun." = "小工具開發者資訊遺失或過長。";
+/* Sources/MacMaxxingApp/WidgetPackageStore.swift */
+"Widget şu yetkiler için onay istiyor: %1$@." = "小工具請求下列權限之授權：%1$@。";
+/* Sources/MacMaxxingApp/DashboardWidgetCanvas.swift */
+"Widget'ı kaldır" = "移除小工具";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift, Sources/MacMaxxingApp/DynamicIslandDashboardView.swift, Sources/MacMaxxingApp/OnboardingWindowController.swift, Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Widgetlar" = "小工具";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift */
+"Widgetı panelden kaldır" = "從面板中移除小工具";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift */
+"Widgetı panele ekle" = "將小工具新增至面板";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Widgetın üzerinde ince bir cam katmanı görünür." = "小工具上方顯示一層細緻的毛玻璃覆蓋。";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift, Sources/MacMaxxingCore/WidgetPreferences.swift */
+"Windsurf" = "Windsurf";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"Windsurf · Cascade mesajları" = "Windsurf · Cascade 訊息";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"Windsurf · Ek kullanım bakiyesi" = "Windsurf · 額外用量餘額";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"Windsurf · Flex kredileri" = "Windsurf · Flex 點數";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"Windsurf · Flow işlemleri" = "Windsurf · Flow 操作";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"Windsurf · Günlük" = "Windsurf · 每日";
+/* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
+"Windsurf · Haftalık" = "Windsurf · 每週";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"X" = "X";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"X: sola/sağa, Y: yukarı/aşağı hareket ettirir" = "X：左右移動，Y：上下移動";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Y" = "Y";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"Yakınlaştırma" = "縮放";
+/* Sources/MacMaxxingApp/Dashboard/Details/LocalServers/LocalServersDetailView.swift, Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Yalnızca bu Mac" = "僅此 Mac";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Yalnızca bu widget içindeki yazıları değiştirir" = "僅變更此小工具內的文字";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift */
+"Yalnızca bu widget’a uygulanır" = "僅套用至此小工具";
+/* Sources/MacMaxxingCore/WidgetPreferences.swift */
+"Yalnızca ses (MP3)" = "僅音訊（MP3）";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Yalnızca widgetın dış çizgisi belirginleşir." = "僅突顯小工具的外框線條。";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Yandan Kayma" = "從側面滑入";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift */
+"Yatay" = "水平";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Yatay Açılma" = "水平展開";
+/* Sources/MacMaxxingCore/Teleprompter.swift */
+"Yatay ayna" = "水平鏡像";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/SettingsWindowController.swift, Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Yazı boyutu" = "字型大小";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Yazı tipi" = "字型系列";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Yedekleme bulunamadı" = "找不到備份";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Yedekleniyor" = "正在備份";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Yeni ekran görüntülerini rafta göster" = "在架上顯示新的螢幕快照";
+/* Sources/MacMaxxingApp/main.swift */
+"Yeni güç ayarları uygulanamadı." = "無法套用新的電源設定。";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Yeni sayfa boş oluşturulur; en fazla %1$@ sayfa" = "新頁面將為空白頁面；最多 %1$@ 個頁面";
+/* Sources/MacMaxxingApp/main.swift */
+"Yeni sürüm var: %1$@" = "有新版本可用：%1$@";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift */
+"Yeni widgetlar" = "新小工具";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Yeni çekimler sağ altta karar verene kadar yukarı doğru birikir" = "新的螢幕擷取項目會在右下角向上堆疊，直到您進行處理";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Yeniden başlat" = "重新啟動";
+/* Sources/MacMaxxingApp/SonyHeadphonesWidgetViews.swift */
+"Yeniden dene" = "再試一次";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift, Sources/MacMaxxingApp/DynamicIslandDashboardView.swift, Sources/MacMaxxingApp/MacMaxxingNotchPanelView.swift, Sources/MacMaxxingApp/SonyHeadphonesWidgetViews.swift, Sources/MacMaxxingCore/CapsulePresentation.swift, Sources/MacMaxxingDataWidgets/Shared/AdaptiveSpecialWidgetViews.swift */
+"Yenile" = "重新整理";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Yenileme" = "重新整理";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Yenileme hızı" = "重新整理頻率";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Yerel WebSocket" = "本機 WebSocket";
+/* Sources/MacMaxxingApp/Dashboard/Details/LocalServers/LocalServersDetailView.swift */
+"Yerel ağa açık" = "已對區域網路開放";
+/* Sources/MacMaxxingCore/BrowserMediaParser.swift */
+"Yerel medya" = "本機媒體";
+/* Sources/MacMaxxingApp/WidgetPackageStore.swift */
+"Yerel veya imzasız widget kurmak için geliştirici modu gerekli." = "安裝本機或未簽名的小工具需要開啟開發者模式。";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Yerleşim şablonu" = "版面配置範本";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift, Sources/MacMaxxingCore/PanelSection.swift, Sources/MacMaxxingCore/PowerMetricsFormatter.swift, Sources/MacMaxxingDataWidgets/Shared/AdaptiveSpecialWidgetViews.swift */
+"Yok" = "無";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"YouTube ve tarayıcı oynatıcıları için medya komutları" = "適用於 YouTube 與瀏覽器播放器的媒體指令";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Yukarı Kalkma" = "向上提起";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Yukarı Süzülme" = "向上漂浮";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Yukarıdan aşağıya" = "由上至下";
+/* Sources/SonyHeadphonesKit/SonyAdvancedProtocol.swift */
+"Yumuşak" = "柔和";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Yumuşak Büyüme" = "柔和放大";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Yumuşak Işıma" = "柔和光暈";
+/* Sources/MacMaxxingCore/Teleprompter.swift */
+"Yumuşak geçiş" = "柔和轉場";
+/* Sources/MacMaxxingCore/Teleprompter.swift */
+"Yuvarlak" = "圓形";
+/* Sources/MacMaxxingApp/Dashboard/Details/SystemHealth/SystemHealthDetailView.swift */
+"Yük ortalaması " = "平均負載 ";
+/* Sources/MacMaxxingApp/Dashboard/Details/SystemHealth/SystemHealthDetailView.swift, Sources/MacMaxxingApp/SystemHealthDataReader.swift, Sources/SonyHeadphonesKit/SonyAdvancedProtocol.swift */
+"Yüksek" = "高";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Yüksekliği değiştirmeden sağa ve sola piksel bazında genişletir" = "在不變更高度的情況下以像素為單位向左右兩側擴展";
+/* Sources/MacMaxxingPowerWidgets/PowerCenter/PowerCenterWidgetView.swift */
+"Zaman" = "時間";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Zıplama" = "彈跳";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"accessibility" = "輔助使用";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"aktif widget" = "個啟用中小工具";
+/* Sources/MacMaxxingCore/CapsulePresentation.swift */
+"artı " = "加 ";
+/* Sources/MacMaxxingApp/PersistentMediaPlayerController.swift */
+"backward.fill" = "backward.fill";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"bluetooth" = "藍牙";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"calendar" = "行事曆";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"camera" = "攝影機";
+/* Sources/MacMaxxingApp/PersistentMediaPlayerController.swift */
+"chevron.down" = "chevron.down";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"com.macmaxxing.camera-session" = "com.macmaxxing.camera-session";
+/* Sources/MacMaxxingApp/MediaRemoteNowPlayingReader.swift */
+"com.macmaxxing.mediaremote.nowplaying" = "com.macmaxxing.mediaremote.nowplaying";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"dashboard sayfası" = "儀表板頁面";
+/* Sources/MacMaxxingCore/CapsulePresentation.swift */
+"eksi " = "減 ";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"fileRead" = "檔案讀取";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"folder" = "檔案夾";
+/* Sources/MacMaxxingApp/PersistentMediaPlayerController.swift */
+"forward.fill" = "forward.fill";
+/* Sources/MacMaxxingApp/PersistentMediaPlayerController.swift */
+"gobackward.10" = "gobackward.10";
+/* Sources/MacMaxxingApp/PersistentMediaPlayerController.swift */
+"goforward.10" = "goforward.10";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"macOS Denetim Merkezi’nin AirPlay ve yerel paylaşım özellikleri için kullandığı sistem servisi." = "macOS 控制中心用於 AirPlay 與本機共享功能的系統服務。";
+/* Sources/MacMaxxingApp/main.swift */
+"macOS bu ayarı şu anda kabul etmedi. Uygulama normal çalışmaya devam eder.\n\n%1$@" = "macOS 目前無法接受此設定。應用程式將繼續正常運作。\n\n%1$@";
+/* Sources/MacMaxxingApp/main.swift */
+"macOS güç kontrolü etkinleştirilemedi." = "無法啟用 macOS 電源控制。";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"macOS önizlemesinin yerine kullan" = "取代 macOS 預覽";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"microphone" = "麥克風";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"network" = "網路";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"notifications" = "通知";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"processRead" = "程序讀取";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"reminders" = "提醒事項";
+/* Sources/MacMaxxingCore/WidgetPackage.swift */
+"shellCommand" = "shellCommand";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"square.and.arrow.down" = "square.and.arrow.down";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"widget alanı" = "小工具區域";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"xmark" = "xmark";
+/* Sources/MacMaxxingCore/CapsulePresentation.swift */
+"yaklaşık " = "約 ";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"yenileme" = "重新整理";
+/* Sources/MacMaxxingApp/VideoDownloadService.swift */
+"yt-dlp %1$@ çıkış koduyla tamamlandı: %2$@" = "yt-dlp 以結束代碼 %1$@ 完成：%2$@";
+/* Sources/MacMaxxingApp/VideoDownloadService.swift */
+"yt-dlp başlatılamadı: %1$@" = "無法啟動 yt-dlp：%1$@";
+/* Sources/MacMaxxingCore/CapsulePresentation.swift, Sources/MacMaxxingCore/PanelSection.swift, Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
+"~%1$@ W" = "~%1$@ W";
+/* Sources/MacMaxxingApp/PersistentMediaPlayerController.swift, Sources/MacMaxxingApp/main.swift */
+"Çalan medya yok" = "未播放媒體";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Çalışma modu" = "運作模式";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/SettingsWindowController.swift, Sources/MacMaxxingApp/SystemHealthDataReader.swift */
+"Çalışma süresi" = "運作時間";
+/* Sources/MacMaxxingApp/NotchHiderService.swift */
+"Çentikli dahili ekran bulunamadı" = "找不到配備瀏海的內建螢幕";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift, Sources/MacMaxxingDataWidgets/Shared/AdaptiveSpecialWidgetViews.swift */
+"Çentiği gizle" = "隱藏瀏海";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Çerçeve rengi" = "邊框顏色";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"Çevresinde hafif ve yumuşak bir ışık oluşur." = "周圍會產生柔和微弱的光暈。";
+/* Sources/MacMaxxingCore/Teleprompter.swift */
+"Çift ayna" = "雙面鏡像";
+/* Sources/MacMaxxingCore/DashboardLayoutTemplate.swift */
+"Çok sayıda kısa bilgi kartı için yoğun düzen" = "適用於大量簡短資訊卡的高密度版面配置";
+/* Sources/MacMaxxingApp/ScreenshotShelfController.swift */
+"Çöp Sepeti'ne taşı" = "移至垃圾桶";
+/* Sources/MacMaxxingPowerWidgets/PowerCenter/PowerCenterWidgetView.swift */
+"Çıkan" = "流出";
+/* Sources/MacMaxxingApp/SonyHeadphonesWidgetViews.swift, Sources/SonyHeadphonesKit/SonyAdvancedProtocol.swift */
+"Çıkarınca" = "取下耳機時";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift, Sources/MacMaxxingApp/DynamicIslandDashboardView.swift, Sources/MacMaxxingCore/CapsulePresentation.swift */
+"Çıkış" = "結束";
+/* Sources/MacMaxxingApp/SystemHealthDataReader.swift */
+"Ölçülüyor" = "正在測量";
+/* Sources/MacMaxxingApp/PersistentMediaPlayerController.swift */
+"Önceki" = "上一個";
+/* Sources/MacMaxxingApp/PersistentMediaPlayerController.swift */
+"Önceki parça" = "上一首";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"Önizleme" = "預覽";
+/* Sources/MacMaxxingApp/Dashboard/Details/Awake/AwakeControlDetailView.swift, Sources/SonyHeadphonesKit/SonyAdvancedProtocol.swift */
+"Özel" = "自訂";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Özel renk seçilmemiş bütün widgetların ortak arka planı" = "所有未選取自訂顏色之小工具的通用背景";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Özet" = "摘要";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Üst kapsül" = "頂部膠囊";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Üst kapsülü göster" = "顯示頂部膠囊";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Üst kapsülü orantılı olarak büyütür veya küçültür" = "等比例放大或縮小頂部膠囊";
+/* Sources/MacMaxxingApp/OnboardingWindowController.swift */
+/* Sources/MacMaxxingApp/NotchHiderService.swift */
+"Üst şeridi siyahlaştır" = "將頂部列變黑";
+/* Sources/MacMaxxingCore/DashboardLayoutTemplate.swift */
+"Üstte büyük detaylar, altta hızlı durum kartları" = "上方顯示主要詳細資訊，下方顯示快速狀態卡片";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"İlk hak %1$@ sona eriyor" = "第一項額度於 %1$@ 到期";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"İnceleme" = "審查";
+/* Sources/MacMaxxingApp/WidgetPackageStore.swift */
+"İndirilen widget kimliği katalog kaydıyla eşleşmiyor." = "下載的小工具識別碼與目錄記錄不符。";
+/* Sources/MacMaxxingApp/WidgetPackageStore.swift */
+"İndirilen widget sürümü katalog kaydıyla eşleşmiyor." = "下載的小工具版本與目錄記錄不符。";
+/* Sources/MacMaxxingApp/VideoDownloadService.swift */
+"İndirilenler klasörüne kaydedildi" = "已儲存至「下載項目」檔案夾";
+/* Sources/MacMaxxingApp/VideoDownloadService.swift */
+"İndirme motoru hazırlanıyor" = "正在準備下載引擎";
+/* Sources/MacMaxxingApp/VideoDownloadService.swift */
+"İndirme motorunun güvenlik doğrulaması alınamadı." = "無法取得下載引擎的安全性驗證。";
+/* Sources/MacMaxxingApp/VideoDownloadService.swift */
+"İndirme motorunun güvenlik doğrulaması başarısız oldu." = "下載引擎的安全性驗證失敗。";
+/* Sources/MacMaxxingApp/UpdateChecker.swift */
+"İnternet bağlantısı olmadığı için güncellemeler denetlenemedi" = "由於沒有網際網路連線，無法檢查更新";
+/* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"İnternet yok" = "沒有網際網路連線";
+/* Sources/MacMaxxingDataWidgets/Shared/AdaptiveVideoDownloaderWidget.swift */
+"İptal" = "取消";
+/* Sources/MacMaxxingApp/Dashboard/Details/Shared/WidgetDetailPopup.swift */
+"İzin gerekiyor" = "需要權限";
+/* Sources/MacMaxxingApp/DashboardWidgetMediaViews.swift, Sources/MacMaxxingApp/PermissionCenter.swift */
+"İzin gerekli" = "需要權限";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"İzin penceresinde kameraya erişime izin ver." = "在權限提示視窗中允許攝影機存取。";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift, Sources/MacMaxxingApp/DashboardWidgetMediaViews.swift, Sources/MacMaxxingApp/DynamicIslandDashboardView.swift, Sources/MacMaxxingApp/SettingsWindowController.swift */
+"İzinler" = "權限";
+/* Sources/MacMaxxingApp/OnboardingWindowController.swift */
+"İzinleri kontrol et" = "檢查權限";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"İzinleri tekrar kontrol et" = "再次檢查權限";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift */
+"İçerik" = "內容";
+/* Sources/MacMaxxingCore/AppSettings.swift */
+"İçerik ve yüzey bir miktar aydınlanır." = "內容與表面稍微調亮。";
+/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSettingsPopup.swift, Sources/MacMaxxingApp/SettingsWindowController.swift */
+"İçeriği değiştirmeden bu widgetın detay arka planını ayarlar" = "在不變更內容的情況下設定此小工具的詳細資訊背景";
+/* Sources/MacMaxxingApp/ScreenshotShelfController.swift */
+"İşaretlemeleri mevcut ekran görüntüsüne kaydet" = "將標記儲存至目前的螢幕快照";
+/* Sources/MacMaxxingApp/ScreenshotShelfController.swift */
+"İşaretlenmiş PNG kopyasını aynı klasöre kaydet" = "將標記後的 PNG 拷貝儲存至同一檔案夾";
+/* Sources/MacMaxxingApp/NotchHiderService.swift */
+"İşlem başarısız" = "操作失敗";
+/* Sources/MacMaxxingCore/CapsulePresentation.swift */
+"Şarj" = "充電";
+/* Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
+"Şarj aleti: %1$@" = "充電器：%1$@";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Şarj durumu" = "充電狀態";
+/* Sources/MacMaxxingCore/PanelSection.swift, Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
+"Şarj olmuyor" = "未在充電";
+/* Sources/MacMaxxingCore/PanelSection.swift, Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
+"Şarj oluyor" = "正在充電";
+/* Sources/MacMaxxingCore/PowerInsight.swift */
+"Şarj sağlıklı" = "充電狀態良好";
+/* Sources/MacMaxxingCore/PowerInsight.swift */
+"Şarj yavaş" = "慢速充電中";
+/* Sources/MacMaxxingApp/Dashboard/Details/AIUsage/AIUsageDetailViews.swift, Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
+"Şimdi" = "現在";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"⌘⇧Boşluk  Oynat / durdur" = "⌘⇧空白鍵  播放 / 暫停";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"⌘⇧←  Başa dön" = "⌘⇧←  回到開頭";
+/* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
+"⌘⇧↑ / ↓  Hızı değiştir" = "⌘⇧↑ / ↓  變更速度";
+/* Sources/MacMaxxingApp/MirrorWindowController.swift */
+"●  1080p · 30 fps" = "●  1080p · 30 fps";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
+"%1$@  %%%2$@" = "%1$@  %2$@%%";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
+"%1$@ anlık olarak yükseldi. Süreklilik gösterirse etkin uygulamaları kontrol edin." = "%1$@ 瞬間飆升。若持續發生，請檢查現正執行的應用程式。";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
+"%1$@ kritik eşiğe ulaştı. Ağır işleri azaltıp Mac’in soğumasına izin verin." = "%1$@ 已達到嚴重臨界值。請減少繁重任務並讓 Mac 冷卻。";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"%1$@'de sona erer" = "於 %1$@ 結束";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
+"ANLIK" = "即時";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
+"Anlık sistem kaynak kullanımı grafiği" = "即時系統資源用量圖表";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Başlangıç ve bitişte bildir" = "在開始與結束時通知";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Başlat" = "開始";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NowPlayingDetailView.swift */
+"Bekleniyor" = "等候中";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Bildirimler" = "通知";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Bitiş saati" = "結束時間";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Dakika" = "分鐘";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/WidgetDetailComponents.swift */
+"Detay penceresini kapat" = "關閉詳細資訊視窗";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NowPlayingDetailView.swift */
+"Duraklatıldı" = "已暫停";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Düşük pil koruması" = "低電量保護";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
+"EN YÜKSEK YÜK" = "最高負載";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Ekran kapanabilir, sistem uyanık kalır" = "螢幕可關閉，系統保持喚醒";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Ekran uyuyabilsin" = "允許螢幕休眠";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Etkin" = "已啟用";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NowPlayingDetailView.swift */
+"Kalan" = "剩餘";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Kapak kapalı devam" = "闔上螢幕時繼續運作";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Kapak kapalıyken uyanık tut" = "闔上螢幕時保持喚醒";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NowPlayingDetailView.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
+"Kaynak" = "來源";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
+"Kaynak baskısı kritik" = "資源負載達嚴重程度";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
+"Kaynak kullanımı" = "資源用量";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
+"Kaynak kullanımı okununca anlık baskı ve olası darboğaz burada açıklanacak." = "讀取資源用量後，目前的負載與潛在瓶頸將在此處說明。";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
+"Kaynak ölçümleri hazırlanıyor" = "正在準備資源測量";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NowPlayingDetailView.swift */
+"Kaynağı aç" = "打開來源";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Koruma ayarları" = "防護設定";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Mac normal şekilde uyuyabilir" = "Mac 可以正常睡眠";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Mac uykuya geçmeyecek" = "Mac 不會進入睡眠";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Oturum planı" = "工作階段規劃";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Oturumu bitir" = "結束工作階段";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NowPlayingDetailView.swift */
+"Parça yok" = "沒有曲目";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Plan" = "方案";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Saat seçerek oturumu kesin bir zamanda bitirin." = "選取時間以在特定時間結束工作階段。";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
+"Sistem Sağlığı" = "系統健康狀態";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
+"Sistem dengeli çalışıyor" = "系統平衡運作中";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Siz kapatana kadar" = "直到您關閉為止";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Süre" = "時長";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Süre sınırı olmadan uyanık tutun." = "無限期保持喚醒。";
+/* Sources/MacMaxxingApp/WidgetPlatform/Developer/WidgetDeveloperWindowController.swift */
+"Temizle" = "清除";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
+"Tüm kaynaklar ortak %0–100 ölçeğinde gösterilir" = "所有資源皆以統一的 0–100% 比例顯示";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Uyanık" = "喚醒";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Uyanık Tut" = "保持喚醒";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Uyanık Tut, Mac’in uykuya geçmesini engeller. Güç bağlıyken güvenle kullanın.\nDüşük pil koruması etkin olduğunda otomatik olarak durur." = "「保持喚醒」可防止 Mac 進入睡眠。接上電源時可安心使用。\n啟用低電量保護時將自動停止。";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
+"Yük yakından izlenmeli" = "應密切監視負載";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/WidgetDetailComponents.swift */
+"dk" = "分鐘";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
+"kaynak" = "來源";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/WidgetDetailComponents.swift */
+"sa" = "小時";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"siz kapatana kadar sürer" = "持續至手動關閉";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NowPlayingDetailView.swift */
+"Çalıyor" = "正在播放";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
+"Ölçülen kaynaklarda belirgin baskı görünmüyor. En yüksek anlık kullanım %1$@ üzerinde." = "測量的資源未見明顯負載。目前最高用量為 %1$@。";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
+"Ölçüm ayrıntıları" = "測量詳細資訊";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
+"Ölçümler hazırlanıyor" = "正在準備測量";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/WidgetDetailComponents.swift */
+"Öğe" = "項目";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
+"İzleniyor" = "受監視中";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
+"İşlemci, bellek, grafik, disk ve termal görünüm" = "處理器、記憶體、圖形、硬碟與溫度狀態檢視";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Şimdi başlarsa" = "若現在開始";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NowPlayingDetailView.swift */
+"%1$@ duraklatıldı" = "%1$@ 已暫停";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NowPlayingDetailView.swift */
+"%1$@ üzerinden" = "透過 %1$@";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NowPlayingDetailView.swift */
+"%1$@ şu anda çalıyor" = "%1$@ 正在播放";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NowPlayingDetailView.swift */
+"Albüm" = "專輯";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NowPlayingDetailView.swift */
+"Albüm kapağı" = "專輯封面";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/WidgetDetailComponents.swift */
+"Anlık ölçüm grafiği" = "即時量測圖表";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/WidgetDetailComponents.swift */
+"Eşik" = "臨界值";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NowPlayingDetailView.swift */
+"Konum, son okunan anlık değerdir" = "位置為最近一次讀取的值";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+"Mac'in uykuya geçmesini geçici olarak engeller" = "暫時防止 Mac 進入睡眠";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NowPlayingDetailView.swift */
+"Müzik, podcast veya tarayıcıda video başlattığınızda parça bilgisi ve kontroller burada görünür." = "在瀏覽器中播放音樂、Podcast 或影片後，曲目資訊與控制項會顯示在這裡。";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NowPlayingDetailView.swift */
+"Sistem medya oturumu" = "系統媒體工作階段";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NowPlayingDetailView.swift */
+"Süre bilinmiyor" = "時長未知";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NowPlayingDetailView.swift */
+"Uygulama" = "App";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NowPlayingDetailView.swift */
+"Çalma konumu" = "播放位置";
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/WidgetDetailComponents.swift */
+"Ölçüm bekleniyor" = "正在等待量測";
+"%1$@ kullanım özeti" = "%1$@ 用量摘要";
+"%1$@ kullanımını göster" = "顯示 %1$@ 用量";
+"<1 dk" = "<1 分鐘";
+"AI" = "AI";
+"AI Kullanım Merkezi" = "AI 用量中心";
+"Akıllı Zaman Çizgisi" = "智慧時間軸";
+"Akıllı zaman çizgisi" = "智慧時間軸";
+"Başlamasına kalan" = "距開始";
+"Başlangıç" = "開始";
+"Bekleyen görev yok" = "沒有待辦工作";
+"Bekleyen işler" = "待處理事項";
+"Boş" = "空白";
+"Bugün etkinlik yok" = "今天沒有行程";
+"Bugün için çevrim içi toplantı bulunamadı" = "今天找不到線上會議";
+"Bugüne kadar tamamlanmamış görevler" = "截至今天尚未完成的工作";
+"Bugüne kadar tamamlanması gereken bir hatırlatıcı bulunmuyor." = "今天及之前沒有到期的提醒事項。";
+"Bugünkü etkinlikler" = "今日行程";
+"Calendar" = "行事曆";
+"Diğer GitHub bildirimleri" = "其他 GitHub 通知";
+"GitHub CLI bulunamadı" = "找不到 GitHub CLI";
+"GitHub CLI oturumu açıldığında incelemeler ve CI durumu burada görünür." = "登入 GitHub CLI 後，審查和 CI 狀態會顯示在這裡。";
+"GitHub Merkezi" = "GitHub 中心";
+"GitHub bildirimleri okunamadı" = "無法讀取 GitHub 通知";
+"GitHub bildirimleri şu anda alınamıyor" = "目前無法取得 GitHub 通知";
+"GitHub oturumu kapalı" = "未登入 GitHub";
+"GitHub sakin" = "GitHub 無動態";
+"Görevler" = "工作";
+"Görevlerin aciliyet dağılımı" = "工作緊急程度分布";
+"Günün akışı" = "一天的節奏";
+"Hangi limit önce sıfırlanacak?" = "哪項額度會最先重設？";
+"Hatırlatıcı izni gerekiyor" = "需要提醒事項權限";
+"Hatırlatıcı iznini ver" = "允許存取提醒事項";
+"Homebrew ile gh kurulabilir" = "可透過 Homebrew 安裝 gh";
+"Kullanım verileri güncel." = "用量資料已是最新。";
+"Next Meeting" = "下一個會議";
+"Reminders" = "提醒事項";
+"Sağlayıcı kotaları ve yenilenme zamanları" = "供應商額度與重置時間";
+"Süreler son yenilemedeki anlık değerdir" = "時間為上次重新整理時的瞬時值";
+"Takvim izni gerekiyor" = "需要行事曆權限";
+"Takvim iznini ver" = "允許存取行事曆";
+"Takviminiz bugün için saatli bir etkinlik göstermiyor. Tüm gün etkinlikleri bu görünümde listelenmez." = "行事曆今天沒有指定時間的行程。全天行程不會顯示在此檢視中。";
+"Tarihsiz" = "無日期";
+"Toplam" = "總計";
+"Toplantı yok" = "沒有會議";
+"Toplantıları görmek için takvim erişimi verin" = "授予行事曆存取權限以查看會議";
+"Toplantıya katıl" = "加入會議";
+"Yaklaşan toplantılar" = "即將開始的會議";
+"Yakında sıfırlanacak" = "即將重設";
+"kaldı" = "剩餘";
+"Çalışmaya devam edebilirsin. Sıradaki limit:" = "您可以繼續工作。下一項額度：";
+"İncelemeler, bildirimler ve CI kontrolleri" = "審查、通知和 CI 檢查";
+"İyi durumda" = "良好狀態";
+"Şimdi devam ediyor" = "目前正在進行中";
+"Ana ekran" = "主畫面";
+"Ana ekranı düzenle" = "編輯主畫面";
+"Bu Mac'te sistem sesi okunamadı; hazır animasyon kullanılıyor." = "無法在此 Mac 上讀取系統音訊；正在使用內建動畫。";
+"Dalga formu müziğe tepki versin" = "波形隨音樂變化";
+"Düzenle" = "編輯";
+"Eklenecek başka widget yok" = "沒有更多可新增的小工具";
+"Etkin: dalga formu sesi canlı izliyor." = "已啟用：波形即時跟隨音訊。";
+"Geniş yap" = "加寬";
+"Müzik çalarken etkinleşir." = "播放音樂時啟用。";
+"Oynatıcı, takvim ve paket widgetlarını en çok dört birimlik satırda sırala, boyutlandır. Adaya sağ tıklayıp da açabilirsin." = "將播放器、行事曆和包裹小工具依每列最多四個單位排列並調整大小。也可以在動態島上按一下滑鼠右鍵來開啟。";
+"Ses algılanamadı. Sistem Ayarları > Gizlilik ve Güvenlik > Ekran ve Sistem Ses Kaydı bölümünde MacMaxxing'e izin verin; o zamana dek hazır animasyon kullanılır." = "未偵測到音訊。請在「系統設定 > 隱私權與安全性 > 螢幕與系統音訊錄製」中允許 MacMaxxing；在此之前將使用內建動畫。";
+"Sürükleyerek sırala" = "拖移以排序";
+"Çentikteki dalga formu çalan müziğin gerçek ses düzeyini izler. Sistem ses kaydı izni gerekir; ses yalnızca bu Mac'te analiz edilir, hiçbir zaman kaydedilmez veya saklanmaz." = "瀏海中的波形會跟隨正在播放音樂的實際音量。需要「螢幕與系統音訊錄製」權限；音訊僅在此 Mac 上分析，絕不會被錄製或儲存。";
+/* END EXTRACTED MESSAGES */
+
+"Dil" = "語言";
+
+"Uygulama dili anında uygulanır" = "應用程式語言會立即生效";
+
+"Açık tema" = "淺色";
+
+"Koyu tema" = "深色";
+
+"Yarım kalan dışa aktarma temizlenemedi. Hedef klasörü yeniden bağlayıp Güvenli Raf'ı açın." = "無法清理中斷匯出的暫存檔案。請重新連接目標檔案夾並開啟安全保險庫。";
+
+"Bazı geçmiş kayıtları okunamadı" = "部分歷史紀錄無法讀取";
+
+"Okunabilen kayıtlar korunuyor. Özgün geçmiş dosyası silinmedi; yeni kayıt yazılırken kurtarma kopyası oluşturulacak." = "可讀取的紀錄會被保留。原始歷史檔案未被刪除；儲存新紀錄時將建立復原副本。";
+
+"Geçmiş için kurtarma kopyası oluşturuldu" = "已建立歷史紀錄的復原副本";
+
+"Okunabilen kayıtlar korundu. Bozuk özgün dosya, geri alınabilmesi için ayrı bir kopyada saklandı." = "已保留可讀取的紀錄。損壞的原始檔案已另存為獨立副本，以便復原。";
+
+"Geçmiş kaydı tamamlanamadı" = "無法儲存歷史紀錄";
+
+"Geçmiş dosyası okunamadı veya kaydedilemedi. Mevcut dosya korunuyor; bu oturumdaki yeni öğeler uygulama kapatılırsa kaybolabilir." = "無法讀取或儲存歷史檔案。現有檔案會被保留；若關閉 App，本次工作階段中的新紀錄可能會遺失。";
+
+/* Preference collection recovery */
+"%1$@: bazı kayıtlar okunamadı" = "%1$@：部分記錄無法讀取";
+"Okunabilen öğeler yüklendi. Özgün kayıt korunuyor; kurtarma kopyası oluşturulmadan üzerine yazılmaz." = "已載入可讀取的項目。原始記錄會保留，在建立復原副本之前不會被覆寫。";
+"%1$@: kayıt tamamlanamadı" = "%1$@：無法完成儲存";
+"Kurtarma kopyası oluşturulamadı. Özgün kayıt korunuyor; bu oturumdaki değişiklikler henüz kaydedilmedi." = "無法建立復原副本。原始記錄會保留；本次工作階段中的變更尚未儲存。";
+
+/* Download cancellation */
+"İndirme durduruluyor" = "正在停止下載";
+"İndirme işlemi durdurulamadı; geçici dosyalar korunuyor." = "無法停止下載程序；暫存檔案會保留。";
+"İndirme durdurulamadı" = "無法停止下載";
+
+"Bazı şifreli öğeler okunamadı" = "部分加密項目無法讀取";
+
+"Okunamayan şifreli dosyalar yerinde korunuyor." = "無法讀取的加密檔案保留在原位置。";
+
+"Okunamayan şifreli dosyalar silinmedi. Klasör erişimini kontrol edin veya dosyaları sağlam yedekten geri yükleyip yeniden deneyin." = "無法讀取的加密檔案未被刪除。請檢查資料夾存取權限，或從完好的備份中還原檔案，然後重試。";
+
+"İndirme tamamlandı ancak son dosya doğrulanamadı. İndirilenler klasörünü kontrol edin." = "下載已結束，但無法驗證最終檔案。請檢查「下載項目」資料夾。";
+
+// Screenshot folder scan and recovery.
+"Yükleniyor" = "正在載入";
+"Klasör okunamadı" = "無法讀取檔案夾";
+"Ekran görüntüsü klasörü taranıyor." = "正在掃描截圖檔案夾。";
+"Ekran görüntüsü klasörüne erişim gerekiyor. Önceki kayıtlar korunuyor." = "需要存取截圖檔案夾。先前的記錄已保留。";
+"Ekran görüntüsü klasörü bulunamadı. Disk bağlantısını ve klasör konumunu kontrol edin. Önceki kayıtlar korunuyor." = "找不到截圖檔案夾。請檢查磁碟連線與檔案夾位置。先前的記錄已保留。";
+"Ekran görüntüsü klasörü şu anda okunamıyor. Önceki kayıtlar korunuyor; yeniden deneyebilirsiniz." = "目前無法讀取截圖檔案夾。先前的記錄已保留，您可以重試。";
+"Ekran görüntülerini okuyup yönetebilmek için aşağıdaki klasörü seçin." = "請選擇以下檔案夾以讀取及管理截圖。";
+
+"Erişilebilirlik" = "輔助使用";
+
+"Konuşma tanıma" = "語音辨識";
+
+"Ekran görüntüsü klasörü" = "截圖檔案夾";
+
+"Henüz sorulmadı" = "尚未要求";
+
+"Açık pencereleri aramak ve biçimlendirmesiz yapıştırmak için kullanılır. Sistem Ayarları > Gizlilik ve Güvenlik > Erişilebilirlik bölümünde MacMaxxing'e izin verin." = "用於搜尋已開啟的視窗及貼上純文字。請在「系統設定 > 隱私權與安全性 > 輔助使用」中允許 MacMaxxing。";
+
+"Teleprompter ses ve kelime takibi için kullanılır. İzin ilk kullanımda istenir; reddedildiyse Sistem Ayarları > Gizlilik ve Güvenlik > Mikrofon bölümünde MacMaxxing'e izin verin." = "用於提詞器的語音和字詞追蹤。首次使用時會要求權限；若已拒絕，請在「系統設定 > 隱私權與安全性 > 麥克風」中允許 MacMaxxing。";
+
+"Teleprompter kelime takibi için kullanılır. İzin ilk kullanımda istenir; reddedildiyse Sistem Ayarları > Gizlilik ve Güvenlik > Konuşma Tanıma bölümünde MacMaxxing'e izin verin." = "用於提詞器的字詞追蹤。首次使用時會要求權限；若已拒絕，請在「系統設定 > 隱私權與安全性 > 語音辨識」中允許 MacMaxxing。";
+
+"Klasör okunabiliyor. Silme ve kayıt erişimi işlem sırasında kontrol edilir; ekran kaydı izni bu erişimi sağlamaz." = "檔案夾可以讀取。刪除和儲存存取權限會在操作時檢查；螢幕錄製權限不會授予此存取權限。";
+
+
+
+"Mikrofon erişimi reddedildi. Sistem Ayarları > Gizlilik ve Güvenlik > Mikrofon bölümünde MacMaxxing'e izin verin." = "麥克風存取遭拒。請在「系統設定 > 隱私權與安全性 > 麥克風」中允許 MacMaxxing。";
+
+"Konuşma tanıma izni verilmedi. Sistem Ayarları > Gizlilik ve Güvenlik > Konuşma Tanıma bölümünde MacMaxxing'e izin verin." = "未授予語音辨識權限。請在「系統設定 > 隱私權與安全性 > 語音辨識」中允許 MacMaxxing。";
+
+"Pencere araması için Erişilebilirlik izni gerekiyor" = "搜尋視窗需要輔助使用權限";
+
+"MacMaxxing için izin ayarlarını aç" = "開啟 MacMaxxing 權限設定";
+
+"Bu izin sistem tarafından kısıtlandı; özellik şu anda kullanılamıyor." = "系統限制了此權限；目前無法使用此功能。";
+
+"İzin durumu doğrulanamadı. Yeniden deneyin." = "無法確認權限狀態。請重試。";
+
+"Kullanırken kontrol edilir" = "使用時檢查";
+
+"Ekran kaydı" = "螢幕錄製";
+
+"Uygulama sesleri" = "App 音訊";
+
+"Ekrandan alan seçip metin ve QR okumak için kullanılır. Kayıtlı görselleri okumak bu izni gerektirmez." = "用於選取螢幕區域並讀取文字和 QR 碼。讀取已儲存的影像不需要此權限。";
+
+"Uygulama sesini değiştirdiğinizde macOS sistem sesi iznini kontrol eder. Ses dosyası oluşturulmaz." = "變更 App 音訊時，macOS 會檢查系統音訊權限。不會建立音訊檔案。";
+
+"Bekleyen pano görselleri sınırına ulaşıldı. Önceki görseller işlendiğinde yeniden kopyalayabilirsiniz." = "待處理的剪貼簿影像已達上限。先前的影像處理完成後，您可以再次複製。";
+
+"Pano geçmişinin boyut sınırına ulaşıldı. Daha küçük bir içerik kopyalayın veya gereksiz sabitlenmiş kayıtları silin." = "已達到剪貼簿歷史記錄的大小限制。請複製較小的內容或刪除不需要的固定記錄。";
+"Bekleyen pano kayıtlarının sınırına ulaşıldı. Geçmiş kaydedildikten sonra yeniden kopyalayabilirsiniz." = "待處理的剪貼簿記錄已達到上限。歷史記錄儲存後，您可以再次複製。";
+"İçerik pano geçmişine eklenemedi. Panodaki içerik ve önceki kayıtlar korunuyor." = "無法將內容加入剪貼簿歷史記錄。剪貼簿內容和先前的記錄已保留。";
+
+"Beyaz" = "白色";
+"Sarı" = "黃色";
+"Yeşil" = "綠色";
+"Mavi" = "藍色";
+"Pembe" = "粉紅色";
+"Turuncu" = "橙色";
+
+"Güvenli Raf'a aynı anda en fazla 100 öğe eklenebilir. Kalan öğeleri yeniden bırakın." = "安全架一次最多可加入100個項目。請重新拖放其餘項目。";
+"Güvenli Raf'ta bekleyen içerik sınırına ulaşıldı. Eklenmeyen öğeleri işlemler tamamlandıktan sonra yeniden bırakın." = "安全架的待處理內容已達上限。請在目前操作完成後，重新拖放未加入的項目。";
+
+"Bekleyen geçmiş işlemlerinin sınırına ulaşıldı. İşlemler tamamlandıktan sonra yeniden deneyin." = "待處理的歷史記錄操作已達上限。請在目前操作完成後重試。";
+
+/* Release readiness: missing interface translations. */
+" ses seviyesi" = " 音量";
+"%1$@ portunu kullanan %2$@ numaralı işlem kapatılacak. Kaydedilmemiş işler etkilenebilir." = "將停止使用連接埠 %1$@ 的程序 %2$@。尚未儲存的工作可能受到影響。";
+"30 dakika uyanık tut" = "保持喚醒 30 分鐘";
+"Adsız" = "未命名";
+"Adsız not" = "未命名筆記";
+"Ayar yedeği" = "設定備份";
+"Ayarlar aktarılamadı" = "無法移轉設定";
+"Ayarları dışa aktar" = "輸出設定";
+"Ayarları içe aktar" = "輸入設定";
+"Başka Mac'teki düzeni yükle" = "載入另一台 Mac 的配置";
+"Başlık" = "標題";
+"Bellek kullanımı yüksek" = "記憶體使用率過高";
+"Bir alan seç • Cihaz üzerinde çalışır" = "選取區域 • 在此 Mac 上處理";
+"Bir kısa metin seçin" = "選擇已儲存的文字片段";
+"Bir ses akışı değişti veya durdu; normal ses çıkışına dönüldü." = "音訊串流已變更或停止，已恢復正常音訊輸出。";
+"Biçimlendirmesiz yapıştır" = "貼上純文字";
+"Biçimlendirmesiz yapıştırma için MacMaxxing'e Sistem Ayarları'ndan Erişilebilirlik izni verin." = "若要貼上純文字，請在「系統設定 > 輔助使用」中允許 MacMaxxing 存取。";
+"Bu dosya geçerli bir MacMaxxing ayar yedeği değil." = "此檔案不是有效的 MacMaxxing 設定備份。";
+"Bu görselde okunabilir metin veya QR kod bulunamadı." = "此影像中找不到可辨識的文字或 QR 碼。";
+"Bu sürümü atla" = "略過此版本";
+"Bu çıkışın ses biçimi desteklenmiyor. Stereo bir çıkış seçin; uygulama normal ses çıkışında bırakıldı." = "不支援此輸出格式。請選擇立體聲輸出。App 仍使用正常音訊輸出。";
+"Bırakılan içerik okunamadı." = "無法讀取拖放的內容。";
+"CPU uzun süredir yoğun" = "CPU 使用率持續過高";
+"Daha sonra" = "稍後";
+"Dashboard üzerinde boyutlandır" = "在儀表板上調整大小";
+"Disk alanı azalıyor" = "磁碟空間不足";
+"Diskin en az %90'ı dolu." = "磁碟已使用至少 90%。";
+"Dışa aktar" = "輸出";
+"Dışa aktarılan kopya şifrelenmez ve Güvenli Raf kilitlendiğinde korunmaz." = "輸出的副本未加密，安全架鎖定時也不會受到保護。";
+"Eklemek için önce Güvenli Raf'ın kilidini açın, ardından tekrar bırakın." = "請先解鎖安全架，然後重新拖放項目。";
+"Ekran Görüntüsü Klasörüne Erişim" = "螢幕截圖檔案夾存取權限";
+"Ekran görüntüsünün bulunduğu klasör seçilmedi. Dosya yerinde bırakıldı." = "尚未選擇螢幕截圖所在的檔案夾。檔案已保留在原處。";
+"Ekrandan metin ve QR oku" = "讀取螢幕上的文字和 QR 碼";
+"Ekrandan oku" = "從螢幕讀取";
+"Ekrandan renk kopyala" = "拷貝螢幕顏色";
+"Ekrandan yazı almak için Sistem Ayarları > Gizlilik ve Güvenlik > Ekran Kaydı iznini açın." = "若要讀取螢幕上的文字，請在「系統設定 > 隱私權與安全性」中啟用「螢幕錄製」。";
+"Erişilebilirlik izni gerekiyor" = "需要輔助使用權限";
+"Erişim Ver" = "允許存取";
+"Görselden okunan içerik" = "從影像讀取的內容";
+"Görünüm ve widget düzenini başka bir Mac'e taşı" = "將外觀和小工具配置移轉至另一台 Mac";
+"Görünüm ve widget düzenini yedekle" = "備份外觀和小工具配置";
+"Güncelleme hazırlanıyor" = "正在準備更新";
+"Güncelleme indiriliyor" = "正在下載更新";
+"Güncelleme yüklendi" = "更新已安裝";
+"Güncelleme yükleniyor" = "正在安裝更新";
+"Güncelleme yüklenmeye hazır" = "更新已準備好安裝";
+"Güncellemeler otomatik kontrol edilsin mi?" = "自動檢查更新？";
+"Güncellemeyi yükle" = "安裝更新";
+"Güvenli Raf'taki dosya ve notları açın." = "開啟安全架中的檔案和筆記。";
+"Güvenli anahtara erişilemedi. İşlem iptal edilmiş veya uygulama imzası uygun olmayabilir." = "無法存取安全金鑰。身分驗證可能已取消，或 App 簽章無效。";
+"HEX renk kodu" = "HEX 色碼";
+"Her uygulamanın sesini ayrı ayarla" = "個別調整每個 App 的音量";
+"Hızlı Notlar" = "快速筆記";
+"Kamera aynası" = "相機鏡像";
+"Kayıtlı metinleri düzenle" = "編輯已儲存的文字片段";
+"Klasörleri önce ZIP olarak sıkıştırın. Dosya, görsel, bağlantı veya metin ekleyebilirsiniz." = "請先將檔案夾壓縮為 ZIP。可以加入檔案、影像、連結或文字。";
+"Klasörü Seç ve Yeniden Dene" = "選擇檔案夾並重試";
+"Komut ara…" = "搜尋指令…";
+"Kullanılan bellek %95'in üzerinde." = "記憶體使用率超過 95%。";
+"Kısa Metinler" = "已儲存的文字片段";
+"Kısa metni kopyala" = "拷貝文字片段";
+"Mac fazla ısınıyor" = "Mac 溫度過高";
+"MacMaxxing Komutlar" = "MacMaxxing 指令";
+"Metin bu Mac üzerinde okundu." = "文字已在此 Mac 上辨識。";
+"Metin ve QR oku" = "讀取文字和 QR 碼";
+"Metin veya bağlantıyı File Shelf'te sakla" = "將文字或連結儲存至檔案架";
+"Metni kopyala" = "拷貝文字";
+"Not başlığı" = "筆記標題";
+"Notu sil" = "刪除筆記";
+"Otomatik kaydedilen notlar" = "自動儲存的筆記";
+"Pano geçmişi" = "剪貼板歷史記錄";
+"Pano • Kopyala" = "剪貼板 • 拷貝";
+"Panoda sabitle: %1$@" = "在剪貼板中釘選：%1$@";
+"Panodaki bağlantıyı temizle" = "清理剪貼板中的連結";
+"Panodakini rafa ekle" = "將剪貼板內容加入檔案架";
+"Pencere • %1$@" = "視窗 • %1$@";
+"QR içeriği bulundu. Bağlantılar otomatik açılmaz." = "已找到 QR 碼內容。連結不會自動開啟。";
+"QR içeriğini kopyala" = "拷貝 QR 碼內容";
+"Sabitlemeyi kaldır: %1$@" = "取消釘選：%1$@";
+"Ses bağlantısı olan uygulama bulunamadı. Bir uygulamada ses oynatın." = "找不到具有音訊連線的 App。請在 App 中播放音訊。";
+"Ses cihazı değişti; normal ses çıkışına dönüldü." = "音訊裝置已變更，已恢復正常音訊輸出。";
+"Ses cihazı kopunca sesi düşür: Açık" = "裝置中斷連線時降低音量：開啟";
+"Ses cihazı kopunca sesi düşür: Kapalı" = "裝置中斷連線時降低音量：關閉";
+"Ses işlemi tamamlanamadı. Sistem ses kaydı iznini ve çıkış cihazını kontrol edin." = "無法完成音訊操作。請檢查系統音訊錄製權限和輸出裝置。";
+"Ses çıkışı" = "音訊輸出";
+"Ses çıkışı kopunca en fazla %25 ses" = "輸出裝置中斷連線時將音量限制為 25%";
+"Ses çıkışı: %1$@" = "音訊輸出：%1$@";
+"Sesi aç / kapat" = "靜音 / 取消靜音";
+"Sistem ciddi bir termal durum bildiriyor." = "系統回報嚴重過熱。";
+"Sistem sesi" = "系統音訊";
+"Sistem sesini bu cihaza yönlendir" = "將系統音訊輸出至此裝置";
+"Son ekran görüntüsünü oku" = "讀取最新螢幕截圖";
+"Sonucu kopyala" = "拷貝結果";
+"Sürüm notları" = "版本說明";
+"Sürüm notları şu anda alınamıyor." = "目前無法取得版本說明。";
+"Takip parametrelerini kaldır" = "移除追蹤參數";
+"Tek dosya en fazla 256 MB, not en fazla 1 MB olabilir." = "單一檔案最大 256 MB，單則筆記最大 1 MB。";
+"Tümünü normale döndür" = "全部恢復正常音訊";
+"Uyanık tut" = "保持喚醒";
+"Uyanık tutmayı durdur" = "停止保持喚醒";
+"Uygulama sesleri macOS 14.4 veya üzerini gerektirir." = "App 音訊功能需要 macOS 14.4 或以上版本。";
+"Uygulamaya geç" = "切換至 App";
+"Widget kütüphanesi" = "小工具資料庫";
+"Widgetı aç" = "開啟小工具";
+"Yalnızca elle" = "僅手動";
+"Yeni kısa metin" = "新增文字片段";
+"Yeni not" = "新增筆記";
+"Yeniden başlatmayı dene" = "重試重新啟動";
+"Yerel sunucu durdurulsun mu?" = "停止本機伺服器？";
+"Yükle ve yeniden başlat" = "安裝並重新啟動";
+"macOS bu dosyanın taşınmasına izin vermedi. Dosyanın bulunduğu klasöre erişim vererek yeniden deneyebilirsiniz." = "macOS 不允許移動此檔案。請授予其所在檔案夾的存取權限，然後重試。";
+"Önce Güvenli Raf'ın kilidini açın." = "請先解鎖安全架。";
+"Önceki uygulamaya düz metin ekle" = "將純文字插入上一個 App";
+"İzin ver" = "允許";
+"İçe aktar" = "輸入";
+"İşlemci kullanımı %90'ın üzerinde." = "CPU 使用率超過 90%。";
+"İşlemi durdur" = "停止程序";
+"Şifreli içerik okunamadı. Mevcut veriler korunuyor." = "無法讀取加密內容。現有資料已保留。";
+
+"Güvenli Raf notu kaydedilemedi" = "無法儲存安全架筆記";
+"Son not değişiklikleri diske yazılamadı. Önceki kayıt korunuyor. Kaydetmeden kapatırsanız son değişiklikler kaybolur." = "無法將筆記的最新變更寫入磁碟。先前版本已保留。如果不儲存就結束，最新變更將遺失。";
+"Kaydetmeden kapat" = "不儲存並結束";
+
+"Not henüz kaydedilemedi. Bekleyen kayıtlar tamamlandıktan sonra yeniden deneyin." = "目前無法儲存筆記。請等待佇列中的儲存完成後重試。";
+
+"Yalnızca kullanacağınız özelliklere izin verin. Düğmeler ilgili macOS penceresini açar; son onayı siz verirsiniz." = "僅授權您使用的功能。按鈕會開啟對應的 macOS 視窗，最後由您確認授權。";
+
+"İzin iste" = "要求存取";
+
+"Okunabiliyor" = "可讀取";
+
+"Klasör erişimi kaydedildi." = "已儲存資料夾存取權限。";
+
+"Sistem Ayarları’nda MacMaxxing anahtarını açın; geri döndüğünüzde durum güncellenir." = "在系統設定中啟用 MacMaxxing。返回後狀態會更新。";
+
+"İzin verilmedi. Yeniden izin vermek için Ayarları aç düğmesini kullanın." = "未授予存取權限。請使用「開啟設定」更改選擇。";
+
+"Erişim Ver düğmesiyle ekran görüntüsü klasörünü seçip macOS onayını verin. Ekran kaydı izni klasör erişimi sağlamaz." = "使用允許存取按鈕選取截圖檔案夾，並在 macOS 中確認。螢幕錄製權限不會授予檔案夾存取權限。";
+
+"%100 tam siyah; kamera çentiğiyle aynı koyulukta görünür" = "100%為純黑，與攝影機瀏海一致";
+
+"Siyah renk seçiliyken tam siyah; diğer renkleri koyulaştırır" = "選擇黑色時顯示純黑；其他顏色會變暗";
+
+"Açılma gecikmesi" = "開啟延遲";
+
+"Kapanma gecikmesi" = "關閉延遲";
+
+"İşaretçiyle açılma ve kapanma için bekleme süresi" = "懸停時開啟和關閉前的等待時間";
+
+"Duvar kâğıdının üstüne siyah bant ekler; hareketli duvar kâğıtları açıkken durağan kalır, kapatınca orijinali geri gelir" = "在桌布頂部加入黑色橫條；開啟期間動態桌布會保持靜止，關閉後恢復原桌布";
+"Açık duvar kâğıdında yazıların görünmesi için Ekran Kaydı izni gerekli" = "需要「螢幕錄製」權限才能在淺色桌布上顯示選單文字";
+"Duvar kâğıdı işlenemedi" = "無法處理桌布";
+
+"Uygulama listeleri değiştirilsin mi?" = "要更改 App 列表嗎？";
+
+"Bu yedek, uyanık tutma veya panoya kaydetme dışı bırakma uygulama listelerini değiştiriyor. Yalnızca güvendiğin bir yedekse devam et." = "此備份會更改保持喚醒或剪貼簿排除的 App 列表。僅在你信任此備份時繼續。";
+
+"Bazı ayarlar atlandı" = "部分設定已略過";
+"Menü arka planı açık" = "選單列背景已開啟";
+"Menü Çubuğu ayarlarında arka planı kapat" = "在選單列設定中關閉背景";
+
+/* Widget platform: package texts and permission categories */
+"Bildirdiği alan adlarına internet üzerinden bağlanabilir." = "可以透過網際網路連線到它宣告的網域。";
+"Bildirim gösterebilir." = "可以顯示通知。";
+"Bluetooth cihazlarına bağlanabilir ve durumlarını okuyabilir." = "可以連接藍牙裝置並讀取其狀態。";
+"Bu Mac'te kayıtlı hesap oturumlarıyla verilerinize erişebilir; parola ve token'lar widget'a verilmez." = "可以透過此 Mac 上儲存的帳號工作階段存取你的資料；密碼和權杖絕不會交給小工具。";
+"Bu Mac'te komut çalıştırabilir." = "可以在此 Mac 上執行指令。";
+"Bu Mac'te çalışan yerel sunucuları ve işlemleri görebilir ve durdurabilir." = "可以查看並停止此 Mac 上執行的本機伺服器和程序。";
+"Erişilebilirlik izniyle diğer uygulamaları kontrol edebilir." = "可以憑藉輔助使用權限控制其他 App。";
+"Güvenli kasa" = "安全保險庫";
+"Hatırlatıcılarınızı okuyabilir ve değiştirebilir." = "可以讀取和更改你的提醒事項。";
+"Hesap kimlik bilgileri" = "帳號憑證";
+"Ağ denetimi" = "網路控制";
+"Uygulamaların internet bağlantısını kesebilir ve hızını sınırlayabilir." = "可以切斷 App 的網際網路連線並限制其速度。";
+"Kamerayı kullanabilir." = "可以使用相機。";
+"Kilidini açtığınızda kasadaki dosya ve notları gösterebilir; içerik widget betiğine verilmez." = "解鎖後可以顯示保險庫中的檔案和備忘；內容絕不會交給小工具指令碼。";
+"Kopyaladığınız metin, dosya ve görselleri okuyabilir ve panoya yazabilir." = "可以讀取你拷貝的文字、檔案和影像，並寫入剪貼板。";
+"Mikrofondan aldığı konuşmayı yazıya dökebilir." = "可以將麥克風中的語音轉寫為文字。";
+"Mikrofonu kullanabilir." = "可以使用麥克風。";
+"Seçtiğiniz dosyaları okuyabilir." = "可以讀取你選擇的檔案。";
+"Takvim etkinliklerinizi okuyabilir." = "可以讀取你的行事曆活動。";
+"Uygulama kontrolü" = "App 控制";
+"Uygulamaları açabilir, öne getirebilir veya kapatabilir." = "可以打開、移到最前或結束 App。";
+"Yerel işlem kontrolü" = "本機程序控制";
+"Çalan parçayı görebilir; oynatmayı, sesi ve konumu değiştirebilir." = "可以查看正在播放的內容，並更改播放、音量和位置。";
+"Çalışan uygulamaları ve işlemleri görebilir." = "可以查看正在執行的 App 和程序。";
+"Çalıştırılabilir indirmeler" = "可執行下載";
+"İnternetten dosya indirmek için yardımcı araçları çalıştırabilir." = "可以執行輔助工具從網際網路下載檔案。";
+"Uygulama ekle" = "加入 App";
+"15 saniye geri" = "倒退 15 秒";
+"15 saniye ileri" = "前進 15 秒";
+"Orta" = "中";
+"Öncelik yok" = "無優先順序";
+
+/* Restored detail views */
+"%%%1$@ CPU" = "%1$@%% CPU";
+"%1$@%2$@ W" = "%1$@%2$@ W";
+"%1$@, %2$@" = "%1$@，%2$@";
+"%1$@, giren %2$@, çıkan %3$@" = "%1$@，流入 %2$@，流出 %3$@";
+"ADRES" = "位址";
+"Adaptör + batarya birlikte" = "電源轉接器 + 電池共同供電";
+"Anlık güç" = "即時功率";
+"Anlık güç dağılımı" = "即時功率分佈";
+"Anlık güç kartı açıldığında en çok güç kullanan uygulamaları gösterir." = "開啟即時功率卡片時，顯示最耗電的應用程式。";
+"Anlık güç verileri toplanıyor." = "正在收集即時功率資料。";
+"Anlık uygulama tüketimi" = "即時應用程式消耗";
+"Artan güç bataryaya gidiyor" = "多餘電量正在充入電池";
+"AÇIK PORTLAR" = "開放的連接埠";
+"BAĞLANIYOR" = "正在連線";
+"BU NE İŞE YARIYOR?" = "這是做什麼用的？";
+"Batarya" = "電池";
+"Batarya Mac’i besliyor" = "電池正在為 Mac 供電";
+"Bağlantı özeti" = "連線摘要";
+"Bağlantınız ölçülüyor" = "正在測量連線";
+"Başarısız" = "失敗";
+"Bir porta basarak hangi uygulamaya ait olduğunu inceleyin" = "按一下連接埠以查看屬於哪個應用程式";
+"Bluetooth verisi kullanılamıyor" = "藍牙資料無法使用";
+"CANLI İNDİRME" = "即時下載";
+"Cihazlar okunamadı" = "無法讀取裝置";
+"Dengede" = "平衡";
+"Değerler CPU yükünden tahmin edilir" = "數值根據 CPU 負載預估";
+"Ekranı uyut" = "將顯示器休眠";
+"En yüksek tüketim %1$@ üzerinde; görünen tüketimin yaklaşık %%%2$@’i." = "最高耗電為 %1$@；約佔可見耗電的 %2$@%%。";
+"En Çok Kullananlar" = "最耗電項目";
+"Enerji akışı ve uygulama tüketimi" = "電源流向與應用程式消耗";
+"Enerji dengesi ölçülüyor" = "正在測量能量平衡";
+"Enerji dengesi, %1$@, %2$@" = "能量平衡，%1$@，%2$@";
+"Fast.com testi devam ediyor" = "Fast.com 測試進行中";
+"Finder’da Göster" = "在 Finder 中顯示";
+"Gelen güç tüketimi karşılıyor" = "輸入功率滿足目前消耗";
+"GÜÇ AKIŞI" = "電源流向";
+"Gösterge Fast.com'un anlık indirme sonucunu canlı olarak takip ediyor." = "儀表即時追蹤 Fast.com 的下載結果。";
+"Güç durumu" = "電源狀態";
+"Güç geçmişi hazırlanıyor" = "正在準備電源記錄";
+"Hız testi" = "測速";
+"Hız testi devam ediyor…" = "測速進行中…";
+"Hız testi yap" = "執行測速";
+"Hız ölçülüyor…" = "正在測量速度…";
+"PROJE / ÇALIŞMA KLASÖRÜ" = "專案 / 工作檔案夾";
+"PROTOKOL" = "通訊協定";
+"Paket kaybı" = "封包遺失";
+"Ping" = "Ping";
+"Ping, paket kaybı ve bağlantı kalitesini gösterir." = "顯示 Ping、封包遺失與連線品質。";
+"Port %1$@ · %2$@" = "連接埠 %1$@ · %2$@";
+"Port kapanmış, işlem değişmiş veya bu işlem için iznin olmayabilir." = "連接埠已關閉、程序已變更，或你無權停止該程序。";
+"SON ÖLÇÜM" = "上次測量";
+"Sesi artır" = "調高音量";
+"Son güç akışı grafiği" = "最近電源流向圖表";
+"Son hız testi" = "上次測速";
+"TAHMİNİ" = "預估";
+"Tahmini" = "預估";
+"Tahmini uygulama payı" = "預估應用程式佔比";
+"Test adresine ulaşılamadı" = "無法連線至測試位址";
+"Uygulama tüketimi hazırlanıyor." = "正在準備應用程式消耗資訊。";
+"Uygulama verisi bekleniyor" = "正在等待應用程式資料";
+"Uyutulabilir" = "可休眠";
+"Watt değerleri tahminidir" = "瓦數數值為預估值";
+"Yaklaşık %1$@ MB indirildi" = "已下載約 %1$@ MB";
+"Yeni bir hız testi başlatabilirsiniz." = "您可以開始新的測速。";
+"Yerel Sunucular" = "本機伺服器";
+"Yerel TCP servisi" = "本機 TCP 服務";
+"e" = "e";
+"ÇALIŞTIRMA KOMUTU" = "執行指令";
+"Çalışıyor" = "正在執行";
+"ÖNCE" = "之前";
+"İNDİRME" = "下載";
+"İncelenecek açık port yok" = "沒有可檢查的開放連接埠";
+"İndirme" = "下載";
+"İndirme hızı %1$@" = "下載速度 %1$@";
+"İnternet hızı ölçülüyor" = "正在測量網路速度";
+"İŞLEM" = "操作";
+"İşlem durdurulamadı" = "無法停止程序";
+"≈ %1$@ W artıyor" = "≈ 正在增加 %1$@ W";
+"≈ %1$@ W eksik" = "≈ 短缺 %1$@ W";
+
+/* Restored detail views */
+"Bağlı Bluetooth cihazlarının pil seviyesi" = "已連接藍牙裝置的電量";
+"Cihaz pil seviyeleri grafiği" = "裝置電量圖表";
+"Cihazlar" = "裝置";
+"En düşük" = "最低";
+"Pil bilgisi bildiren bir Bluetooth cihazı bağlandığında seviyesi burada görünür." = "連接會回報電量的藍牙裝置後，其電量會顯示在這裡。";
+"Pil seviyeleri" = "電量";
+"Son yedek" = "最近備份";
+"Time Machine ayarlarını aç" = "打開 Time Machine 設定";
+"Time Machine diski bağlı değilse veya hiç yedek alınmadıysa son yedek okunamaz." = "如果未連接 Time Machine 磁碟或從未備份過，則無法讀取最近一次備份。";
+"Time Machine şu anda yedek alıyor. İşlem bitince yaş sıfırlanır." = "Time Machine 正在備份。完成後備份時間會重置。";
+"Tüm cihazların pili yeterli" = "所有裝置電量充足";
+"Yedek konumu" = "備份位置";
+"Yedekler güncel" = "備份是最新的";
+
+/* Restored from 6fe7779 */
+"İndirilenler" = "下載項目";
+"Sese odaklan" = "人聲聚焦";
+"Çöp Sepetine Taşı" = "移至垃圾桶";
+"Bağlı cihaz bilgisi henüz raporlanmadı" = "尚未回報已連接的裝置資訊";
+"Dosya" = "檔案";
+"Seviye" = "等級";
+"Bitiş süresi" = "結束時間";
+"Kilidi aç" = "解鎖";
+"Klasör" = "檔案夾";
+"Pano boş" = "剪貼簿是空的";
+"Gürültü Engelleme" = "噪音消除";
+"Ortam sesi" = "環境音";
+"Doğrulanıyor…" = "正在驗證身分…";
+"Güvenli Raf'ta ara" = "搜尋安全架";
+"İçerikler bu Mac'te şifreli saklanır. Açmak için Touch ID veya Mac giriş parolanı kullan." = "內容在此 Mac 上加密保存。請使用 Touch ID 或 Mac 登入密碼解鎖。";
+"Temiz bağlantıyı kopyala" = "拷貝乾淨連結";
+"Önizle" = "預覽";
+"Dosyaların ve notların sana özel." = "私密保存你的檔案和筆記。";
+"Konuşunca ortam sesini aç" = "說話時開啟環境音";
+"Görseli Kopyala" = "拷貝影像";
+"Bağlanıyor…" = "連線中…";
+"Öğe türleri" = "項目類型";
+"Metni kopyala; kilitlenince pano temizlenir" = "拷貝文字；保險庫鎖定時會清空剪貼板";
+"Ortam Sesi" = "環境音";
+"Speak-to-Chat" = "交談模式";
+"Ekran görüntüsü" = "螢幕快照";
+"Pano öğesini kopyala" = "拷貝剪貼簿項目";
+"Şifreli öğe silinsin mi?" = "刪除此加密項目？";
+"Dosya bulunamadı" = "找不到檔案";
+"Tamamlandı" = "已完成";
+"Multipoint" = "多點連線";
+"Dosya ekle" = "加入檔案";
+"Otomatik kapanma" = "自動關閉";
+"Henüz indirme yok" = "尚無下載項目";
+"Kopyalamak için tıkla" = "按一下以拷貝";
+"Bir öğe seçerek görüntüleyebilir veya yeni bir not yazabilirsin." = "選取項目以檢視，或建立新筆記。";
+"Sürükle-bırak ile şifreli kopya eklenir; kaynak dosya dışarıda kalır." = "拖放會加入加密副本；原始檔案保留在保險庫之外。";
+"Raftaki öğeler" = "架上的項目";
+"Kulaklığın açık ve Mac’e bağlı olduğundan emin olun." = "請確認耳機已開啟並已連線至 Mac。";
+"Gürültü kontrolü" = "噪音控制";
+"Dosya Yolunu Kopyala" = "拷貝檔案路徑";
+"Eşlenmiş" = "已配對";
+"Pano geçmişinde ara" = "搜尋剪貼簿歷程記錄";
+"Dosya şifreli saklanıyor. Başka bir uygulamada kullanmak için dışa aktar." = "此檔案已加密。請輸出副本以在其他 App 中使用。";
+"Hassasiyet" = "敏感度";
+"2 dakika işlem yapılmadığında ve Mac kilitlendiğinde yeniden kilitlenir." = "閒置 2 分鐘後或 Mac 鎖定時會重新鎖定。";
+"Takma algılama" = "配戴偵測";
+"Raf kapasitesi" = "架子容量";
+"Profil" = "設定檔";
+"Sony WH-1000XM6" = "Sony WH-1000XM6";
+"Kopyalandı" = "已拷貝";
+"Ekran görüntüsü yok" = "沒有螢幕快照";
+"Kamera hazır" = "攝影機就緒";
+"Yazı" = "排版";
+"Farklı bir kelime deneyin" = "嘗試其他字詞";
+"Yeniden bağlan" = "重新連線";
+"Dosya, metin veya bağlantı bırak." = "拖放檔案、文字或連結。";
+"Bağlı" = "已連線";
+"Metin hazırla" = "準備文字";
+"Kilitle" = "鎖定";
+"Hız" = "速度";
+"Seçmek için tıkla; küçük görsele çift tıklayarak Preview’da aç" = "按一下以選取；按兩下縮覽圖以在「預覽程式」中開啟";
+"Bağlantıyı bırak" = "拖放連結";
+"Bu işlem geri alınamaz. Dışarıdaki kaynak dosya silinmez." = "此操作無法復原。保險庫外的原始檔案不會被刪除。";
+"Bağlantı" = "連結";
+"Teleprompter'ı aç" = "開啟讀稿機";
+"Video" = "影片";
+"İndirme tamamlandı" = "下載完成";
+"Bağlı değil" = "未連線";
+"Belge" = "文件";
+"Notlar otomatik kaydedilir." = "筆記會自動儲存。";
+"Çıkarınca müziği duraklat" = "取下耳機時暫停音樂";
+"Raf boş" = "架子是空的";
+"İndirme başarısız" = "下載失敗";
+"Mac ses çıkışı" = "Mac 音訊輸出";
+"Bağlı · Sony kontrol kanalı hazır" = "已連線 · Sony 控制管道就緒";
+"Güvenli Raf" = "安全架";
+"Ekolayzır" = "等化器";
+"Video İndirici" = "影片下載器";
+
+/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/ShelfDetailSupport.swift */
+"Canlı" = "即時";
+
+/* SystemHealthDetailView.swift, AwakeControlDetailView.swift */
+"Eşikte oturumu durdurur" = "Ends session at threshold";
+
+/* Sources/MacMaxxingApp/WidgetPlatform/WidgetFileInstaller.swift, WidgetFileDrop.swift */
+"Widget dosyası okunamadı veya geçerli değil." = "無法讀取小工具檔案，或檔案無效。";
+"Widget dosyası kontrollerden geçmedi: %1$@" = "小工具檔案未通過檢查：%1$@";
+"MacMaxxing henüz hazır değil; birkaç saniye sonra yeniden deneyin." = "MacMaxxing 尚未就緒，請幾秒後重試。";
+"Widget Geliştirici panelinden geliştirici modunu açın." = "請在小工具開發者面板中開啟開發者模式。";
+"Widget'ı Kur" = "安裝小工具";
+"Widget'ı kurmak için bırakın" = "放開以安裝小工具";
+"Geliştirici panelini aç" = "開啟開發者面板";
+"%1$@ kuruldu." = "已安裝 %1$@。";
+"Bu widget için MacMaxxing güncellemesi gerekiyor." = "此小工具需要更新 MacMaxxing。";
+"Bu widget sürümü iptal edildi ve kurulamaz." = "此小工具版本已被撤銷，無法安裝。";
+"Önerilen" = "推薦";
+"Ada göre (A–Z)" = "名稱（A–Z）";
+"Ada göre (Z–A)" = "名稱（Z–A）";
+"En son kurulan" = "最近安裝";
+"İlk kurulan" = "最早安裝";
+"Paneldekiler önce" = "面板上的優先";
+"Sırala" = "排序";
+"Claude · Giriş gerekli" = "Claude · 需要登入";
+"Giriş gerekli" = "需要登入";
+"Terminalde claude ile giriş yapın" = "請在終端機中透過 claude 登入";
+"%1$@ boyutunda en fazla %2$@ araç gösterilir" = "%1$@ 尺寸最多顯示 %2$@ 個工具";
+"Widget %1$@/%2$@" = "小工具 %1$@/%2$@";
+"Widgetta gösterilecek AI araçları" = "小工具中顯示的 AI 工具";
+"Cam türü" = "玻璃類型";
+"Derin Cam" = "深邃玻璃";
+"Düşük Güç Modu açıkken cam yerine düz siyah yüzey kullanır" = "開啟低耗電模式時，使用純黑平面取代玻璃";
+"Düşük Güç Modunda düz yüzey" = "低耗電模式下使用純色平面";
+"Kapaktan çıkan renk medya kontrollerinin vurgusunu boyar" = "封面擷取的顏色會為媒體控制的強調色上色";
+"Liquid Glass açılışı kullanılıyor" = "正在使用 Liquid Glass 展開效果";
+"Liquid Glass görünüm" = "Liquid Glass 外觀";
+"Liquid Glass" = "Liquid Glass";
+"Medya kapak rengi ve dalga formu" = "媒體封面顏色與波形";
+"Panelin tamamı arkadaki masaüstünü gösteren şeffaf cam olur." = "整個面板變為透明玻璃，可透出後方桌面。";
+"Sade kartlar" = "簡潔卡片";
+"Seçili açılış animasyonunun yerine geçer" = "取代所選的啟動動畫";
+"Yarı saydam yüzey ve ince ışık kenarı; ağır kontur yok" = "半透明表面，帶細緻的光邊；無粗重輪廓";
+"Yoğun buzlu cam; içerik her zeminde rahat okunur." = "濃密霧面玻璃；內容在任何背景上都清晰易讀。";
+"Müzik çalmıyor" = "沒有播放音樂";
+"Çalmaya başlayınca burada görünür." = "開始播放後會顯示在這裡。";
+"Çentikten büyüyen açılış" = "從瀏海展開的效果";
+"Çentikten büyüyen açılış, cam yüzey, sade kartlar ve kapak renkli medya. Kapalıyken klasik görünüm kullanılır." = "從瀏海展開的效果、玻璃表面、簡潔卡片以及封面配色的媒體。關閉時使用經典外觀。";
+"Şeffaf Cam" = "透明玻璃";
+"Zip'leniyor" = "正在壓縮";
+"Görsel dönüştürülüyor" = "正在轉換圖片";
+"Video sıkıştırılıyor" = "正在壓縮影片";
+"PDF birleştiriliyor" = "正在合併 PDF";
+"İptal edildi" = "已取消";
+"Arşiv" = "封存檔";
+"sıkıştırılmış" = "已壓縮";
+"Birleştirilmiş" = "已合併";
+"Zip'le" = "壓縮為 ZIP";
+"JPG'ye dönüştür" = "轉換為 JPG";
+"PNG'ye dönüştür" = "轉換為 PNG";
+"Videoyu sıkıştır" = "壓縮影片";
+"PDF'te birleştir" = "合併為 PDF";
+"AirDrop ile gönder" = "透過隔空投送傳送";
+"Seçimi kaldır" = "取消選取";
+"Seç" = "選取";
+"Seçimi temizle" = "清除選取";
+"%1$@ %2$@ daha önce yayınlandı ve içeriği değişti; sürümü artırın." = "%1$@ %2$@ 先前已發佈且內容已變更；請提高版本號。";
+"%1$@ bağlandı, pil yüzde %2$@" = "%1$@ 已連接，電量 %2$@%%";
+"%1$@ devam ediyor" = "%1$@ 進行中";
+"%1$@ güncellendi." = "%1$@ 已更新。";
+"%1$@ kullanım limiti yüzde %2$@" = "%1$@ 使用上限 %2$@%%";
+"%1$@ sonra" = "%1$@ 後";
+"%1$@ sonra yeniden denenecek" = "將於 %1$@ 後重試";
+"%1$@ toplantısı" = "%1$@ 會議";
+"%1$@ widget güncellendi, güncellenemeyenler: %2$@" = "已更新 %1$@ 個小工具，未能更新：%2$@";
+"%1$@ widget güncellendi." = "已更新 %1$@ 個小工具。";
+"%1$@ widget güncellenecek. Yeni yetkiler aşağıda paket paket listelenir." = "將更新 %1$@ 個小工具。新權限將依套件逐一列於下方。";
+"%1$@ yaklaşıyor" = "%1$@ 即將開始";
+"1 gün" = "1 天";
+"1 hafta" = "1 週";
+"AI kullanım limiti" = "AI 使用上限";
+"Aciliyet dağılımı" = "緊急程度分佈";
+"Ada" = "島嶼";
+"Adım" = "步驟";
+"Akışkan" = "流動";
+"Alan adları: %1$@" = "網域：%1$@";
+"Anlık ilerleme" = "即時進度";
+"Anlık ses" = "即時聲音";
+"Ayrıntılar" = "詳細資訊";
+"Aşamalar" = "階段";
+"Bahsedilme veya atama bildirimi" = "提及或指派通知";
+"Bağlantı bekleniyor" = "等待連線";
+"Bağlantıdan videoyu İndirilenler klasörüne kaydeder" = "將連結中的影片儲存至「下載項目」資料夾";
+"Başarısız kontrol yok. Bekleyen bildirimleri sırayla ele alabilirsiniz." = "沒有失敗的檢查。您可以依序處理待處理的通知。";
+"Başarısız kontrolü aç" = "開啟失敗的檢查";
+"Başladı" = "已開始";
+"Başlamasına" = "距離開始還有";
+"Bekleyen" = "待處理";
+"Bekleyen tüm güncellemeleri tek onayla kur" = "以單次核准安裝所有待處理的更新";
+"Bekliyor" = "等待中";
+"Betik bellek sınırını aştı" = "腳本超出記憶體上限";
+"Betik bildirilmemiş bir alan adına bağlanıyor: %1$@" = "腳本連線至未宣告的網域：%1$@";
+"Betik bildirilmemiş bir yetenek kullanıyor: %1$@" = "腳本使用了未宣告的功能：%1$@";
+"Betik yetenek adını sabit bir metin olarak vermeli; dinamik host erişimi yasak." = "腳本必須以固定文字提供功能名稱；不允許動態主機存取。";
+"Betik yüklenemedi: %1$@" = "無法載入腳本：%1$@";
+"Betik yüklenirken süre sınırı aşıldı" = "載入腳本時超出時間限制";
+"Bildirilen alan adına betikte hiç bağlanılmıyor: %1$@" = "腳本從未連線至已宣告的網域：%1$@";
+"Bildirilen yetenek betikte kullanılmıyor: %1$@" = "腳本未使用已宣告的功能：%1$@";
+"Bildirimler ve medya sessiz. Sesi açmak için Sessiz düğmesini kullanın." = "通知與媒體已靜音。請使用「靜音」按鈕開啟聲音。";
+"Bir geri çağrı süre sınırını aştı" = "回呼超出時間限制";
+"Biçim" = "格式";
+"Bluetooth cihazları" = "藍牙裝置";
+"Bu Mac'in yaklaşık konumunu okuyabilir; konum widget betiğine verilmez." = "可讀取這部 Mac 的大概位置；位置不會提供給小工具腳本。";
+"Bu boyut desteklenmiyor" = "不支援此大小";
+"Bu güncelleme için önce MacMaxxing'i güncelleyin." = "請先更新 MacMaxxing 以套用此更新。";
+"Bu klasörde zaten bir imza anahtarı var; üzerine yazılmaz." = "此資料夾中已有簽署金鑰；不會覆寫。";
+"Bu sürüm artık güvenli kabul edilmiyor." = "此版本已不再被視為安全。";
+"Bu widget için geri dönülecek önceki sürüm yok." = "此小工具沒有可回復的先前版本。";
+"Bu widget kimliği başka bir hesaba ait: %1$@" = "此小工具 ID 屬於另一個帳號：%1$@";
+"Bu widget kimliği yalnızca MacMaxxing ile gelen paketlere ayrılmıştır." = "此小工具 ID 僅保留給隨 MacMaxxing 提供的套件。";
+"Bu widget türü henüz desteklenmiyor" = "尚不支援此小工具類型";
+"Bu widget şunlar için onay istiyor: %1$@" = "此小工具要求以下授權：%1$@";
+"Bu widget'ın ek ayarı yok" = "此小工具沒有額外設定";
+"Bugünkü etkinliklerin başlangıç saatleri" = "今日活動的開始時間";
+"Bugünkü sade, koyu panel." = "今日簡潔的深色面板。";
+"Bugünün etkinlikleri başladı" = "今日活動已開始";
+"Canlı aktiviteler" = "即時活動";
+"Daha kısa omuzlarla toplu bir geçiş." = "肩部較短的圓潤過渡。";
+"Dahili kamera kapalıysa veya harici kamera bağlı değilse önizleme başlatılamaz." = "若內建相機已關閉或未連接外接相機，則無法啟動預覽。";
+"Dalga" = "波浪";
+"Damla gibi dolgun, akışkan bir geçiş." = "如水滴般飽滿、流動的過渡。";
+"Değer" = "數值";
+"Değer son yenilemede okunan seviyedir" = "數值為上次重新整理時讀取的電量";
+"Dolulu fırtına" = "滿載風暴";
+"Donan yağmur" = "凍雨";
+"Donan çiseleme" = "凍毛毛雨";
+"Dosya Rafı" = "檔案架";
+"Durum 256 KiB sınırını aştı" = "狀態超出 256 KiB 上限";
+"Dynamic Island gibi içe kıvrılan kısa köşeler." = "如 Dynamic Island 般向內彎曲的短圓角。";
+"Ek yetki istemiyor" = "不需要額外權限";
+"En düşük seviye %1$@ cihazında." = "最低電量 %1$@ 裝置上。";
+"Erişebileceği alan adları" = "可存取的網域";
+"Erişilebilirlik iznini aç" = "開啟「輔助使用」權限";
+"Gecikmiş" = "已逾期";
+"Geliştirici modu kapalı; klasör yüklenmedi." = "開發者模式已關閉；未載入資料夾。";
+"Geniş ve çok yumuşak bir S eğrisi." = "寬而非常柔和的 S 形曲線。";
+"Gerekli: %1$@" = "必要：%1$@";
+"Geri" = "返回";
+"Geri çağrı hata verdi: %1$@" = "回呼發生錯誤：%1$@";
+"GitHub bekleyen iş sayıları" = "GitHub 待處理項目數量";
+"GitHub bildirimlerini aç" = "開啟 GitHub 通知";
+"Gizlilik ve Güvenlik > Kamera bölümünde MacMaxxing'e izin verin. Görüntü kaydedilmez ve bu Mac'ten çıkmaz." = "在「隱私權與安全性 > 相機」中允許 MacMaxxing。影像不會被儲存，也不會離開這部 Mac。";
+"Gök gürültülü fırtına" = "雷暴";
+"Görev sayısı; widget listesindeki görevlerle sınırlıdır" = "任務數量；僅限小工具列表中的任務";
+"Görüntü kaydedilmez; pencere kapanınca kamera durur." = "影像不會被儲存；關閉視窗時相機即停止。";
+"Görüntülü görüşme öncesi hızlı ayna" = "視訊通話前快速檢視鏡像";
+"Görünümünü seç" = "選擇外觀";
+"Görüşmeden önce kadrajı ve ışığı kontrol edin." = "通話前請檢查取景與光線。";
+"Gösterilecek ayrıntı yok" = "沒有可顯示的詳細資訊";
+"Güncelle" = "更新";
+"Güncelleme için onay gerekli." = "更新需要核准。";
+"Hafif kar" = "小雪";
+"Hafif sağanak" = "小陣雨";
+"Hafif yağmur" = "小雨";
+"Hata" = "錯誤";
+"Hazırlanamadı: %1$@" = "無法準備：%1$@";
+"Hazırlık" = "準備";
+"Hazırsın" = "一切就緒";
+"Hepsi isteğe bağlı. İzin verdiğin özellikler çalışır; geri kalanı sonra Ayarlar'dan da açabilirsin." = "全部都是選用項目。您允許的功能會運作；其餘可稍後在「設定」中開啟。";
+"Her çizgi bir etkinliğin başlangıç saatidir; tüm gün etkinlikleri hariç" = "每條線代表一個活動的開始時間；不含全天活動";
+"Kademeli" = "分階段";
+"Kamera Stüdyosu'nu aç" = "開啟相機工作室";
+"Kamera iznini aç" = "開啟相機權限";
+"Kar" = "雪";
+"Kar sağanağı" = "陣雪";
+"Kar taneleri" = "雪花";
+"Karşılama turu" = "歡迎導覽";
+"Karşılama turunu göster" = "顯示歡迎導覽";
+"Katalog güncel değil — son bilinen liste gösteriliyor." = "目錄不是最新的 — 顯示最後已知的列表。";
+"Katalog çevrimdışı — uygulamayla gelen widgetlar gösteriliyor." = "目錄已離線 — 顯示隨 App 提供的小工具。";
+"Katalogdan indirilebilir widgetları göster" = "顯示目錄中可下載的小工具";
+"Katılım bağlantısı başlangıca yakın açılır" = "加入連結將在接近開始時開啟";
+"Katılım bağlantısı hazır" = "加入連結已就緒";
+"Kaynak dosya okunamadı: %1$@" = "無法讀取來源檔案：%1$@";
+"Kaynak kodunu görüntüle" = "檢視原始碼";
+"Kayıt" = "記錄";
+"Kayıt dosyasında %1$@ için sahip yok." = "記錄檔中找不到 %1$@ 的擁有者。";
+"Kesikli çizgi %20 düşük pil eşiğidir" = "虛線為 20% 低電量門檻";
+"Klasik" = "經典";
+"Klasör Seç…" = "選擇資料夾⋯";
+"Klasör seçilmedi" = "未選擇資料夾";
+"Klavye aydınlatması" = "鍵盤背光";
+"Kontrol başarısız: önceki sürüm çalışmaya devam ediyor" = "檢查失敗：先前版本持續運作";
+"Kontrol geçti" = "檢查通過";
+"Kontroller sistem çıkış aygıtının sesini değiştirir." = "控制項目會變更系統輸出裝置的音量。";
+"Konum" = "位置";
+"Kur ve ekle" = "安裝並新增";
+"Köşeden veya kenarlardan sürükleyerek widget boyutunu değiştir" = "從角落或邊緣拖移以調整小工具大小";
+"Kısa bir basamakla iki aşamada yumuşakça iner." = "以較短的階梯分兩段平緩下降。";
+"Kısa mola" = "短休息";
+"Kısa mola zamanı" = "短休息時間";
+"MacMaxxing güncellemesi gerekiyor" = "需要更新 MacMaxxing";
+"Metni notch altında, ayarlanabilir hızla otomatik kaydırır." = "在瀏海下方以可調速度自動捲動文字。";
+"Mevcut yumuşak omuzlu bağlantı." = "目前柔和肩部的連接樣式。";
+"Mola bitti" = "休息結束";
+"Odak" = "專注";
+"Odak seansı tamamlandı" = "專注時段已完成";
+"Odak zamanlayıcı" = "專注計時器";
+"Onayla" = "核准";
+"Paket" = "套件";
+"Paket dosyası bulunamadı: %1$@" = "找不到套件檔案：%1$@";
+"Paket dosyası okunamadı: %1$@" = "無法讀取套件檔案：%1$@";
+"Paket klasöründe paket bulunamadı." = "套件資料夾中找不到套件。";
+"Paket widget'ı" = "套件小工具";
+"Panel kapalıyken çalan medya, şarj, cihazlar, toplantılar, AI limitleri ve zamanlayıcılar çentiğin yanında görünür." = "面板關閉時，播放中的媒體、充電、裝置、會議、AI 上限與計時器會顯示在瀏海旁。";
+"Panel kapalıyken çentiğin yanında işe yarayan ekstralar. İkisi de isteğe bağlı." = "面板關閉時，瀏海旁的實用附加功能。兩者皆為選用項目。";
+"Paneli aç" = "開啟面板";
+"Panelin çentikten nasıl açılacağını ve nasıl görüneceğini seç. İstediğin zaman Ayarlar'dan değiştirebilirsin." = "選擇面板從瀏海開啟的方式與外觀。您隨時可以在「設定」中變更。";
+"Panoda geçerli bir video bağlantısı yok" = "剪貼簿中沒有有效的影片連結";
+"Panodakini indir" = "下載剪貼簿內容";
+"Parçalı bulutlu" = "局部多雲";
+"Pil az, yüzde %1$@" = "電量偏低，%1$@%%";
+"Resmi" = "官方";
+"Resmi kaynaktan gelen widget'ın kimliği MacMaxxing önekiyle başlamalı." = "官方來源的小工具 ID 必須以 MacMaxxing 前綴開頭。";
+"Resmi kimlik öneki yalnızca MacMaxxing ekibine ayrılmıştır." = "官方 ID 前綴僅保留給 MacMaxxing 團隊。";
+"Saat" = "時鐘";
+"Sayılar GitHub CLI'nin son yenilemesinden gelir" = "數字來自 GitHub CLI 的上次重新整理";
+"Sağanak" = "陣雨";
+"Ses" = "聲音";
+"Ses ayarlarını aç" = "開啟聲音設定";
+"Ses açık" = "聲音已開啟";
+"Ses kapalı" = "聲音已關閉";
+"Ses ve parlaklık değişince çentikten büyüyen bir gösterge çıkar. Sistem göstergesini gizlemek için Erişilebilirlik izni gerekir; izin yoksa iki gösterge birlikte görünür." = "音量或亮度變更時，會有指示器從瀏海展開。隱藏系統指示器需要「輔助使用」權限；若無權限，兩個指示器會同時出現。";
+"Ses ve parlaklık göstergesi" = "音量與亮度指示器";
+"Ses veya parlaklığı değiştirdiğinde gösterge çentikten büyüyerek açılır." = "變更音量或亮度時，指示器會從瀏海展開。";
+"Ses çıkışı ve ekran için hızlı kontroller" = "聲音輸出與螢幕的快速控制項目";
+"Ses/parlaklık göstergesi" = "音量／亮度指示器";
+"Sesi aç" = "開啟聲音";
+"Sesi kıs" = "調低音量";
+"Sessize al" = "靜音";
+"Seçimlerin kaydedildi. Hepsini Ayarlar'dan değiştirebilirsin." = "您的選擇已儲存。您可以隨時在「設定」中變更。";
+"Sisli" = "有霧";
+"Sizden inceleme istenen pull request" = "需要您審查的 pull request";
+"Son başarılı yedekleme son 24 saat içinde alındı." = "上次成功備份是在 24 小時內進行的。";
+"Son başarılı yedeklemenin yaşı" = "上次成功備份的時間";
+"Son değişiklikleriniz korunmuyor olabilir. En kısa sürede yedek alın." = "您的最新變更可能未受保護。請儘快備份。";
+"Son yedek tarihi" = "上次備份日期";
+"Son yedeğin yaşı" = "上次備份的時間";
+"Sonucu başarısız olan iş akışı" = "結果為失敗的工作流程";
+"Stüdyoda neler var" = "工作室內容";
+"Sürüm notları Türkçe ve İngilizce olmalı." = "發行說明必須包含土耳其文與英文。";
+"Sürüm notu eksik veya çok uzun: %1$@" = "發行說明缺漏或過長：%1$@";
+"Sürüm yayınlanmış %1$@ sürümünden büyük olmalı." = "版本必須高於已發佈的 %1$@ 版本。";
+"Sürüyor" = "進行中";
+"Sıfırla" = "重置";
+"Sıradaki: %1$@" = "接下來：%1$@";
+"Takvimde Meet, Zoom, Teams, Webex veya Discord bağlantısı içeren bir etkinlik bulunduğunda burada görünür." = "當行事曆中有包含 Meet、Zoom、Teams、Webex 或 Discord 連結的活動時，會顯示於此。";
+"Topluluk" = "社群";
+"Topluluk widget'ı — kendi sorumluluğunuzda" = "社群小工具 — 風險自負";
+"Topluluk widget'ı — kendi sorumluluğunuzda kullanın." = "社群小工具 — 請自行承擔風險使用。";
+"Tümünü güncelle" = "全部更新";
+"Tümünü güncelle (%1$@)" = "全部更新 (%1$@)";
+"Uyanık Tut açık" = "保持喚醒已開啟";
+"Uzun mola" = "長休息";
+"Uzun mola zamanı" = "長休息時間";
+"Veri kaynağı kurulduğunda son yedekleme zamanı burada görünür." = "資料來源安裝後，上次備份時間會顯示於此。";
+"Video hazırlanıyor" = "正在準備影片";
+"Widget 2x3 ve 2x4 boyutlarını desteklemeli." = "小工具必須支援 2x3 與 2x4 大小。";
+"Widget Geliştirici" = "小工具開發者";
+"Widget Kütüphanesi (%1$@ güncelleme)" = "小工具資料庫（%1$@ 個更新）";
+"Widget Türkçe ve İngilizce dillerini içermeli." = "小工具必須包含土耳其文與英文。";
+"Widget aynı yeteneği birden fazla kez bildirmiş: %1$@" = "小工具重複宣告了相同的功能：%1$@";
+"Widget betiği okunabilir olmalı; sıkıştırılmış kod kabul edilmez." = "小工具腳本必須可讀；不接受壓縮後的程式碼。";
+"Widget bildirilmemiş bir görünüm içeriyor: %1$@" = "小工具包含未宣告的外觀：%1$@";
+"Widget bir hata verdi" = "小工具發生錯誤";
+"Widget bu Mac'te çalıştırılamıyor" = "這部 Mac 無法執行此小工具";
+"Widget daha yeni bir bileşen kitine ihtiyaç duyuyor." = "小工具需要較新的元件套件。";
+"Widget depolama sınırını aştı" = "小工具超出儲存空間上限";
+"Widget desteklenmeyen bir dil kodu içeriyor: %1$@" = "小工具包含不支援的語言代碼：%1$@";
+"Widget dil dosyaları (locales/) eksik." = "缺少小工具語言檔案 (locales/)。";
+"Widget dil metinleri eksik veya çok uzun: %1$@" = "小工具語言文字缺漏或過長：%1$@";
+"Widget geçici olarak durduruldu" = "小工具已暫時停止";
+"Widget görünümü çok derin iç içe geçmiş: %1$@" = "小工具外觀巢狀層級過深：%1$@";
+"Widget görünümü çok fazla öğe içeriyor: %1$@" = "小工具外觀包含過多項目：%1$@";
+"Widget iptal edildi" = "小工具已取消";
+"Widget için görünüm eksik: %1$@" = "小工具缺少外觀：%1$@";
+"Widget kullanılamıyor" = "小工具無法使用";
+"Widget paketi 2 MiB sınırını aşıyor." = "小工具套件超過 2 MiB 上限。";
+"Widget paketi ayrılmış bir veri kaynağı alanı içeremez." = "小工具套件不得包含保留的資料來源欄位。";
+"Widget varsayılan ayarları geçersiz veya çok büyük." = "小工具預設設定無效或過大。";
+"Widget veri bildirdiğinde ayrıntılar burada listelenir." = "小工具回報資料後，詳細資訊會列於此。";
+"Widget verisi alınamadı" = "無法取得小工具資料";
+"Widget yetenek adı geçersiz: %1$@" = "小工具功能名稱無效：%1$@";
+"Widget zamanında yanıt vermedi" = "小工具未及時回應";
+"Widget çok fazla veri üretti" = "小工具產生了過多資料";
+"Widget'ı bu sayfadan kaldır" = "從此頁面移除小工具";
+"Ya da panodaki bağlantıyı indirin" = "或下載剪貼簿中的連結";
+"Yaklaşan toplantı" = "即將舉行的會議";
+"Yaklaşan toplantılara kalan süre" = "距離即將舉行的會議的剩餘時間";
+"Yayınlanmış bir sürümün içeriği değiştirilemez; sürüm numarasını artırın." = "已發佈版本的內容無法變更；請提高版本號。";
+"Yağmur" = "雨";
+"Yedek bir günden eski" = "備份已超過一天";
+"Yedek bir haftadan eski" = "備份已超過一週";
+"Yedek yaşı ve eşikler" = "備份時間與門檻";
+"Yedekleme diskini bağlayıp yeni bir yedek almanız önerilir." = "建議連接備份磁碟並進行新的備份。";
+"Yedekleme sürüyor" = "備份進行中";
+"Yeni bir alan adına bağlanmıyor" = "未連線至新網域";
+"Yeni bir odak seansına hazır mısın?" = "準備好開始新的專注時段了嗎？";
+"Yeni yetki istemiyor" = "不需要新權限";
+"Yeni yetki ya da alan adı istemiyor" = "不需要新權限或網域";
+"Yeni yetkiler" = "新權限";
+"Yeniden yüklendi: sürüm %1$@" = "已重新載入：版本 %1$@";
+"Yetenekler: %1$@" = "功能：%1$@";
+"Yoğun kar" = "大雪";
+"Zamanlayıcılar" = "計時器";
+"Zorunlu görünümler eksik: %1$@" = "缺少必要外觀：%1$@";
+"fetch adresi https:// ile başlayan sabit bir metin olmalı." = "fetch 位址必須是以 https:// 開頭的固定文字。";
+"macOS her izni ayrıca sorar; hiçbirini vermeden de devam edebilirsin." = "macOS 會分別詢問每項權限；不授予任何權限也能繼續。";
+"paket widget'ı - bu sayfada" = "套件小工具 - 在此頁面";
+"test/fixtures.json okunamadı veya geçersiz." = "無法讀取 test/fixtures.json，或其無效。";
+"Çalan medya" = "播放中的媒體";
+"Çalan müzik, şarj, zamanlayıcılar ve toplantılar çentiğin iki yanında küçük bir hap olarak belirir." = "播放中的音樂、充電、計時器與會議會以小膠囊形式顯示在瀏海兩側。";
+"Çentik bağlantısı genişliği" = "瀏海連接寬度";
+"Çentik bağlantısı stili" = "瀏海連接樣式";
+"Çentik bağlantısını daralt" = "收合瀏海連接";
+"Çentik bağlantısını genişlet" = "展開瀏海連接";
+"Çentik özellikleri" = "瀏海功能";
+"Çentikten büyüyen, cam yüzeyli panel." = "從瀏海展開、具玻璃質感的面板。";
+"Çentiği panele bağlayan üst bölümü daraltır veya genişletir" = "收合或展開連接瀏海與面板的頂部區段";
+"Çentiğin altında; güç, medya, takvim ve hızlı kontroller tek yerde. Birkaç adımda kendine göre ayarlayalım." = "瀏海下方；電源、媒體、行事曆與快速控制項目集中一處。幾個步驟即可依您的需求設定。";
+"Çevrim içi toplantı bağlantısı olan etkinlikler" = "含線上會議連結的活動";
+"Çiseleme" = "毛毛雨";
+"Çoğunlukla açık" = "大致晴朗";
+"Ölçek 0–14 gündür; işaretler 1 gün ve 1 hafta eşiğidir" = "刻度為 0–14 天；標記為 1 天與 1 週門檻";
+"Önce başarısız iş akışını açıp hatayı inceleyin." = "請先開啟失敗的工作流程並檢查錯誤。";
+"Önce ele alınacak: %1$@" = "優先處理：%1$@";
+"Önceki sürüme dön" = "回復至先前版本";
+"Önceki sürüme dönüldü." = "已回復至先前版本。";
+"Önizleme yalnızca Kamera Stüdyosu açıkken çalışır" = "預覽僅在相機工作室開啟時運作";
+"Önizleme çizilemedi: %1$@" = "無法繪製預覽：%1$@";
+"Önizlemeyi ekranın istediğiniz yerine taşıyın." = "將預覽移至螢幕上您想要的位置。";
+"Özel anahtar yalnızca .local/ klasörü altına yazılabilir." = "私密金鑰只能寫入 .local/ 資料夾下。";
+"İlk açılıştaki tanıtım ve izin adımlarını yeniden gösterir" = "重新顯示首次啟動時的介紹與權限步驟";
+"İndirilen widget onaylanan sürümle eşleşmiyor." = "下載的小工具與已核准的版本不符。";
+"İndirilen widget'ın yetenekleri veya alan adları katalog kaydıyla eşleşmiyor." = "下載的小工具的功能或網域與目錄記錄不符。";
+"İndirme ayrıntıları" = "下載詳細資訊";
+"İptal et" = "取消";
+"İstediği yetkiler" = "所要求的權限";
+"İzin" = "權限";
+"İzin verdiğinizde bugünkü etkinlikler, başlangıç saatleri ve sıradaki etkinliğe kalan süre burada görünür. Veriler bu Mac'ten çıkmaz." = "允許後，今日活動、開始時間與距離下一個活動的剩餘時間會顯示於此。資料不會離開這部 Mac。";
+"İzin verdiğinizde bugünkü ve gecikmiş görevler aciliyetlerine göre burada gruplanır. Veriler bu Mac'ten çıkmaz." = "允許後，今日與逾期的任務會依緊急程度分組顯示於此。資料不會離開這部 Mac。";
+"İzinleri gözden geçir" = "檢視權限";
+"İşlenmeyen söz reddi: %1$@" = "未處理的 Promise 拒絕：%1$@";
+"Şarj etmeniz önerilir" = "建議為裝置充電";
+"Şarj takıldı, pil yüzde %1$@" = "已接上充電器，電量 %1$@%%";
+"Şarj çıkarıldı, pil yüzde %1$@" = "已拔除充電器，電量 %1$@%%";
+"Şiddetli sağanak" = "強烈陣雨";
+"Şiddetli yağmur" = "大雨";
+"Şikâyet et" = "回報";
+"Şimdilik atla" = "暫時略過";
+"Ada düzeni" = "島嶼版面";
+"Ana" = "主頁";
+"Aç" = "打開";
+"Bırakılan dosyalar burada saklanır; sonra istediğin yere sürükleyebilirsin." = "放入的檔案會保存在這裡，之後可拖到任何位置。";
+"Dosyaları buraya bırak" = "將檔案拖放到此處";
+"Dosyayı kopyala" = "拷貝檔案";
+"Hızlı Bak" = "快速查看";
+"Müzik'i aç" = "打開「音樂」";
+"Panel, büyük oynatıcı ve bugünün takvimiyle tek bir ada olarak açılır; widget ızgarası Widgetlar sekmesine taşınır." = "面板會以具有大型播放器和今日行事曆的單一島嶼形式展開，小工具格狀排列移至「小工具」標籤頁。";
+"Raf" = "檔案架";
+"Raftan kaldır" = "從檔案架移除";
+"Sıradakiler" = "接下來播放";
+"Takvim erişimi kapalı" = "行事曆存取已關閉";
+"Takvim kullanılamıyor" = "行事曆無法使用";
+"Takvime erişim ver" = "允許存取行事曆";
+"Yolu kopyala" = "拷貝路徑";
+"İlerleme" = "進度";
+"Şu an çalan bir şey yok" = "目前沒有播放內容";
+"Canlı önizleme" = "即時預覽";
+"Klasik düzen" = "經典版面";
+"Liquid Glass kapalı" = "Liquid Glass 已關閉";
+"Etkinlik yok" = "沒有行程";
+"Katıl" = "加入";
+"Önceki ay" = "上個月";
+"Sonraki ay" = "下個月";
+"Liste görünümü" = "列表檢視";
+"Ay görünümü" = "月檢視";
+"Etkinlik var" = "有行程";
+"%1$@ toplantısına katıl" = "加入 %1$@ 會議";
+"%1$@ çalışıyor: %2$@" = "%1$@ 正在執行：%2$@";
+"AI ajanları" = "AI 代理";
+"Bir şey çalarken kilit ekranında cam oynatıcı gösterir. Özel bir sistem API'si kullanır; macOS güncellemelerinden sonra çalışmayabilir." = "播放內容時在鎖定畫面上顯示玻璃播放器。使用私有系統 API，macOS 更新後可能無法使用。";
+"Boyutu değiştir" = "調整大小";
+"Karıştır" = "隨機播放";
+"Kilit ekranı oynatıcısı" = "鎖定畫面播放器";
+"Koyu" = "深色";
+"Masaüstünde sürükleyebileceğin, her zaman üstte duran cam bir oynatıcı. Mini, Oynatıcı ve Geniş boyutları vardır; hiçbir şey çalmıyorsa gizlenir." = "可在桌面上拖曳且永遠置頂的玻璃播放器。有迷你、播放器和寬版三種尺寸，沒有播放內容時會隱藏。";
+"Mini" = "迷你";
+"Oynatıcı" = "播放器";
+"Panel açık cam olur." = "面板變為淺色玻璃。";
+"Panel her zaman koyu cam olur." = "面板永遠為深色玻璃。";
+"Panel macOS'in açık veya koyu görünümünü izler." = "面板跟隨 macOS 的淺色或深色外觀。";
+"Panel teması" = "面板主題";
+"Söz bulunamadı" = "找不到歌詞";
+"Sözler" = "歌詞";
+"Sözler yükleniyor" = "正在載入歌詞";
+"Sırada parça yok" = "佇列中沒有曲目";
+"Tekrarla" = "重複播放";
+"Yüzen oynatıcı" = "懸浮播放器";
+"Çıkış aygıtı bulunamadı" = "找不到輸出裝置";
+"1 boş yer" = "1 個空位";
+"2 boş yer" = "2 個空位";
+"3 boş yer" = "3 個空位";
+"Satır dolu. Eklemek için bir widget'ı küçült veya kaldır." = "此列已滿。如需新增，請縮小或移除一個小工具。";
+"Eklemek için bir widget'a tıkla" = "按一下小工具即可新增";
+"Uygulama simgesi rengi" = "App 圖像顏色";
+"Gizle (Esc)" = "隱藏 (Esc)";
+"Yüzen rafı aç" = "開啟浮動架";
+"Yeniden adlandır" = "重新命名";
+"Varsayılan eylemlere dön" = "回復預設動作";
+"Menü çubuğunun altında komut çalıştır" = "在選單列下方執行指令";
+"Panoya kopyala • Yapıştırmak için Erişilebilirlik izni gerekir" = "拷貝到剪貼簿 • 貼上需要輔助使用權限";
+"Sonraki etkinlik" = "下一個行程";
+"İki aktiviteyi yan yana göster" = "並排顯示兩個活動";
+"Karakter ve sözcük sayısı" = "字元與字數統計";
+"Çivit" = "靛藍";
+"Pencereyi sağ alt köşeye yasla" = "將視窗貼齊至右下角";
+"Basılı tut ve konuş" = "按住並說話";
+"Saat %1$@" = "時鐘 %1$@";
+"Kısayol adı" = "快速鍵名稱";
+"MacMaxxing ekranı kaydedebilmek için Sistem Ayarları > Gizlilik ve Güvenlik > Ekran ve Sistem Ses Kaydı bölümünde izin almalı. İzni verdikten sonra uygulamayı yeniden başlatmanız gerekebilir." = "MacMaxxing 需要在「系統設定」>「隱私權與安全性」>「螢幕與系統音訊錄製」中取得權限，才能錄製螢幕。授予權限後，可能需要重新啟動 App。";
+"Yedek: %1$@" = "備份：%1$@";
+"Orkide" = "蘭花紫";
+"Çöp Sepeti'ne Taşı" = "移至垃圾桶";
+"Rahatsız Etmeyin" = "勿擾模式";
+"Seçim boyutu %1$@ × %2$@" = "選取範圍大小 %1$@ × %2$@";
+"Çentiksiz" = "無瀏海";
+"Otomatik gizle" = "自動隱藏";
+"Sağ taraf" = "右側";
+"Soldaki simgeler gizlenir, sağdakiler görünür kalır" = "左側的圖像會隱藏，右側的圖像保持顯示";
+"Dosyalar" = "檔案";
+"Varsayılan listeye dön" = "回復預設清單";
+"Pilde" = "使用電池時";
+"Caps Lock kapalı" = "Caps Lock 已關閉";
+"Bu dil çifti cihaz üstü çeviride desteklenmiyor." = "裝置端翻譯不支援此語言組合。";
+"İmlecin olduğu ekran" = "游標所在的螢幕";
+"Komut başlatılamadı." = "無法啟動指令。";
+"%1$@ izin istiyor: %2$@" = "%1$@ 要求權限：%2$@";
+"Hiçbir veri bu Mac'ten çıkmaz. Yalnızca belirteci bilen yerel uygulamalar bağlanabilir." = "沒有任何資料會離開這台 Mac。只有知道權杖的本機 App 才能連接。";
+"Düz Siyah seçiliyken cam olmadığı için cam tonu uygulanmaz." = "選用「純黑」時沒有玻璃，因此不會套用玻璃色調。";
+"Ekranlar" = "螢幕";
+"Sağ kulakçıkta görünen bilgi; iki aktiviteyi yan yana gösterme kapalıysa yalnızca sol taraf görünür" = "顯示在右耳區的資訊；若關閉「並排顯示兩個活動」，則只會顯示左側";
+"“%1$@” Çöp Sepeti'ne taşınacak. Oradan geri alabilirsiniz." = "「%1$@」將移至垃圾桶。您可以從垃圾桶復原。";
+"Video indirilemedi" = "無法下載影片";
+"Pencereyi sol alt köşeye yasla" = "將視窗貼齊至左下角";
+"Anımsatıcı ekle" = "新增提醒事項";
+"Komut ekle" = "新增指令";
+"kırpılmış" = "已裁剪";
+"Komut çalışıyor…" = "指令執行中…";
+"Sonucu göster" = "顯示結果";
+"Tamamlandı · çıkış 0 · %@" = "已完成 · 結束碼 0 · %@";
+"“%1$@” için bu Mac'te cihaz içi tanıma modeli yok. Konuşma sunucuya gönderilmediği için dikte başlatılmadı; başka bir dil seçebilirsiniz." = "這台 Mac 沒有「%1$@」的裝置端辨識模型。由於語音不會傳送到伺服器，因此未啟動聽寫；您可以選擇其他語言。";
+"Çentikte kaydırarak şarkı değiştir" = "在瀏海上滑動以切換歌曲";
+"Açma kısayolu" = "開啟快速鍵";
+"Çentiksiz ekranda Ada yüzen kapsüldür; Çentik ekranın üst ortasına yapışık sanal bir çentik çizer" = "在沒有瀏海的螢幕上，島嶼是浮動膠囊；「瀏海」則會在螢幕頂部中央繪製貼合的虛擬瀏海";
+"Odak açık" = "專注模式已開啟";
+"Seçtiğin menü çubuğu simgelerini bir oka tıklayarak gizler ve gösterir." = "點按箭頭即可隱藏或顯示您選擇的選單列圖像。";
+"Cam yok: düz siyah yüzey. En az güç harcayan görünüm." = "無玻璃：純黑表面。最省電的外觀。";
+"Yeniden adlandırılamadı" = "無法重新命名";
+"Pencere seçimi geçersiz." = "視窗選取無效。";
+"25 dk başlat" = "開始 25 分鐘";
+"Açık tut" = "保持展開";
+"Uyumluluk modu" = "相容模式";
+"Kırpılmış kopyayı kaydet" = "儲存裁剪後的拷貝";
+"Odak: %1$@" = "專注模式：%1$@";
+"Caps Lock açık" = "Caps Lock 已開啟";
+"Bağlanamadı: ayar dosyası değiştirilmedi." = "無法連接：設定檔未變更。";
+"Uyarılarda, karşılama turunda ve uygulama içi pencerelerde görünür. Uygulama Dock'ta görünmez; Finder'daki dosya simgesi değişmez." = "顯示於提醒、歡迎導覽與 App 內視窗。App 不會出現在 Dock 中；Finder 中的檔案圖像不會改變。";
+"Menü çubuğu simgesinden açılan cam panelde çalan müzik, Uyanık Tut, odak sayacı ve kısayollar." = "在從選單列圖像開啟的玻璃面板中顯示播放中的音樂、保持喚醒、專注計時器和快速鍵。";
+"Dil: %1$@" = "語言：%1$@";
+"Odak göstergesi" = "專注指示器";
+"Göster" = "顯示";
+"Xcode derliyor" = "Xcode 正在建置";
+"Pencereyi alta yasla" = "將視窗貼齊至底部";
+"Sabitlemeyi kaldır" = "取消固定";
+"Pano — yazma" = "剪貼簿 — 寫入";
+"Kaydı kırp" = "裁剪錄製內容";
+"Aşağı taşı" = "下移";
+"Paneli açar" = "開啟面板";
+"Etkin pencerenin ekranı" = "使用中視窗所在的螢幕";
+"Dil paketini indir" = "下載語言套件";
+"Rafa metin veya dosya ekleme" = "將文字或檔案加入架上";
+"Çentikli ekranlarda kapalı kalır; çentiğin yanı boş ve sade görünür" = "在有瀏海的螢幕上保持關閉；瀏海兩側保持空白簡潔";
+"Çalışma klasörü" = "工作資料夾";
+"Kıvılcım" = "火花";
+"Xcode derleme takibi" = "Xcode 建置追蹤";
+"Yalnızca rafta görünen ad değişir." = "只會變更架上顯示的名稱。";
+"Son pano öğeleri (gizli öğeler hiçbir zaman verilmez)" = "最近的剪貼簿項目（隱藏項目永遠不會提供）";
+"Yarın" = "明天";
+"Kısayola basılı tutup imleci bir eyleme doğru çekerek komutları imlecin yanında çalıştır." = "按住快速鍵並將游標拖向某個動作，即可在游標旁執行指令。";
+"Kenara sürükleyince yasla" = "拖到邊緣時貼齊";
+"Ekran kaydı tamamlanamadı" = "無法完成螢幕錄製";
+"Reddet" = "拒絕";
+"Şimdi çalıyor" = "正在播放";
+"İşlemci" = "處理器";
+"Kapalı adanın iki yanında saat, tarih, sonraki etkinlik veya pil sürekli görünür; açıkken üst tutamacın yerini alır" = "在關閉的島嶼兩側持續顯示時鐘、日期、下一個行程或電池；展開時會取代頂部把手";
+"Ekrandan metin oku" = "讀取螢幕上的文字";
+"Pencereyi sol üçte ikiye yasla" = "將視窗貼齊至左側三分之二";
+"Kısayolla menü çubuğunun altından açılan cam panelde komut çalıştırır." = "透過快速鍵在選單列下方開啟的玻璃面板中執行指令。";
+"Rafa metin olarak ekle" = "以文字加入架上";
+"Bitiş" = "結束";
+"Takvim bulunamadı: %1$@" = "找不到行事曆：%1$@";
+"Gizli menü çubuğu simgelerini aç / kapat" = "顯示或隱藏已隱藏的選單列圖像";
+"Aşağıdaki kanca %1$@ dosyasına eklenecek. Dosyanın yanına zaman damgalı bir yedek alınır; diğer ayarlarınıza dokunulmaz. İstediğiniz zaman kaldırabilirsiniz." = "以下的 Hook 將加入 %1$@。會在檔案旁建立附有時間戳記的備份；不會更動您的其他設定。您隨時可以移除。";
+"Rafa eklenecek dosya bulunamadı." = "找不到要加入架上的檔案。";
+"Onay bekliyor (+%1$@)" = "等待核准 (+%1$@)";
+"Yerleşik ekran" = "內建螢幕";
+"Hazırlanıyor…" = "準備中…";
+"Kalite" = "品質";
+"Canlı kontrol panelini göster" = "顯示即時控制面板";
+"Yarın 15:00 toplantı…" = "明天下午 3:00 開會…";
+"Konuşma tanıma şu anda kullanılamıyor." = "語音辨識目前無法使用。";
+"Diğer eylemler" = "更多動作";
+"Pencere yaslama" = "視窗貼齊";
+"Pencereleri kısayolla veya ekran kenarına sürükleyerek yarım, çeyrek ve üçte bir boyutlara yasla." = "使用快速鍵或將視窗拖到螢幕邊緣，即可將視窗貼齊為二分之一、四分之一和三分之一大小。";
+"Bu dil çifti için çeviri paketi indirilmeli. İndirme cihazda yapılır, metniniz gönderilmez." = "此語言組合必須下載翻譯套件。下載會在裝置上進行，不會傳送您的文字。";
+"Kontrol merkezini aç" = "開啟控制中心";
+"%1$@, %2$@ sonra" = "%1$@，%2$@後";
+"Seçim eylem çubuğu" = "選取動作列";
+"Hızlı komutu kaldır" = "移除快速指令";
+"Tüm gün" = "全天";
+"Ekran kaydı hazır" = "螢幕錄製已就緒";
+"Hızlı ekle" = "快速新增";
+"Listeden çıkar" = "從清單中移除";
+"Dönüştür" = "轉換";
+"Gösterim" = "顯示方式";
+"Yan bilgileri göster" = "顯示側邊資訊";
+"Konuşma tanıma durdu: %1$@" = "語音辨識已停止：%1$@";
+"Altın" = "金色";
+"Gizli menü çubuğu simgelerini göster veya gizle" = "顯示或隱藏已隱藏的選單列圖像";
+"Dosya bulunamadı." = "找不到檔案。";
+"Gösterilen düğmeler" = "顯示的按鈕";
+"Simge" = "圖像";
+"Çentik üzerinde iki parmakla aşağı kaydır; yukarı kaydırmak adayı kapatır" = "在瀏海上用兩指向下滑動；向上滑動可關閉島嶼";
+"Başlamadan önce 3 saniye geri say" = "開始前倒數 3 秒";
+"Özel eylemler (%1$@/%2$@)" = "自訂動作 (%1$@/%2$@)";
+"Kısayol başka bir uygulamada kullanılıyor" = "此快速鍵已被其他 App 使用";
+"Ada, kapsül ve göstergeler bu ekranı izler; bir ekranın kendi tutamacına tıklamak o ekranda açar" = "島嶼、膠囊和指示器會跟隨此螢幕；點按某個螢幕自己的把手，會在該螢幕上開啟";
+"Kısa basınca açık kalsın" = "短按後保持展開";
+"Dosya ve pano" = "檔案與剪貼簿";
+"Pencereyi önceki ekrana taşı" = "將視窗移至上一個螢幕";
+"Yeni ad" = "新名稱";
+"Geçmişi temizle" = "清除記錄";
+"Claude Code'a bağlı." = "已連接至 Claude Code。";
+"Raf şu anda kullanılamıyor." = "架目前無法使用。";
+"Değiştir" = "變更";
+"Pencereler" = "視窗";
+"Pencereyi sonraki ekrana taşı" = "將視窗移至下一個螢幕";
+"Kırp…" = "裁剪…";
+"Xcode derlemeleri" = "Xcode 建置";
+"Düz Siyah" = "純黑";
+"Yazılamadı: Erişilebilirlik izni yok. Metin panoya kopyalandı." = "無法輸入：缺少輔助使用權限。文字已拷貝到剪貼簿。";
+"%1$@ sonuç" = "%1$@ 個結果";
+"Ekran kaydını başlat: Pencere" = "開始螢幕錄製：視窗";
+"Renkleri, cam ayarlarını, cam tonunu ve simgeleri uygulamanın ilk görünümüne döndürür" = "將顏色、玻璃設定、玻璃色調和圖像回復為 App 的初始外觀";
+"Pencereyi sola yasla" = "將視窗貼齊至左側";
+"Panoya kopyala" = "拷貝到剪貼簿";
+"Pencereyi sağ üst köşeye yasla" = "將視窗貼齊至右上角";
+"Kaydırma hareketleri" = "滑動手勢";
+"En az seçim uzunluğu: %1$@ karakter" = "最短選取長度：%1$@ 個字元";
+"Çıktı burada görünür" = "輸出會顯示在這裡";
+"Komut tek satır olmalı." = "指令必須是單行。";
+"Simgeler" = "圖像";
+"Çentikten ajan onayı" = "從瀏海核准代理程式";
+"Damla" = "掉落";
+"Bu Mac'teki yapay zekâ uygulamalarının, izin verdiğiniz araçlara (sistem sağlığı, raf, pano) yerel bir MCP bağlantısıyla erişmesini sağlar. Hiçbir şey bu Mac'ten çıkmaz." = "讓這台 Mac 上的 AI App 透過本機 MCP 連線，存取您允許的工具（系統狀態、架、剪貼簿）。沒有任何內容會離開這台 Mac。";
+"Düz Siyah seçiliyken cam olmadığı için panel teması uygulanmaz." = "選用「純黑」時沒有玻璃，因此不會套用面板主題。";
+"Farkındalık" = "感知";
+"Hiçbir uygulama dışlanmadı." = "沒有排除任何 App。";
+"Servis kısayollarını aç" = "開啟服務快速鍵";
+"… önceki %d satır gösterilmiyor" = "…前面 %d 行未顯示";
+"Sesten yazıya" = "語音轉文字";
+"DerivedData konumu" = "DerivedData 位置";
+"Eylem halkası" = "動作環";
+"“%1$@” adlı bir öğe zaten var." = "已有名為「%1$@」的項目。";
+"Bu Mac'te Odak durumu okunamıyor; Tam Disk Erişimi gerekir" = "無法讀取這台 Mac 上的專注模式狀態；需要「完整磁碟取用權限」";
+"Caps Lock göstergesi" = "Caps Lock 指示器";
+"Bağlı olmayan ekran" = "未連接的螢幕";
+"Kapalı çentik üzerinde iki parmakla yana kaydırarak sonraki veya önceki şarkıya geç" = "在關閉的瀏海上用兩指左右滑動，即可切換到下一首或上一首歌曲";
+"Geliştirici" = "開發者";
+"İnce" = "細";
+"Sesli komutlar (yeni satır, nokta, virgül…)" = "語音指令（換行、句號、逗號…）";
+"Hızlı komutlar" = "快速指令";
+"Henüz istek yok." = "尚無要求。";
+"Yazılamadı. Metin panoya kopyalandı." = "無法輸入。文字已拷貝到剪貼簿。";
+"Yan bilgiler" = "側邊資訊";
+"Pencereyi sol üst köşeye yasla" = "將視窗貼齊至左上角";
+"Süren derlemeleri göster" = "顯示進行中的建置";
+"Düzen" = "版面配置";
+"Pencere yaslama için Erişilebilirlik izni gerekiyor" = "視窗貼齊需要輔助使用權限";
+"Oyun" = "遊戲";
+"Klasör bulunamadı." = "找不到資料夾。";
+"Çalışıyor · 127.0.0.1:%1$@" = "執行中 · 127.0.0.1:%1$@";
+"Pil yüzde %1$@" = "電量百分比 %1$@";
+"Eylem halkasını göster" = "顯示動作環";
+"Ada hangi ekranda açılsın" = "島嶼要在哪個螢幕上開啟";
+"Finder servisi" = "Finder 服務";
+"Çalışma" = "工作";
+"Çentik" = "瀏海";
+"Sıradaki etkinlik" = "即將到來的行程";
+"Komut Paleti" = "指令面板";
+"Kısayol çalıştır" = "執行快速鍵";
+"Üretkenlik" = "生產力";
+"%1$@ izni gerekiyor" = "需要「%1$@」權限";
+"Kişisel" = "個人";
+"Dikteyi başlat" = "開始聽寫";
+"Bağla" = "連接";
+"Konuşun…" = "請說話…";
+"Finder'da dosyaya sağ tıklayıp “MacMaxxing rafına ekle” komutuyla rafa gönder." = "在 Finder 中對檔案按一下滑鼠右鍵，選擇「加入 MacMaxxing 架」即可將檔案送到架上。";
+"Turkuaz" = "藍綠色";
+"Yeniden adlandır…" = "重新命名…";
+"%d sn" = "%d 秒";
+"Pencereyi ortala" = "將視窗置中";
+"Raf — yazma" = "架 — 寫入";
+"Adayı ⌥ basılıyken tıklayarak açabilirsin." = "按住 ⌥ 並點按島嶼即可開啟。";
+"Odak sayacı" = "專注計時器";
+"Küçük harf" = "小寫";
+"Sonlandı · %@ · %@" = "已結束 · %@ · %@";
+"Çıktıyı kopyala" = "拷貝輸出內容";
+"Okuma" = "讀取";
+"En fazla 8 özel eylem eklenebilir." = "最多可新增 8 個自訂動作。";
+"Temizle (⌘K)" = "清除 (⌘K)";
+"Kayıt dosyası oluşturulamadı." = "無法建立記錄檔。";
+"Pencereyi sağ üçte ikiye yasla" = "將視窗貼齊至右側三分之二";
+"Odak kapalı" = "專注模式已關閉";
+"Son istekler" = "最近的要求";
+"Yalnızca http, https veya uygulama bağlantıları kullanılabilir." = "只能使用 http、https 或 App 連結。";
+"Arama adresi" = "搜尋網址";
+"Bitir" = "完成";
+"Kaydedilemedi" = "無法儲存";
+"Sallama hassasiyeti" = "搖動靈敏度";
+"Pano — okuma" = "剪貼簿 — 讀取";
+"Mor" = "紫色";
+"Şablon çok uzun." = "範本太長。";
+"Menü çubuğu düzenleyici" = "選單列編輯器";
+"Cam tonu" = "玻璃色調";
+"Bağlantı örnekleri" = "連結範例";
+"Kırmızı" = "紅色";
+"Yeni komut" = "新增指令";
+"En kısa süre" = "最短";
+"Kontrol merkezini ⌥ basılıyken tıklayarak açabilirsin." = "按住 ⌥ 並點按控制中心即可開啟。";
+"Tam ekran programlar desteklenmez; komut durduruldu." = "不支援全螢幕程式；指令已停止。";
+"Başlangıçta gizli" = "啟動時隱藏";
+"Claude Code bir izin istediğinde çentikte \"İzin ver\" ve \"Reddet\" düğmeleri gösterir. Yanıtlamazsanız Claude Code kendi istemini gösterir." = "Claude Code 要求權限時，瀏海會顯示「允許」和「拒絕」按鈕。若您未回應，Claude Code 會顯示自己的提示。";
+"Şablonla kopyala" = "以範本拷貝";
+"Nötr" = "中性";
+"reddedildi" = "已拒絕";
+"⌘ tuşuna basılı tutarak bir simgeyi çubuktaki ince çizginin soluna sürükle; o simge oku kapatınca gizlenir. Çizginin sağındaki simgeler hep görünür kalır." = "按住 ⌘ 並將圖像拖到工具列上細線的左側；關閉箭頭時，該圖像會被隱藏。細線右側的圖像會一直顯示。";
+"Oynat/Duraklat" = "播放/暫停";
+"Ekran kaydı izni verilmemiş." = "尚未授予螢幕錄製權限。";
+"Nokta ızgara" = "點陣網格";
+"Bu ekranda adayı gösterme" = "不要在此螢幕上顯示島嶼";
+"Rafa eklendi." = "已加入架上。";
+"Yerleşik" = "內建";
+"Aç / kapat" = "切換";
+"CPU, bellek, disk, ısı durumu, pil ve çalışma süresi" = "CPU、記憶體、磁碟、散熱狀態、電池和運作時間";
+"Komut paletinde : ile başlayıp emoji ara; seçileni kopyalar ve yapıştırır." = "在指令面板中以 : 開頭搜尋表情符號；所選項目會被拷貝並貼上。";
+"Erişilebilirlik metni vermeyen uygulamalarda seçimi ⌘C ile okur; panonuz geri yüklenir. Dışlanan uygulamalarda hiç çalışmaz." = "在不提供輔助使用文字的 App 中，使用 ⌘C 讀取選取內容；您的剪貼簿會被還原。在已排除的 App 中完全不會執行。";
+"Dosyanın adı diskte de değişir. Uzantıyı yazmazsan korunur." = "檔案在磁碟上的名稱也會一併變更。若不輸入副檔名，則會保留原副檔名。";
+"izin verildi" = "已允許";
+"Etkin uygulamaya yaz" = "輸入到使用中的 App";
+"Pencereyi üste yasla" = "將視窗貼齊至頂部";
+"Metin nereye gitsin" = "文字要送到哪裡";
+"Gizle" = "隱藏";
+"Adayı aç" = "開啟島嶼";
+"Ekran kaydını başlat: Alan" = "開始螢幕錄製：區域";
+"Ekranın üstündeki menü çubuğunda MacMaxxing için gösterilen simge" = "顯示在螢幕頂部選單列中的 MacMaxxing 圖像";
+"Hesap" = "帳號";
+"Başlat / durdur kısayolu" = "開始/停止快速鍵";
+"Pencereyi büyüt" = "最大化視窗";
+"%d uyarı" = "%d 個警告";
+"İndirme hazırlanıyor" = "正在準備下載";
+"Bir ad yazın." = "請輸入名稱。";
+"Hepsi" = "全部";
+"Pencereyi sol üçte bire yasla" = "將視窗貼齊至左側三分之一";
+"Bu ada sahip bir komut zaten var." = "已有同名的指令。";
+"Kare hızı" = "幀率";
+"Şimdi çal" = "立即播放";
+"{query} yerine seçilen metin yazılır." = "所選文字會取代 {query}。";
+"Raftaki öğelerin adı, türü ve yolu" = "架上項目的名稱、類型和路徑";
+"Gizli dosyaları dahil et" = "包含隱藏檔案";
+"Ekran kaydını başlat: Tüm ekran" = "開始螢幕錄製：整個螢幕";
+"Video indirildi" = "影片已下載";
+"Şimşek" = "閃電";
+"%1$@ satır eklendi, %2$@ satır silindi" = "已新增 %1$@ 行，已刪除 %2$@ 行";
+"Yüzen raf" = "浮動架";
+"Tarih %1$@" = "日期 %1$@";
+"Raf — okuma" = "架 — 讀取";
+"Rafa ekle" = "加入架上";
+"Sürüş" = "駕駛";
+"Dikteyi bitir" = "結束聽寫";
+"Veri yok" = "沒有資料";
+"Komut paletinde dosya ve klasörleri adına göre bulur; Finder'da gösterir veya rafa ekler." = "在指令面板中依名稱尋找檔案和資料夾；可在 Finder 中顯示或加入架上。";
+"Sol kulakçıkta görünen bilgi" = "顯示在左耳區的資訊";
+"Pencereyi sağ üçte bire yasla" = "將視窗貼齊至右側三分之一";
+"Geçerli bir adres değil." = "不是有效的位址。";
+"Hedef dil" = "目標語言";
+"Pencereyi eski haline getir" = "還原視窗";
+"Özel renk" = "自訂顏色";
+"Anımsatıcı eklendi" = "已新增提醒事項";
+"Gösterge" = "指示器";
+"Ses yazıya çevriliyor…" = "正在將音訊轉寫為文字…";
+"Harici" = "外接";
+"Kehribar" = "琥珀色";
+"Ses yok" = "無聲音";
+"Menü çubuğu kontrol merkezi" = "選單列控制中心";
+"Çevir" = "翻譯";
+"Ad" = "名稱";
+"Bu alan boş olamaz." = "此欄位不能留空。";
+"Pencereler arası boşluk" = "視窗間距";
+"Klasör seç…" = "選擇資料夾…";
+"Adres aç" = "開啟網址";
+"Limon yeşili" = "萊姆綠";
+"Kısayol ata" = "指定快速鍵";
+"Komut ara" = "搜尋指令";
+"Tetikleyici: 3 veya daha fazla karakter yazın ya da ' veya f ile başlayın (örnek 'fatura). ↩ açar, ⌘↩ Finder'da gösterir." = "觸發方式：輸入 3 個以上字元，或以 ' 或 f 開頭（例如 'invoice）。↩ 開啟，⌘↩ 在 Finder 中顯示。";
+"Onay bekliyor" = "等待核准";
+"Otomatik (%1$@)" = "自動 (%1$@)";
+"Büyük harf" = "大寫";
+"Çentikli" = "有瀏海";
+"Dosya sürüklerken fareyi sallayınca imlecin altında küçük bir raf açılır." = "拖移檔案時搖動滑鼠，即可在游標下方開啟小型架。";
+"Emoji arama" = "表情符號搜尋";
+"Seç…" = "選擇…";
+"Okun üzerine gelince göster" = "滑鼠移到箭頭上時顯示";
+"Kayıt klasörü" = "錄製資料夾";
+"Süre %1$@" = "時長 %1$@";
+"Kısayolu temizle" = "清除快速鍵";
+"Sistem Ayarlarını Aç" = "開啟系統設定";
+"İmleci göster" = "顯示游標";
+"Uyku" = "睡眠";
+"Belirteç Anahtarlık'a kaydedilemedi" = "無法將權杖儲存到鑰匙圈";
+"Örnek: > {query}" = "範例：> {query}";
+"Aşağı kaydırarak aç" = "向下滑動以開啟";
+"Bir komut yazın." = "請輸入指令。";
+"Dışa aktarma başlatılamadı." = "無法開始匯出。";
+"Çubuğun çıkmadığı uygulamalar" = "不顯示列的 App";
+"Hızlı terminali aç" = "開啟快速終端機";
+"Yalnızca çentiksiz ekranlarda göster" = "僅在沒有瀏海的螢幕上顯示";
+"Ses dosyasını yazıya çevir" = "將音訊檔案轉寫為文字";
+"Boşlukları temizle" = "移除空白";
+"Algılanan dil" = "偵測到的語言";
+"Sol taraf" = "左側";
+"Ekranı, bir pencereyi veya seçtiğiniz alanı sesle birlikte kaydedin; süre çentikte görünür." = "錄製螢幕、視窗或您選擇的區域並附帶聲音；時長會顯示在瀏海上。";
+"Camı hafifçe boyar; yazılar okunur kalsın diye ton otomatik kısılır. Medya kapak rengi yalnızca medya kontrollerini boyar." = "輕微為玻璃著色；色調會自動調暗，讓文字保持清晰易讀。媒體封面色彩只會為媒體控制項著色。";
+"Açık adada iki parmakla yana kaydırarak sekmeler arasında geç" = "在展開的島嶼上用兩指左右滑動，即可在分頁之間切換";
+"Varsayılan liste yok" = "沒有預設清單";
+"Menü çubuğu kontrol merkezini aç" = "開啟選單列控制中心";
+"Henüz eklenmiş araç yok. Yeni araçlar eklendikçe burada açıp kapatabilirsiniz." = "尚未新增任何工具。新增工具後，您可以在這裡開啟或關閉。";
+"%d hata" = "%d 個錯誤";
+"Etkin uygulamaya yazmak için Erişilebilirlik izni gerekir; yoksa metin panoya kopyalanır." = "輸入到使用中的 App 需要輔助使用權限；否則文字會拷貝到剪貼簿。";
+"Konuşma yalnızca bu Mac'te işlenir." = "語音僅在這台 Mac 上處理。";
+"Varsayılan" = "預設";
+"Sistem sesini kaydet" = "錄製系統音訊";
+"Mikrofon açılıyor…" = "正在開啟麥克風…";
+"Claude Code'a bağlı değil." = "未連接至 Claude Code。";
+"Rafı açma kısayolu" = "開啟架的快速鍵";
+"Konuşma algılanmadı." = "未偵測到語音。";
+"Panoya metin kopyalama" = "將文字拷貝到剪貼簿";
+"Derleniyor" = "建置中";
+"Klasör (isteğe bağlı)" = "資料夾（選填）";
+"Kısayola basıp konuşun; metin imlecin olduğu yere yazılır. Konuşma yalnızca bu Mac'te işlenir." = "按下快速鍵並說話；文字會輸入在游標所在處。語音僅在這台 Mac 上處理。";
+"%1$@ karakter, %2$@ sözcük, %3$@ satır" = "%1$@ 個字元、%2$@ 個字、%3$@ 行";
+"Tuşlara basın…" = "請按下按鍵…";
+"Araç izinleri" = "工具權限";
+"Gizli simgeleri göster" = "顯示已隱藏的圖像";
+"%1$@ pt" = "%1$@ pt";
+"Belirteç" = "權杖";
+"Ad boş olamaz." = "名稱不能留空。";
+"MCP sunucusu" = "MCP 伺服器";
+"Başarısız · çıkış %d · %@" = "失敗 · 結束碼 %d · %@";
+"E-posta yaz" = "撰寫電子郵件";
+"Claude Code'a bağlansın mı?" = "要連接至 Claude Code 嗎？";
+"şimdi" = "剛剛";
+"Panoya kopyalandı." = "已拷貝到剪貼簿。";
+"Başka uygulamaların pencerelerini taşıyıp boyutlandırmak için Sistem Ayarları > Gizlilik ve Güvenlik > Erişilebilirlik bölümünde MacMaxxing'e izin verin." = "若要移動其他 App 的視窗並調整其大小，請在「系統設定」>「隱私權與安全性」>「輔助使用」中允許 MacMaxxing。";
+"Rafı imlecin yanında göster" = "在游標旁顯示架";
+"Varsayılan takvim yok" = "沒有預設行事曆";
+"MacMaxxing hiçbir yapay zekâ uygulamasının ayarını değiştirmez; aşağıdakileri kendiniz yapıştırın." = "MacMaxxing 不會更改任何 AI App 的設定；請自行貼上以下內容。";
+"%1$@sa %2$@dk" = "%1$@ 小時 %2$@ 分";
+"Komut çok uzun." = "指令太長。";
+"Çeviri yapılamadı: %1$@" = "無法翻譯：%1$@";
+"Kayıt Çöp Sepeti'ne taşınsın mı?" = "要將錄製內容移至垃圾桶嗎？";
+"İşlemci ve bellek" = "處理器與記憶體";
+"Takvim izni yok" = "沒有行事曆權限";
+"Yukarı taşı" = "上移";
+"Alan %1$@×%2$@" = "區域 %1$@×%2$@";
+"İndirmeler" = "下載項目";
+"Hızlı terminal" = "快速終端機";
+"Bir renge tıklayarak vurgu rengini seç; Cam tonu \"Vurgu rengini izle\" ise cam da o renge boyanır." = "點按顏色即可選擇強調色；若「玻璃色調」設為「跟隨強調色」，玻璃也會染上該顏色。";
+"Ekran kaydı %1$@ saniye sonra başlayacak" = "螢幕錄製將在 %1$@ 秒後開始";
+"Hazır renkler" = "預設顏色";
+"Beğen" = "喜歡";
+"Seçimi oynat" = "播放所選內容";
+"Ekran kaydı sürüyor. Durdurmak için dokunun." = "正在錄製螢幕。點按即可停止。";
+"Takvime eklendi" = "已加入行事曆";
+"Varsayılan kısayollara dön" = "回復預設快速鍵";
+"Bitiş %1$@" = "結束 %1$@";
+"Derlendi" = "已建置";
+"Metin dosyası olarak kaydet" = "儲存為文字檔";
+"Simgeleri gizle" = "隱藏圖像";
+"Ad “/” veya “:” içeremez." = "名稱不能包含「/」或「:」。";
+"Tüm ekran" = "整個螢幕";
+"Araçlar" = "工具";
+"Şablon {query} içermeli." = "範本必須包含 {query}。";
+"Dil paketi indiriliyor…" = "正在下載語言套件…";
+"Tetikleyici: komut paletinde : yazın (örnek :kalp, :heart). Yalnızca : yazınca son kullanılanlar listelenir." = "觸發方式：在指令面板中輸入 :（例如 :heart、:kalp）。只輸入 : 時會列出最近使用的項目。";
+"sn" = "秒";
+"Sessizlikten sonra otomatik bitir" = "靜音後自動結束";
+"Yerel bağlantı noktası açılamadı" = "無法開啟本機連接埠";
+"Klavye aydınlatması göstergesi" = "鍵盤背光指示器";
+"Durdur" = "停止";
+"Başlık yazın" = "請輸入標題";
+"Ekran kaydını durdur" = "停止螢幕錄製";
+"Fitness" = "健身";
+"Çevriliyor…" = "正在翻譯…";
+"aç" = "開啟";
+"Kısayol davranışı" = "快速鍵行為";
+"Ara" = "搜尋";
+"Dinliyor" = "聆聽中";
+"Ekran Kaydı" = "螢幕錄製";
+"Son kullanılan emoji: %1$@" = "最近使用的表情符號：%1$@";
+"Komutlar" = "指令";
+"Ses girişi açılamadı: %1$@" = "無法開啟音訊輸入：%1$@";
+"Finder'da bir dosyaya sağ tıkla, Servisler menüsünden “MacMaxxing rafına ekle”yi seç. Komut görünmüyorsa Klavye ayarlarında Servisler bölümünden açabilirsin." = "在 Finder 中對檔案按一下滑鼠右鍵，從「服務」選單選擇「加入 MacMaxxing 架」。若未看到該指令，可在「鍵盤」設定的「服務」中開啟。";
+"Kaldırılamadı: ayar dosyası değiştirilmedi." = "無法移除：設定檔未變更。";
+"2 sn" = "2 秒";
+"Kullanılabilir bir mikrofon bulunamadı." = "找不到可用的麥克風。";
+"Takvime etkinlik veya Anımsatıcılar'a görev ekleyen tek satırlık alan" = "可在行事曆新增行程或在提醒事項新增待辦的單行欄位";
+"Kaydırarak sekme değiştir" = "滑動以切換分頁";
+"Ses dosyasını yazıya çevir…" = "將音訊檔案轉寫為文字…";
+"Emoji" = "表情符號";
+"Ekran kaydı izni gerekiyor" = "需要螢幕錄製權限";
+"Komut" = "指令";
+"Klasör tam yol olmalı." = "資料夾必須是完整路徑。";
+"Yapıştırılamadı; sonuç panoya kopyalandı." = "無法貼上；結果已拷貝到剪貼簿。";
+"Dikte kısayolu" = "聽寫快速鍵";
+"Pil ve güç" = "電池與電源";
+"Anımsatıcı izni yok" = "沒有提醒事項權限";
+"Kapalı · %1$@" = "已關閉 · %1$@";
+"Görüşmeler" = "對話";
+"En fazla %d hızlı komut eklenebilir." = "最多可新增 %d 個快速指令。";
+"Menü çubuğu simgesi" = "選單列圖像";
+"Baş Harfler" = "姓名縮寫";
+"Kaydedildi: %1$@" = "已儲存：%1$@";
+"Ad en fazla %d karakter olabilir." = "名稱最多可有 %d 個字元。";
+"Gökyüzü" = "天空藍";
+"Ad çok uzun." = "名稱太長。";
+"Rafa eklenecek metin bulunamadı." = "找不到要加入架上的文字。";
+"Rafa eklendi" = "已加入架上";
+"Claude Code'a bağla" = "連接至 Claude Code";
+"Belirteci yenile" = "更新權杖";
+"Özgün kayıt değişmez; kırpılmış kopya yanına kaydedilir." = "原始錄製內容不會變更；裁剪後的拷貝會儲存在旁邊。";
+"İmlecin yanında aç" = "在游標旁開啟";
+"Aç / kapat kısayolu" = "切換快速鍵";
+"Bağlantıyı kaldır" = "移除連結";
+"Metin seçince kopyala, ara, çevir, rafa ekle ve büyük/küçük harf gibi eylemleri içeren küçük cam çubuk gösterir." = "選取文字時，顯示含拷貝、搜尋、翻譯、加入架上和轉換大小寫等動作的小型玻璃列。";
+"↑ ↓ seç • ↩ aç • Esc kapat" = "↑ ↓ 選擇 • ↩ 開啟 • Esc 關閉";
+"ikincil eylem" = "次要動作";
+"Liste bulunamadı: %1$@" = "找不到清單：%1$@";
+"Hiçbir şey çalmıyor" = "沒有播放內容";
+"Xcode derlerken geçen süreyi, bitince de sonucu çentiğin yanında gösterir." = "在瀏海旁顯示 Xcode 建置所花的時間，完成時顯示結果。";
+"Kopyala ve yapıştır" = "拷貝並貼上";
+"Tarih" = "日期";
+"Mikrofonu kaydet" = "錄製麥克風";
+"Vurgu rengini izle" = "跟隨強調色";
+"Ekran kaydı için macOS 15 gerekir" = "螢幕錄製需要 macOS 15";
+"Kısayol çalıştırıldı" = "快速鍵已執行";
+"Durduruldu · %@ · %@" = "已停止 · %@ · %@";
+"Kayıt beklenmedik şekilde durdu, o ana kadarki bölüm kaydedildi: %1$@" = "錄製意外停止，到該時間點的部分已儲存：%1$@";
+"Pencereyi sağa yasla" = "將視窗貼齊至右側";
+"Bitiriyor…" = "正在結束…";
+"Pencereyi orta üçte bire yasla" = "將視窗貼齊至中間三分之一";
+"Menü çubuğu simgesine tıklayınca" = "點按選單列圖像時";
+"Takvime ekle" = "加入行事曆";
+"Dosya arama" = "檔案搜尋";
+"Durum alınamadı · %@" = "無法取得狀態 · %@";
+"Özel cam tonu" = "自訂玻璃色調";
+"Komutu yazıp Return'e basın" = "輸入指令並按下 Return";
+"Komut, dosya, emoji veya hesap ara…" = "搜尋指令、檔案、表情符號或帳號…";
+"Eylemler" = "動作";
+"Ekran bulunamadı." = "找不到螢幕。";
+"Hızlı Notlar'daki notlarınızı okuyabilir, ekleyebilir, değiştirebilir ve silebilir." = "可以讀取、加入、修改和刪除「快速筆記」中的筆記。";
+"Sekmeler" = "分頁";
+"Toplam: %1$@" = "總計：%1$@";
+"Tarayıcı görüşmeleri" = "瀏覽器通話";
+"Sistem uygulaması; kaldırılamaz." = "系統 App，無法移除。";
+"Deneysel: macOS bu bilgiyi resmi olarak vermez. Özellik, ekranda görünen bildirim afişlerini Erişilebilirlik üzerinden okur; macOS güncellemeleriyle çalışmayabilir. Hiçbir bildirim diske yazılmaz veya gönderilmez, en fazla son 10 tanesi bellekte tutulur." = "實驗性功能：macOS 並未正式提供此資訊。此功能會透過輔助使用讀取螢幕上顯示的通知橫幅，可能因 macOS 更新而無法運作。通知不會寫入磁碟或傳送出去，記憶體中最多僅保留最近 10 則。";
+"Yerel ağda gönder…" = "透過區域網路傳送…";
+"Kalem" = "畫筆";
+"Ayrıl" = "離開";
+"Pano süzgeçleri" = "剪貼簿篩選器";
+"Çöp Sepeti'ne taşınsın mı?" = "要移至垃圾桶嗎？";
+"Dosyalar hazırlanıyor…" = "正在準備檔案…";
+"Gizlilik ayarlarını aç" = "開啟隱私權設定";
+"Yakaladıktan sonra işaretlemeyi aç" = "擷取後開啟標記";
+"Kapsayıcılar" = "容器";
+"Tarayıcı" = "瀏覽器";
+"Çerezler" = "Cookie";
+"Aramanızla eşleşen uygulama yok." = "沒有符合搜尋條件的 App。";
+"Sonrakiler" = "接下來";
+"Sistem afişi de görünmeye devam eder; onu gizlemek mümkün değil ve yapılmaz. Yanıt alanı yoktur, çünkü Erişilebilirlik üzerinden güvenilir biçimde sunulamaz." = "系統橫幅仍會顯示；無法也不會將其隱藏。由於無法透過輔助使用可靠地提供，因此沒有回覆欄位。";
+"Çentikte görüşmeyi göster" = "在瀏海中顯示通話";
+"TIFF'e dönüştür" = "轉換為 TIFF";
+"%1$@ cihazına gönderiliyor" = "正在傳送至「%1$@」";
+"Bilgisayar" = "電腦";
+"Uygulamalar önbelleği yeniden oluşturur; ilk açılışta biraz yavaş başlayabilirler." = "App 會重新建立快取，首次開啟時可能會稍慢。";
+"Sol yarım" = "左半部";
+"Widget listesi şu an alınamadı. Biraz sonra yeniden dene." = "目前無法取得小工具列表。請稍後再試。";
+"Tercihler" = "偏好設定";
+"Apple uygulaması; kaldırılamaz." = "Apple App，無法移除。";
+"Açılış ajanları" = "啟動代理程式";
+"Gönderilemedi" = "無法傳送";
+"Bırakılan öğe geçerli bir uygulama değil." = "拖放的項目不是有效的 App。";
+"Ekranı yakala" = "擷取螢幕";
+"Cihazlar aranamadı" = "無法搜尋裝置";
+"Ekranınızı, bir pencereyi veya seçtiğiniz alanı kaydedebilir; kayıt dosyası widget betiğine verilmez." = "可錄製您的螢幕、視窗或所選區域；錄製檔案不會傳給小工具腳本。";
+"Sonrakiler (%1$@)" = "接下來（%1$@）";
+"Sağ üst" = "右上";
+"Klasörler taranıyor…" = "正在掃描檔案夾…";
+"Seçenek" = "選項";
+"Cihaz adı" = "裝置名稱";
+"Hiçbir şey doğrudan silinmez: her öğe onayınızdan sonra Çöp Sepeti'ne taşınır." = "不會直接刪除任何項目：每個項目都會在您確認後移至垃圾桶。";
+"Hariç tutulan uygulamalar" = "排除的 App";
+"Görsel küçültülüyor" = "正在縮小影像";
+"%1$@ cihazına gönderildi" = "已傳送至「%1$@」";
+"Görüşme sürüyor, mikrofon kapalı: %1$@. Kontroller için dokunun." = "通話進行中，麥克風已關閉：%1$@。點按以顯示控制項。";
+"Deneysel: macOS'un ekranda gösterdiği bildirim afişlerini okuyup çentikte gösterir. Hiçbir şey saklanmaz veya gönderilmez." = "實驗性功能：讀取 macOS 在螢幕上顯示的通知橫幅，並顯示在瀏海中。不會儲存或傳送任何內容。";
+"Katalog okunamadı" = "無法讀取目錄";
+"Küçült: 640 px" = "縮小：640 px";
+"Alt yarım" = "下半部";
+"%1$@ öğe taşındı (%2$@), %3$@ öğe taşınamadı." = "已移動 %1$@ 個項目（%2$@），%3$@ 個項目無法移動。";
+"Etiket adı" = "標籤名稱";
+"Dikdörtgen" = "矩形";
+"Yeni bildirim" = "新通知";
+"Düğme" = "按鈕";
+"Alıcı dosyaları kabul etmedi." = "接收方未接受檔案。";
+"Fare altındaki arayüz öğesini bulmak için Sistem Ayarları > Gizlilik ve Güvenlik > Erişilebilirlik bölümünde MacMaxxing'e izin verin. Pencere, Alan ve Ekran modları izin olmadan çalışır." = "若要尋找滑鼠指標下方的介面元素，請在「系統設定 > 隱私權與安全性 > 輔助使用」中允許 MacMaxxing。視窗、區域和螢幕模式無需權限即可使用。";
+"Etiketler" = "標籤";
+"MacMaxxing kendi kendini kaldıramaz." = "MacMaxxing 無法解除安裝自己。";
+"Uygulamalar önbelleği yeniden oluşturur; temizledikten sonra ilk açılışta biraz yavaş başlayabilirler." = "App 會重新建立快取；清除後，首次開啟時可能會稍慢。";
+"Bildirim: %1$@" = "通知：%1$@";
+"Uygulamayı öne getir" = "將 App 移至最前";
+"PIN" = "PIN";
+"Öğeler Çöp Sepeti'ne taşınır; geri alınabilir." = "項目會移至垃圾桶，可以還原。";
+"Görüşme sürerken çentikte süreyi gösterir; mikrofonu sessize alma ve kamera ya da paylaşım düğmelerini kart olarak sunar." = "通話期間在瀏海中顯示經過時間，並以卡片形式提供麥克風靜音、攝影機和共享按鈕。";
+"Bu uygulamaya ait artık dosya bulunamadı." = "找不到此 App 的殘留檔案。";
+"Alıcı isteği anlamadı. Alıcıdaki LocalSend uygulamasını güncelleyip yeniden deneyin." = "接收方無法理解此請求。請更新接收方的 LocalSend 後再試一次。";
+"Sol alt" = "左下";
+"Cihaz seç" = "選擇裝置";
+"Kaydırıcı" = "滑桿";
+"Metin alanı" = "文字欄位";
+"Gönderilecek dosya yok." = "沒有可傳送的檔案。";
+"Resmî" = "官方";
+"Yakalama tamamlanamadı" = "無法完成擷取";
+"Uygulamayı ve artıklarını Çöp Sepeti'ne taşı" = "將 App 與其殘留檔案移至垃圾桶";
+"Gönderilecek" = "待傳送";
+"Öğe yakalama" = "元素擷取";
+"İşaretli görseli panoya kopyala" = "將標記後的影像拷貝到剪貼簿";
+"Etiketleri temizle" = "清除標籤";
+"Alıcı dosya aktarımını reddetti." = "接收方拒絕了檔案傳輸。";
+"Raftaki dosyaları LocalSend cihazına gönder" = "將架上的檔案傳送到 LocalSend 裝置";
+"Uygulama kaldırıcıyı aç…" = "開啟 App 解除安裝工具…";
+"Metin boyutu" = "文字大小";
+"Sıkıştır" = "壓縮";
+"Yeni widget yok" = "沒有新的小工具";
+"Dosyalar yalnızca yerel ağınızdaki seçtiğiniz cihaza gönderilir." = "檔案只會傳送到您在區域網路中選擇的裝置。";
+"Alıcının yanıtı anlaşılamadı." = "無法理解接收方的回應。";
+"Ağ bağlantısı kesildi." = "網路連線已中斷。";
+"Gönder" = "傳送";
+"Küçült: 2048 px" = "縮小：2048 px";
+"Ekranın görüntüsünü alabilmek için Sistem Ayarları > Gizlilik ve Güvenlik > Ekran ve Sistem Ses Kaydı bölümünde MacMaxxing'e izin verin, ardından yeniden deneyin." = "若要擷取螢幕，請在「系統設定 > 隱私權與安全性 > 螢幕與系統音訊錄製」中允許 MacMaxxing，然後再試一次。";
+"Raftaki dosyaları aynı ağdaki LocalSend uygulamasına sahip telefon, tablet ve bilgisayarlara gönderir." = "將架上的檔案傳送到同一網路中已安裝 LocalSend 的手機、平板電腦和電腦。";
+"Gönderim iptal edildi" = "已取消傳送";
+"Uygulama desteği" = "App 支援檔案";
+"Kopyayı kaydet" = "儲存拷貝";
+"Sol üçte bir" = "左側三分之一";
+"Sağ üçte bir" = "右側三分之一";
+"Önbellek ve günlükler" = "快取與記錄檔";
+"Seçilen bölge ekranın dışında kaldı." = "所選範圍超出螢幕。";
+"Taramadan sonra değişmiş; atlandı." = "掃描後已變更，已略過。";
+"Tüm widgetları göster" = "顯示所有小工具";
+"Uygulama kaldır…" = "解除安裝 App…";
+"Seçili işareti sil" = "刪除所選標記";
+"Onay kutusu" = "核取方塊";
+"En fazla 24 karakter; her öğeye en çok 5 etiket." = "最多 24 個字元；每個項目最多 5 個標籤。";
+"Cihazları bulmak için Sistem Ayarları > Gizlilik ve Güvenlik > Yerel Ağ bölümünde MacMaxxing’i açın." = "若要尋找裝置，請在「系統設定 > 隱私權與安全性 > 區域網路」中開啟 MacMaxxing。";
+"Açılır menü" = "彈出式選單";
+"Kamera ve paylaşım düğmeleri için Erişilebilirlik izni gerekir." = "攝影機和共享按鈕需要輔助使用權限。";
+"Liste" = "列表";
+"Uygulama bulunamadı. Bir .app dosyasını pencereye bırakabilirsiniz." = "找不到 App。您可以將 .app 檔案拖放到視窗中。";
+"Alıcı çok fazla istek aldı. Biraz bekleyip yeniden deneyin." = "接收方收到過多請求。請稍候再試。";
+"Sessizken çentikte hatırlat" = "靜音時在瀏海中提醒";
+"Katalog okunamadı — son bilinen liste gösteriliyor." = "無法讀取目錄 — 顯示最後已知的列表。";
+"%1$@ öğe Çöp Sepeti'ne taşındı (%2$@)." = "已將 %1$@ 個項目移至垃圾桶（%2$@）。";
+"Kamerayı aç / kapat" = "開啟／關閉攝影機";
+"Önizleme metnini gizle" = "隱藏預覽文字";
+"Grup" = "群組";
+"Odak açıkken gösterme" = "專注開啟時不顯示";
+"Sağ yarım" = "右半部";
+"Yakalamayı başlat" = "開始擷取";
+"Bu macOS sürümünde bildirim yapısı tanınamadı" = "此 macOS 版本無法辨識通知結構";
+"Orta üçte bir" = "中間三分之一";
+"Uygulama taşınamadığı için atlandı." = "因無法移動 App，已略過。";
+"Sağ alt" = "右下";
+"İnternete bağlanınca widget kataloğu yeniden okunur." = "連上網際網路後，會重新讀取小工具目錄。";
+"Az önce eklendi" = "剛剛新增";
+"Bulanıklaştır" = "模糊";
+"Alıcı zamanında yanıt vermedi." = "接收方未及時回應。";
+"Araç çubuğu" = "工具列";
+"Atlandı" = "已略過";
+"Raftakileri yerel ağda gönder…" = "透過區域網路傳送架上的項目…";
+"Alıcı beklenmeyen bir yanıt verdi (%1$@)." = "接收方傳回非預期的回應（%1$@）。";
+"Uygulama betikleri" = "App 腳本";
+"Bu alana uyan widget yok" = "沒有適合此區域的小工具";
+"Sunucu" = "伺服器";
+"Seçtiğin alanın boyutuna uygun bir widget bulunamadı." = "找不到適合所選區域大小的小工具。";
+"Üst yarım" = "上半部";
+"Bildirimler çentikte (deneysel)" = "瀏海中的通知（實驗性）";
+"Mikrofonu sessize al kısayolu" = "麥克風靜音快速鍵";
+"Öğe modu için Erişilebilirlik izni gerekiyor" = "元素模式需要輔助使用權限";
+"Ekran paylaşımı" = "螢幕共享";
+"Bir uygulamayı ve artık dosyalarını boyutlarıyla görüp onayınızla Çöp Sepeti'ne taşıyın; önbellek ve günlükleri de temizleyin." = "查看 App 及其殘留檔案與大小，經您確認後移至垃圾桶；也可以清除快取和記錄檔。";
+"Paylaşım seçeneklerini aç" = "開啟共享選項";
+"Uygulamanın kendisi" = "App 本身";
+"Yeni etiket…" = "新增標籤…";
+"Üzerine yaz" = "覆寫";
+"Görüşme uygulamaları" = "通話 App";
+"Widgetlar yükleniyor" = "正在載入小工具";
+"Yeni etiket" = "新標籤";
+"Ok" = "箭頭";
+"Alıcıda bilinmeyen bir hata oluştu." = "接收方發生未知錯誤。";
+"Yerel ağ erişimi kapalı" = "區域網路存取已關閉";
+"Katalogdaki widgetlar burada listelenir." = "目錄中的小工具會列在這裡。";
+"Panoya da kopyala" = "同時拷貝到剪貼簿";
+"Görüşme kontrolleri" = "通話控制項";
+"Uygulama ekle…" = "新增 App…";
+"Yinele" = "重複";
+"Uygulama ara" = "搜尋 App";
+"Yakalama için Ekran Kaydı izni gerekiyor" = "擷取需要螢幕錄製權限";
+"Cihaz ara" = "搜尋裝置";
+"Öğe yakala" = "擷取元素";
+"Görüşme bitince mikrofonu kendiliğinden aç" = "通話結束後自動取消麥克風靜音";
+"Her şeyi Çöp Sepeti'nden geri alabilirsiniz." = "您可以從垃圾桶還原所有項目。";
+"İzin verilen klasörlerin dışında; atlandı." = "位於允許的檔案夾之外，已略過。";
+"Pencere moduna geç" = "切換至視窗模式";
+"Görüşmeden ayrıl" = "離開通話";
+"Yakalama Çöp Sepeti'ne taşınsın mı?" = "要將擷取內容移至垃圾桶嗎？";
+"Görüşme sürüyor: %1$@. Kontroller için dokunun." = "通話進行中：%1$@。點按以顯示控制項。";
+"Geçerli bir uygulama paketi değil." = "不是有效的 App 套件。";
+"Grup kapsayıcıları" = "群組容器";
+"Görselde belirgin bir konu bulunamadı" = "在影像中找不到明顯的主體";
+"Alıcı PIN istiyor" = "接收方要求輸入 PIN";
+"Uygulama kaldırıcı" = "App 解除安裝工具";
+"Web alanı" = "網頁區域";
+"Bildirim: %1$@, %2$@" = "通知：%1$@，%2$@";
+"Yönetici izni gerekiyor; MacMaxxing yetki yükseltmez. Öğeyi Finder'dan taşıyabilirsiniz." = "需要管理者權限；MacMaxxing 不會提升權限。您可以在 Finder 中移動此項目。";
+"Eşleşen cihaz yok" = "沒有符合的裝置";
+"Bu cihaz desteklenen LocalSend sürümünü kullanmıyor." = "此裝置未使用支援的 LocalSend 版本。";
+"LocalSend açık protokolünü kullanır. Gönderirken ağdaki cihazlar aranır; ilk kullanımda macOS yerel ağ izni ister." = "使用開放的 LocalSend 協定。傳送時會搜尋網路中的裝置；首次使用時 macOS 會要求區域網路權限。";
+"Hiçbir öğe taşınamadı." = "沒有任何項目可以移動。";
+"Uygulamalar yükleniyor…" = "正在載入 App…";
+"Alan" = "區域";
+"Katalogdaki her widget zaten kurulu." = "目錄中的所有小工具都已安裝。";
+"Ağ depoları" = "網路磁碟";
+"Artık dosyalar aranıyor…" = "正在搜尋殘留檔案…";
+"Alan yakala" = "擷取區域";
+"Listelenecek önbellek veya günlük klasörü yok." = "沒有可列出的快取或記錄檔檔案夾。";
+"Uygulamalar" = "App";
+"Alıcı cihazda LocalSend’in açık ve aynı ağda olduğundan emin olun." = "請確認接收方已開啟 LocalSend 並位於同一網路。";
+"Alıcı şu anda başka bir aktarımla meşgul. Biraz sonra yeniden deneyin." = "接收方目前正在進行其他傳輸。請稍後再試。";
+"… ve %1$@ öğe daha" = "…以及另外 %1$@ 個項目";
+"Web verileri" = "網頁資料";
+"Yakalama sırasında: E öğe, W pencere, A alan, S ekran, Esc vazgeç. Öğe modunda ↑ üst öğeyi, ↓ alt öğeyi seçer." = "擷取時：E 元素、W 視窗、A 區域、S 螢幕、Esc 取消。在元素模式中，↑ 選取上層元素，↓ 選取下層元素。";
+"“%1$@” okunamadı." = "無法讀取「%1$@」。";
+"Alıcı bir PIN istiyor." = "接收方要求輸入 PIN。";
+"Bir arayüz öğesini, pencereyi, alanı veya ekranı seçip yakala; ardından ok, kutu, metin, bulanıklaştırma ve numaralarla işaretle." = "選取介面元素、視窗、區域或螢幕進行擷取，然後以箭頭、方框、文字、模糊和編號加以標記。";
+"Cihazın kimliği doğrulanamadı; aktarım durduruldu." = "無法驗證裝置身分，已停止傳輸。";
+"Sonraki ekran" = "下一個顯示器";
+"PIN yanlış. Yeniden deneyin." = "PIN 不正確。請再試一次。";
+"Soldan bir uygulama seçin ya da bir .app dosyasını pencereye bırakın." = "請從左側選擇 App，或將 .app 檔案拖放到視窗中。";
+"Yerel ağda gönder" = "透過區域網路傳送";
+"Alıcının ekranındaki veya ayarlarındaki PIN kodunu yazın." = "輸入接收方螢幕或設定中顯示的 PIN。";
+"Uygulama açık; önce kapatın." = "App 已開啟，請先將其結束。";
+"Önceki ekran" = "上一個顯示器";
+"Hiçbiri" = "無";
+"Küçült: 1280 px" = "縮小：1280 px";
+"Tarayıcı görüşmesi" = "瀏覽器通話";
+"Telefon veya tablet" = "手機或平板電腦";
+"Cihaza ulaşılamadı. Aynı ağda olduklarından emin olun." = "無法連線到裝置。請確認它們位於同一網路。";
+"Yakalama" = "擷取";
+"%1$@ öğe Çöp Sepeti'ne taşınacak (toplam %2$@). Oradan geri alabilirsiniz." = "%1$@ 個項目將移至垃圾桶（共 %2$@）。您可以從那裡還原。";
+"%1$@ öğe · %2$@" = "%1$@ 個項目 · %2$@";
+"Alıcıda onay gerekebilir." = "接收方可能需要確認。";
+"Gölgeyi dahil et" = "包含陰影";
+"Sol üçte iki" = "左側三分之二";
+"HEIC'e dönüştür" = "轉換為 HEIC";
+"Sağ üçte iki" = "右側三分之二";
+"Henüz widget yok" = "尚無小工具";
+"Seçilen: %1$@" = "已選取：%1$@";
+"Alıcının ekranında bu ad görünür. Boş bırakırsan Mac’inin adı kullanılır." = "接收方的螢幕上會顯示此名稱。若留空，將使用您 Mac 的名稱。";
+"Arka planı sil" = "移除背景";
+"Sol üst" = "左上";
+"Güncelleme var" = "有可用更新";
+"Kayıtlı pencere durumu" = "已儲存的視窗狀態";
+"Gösterim süresi" = "顯示時間長度";
+"Dosya alıcıya bozuk ulaştı (sağlama toplamı uyuşmadı)." = "檔案送達接收方時已損毀（檢查碼不符）。";
+"Pencere yakala" = "擷取視窗";
+"Adım numarası" = "步驟編號";
+"Aktarım iptal edildi." = "傳輸已取消。";
+"Yüklü" = "已安裝";
+"Kaydırma alanı" = "捲動區域";
+"Aynı geliştiricinin diğer uygulamaları bu klasörü paylaşıyor olabilir." = "同一開發者的其他 App 可能共用此檔案夾。";
+"Çizgi kalınlığı" = "線條粗細";
+"Günlükler" = "記錄檔";
+"Pencere yakalarken gölgeyi dahil et" = "擷取視窗時包含陰影";
+"Arka plan siliniyor" = "正在移除背景";
+"Önbellek" = "快取";
+"Terminal" = "終端機";
+"Toplam ilerleme" = "整體進度";
+"Katalog çevrimdışı" = "目錄離線";
+"kayıt video çekim" = "錄製 影片 錄影";
+"%1$@ ayrıldı" = "%1$@ 已中斷連線";
+"%1$@ bağlandı" = "%1$@ 已連線";
+"%1$@ pili düşük %%%2$@" = "%1$@ 電量偏低 %2$@%%";
+"%d indirme" = "%d 個下載項目";
+"Komut Paleti kısayolu" = "指令面板快速鍵";
+"Komutlara, widgetlara ve pano geçmişine her yerden ulaşan arama penceresi." = "可從任何位置存取指令、小工具和剪貼簿記錄的搜尋視窗。";
+"Kutu %%%1$@" = "充電盒 %1$@%%";
+"Kısayol kapalı. Komut Paleti menü çubuğundan açılabilir." = "快速鍵已關閉。可從選單列開啟指令面板。";
+"Safari, Chrome, Firefox ve diğer tarayıcıların indirmelerini ilerleme halkasıyla çentikte gösterir." = "在瀏海中以進度環顯示 Safari、Chrome、Firefox 等瀏覽器的下載項目。";
+"Sağ %%%1$@" = "右耳 %1$@%%";
+"Sol %%%1$@" = "左耳 %1$@%%";
+"ayrıldı" = "已中斷連線";
+"İlk açılışta macOS, İndirilenler klasörüne erişim için izin sorabilir. Yalnızca dosya adları ve boyutları okunur; indirme adresleri okunmaz ve hiçbir veri cihazdan çıkmaz." = "首次使用時，macOS 可能會要求存取「下載項目」資料夾的權限。僅讀取檔案名稱和大小；不會讀取下載位址，也不會有任何資料離開裝置。";
+"İndirildi" = "已下載";
+"İndiriliyor" = "下載中";
+"İndirme takibi" = "下載追蹤";
+"İzlenen ajanlar" = "受監控的代理程式";
+"%1$@ toplantısı. Katılmak için dokunun." = "%1$@會議。輕點以加入。";
+"Anlık sıcaklık; konum izni zaten verilmişse." = "目前氣溫；僅在已授予位置權限時可用。";
+"Bağlı Bluetooth cihazlarının en düşük pili." = "已連接藍牙裝置中的最低電量。";
+"Bluetooth pili" = "藍牙電量";
+"Bu Mac'in çevrimiçi olup olmadığı." = "此 Mac 是否在線上。";
+"Desteklenen uygulamalar" = "支援的 App";
+"GIF hazırlanıyor" = "正在準備 GIF";
+"GIF yap" = "製作 GIF";
+"Geçersiz aralık: başlangıç, bitişten küçük ve süre içinde olmalı." = "範圍無效：開始時間必須早於結束時間，且在時長範圍內。";
+"Geçersiz zaman aralığı" = "時間範圍無效";
+"Görüşme algılanır ve mikrofon sessize alınır; uygulama düğmesi yok" = "可偵測通話並將麥克風靜音；沒有 App 內按鈕";
+"Hava durumu" = "天氣";
+"Hedef boyuta sıkıştır: 100 MB" = "壓縮至目標大小：100 MB";
+"Hedef boyuta sıkıştır: 25 MB" = "壓縮至目標大小：25 MB";
+"Hedef boyuta sıkıştır: 50 MB" = "壓縮至目標大小：50 MB";
+"Hedef boyuta sıkıştır: 8 MB" = "壓縮至目標大小：8 MB";
+"Hedef boyuta sıkıştırılıyor" = "正在壓縮至目標大小";
+"Hedef boyuta ulaşılamadı" = "未達到目標大小";
+"Huddle sessize alma düğmesi (Erişilebilirlik gerekir)" = "Huddle 靜音按鈕（需要輔助使用）";
+"Kamera ve ekran paylaşımı düğmeleri (Erişilebilirlik gerekir)" = "攝影機和螢幕共享按鈕（需要輔助使用）";
+"Kamera, paylaşım ve ayrılma düğmeleri (Erişilebilirlik gerekir)" = "攝影機、共享和離開按鈕（需要輔助使用）";
+"Kilit ekranı widgetları" = "鎖定畫面小工具";
+"Kilit ekranında cam çipler olarak görünür; açık türler sırayla dizilir (en çok 6). Yukarıdaki kilit ekranı oynatıcısı açık olmalıdır." = "在鎖定畫面以玻璃晶片顯示；已啟用的類型依序排列（最多 6 個）。上方的鎖定畫面播放器必須開啟。";
+"Kırp" = "裁剪";
+"Kırpılıyor" = "正在裁剪";
+"MP4'e dönüştür" = "轉換為 MP4";
+"MP4'e dönüştürülüyor" = "正在轉換為 MP4";
+"Meta veriler siliniyor" = "正在刪除中繼資料";
+"Meta verileri sil" = "刪除中繼資料";
+"Mikrofon, kamera ve ekran paylaşımı düğmeleri (Erişilebilirlik gerekir)" = "麥克風、攝影機和螢幕共享按鈕（需要輔助使用）";
+"Odak modunun durumu." = "專注模式的狀態。";
+"Odak zamanlayıcısı" = "專注計時器";
+"PDF" = "PDF";
+"PDF bölünüyor" = "正在拆分 PDF";
+"PDF'i sayfalara böl" = "將 PDF 拆分為頁面";
+"Pil yüzdesi ve şarj durumu." = "電量百分比和充電狀態。";
+"Ses çıkar / M4A'ya dönüştür" = "擷取音訊 / 轉換為 M4A";
+"Ses çıkarılıyor" = "正在擷取音訊";
+"Süre: %1$@. Saniye veya dakika:saniye yazabilirsin." = "時長：%1$@。可輸入秒數或 分:秒。";
+"Takvimdeki bir sonraki etkinlik; takvim izni zaten verilmişse." = "行事曆中的下一個事件；僅在已授予行事曆權限時可用。";
+"Tarayıcı sekmesi başlığından tanınır; mikrofon ve kamera düğmeleri (Erişilebilirlik gerekir)" = "透過瀏覽器分頁標題辨識；麥克風和攝影機按鈕（需要輔助使用）";
+"Uyanık Tut açık mı ve ne zaman bitiyor." = "「保持喚醒」是否開啟以及何時結束。";
+"Uygulamada sessize al" = "在 App 中靜音";
+"WAV'a dönüştür" = "轉換為 WAV";
+"WAV'a dönüştürülüyor" = "正在轉換為 WAV";
+"WebP'ye dönüştür" = "轉換為 WebP";
+"meta verisiz" = "無中繼資料";
+"sayfa" = "頁";
+"sayfalar" = "頁";
+"Çalan parça için cam oynatıcı." = "目前曲目的玻璃播放器。";
+"Çalışan odak zamanlayıcısının bitiş saati." = "執行中專注計時器的結束時間。";
+"Çevrimdışı" = "離線";
+"Çevrimiçi" = "線上";
+"%1$@ %2$@ dosya göndermek istiyor" = "%1$@ 想要傳送 %2$@ 個檔案";
+"%1$@ bilinen cihaz" = "%1$@ 部已知裝置";
+"%1$@ dosya" = "%1$@ 個檔案";
+"%1$@ dosya rafa alındı" = "已將 %1$@ 個檔案加入檔案架";
+"%1$@ gün" = "%1$@ 天";
+"%1$@ takıldı" = "%1$@ 已掛載";
+"%1$@ takıldı, çıkarmak için dokunun" = "%1$@ 已掛載，點一下即可退出";
+"%1$@: %2$@ sn sonra" = "%1$@：%2$@ 秒後";
+"1 dakikadan az" = "不到 1 分鐘";
+"Alma PIN’i" = "接收 PIN";
+"Alma başlatılamadı: %1$@" = "無法開始接收：%1$@";
+"Alındı" = "已接收";
+"Ayrıldı" = "已中斷連線";
+"Açıkken bu Mac, aynı ağdaki LocalSend uygulamalarında görünür. Gelen her gönderim için çentikte onay istenir; kabul edilen dosyalar Dosya Rafı’na eklenir." = "開啟後，這部 Mac 會顯示在同一網路的 LocalSend App 中。每次收到傳輸要求時，瀏海處都會請求確認；已接受的檔案會加入檔案架。";
+"Bağlandı" = "已連線";
+"Bağlantı ve diskler" = "連線與磁碟";
+"Bağlı kalınan süre: %1$@" = "已連線時間：%1$@";
+"Başlatılıyor…" = "正在啟動…";
+"Bilinen cihaz, daha önce kabul ettiğin göndericidir. Cihazın kendi bildirdiği kimlikle eşleştirildiği için otomatik kabul yalnızca PIN ayarlıyken çalışır; güvenmediğin ağlarda bu seçeneği kapalı tut." = "已知裝置是你之前接受過的傳送者。由於它依裝置自行回報的識別碼比對，自動接受僅在設定 PIN 時才會生效；在你不信任的網路上請保持關閉。";
+"Bilinen cihazlardan otomatik kabul" = "自動接受已知裝置";
+"Bilinen cihazları unut" = "忘記已知裝置";
+"Bu Mac’e dosya alınmasına izin ver" = "允許在這部 Mac 上接收檔案";
+"Bu dosyada okunabilir metin bulunamadı." = "在此檔案中找不到可讀取的文字。";
+"Cihaz kimliği oluşturulamadı. Anahtar zinciri erişimini kontrol edin." = "無法建立裝置識別碼。請檢查鑰匙圈存取權限。";
+"Dinlemeyi başlatınca macOS yerel ağ izni isteyebilir. İzin vermezsen diğer cihazlar bu Mac’i göremez." = "開始監聽時，macOS 可能會要求區域網路權限。若不允許，其他裝置將無法看到這部 Mac。";
+"Dinleniyor (kapı %1$@)" = "正在監聽（連接埠 %1$@）";
+"Dosya alımı" = "接收檔案";
+"Güvenle çıkarıldı" = "已安全退出";
+"Harici disk göstergesi" = "外接磁碟指示器";
+"Hatırlanan seviyeleri sıfırla" = "重設已記住的音量";
+"Henüz bilinen cihaz yok." = "尚無已知裝置。";
+"Henüz çıkarılan metin yok" = "尚無擷取的文字";
+"Kaydet…" = "儲存…";
+"Metin çıkarılıyor" = "正在擷取文字";
+"Metni çıkar (OCR)" = "擷取文字（OCR）";
+"OCR geçmişi" = "OCR 記錄";
+"Opaklık" = "不透明度";
+"PIN yazarsan göndericinin aynı PIN’i girmesi gerekir." = "若你輸入 PIN，傳送者必須輸入相同的 PIN。";
+"Raftan çıkarılan metinlerin son 50 kaydını Komut Paleti'nde listeler; seçileni kopyalar. Her şey bu Mac'te kalır." = "在指令面板中列出最近從檔案架擷取的 50 筆文字；選擇一筆即可拷貝。所有內容都保留在這部 Mac 上。";
+"Sabitle" = "釘選";
+"Sabitlenenleri kapat" = "關閉已釘選的擷取";
+"Sabitlenmiş yakalama" = "已釘選的擷取";
+"Ses ayarlamak sistem ses kaydı izni gerektirir. Ses kaydedilmez. Ayarlar hatırlanır ve uygulama yeniden ses çaldığında geri yüklenir." = "調整音量需要系統音訊錄製權限。不會錄製音訊。設定會被記住（並在 App 再次播放音訊時還原）。";
+"Ses ayarlamak sistem ses kaydı izni gerektirir. Ses kaydedilmez. Ayarlar hatırlanır." = "調整音量需要系統音訊錄製權限。不會錄製音訊。設定會被記住。";
+"Seçimden sonra geri sayım" = "選取後倒數";
+"Takıldı" = "已掛載";
+"VPN ayrıldı" = "VPN 已中斷連線";
+"VPN bağlandı" = "VPN 已連線";
+"VPN bağlı: %1$@" = "VPN 已連線：%1$@";
+"VPN göstergesi" = "VPN 指示器";
+"Varsayılan gecikme" = "預設延遲";
+"Wi-Fi bağlandı" = "Wi-Fi 已連線";
+"Wi-Fi bağlantısı kesildi" = "Wi-Fi 已中斷連線";
+"Wi-Fi göstergesi" = "Wi-Fi 指示器";
+"Wi-Fi: %1$@" = "Wi-Fi：%1$@";
+"Yakalama %1$@ saniye sonra başlayacak. İptal etmek için dokunun." = "擷取將在 %1$@ 秒後開始。點一下即可取消。";
+"Yakalama zamanlayıcısı" = "擷取計時器";
+"Yerel ağdan %1$@ dosya alınıyor, yüzde %2$@" = "正在從區域網路接收 %1$@ 個檔案，已完成百分之 %2$@";
+"yükseltildi" = "已增強";
+"Çevrimdışı uyarısı" = "離線提醒";
+"Çıkar" = "退出";
+"Çıkarılamadı" = "無法退出";
+"Çıkarılan metinler" = "擷取的文字";
+"İnternet bağlantısı yok" = "沒有網際網路連線";
+"İsteğe bağlı" = "選用";
+"CI etkinliği" = "CI 活動";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Sorulmamış izinlerin hepsini iste (%1$@)" = "請求所有尚未請求的權限 (%1$@)";
+/* Notch features */
+"%d dk" = "%d 分鐘";
+"%d dk odak" = "專注 %d 分鐘";
+"1 dk sonra" = "1 分鐘後";
+"10 dk sonra" = "10 分鐘後";
+"AirDrop" = "AirDrop";
+"AirDrop ile alındı: %1$@" = "透過 AirDrop 收到:%1$@";
+"Atla" = "略過";
+"Başlatmak için dokun" = "點一下開始";
+"Bir uygulama" = "某個 App";
+"Bluetooth" = "Bluetooth";
+"Bluetooth değiştirilemedi" = "無法更改藍牙";
+"Bu macOS sürümünde Bluetooth buradan değiştirilemiyor" = "在此 macOS 版本中無法於此更改藍牙";
+"Disk neredeyse dolu, %1$@ boş" = "磁碟空間幾乎已滿,剩餘 %1$@";
+"Hızlı ayarlar" = "快速設定";
+"Kamera kullanılıyor" = "相機使用中";
+"Karanlık Mod" = "深色模式";
+"Karanlık Mod değiştirilemedi" = "無法更改深色模式";
+"Kopyalandı: %1$@" = "已拷貝:%1$@";
+"Kutu" = "充電盒";
+"Mac aşırı ısındı" = "Mac 已過熱";
+"Mac ısınıyor" = "Mac 正在升溫";
+"Mikrofon kullanılıyor" = "麥克風使用中";
+"Mikrofon kullanılıyor: %1$@" = "麥克風使用中:%1$@";
+"Mikrofon ve kamera" = "麥克風和相機";
+"Mola zamanı" = "休息時間";
+"Odak ayarlarını aç (macOS Odak'ı uygulamalardan açıp kapatmaya izin vermez)" = "打開專注模式設定(macOS 不允許 App 開啟或關閉專注模式)";
+"Odak — devam?" = "專注模式 — 繼續?";
+"Otomasyon izni gerekli" = "需要自動化權限";
+"Pano ve AirDrop" = "剪貼簿和 AirDrop";
+"Pil kritik, yüzde %1$@. Şarja takın" = "電量嚴重不足,%1$@%%。請接上電源";
+"Sağ" = "右";
+"Sistem uyarıları" = "系統提醒";
+"Sol" = "左";
+"Sürdür" = "繼續";
+"Sıcak" = "偏熱";
+"Wi-Fi" = "Wi-Fi";
+"Wi-Fi arayüzü bulunamadı" = "找不到 Wi-Fi 介面";
+"Wi-Fi değiştirilemedi" = "無法更改 Wi-Fi";
+"bağlantı" = "連結";
+"dosya" = "檔案";
+"görsel" = "影像";
+"metin" = "文字";
+"Çok sıcak" = "過熱";
+"Şarja takın" = "接上電源";
+"Dışarı tıklayınca kapat" = "點按外部時關閉";
+"Panelin dışında bir yere tıklayınca ada ve menü çubuğu paneli kapanır" = "在面板外任意位置點按即可關閉島與選單列面板";
+"Son kullanılanlar" = "最近使用";
+"Palet yoğunluğu" = "面板濃度";
+"Şeffaf" = "透明";
+"Mat" = "霧面";
+"Uygulama başlatma" = "App 啟動器";
+"Komut paletinde uygulama adını yazıp başlatın." = "在指令面板中輸入 App 名稱即可啟動。";
+"İfadeler & İnsanlar" = "表情符號與人物";
+"Hayvanlar & Doğa" = "動物與自然";
+"Yiyecek & İçecek" = "食物與飲料";
+"Etkinlik" = "活動";
+"Seyahat & Yerler" = "旅遊與地點";
+"Nesneler" = "物件";
+"Semboller" = "符號";
+"Bayraklar" = "旗幟";
+"Sonuçlar" = "結果";
+"Emoji bulunamadı" = "找不到表情符號";
+"Emoji ara…" = "搜尋表情符號…";
+"MacMaxxing Emoji" = "MacMaxxing Emoji";
+"Emoji seçiciyi aç" = "打開表情符號選擇器";
+"Emoji'leri tablodan seç" = "從網格中選擇表情符號";
+"Emoji seçici" = "表情符號選擇器";
+"Emoji'leri tablodan seçip yapıştırın" = "從網格中選擇表情符號並貼上";
+"Emoji seçici: kısayola basın ya da komut paletinde “emoji” yazın. ⌥↩ seçiciyi kapatmadan ekler." = "表情符號選擇器：按快速鍵或在指令面板中輸入「emoji」。⌥↩ 插入後不關閉選擇器。";
+"Emoji seçici kısayolu" = "表情符號選擇器快速鍵";
+"Kilit ekranı" = "鎖定畫面";
+"Canlı aktivite görünümü" = "即時動態外觀";
+"Çentik altına taşma" = "瀏海下方延伸";
+"0 pt'de hap menü çubuğunun siyah şeridiyle aynı yükseklikte kalır" = "為 0 pt 時膠囊與黑色選單列條同高";
+"Kulakçık genişliği" = "兩側寬度";
+"Çentiğin iki yanındaki alanın genişliği" = "瀏海兩側區域的寬度";
+"İçerik ölçeği" = "內容縮放";
+"Yazı ve simgeleri hapın içinde küçültür ya da büyütür" = "縮小或放大膠囊內的文字與圖示";

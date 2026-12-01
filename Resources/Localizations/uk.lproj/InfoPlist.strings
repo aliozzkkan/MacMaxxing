@@ -1,0 +1,17 @@
+/* uk translations for macOS permission prompts. */
+"NSCameraUsageDescription" = "MacMaxxing використовує вбудовану або підключену зовнішню камеру для попереднього перегляду та запису відео.";
+"NSMicrophoneUsageDescription" = "MacMaxxing використовує мікрофон для відстеження слів у телесуфлері, голосового прокручування та запису звуку.";
+"NSSpeechRecognitionUsageDescription" = "Телесуфлер MacMaxxing використовує розпізнавання мовлення для виділення вимовлених слів у тексті.";
+"NSAppleEventsUsageDescription" = "MacMaxxing взаємодіє з музичними програмами та браузерами для відображення інформації про відтворення та керування медіа.";
+"NSBluetoothAlwaysUsageDescription" = "MacMaxxing використовує Bluetooth для відображення та налаштування рівня заряду й шумозаглушення навушників Sony.";
+"NSDesktopFolderUsageDescription" = "MacMaxxing звертається до папки «Робочий стіл» для перегляду знімків екрана, попереднього перегляду та переміщення їх у Смітник за запитом.";
+"NSCalendarsFullAccessUsageDescription" = "MacMaxxing звертається до календаря для відображення сьогоднішніх подій на панелі.";
+"NSCalendarsUsageDescription" = "MacMaxxing звертається до календаря для відображення сьогоднішніх подій на панелі.";
+"NSRemindersFullAccessUsageDescription" = "MacMaxxing звертається до нагадувань для відображення сьогоднішніх нагадувань на панелі.";
+"NSRemindersUsageDescription" = "MacMaxxing звертається до нагадувань для відображення сьогоднішніх нагадувань на панелі.";
+
+"NSAudioCaptureUsageDescription" = "MacMaxxing отримує доступ до системного звуку для регулювання гучності програм і хвилі, що реагує на музику. Звук обробляється лише на цьому Mac і ніколи не записується.";
+
+"NSLocationWhenInUseUsageDescription" = "MacMaxxing використовує вашу приблизну геопозицію, щоб показувати місцеву погоду у віджеті «Погода». Геопозиція запитується лише під час додавання або відкриття віджета.";
+"NSLocationUsageDescription" = "MacMaxxing використовує вашу приблизну геопозицію, щоб показувати місцеву погоду у віджеті «Погода». Геопозиція запитується лише під час додавання або відкриття віджета.";
+"NSLocalNetworkUsageDescription" = "MacMaxxing шукає пристрої у вашій локальній мережі, щоб надсилати вибрані файли на пристрої LocalSend. Файли надсилаються лише на обраний вами пристрій.";

@@ -1,0 +1,17 @@
+/* zh-Hant translations for macOS permission prompts. */
+"NSCameraUsageDescription" = "MacMaxxing使用內建或外接攝影機進行攝影機預覽和錄影。";
+"NSMicrophoneUsageDescription" = "MacMaxxing使用麥克風進行讀稿機文字追蹤、語音捲動以及為錄影加入音訊。";
+"NSSpeechRecognitionUsageDescription" = "MacMaxxing讀稿機使用語音辨識在文字上反白標示朗讀的字詞。";
+"NSAppleEventsUsageDescription" = "MacMaxxing與音樂和瀏覽器應用程式通訊，以顯示正在播放的資訊並執行媒體控制。";
+"NSBluetoothAlwaysUsageDescription" = "MacMaxxing使用藍牙顯示和控制Sony耳機的電量與降噪設定。";
+"NSDesktopFolderUsageDescription" = "MacMaxxing存取桌面檔案夾以列出、預覽截圖，並視需要移至垃圾桶。";
+"NSCalendarsFullAccessUsageDescription" = "MacMaxxing存取行事曆以在面板中顯示今天的行事曆行程。";
+"NSCalendarsUsageDescription" = "MacMaxxing存取行事曆以在面板中顯示今天的行事曆行程。";
+"NSRemindersFullAccessUsageDescription" = "MacMaxxing存取提醒事項以在面板中顯示今天的提醒事項。";
+"NSRemindersUsageDescription" = "MacMaxxing存取提醒事項以在面板中顯示今天的提醒事項。";
+
+"NSAudioCaptureUsageDescription" = "MacMaxxing 會存取系統音訊，用於調整各個 App 的音量和隨音樂變化的波形。音訊僅在此 Mac 上處理，不會被錄製。";
+
+"NSLocationWhenInUseUsageDescription" = "MacMaxxing 使用您的大致位置在「天氣」小工具中顯示本地天氣。僅在您加入或開啟該小工具時才會請求位置。";
+"NSLocationUsageDescription" = "MacMaxxing 使用您的大致位置在「天氣」小工具中顯示本地天氣。僅在您加入或開啟該小工具時才會請求位置。";
+"NSLocalNetworkUsageDescription" = "MacMaxxing 會尋找區域網路中的裝置，以便將你選擇的檔案傳送到 LocalSend 裝置。檔案只會傳送到你選擇的裝置。";

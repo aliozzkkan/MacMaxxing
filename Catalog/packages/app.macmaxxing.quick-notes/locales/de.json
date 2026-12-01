@@ -1,0 +1,20 @@
+{
+  "addPlaceholder": "Notiz schreiben…",
+  "deleteConfirm": "Löschen",
+  "deleteMessage": "Diese Notiz wird dauerhaft gelöscht.",
+  "deleteNote": "Notiz löschen",
+  "deleteTitle": "Diese Notiz löschen?",
+  "edit": "Bearbeiten",
+  "emptyHint": "Noch keine Notizen. Tippen und Return drücken.",
+  "emptyNote": "Diese Notiz ist leer",
+  "emptyShort": "Noch keine Notizen",
+  "newNote": "Neue Notiz",
+  "noteList": "Notizen",
+  "notes": "Notizen",
+  "notesCount": "{{state.count}} Notizen",
+  "openWindow": "Im Fenster öffnen",
+  "preview": "Vorschau",
+  "renderMarkdown": "Notizen als Markdown anzeigen",
+  "widget.summary": "Schreibe, bearbeite und zeige deine Schnellnotizen als Markdown an; es sind dieselben Notizen wie im Notizfenster.",
+  "widget.title": "Schnellnotizen"
+}

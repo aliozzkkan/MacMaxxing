@@ -1,0 +1,121 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "hstack",
+      "children": [
+        {
+          "type": "text",
+          "text": "{{t.volumePct}}",
+          "style": "value"
+        },
+        {
+          "type": "text",
+          "text": "{{t.volume}}",
+          "style": "caption"
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "when",
+          "condition": "state.isMuted",
+          "then": {
+            "type": "badge",
+            "text": "{{t.muted}}",
+            "tone": "warning"
+          }
+        }
+      ],
+      "spacing": 6
+    },
+    {
+      "type": "progress",
+      "value": "state.level",
+      "label": ""
+    },
+    {
+      "type": "spacer"
+    },
+    {
+      "type": "hstack",
+      "children": [
+        {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.isMuted",
+              "then": {
+                "type": "button",
+                "title": "{{t.unmute}}",
+                "action": "toggleMute",
+                "symbol": "",
+                "fill": true
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.notMuted",
+              "then": {
+                "type": "button",
+                "title": "{{t.mute}}",
+                "action": "toggleMute",
+                "symbol": "",
+                "fill": true
+              }
+            }
+          ],
+          "spacing": 0
+        },
+        {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "button",
+              "title": "{{t.sleepMid}}",
+              "action": "displaySleep",
+              "symbol": "",
+              "fill": true
+            }
+          ],
+          "spacing": 0
+        }
+      ],
+      "spacing": 6
+    },
+    {
+      "type": "hstack",
+      "children": [
+        {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "button",
+              "title": "{{t.downG}}",
+              "action": "volumeDown",
+              "symbol": "",
+              "fill": true
+            }
+          ],
+          "spacing": 0
+        },
+        {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "button",
+              "title": "{{t.upG}}",
+              "action": "volumeUp",
+              "symbol": "",
+              "fill": true
+            }
+          ],
+          "spacing": 0
+        }
+      ],
+      "spacing": 6
+    }
+  ],
+  "spacing": 6
+}

@@ -1,0 +1,14 @@
+{
+  "error": "Something went wrong. Try again.",
+  "grant": "允許",
+  "needed": "需要攝影機權限",
+  "openSettings": "Open Camera Settings",
+  "openStudio": "開啟工作室",
+  "ready": "攝影機就緒",
+  "record": "開始錄製",
+  "recording": "正在錄製",
+  "studio": "攝影機工作室",
+  "waiting": "攝影機待命",
+  "widget.summary": "開啟攝影機工作室，並顯示權限與錄影狀態。",
+  "widget.title": "攝影機"
+}

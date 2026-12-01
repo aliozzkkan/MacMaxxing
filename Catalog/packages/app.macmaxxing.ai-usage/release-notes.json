@@ -1,0 +1,4 @@
+{
+  "tr": "Gösterilecek AI araçlarını detay sayfasındaki Widget düğmesinden seçin; sınır widget boyutuna göre belirlenir. Claude oturumu süresi dolmadan kendini yeniler, giriş geçersizse Giriş gerekli satırı gösterilir.",
+  "en": "Pick the AI tools shown on the card from the Widget button on the detail page; the limit follows the widget size. The Claude session now refreshes itself, and an invalid login shows a Sign-in required row."
+}

@@ -1,0 +1,356 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "hstack",
+      "children": [
+        {
+          "type": "text",
+          "text": "{{t.subtitle}}",
+          "style": "caption"
+        },
+        {
+          "type": "spacer"
+        }
+      ],
+      "spacing": 8
+    },
+    {
+      "type": "hstack",
+      "children": [
+        {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.by4.hasData",
+              "then": {
+                "type": "vstack",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "{{t.heroTitle}}",
+                    "style": "title"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{{state.by4.caption}}",
+                    "style": "caption"
+                  }
+                ],
+                "spacing": 3
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.by4.isEmpty",
+              "then": {
+                "type": "vstack",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "{{t.noSession}}",
+                    "style": "title"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{{t.noSessionBody}}",
+                    "style": "body"
+                  }
+                ],
+                "spacing": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "when",
+          "condition": "state.by4.hasData",
+          "then": {
+            "type": "value",
+            "label": "{{t.remaining}}",
+            "value": "{{state.by4.leastText}}"
+          }
+        }
+      ],
+      "spacing": 14
+    },
+    {
+      "type": "hstack",
+      "children": [
+        {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "text",
+              "text": "{{t.chartTitle}}",
+              "style": "body"
+            },
+            {
+              "type": "chart",
+              "kind": "bar",
+              "series": "state.by4.chart",
+              "isLive": true,
+              "accessibilityLabel": "{{t.chartAccessibility}}"
+            },
+            {
+              "type": "text",
+              "text": "{{t.chartNote}}",
+              "style": "caption"
+            }
+          ],
+          "spacing": 6
+        },
+        {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "text",
+              "text": "{{t.resetsIn}}",
+              "style": "body"
+            },
+            {
+              "type": "vstack",
+              "children": [
+                {
+                  "type": "when",
+                  "condition": "state.by4.slots.0",
+                  "then": {
+                    "type": "vstack",
+                    "children": [
+                      {
+                        "type": "hstack",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "{{state.by4.slots.0.name}}",
+                            "style": "caption"
+                          },
+                          {
+                            "type": "spacer"
+                          },
+                          {
+                            "type": "text",
+                            "text": "{{state.by4.slots.0.usedText}}",
+                            "style": "caption"
+                          }
+                        ],
+                        "spacing": 6
+                      },
+                      {
+                        "type": "progress",
+                        "value": "state.by4.slots.0.used"
+                      },
+                      {
+                        "type": "when",
+                        "condition": "state.by4.slots.0.hasReset",
+                        "then": {
+                          "type": "hstack",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{{t.resetsIn}}",
+                              "style": "caption"
+                            },
+                            {
+                              "type": "spacer"
+                            },
+                            {
+                              "type": "countdown",
+                              "until": "state.by4.slots.0.resetAt",
+                              "style": "caption"
+                            }
+                          ],
+                          "spacing": 6
+                        }
+                      }
+                    ],
+                    "spacing": 3
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.by4.slots.1",
+                  "then": {
+                    "type": "vstack",
+                    "children": [
+                      {
+                        "type": "hstack",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "{{state.by4.slots.1.name}}",
+                            "style": "caption"
+                          },
+                          {
+                            "type": "spacer"
+                          },
+                          {
+                            "type": "text",
+                            "text": "{{state.by4.slots.1.usedText}}",
+                            "style": "caption"
+                          }
+                        ],
+                        "spacing": 6
+                      },
+                      {
+                        "type": "progress",
+                        "value": "state.by4.slots.1.used"
+                      },
+                      {
+                        "type": "when",
+                        "condition": "state.by4.slots.1.hasReset",
+                        "then": {
+                          "type": "hstack",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{{t.resetsIn}}",
+                              "style": "caption"
+                            },
+                            {
+                              "type": "spacer"
+                            },
+                            {
+                              "type": "countdown",
+                              "until": "state.by4.slots.1.resetAt",
+                              "style": "caption"
+                            }
+                          ],
+                          "spacing": 6
+                        }
+                      }
+                    ],
+                    "spacing": 3
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.by4.slots.2",
+                  "then": {
+                    "type": "vstack",
+                    "children": [
+                      {
+                        "type": "hstack",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "{{state.by4.slots.2.name}}",
+                            "style": "caption"
+                          },
+                          {
+                            "type": "spacer"
+                          },
+                          {
+                            "type": "text",
+                            "text": "{{state.by4.slots.2.usedText}}",
+                            "style": "caption"
+                          }
+                        ],
+                        "spacing": 6
+                      },
+                      {
+                        "type": "progress",
+                        "value": "state.by4.slots.2.used"
+                      },
+                      {
+                        "type": "when",
+                        "condition": "state.by4.slots.2.hasReset",
+                        "then": {
+                          "type": "hstack",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{{t.resetsIn}}",
+                              "style": "caption"
+                            },
+                            {
+                              "type": "spacer"
+                            },
+                            {
+                              "type": "countdown",
+                              "until": "state.by4.slots.2.resetAt",
+                              "style": "caption"
+                            }
+                          ],
+                          "spacing": 6
+                        }
+                      }
+                    ],
+                    "spacing": 3
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.by4.slots.3",
+                  "then": {
+                    "type": "vstack",
+                    "children": [
+                      {
+                        "type": "hstack",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "{{state.by4.slots.3.name}}",
+                            "style": "caption"
+                          },
+                          {
+                            "type": "spacer"
+                          },
+                          {
+                            "type": "text",
+                            "text": "{{state.by4.slots.3.usedText}}",
+                            "style": "caption"
+                          }
+                        ],
+                        "spacing": 6
+                      },
+                      {
+                        "type": "progress",
+                        "value": "state.by4.slots.3.used"
+                      },
+                      {
+                        "type": "when",
+                        "condition": "state.by4.slots.3.hasReset",
+                        "then": {
+                          "type": "hstack",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "{{t.resetsIn}}",
+                              "style": "caption"
+                            },
+                            {
+                              "type": "spacer"
+                            },
+                            {
+                              "type": "countdown",
+                              "until": "state.by4.slots.3.resetAt",
+                              "style": "caption"
+                            }
+                          ],
+                          "spacing": 6
+                        }
+                      }
+                    ],
+                    "spacing": 3
+                  }
+                }
+              ],
+              "spacing": 8
+            },
+            {
+              "type": "spacer"
+            }
+          ],
+          "spacing": 6
+        }
+      ],
+      "spacing": 18
+    }
+  ],
+  "spacing": 12
+}

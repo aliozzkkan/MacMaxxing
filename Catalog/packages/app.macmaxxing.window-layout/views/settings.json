@@ -1,0 +1,30 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "text",
+      "text": "{{t.favLabel}}",
+      "style": "caption"
+    },
+    {
+      "type": "picker",
+      "key": "favoriteAction",
+      "options": "maximize,center,restore,leftHalf,rightHalf,topHalf,bottomHalf,topLeftQuarter,topRightQuarter,bottomLeftQuarter,bottomRightQuarter,leftThird,centerThird,rightThird,leftTwoThirds,rightTwoThirds,previousDisplay,nextDisplay",
+      "style": "menu"
+    },
+    {
+      "type": "text",
+      "text": "{{t.gapLabel}}",
+      "style": "caption"
+    },
+    {
+      "type": "stepper",
+      "key": "gap",
+      "min": 0,
+      "max": 12,
+      "step": 4,
+      "unit": "pt"
+    }
+  ],
+  "spacing": 10
+}

@@ -1,0 +1,60 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "text",
+      "text": "{{t.settingTool}}",
+      "style": "caption"
+    },
+    {
+      "type": "picker",
+      "key": "tool",
+      "options": "base64,json,hash,jwt,url,uuid,time,qr,case",
+      "style": "menu"
+    },
+    {
+      "type": "text",
+      "text": "{{t.settingFavourite}}",
+      "style": "caption"
+    },
+    {
+      "type": "picker",
+      "key": "favourite",
+      "options": "uuid,time",
+      "style": "segmented"
+    },
+    {
+      "type": "text",
+      "text": "{{t.settingAlgorithm}}",
+      "style": "caption"
+    },
+    {
+      "type": "picker",
+      "key": "hashAlgorithm",
+      "options": "md5,sha1,sha256,sha512",
+      "style": "segmented"
+    },
+    {
+      "type": "text",
+      "text": "{{t.settingCase}}",
+      "style": "caption"
+    },
+    {
+      "type": "picker",
+      "key": "caseStyle",
+      "options": "camel,snake,kebab",
+      "style": "segmented"
+    },
+    {
+      "type": "toggle",
+      "title": "{{t.settingUrlSafe}}",
+      "key": "base64UrlSafe"
+    },
+    {
+      "type": "toggle",
+      "title": "{{t.settingUpper}}",
+      "key": "uuidUpper"
+    }
+  ],
+  "spacing": 10
+}

@@ -1,0 +1,38 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "hstack",
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.notMuted",
+          "then": {
+            "type": "text",
+            "text": "{{t.volumePct}}",
+            "style": "value"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isMuted",
+          "then": {
+            "type": "text",
+            "text": "{{t.muted}}",
+            "style": "value"
+          }
+        },
+        {
+          "type": "spacer"
+        }
+      ],
+      "spacing": 4
+    },
+    {
+      "type": "progress",
+      "value": "state.level",
+      "label": ""
+    }
+  ],
+  "spacing": 4
+}

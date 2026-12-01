@@ -1,0 +1,16 @@
+{
+  "type": "vstack",
+  "spacing": 2,
+  "children": [
+    {
+      "type": "text",
+      "text": "{{state.downArrow}}",
+      "style": "title"
+    },
+    {
+      "type": "text",
+      "text": "{{state.upArrow}}",
+      "style": "title"
+    }
+  ]
+}

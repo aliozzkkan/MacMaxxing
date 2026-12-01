@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 2,
+  "id": "app.macmaxxing.password-generator",
+  "version": "1.0.0",
+  "minimumHostVersion": "2.0.2",
+  "author": {
+    "name": "Appnor",
+    "url": "https://macmaxxing.appnor.io"
+  },
+  "componentKitVersion": 2,
+  "allowedNetworkHosts": [],
+  "presentation": {
+    "title": "Parola Üretici",
+    "summary": "Güçlü parolalar ve akılda kalır parola cümleleri üretir; cihazından çıkmaz.",
+    "category": "tools",
+    "systemImageName": "key.fill",
+    "accentHex": "30B0C7",
+    "defaultSize": "3x2",
+    "allowedSizes": ["1x1", "2x1", "3x1", "4x1", "2x2", "3x2", "4x2", "2x3", "3x3", "4x3", "2x4", "4x4"]
+  },
+  "capabilities": [
+    {
+      "name": "dev.tools",
+      "version": 1
+    }
+  ],
+  "refreshIntervalSeconds": 3600,
+  "defaultSettings": {
+    "mode": "password",
+    "length": 20,
+    "upper": true,
+    "lower": true,
+    "digits": true,
+    "symbols": true,
+    "excludeAmbiguous": false,
+    "words": 5,
+    "separator": "dash",
+    "capitalize": false,
+    "includeNumber": false,
+    "clearAfter": "s60"
+  }
+}

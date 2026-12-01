@@ -1,0 +1,102 @@
+{
+  "full": {
+    "jobs": [
+      {
+        "id": "a1",
+        "name": "Tatil fotoğrafları.zip",
+        "sym": "arrow.triangle.2.circlepath"
+      },
+      {
+        "id": "a2",
+        "name": "proje-kaynak.tar.gz",
+        "sym": "checkmark.circle"
+      },
+      {
+        "id": "a3",
+        "name": "eski-yedek.rar",
+        "sym": "exclamationmark.triangle"
+      },
+      {
+        "id": "a4",
+        "name": "belgeler.7z",
+        "sym": "checkmark.circle"
+      },
+      {
+        "id": "a5",
+        "name": "sunum.zip",
+        "sym": "checkmark.circle"
+      }
+    ],
+    "count": 5,
+    "hasJobs": true,
+    "noJobs": false,
+    "hasRunning": true,
+    "idle": false,
+    "latest": "Tatil fotoğrafları.zip",
+    "stRunning": true,
+    "stDone": false,
+    "stCancelled": false,
+    "errUnsupported": false,
+    "errEncrypted": false,
+    "errUnsafe": false,
+    "errFailed": false
+  },
+  "empty": {
+    "jobs": [],
+    "count": 0,
+    "hasJobs": false,
+    "noJobs": true,
+    "hasRunning": false,
+    "idle": true,
+    "latest": "",
+    "stRunning": false,
+    "stDone": false,
+    "stCancelled": false,
+    "errUnsupported": false,
+    "errEncrypted": false,
+    "errUnsafe": false,
+    "errFailed": false
+  },
+  "longText": {
+    "jobs": [
+      {
+        "id": "a1",
+        "name": "Çok uzun bir arşiv dosya adı Çok uzun bir arşiv dosya adı Çok uzun bir arşiv dosya adı Çok uzun bir arşiv dosya adı Çok uzun bir arşiv dosya adı Çok uzun bir arşiv dosya adı .tar.gz",
+        "sym": "exclamationmark.triangle"
+      },
+      {
+        "id": "a2",
+        "name": "proje-kaynak.tar.gz",
+        "sym": "checkmark.circle"
+      },
+      {
+        "id": "a3",
+        "name": "eski-yedek.rar",
+        "sym": "exclamationmark.triangle"
+      },
+      {
+        "id": "a4",
+        "name": "belgeler.7z",
+        "sym": "checkmark.circle"
+      },
+      {
+        "id": "a5",
+        "name": "sunum.zip",
+        "sym": "checkmark.circle"
+      }
+    ],
+    "count": 5,
+    "hasJobs": true,
+    "noJobs": false,
+    "hasRunning": false,
+    "idle": true,
+    "latest": "Çok uzun bir arşiv dosya adı Çok uzun bir arşiv dosya adı Çok uzun bir arşiv dosya adı Çok uzun bir arşiv dosya adı Çok uzun bir arşiv dosya adı Çok uzun bir arşiv dosya adı .tar.gz",
+    "stRunning": false,
+    "stDone": false,
+    "stCancelled": false,
+    "errUnsupported": false,
+    "errEncrypted": true,
+    "errUnsafe": false,
+    "errFailed": false
+  }
+}

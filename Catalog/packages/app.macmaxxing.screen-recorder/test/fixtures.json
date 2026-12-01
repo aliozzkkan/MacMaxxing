@@ -1,0 +1,40 @@
+{
+  "capabilities": {
+    "screen.recorder.status": {
+      "supported": true,
+      "state": "idle",
+      "countdown": 0,
+      "elapsedSeconds": 0,
+      "elapsedText": "0:00",
+      "startedAt": null,
+      "target": "",
+      "error": null,
+      "defaultTarget": "display",
+      "options": {
+        "systemAudio": false,
+        "microphone": false,
+        "cursor": true,
+        "countdown": true
+      },
+      "last": {
+        "name": "Ekran Kaydı 2026-11-05 10.00.00",
+        "fileName": "Ekran Kaydı 2026-11-05 10.00.00.mov",
+        "durationSeconds": 83,
+        "durationText": "1:23",
+        "bytes": 4521984,
+        "sizeText": "4,5 MB",
+        "dateText": "5 Kas 2026 10:01"
+      }
+    },
+    "screen.recorder.recent": {
+      "recordings": [
+        {
+          "id": "Ekran Kaydı 2026-11-05 10.00.00.mov",
+          "title": "Ekran Kaydı 2026-11-05 10.00.00",
+          "detail": "5 Kas 2026 10:01 · 4,5 MB",
+          "bytes": 4521984
+        }
+      ]
+    }
+  }
+}

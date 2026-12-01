@@ -1,0 +1,20 @@
+{
+  "type": "hstack",
+  "spacing": 14,
+  "children": [
+    {
+      "type": "stat",
+      "label": "{{t.down}}",
+      "value": "{{state.downRate}}",
+      "tone": "neutral",
+      "style": "value"
+    },
+    {
+      "type": "stat",
+      "label": "{{t.up}}",
+      "value": "{{state.upRate}}",
+      "tone": "neutral",
+      "style": "value"
+    }
+  ]
+}

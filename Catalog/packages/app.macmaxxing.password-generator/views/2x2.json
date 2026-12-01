@@ -1,0 +1,144 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "when",
+      "condition": "state.hasOutput",
+      "then": {
+        "type": "text",
+        "text": "{{state.mdNarrow}}",
+        "style": "body",
+        "markdown": true
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.hasOutput",
+      "then": {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "vstack",
+            "children": [
+              {
+                "type": "when",
+                "condition": "state.isWeak",
+                "then": {
+                  "type": "badge",
+                  "text": "{{t.strength_weak}}",
+                  "tone": "critical"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.isFair",
+                "then": {
+                  "type": "badge",
+                  "text": "{{t.strength_fair}}",
+                  "tone": "warning"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.isStrong",
+                "then": {
+                  "type": "badge",
+                  "text": "{{t.strength_strong}}",
+                  "tone": "positive"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.isVeryStrong",
+                "then": {
+                  "type": "badge",
+                  "text": "{{t.strength_veryStrong}}",
+                  "tone": "accent"
+                }
+              }
+            ],
+            "spacing": 0
+          },
+          {
+            "type": "text",
+            "text": "{{t.entropy}}",
+            "style": "caption"
+          },
+          {
+            "type": "spacer"
+          }
+        ],
+        "spacing": 6
+      }
+    },
+    {
+      "type": "vstack",
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.err_noCharset",
+          "then": {
+            "type": "text",
+            "text": "{{t.err_noCharset}}",
+            "style": "caption"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.errGeneric",
+          "then": {
+            "type": "text",
+            "text": "{{t.err_generic}}",
+            "style": "caption"
+          }
+        }
+      ],
+      "spacing": 0
+    },
+    {
+      "type": "spacer"
+    },
+    {
+      "type": "hstack",
+      "children": [
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "button",
+          "title": "",
+          "action": "regenerate",
+          "symbol": "arrow.clockwise"
+        },
+        {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.notCopied",
+              "then": {
+                "type": "button",
+                "title": "",
+                "action": "copy",
+                "symbol": "doc.on.doc"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.copied",
+              "then": {
+                "type": "button",
+                "title": "",
+                "action": "copy",
+                "symbol": "checkmark"
+              }
+            }
+          ],
+          "spacing": 0
+        }
+      ],
+      "spacing": 6
+    }
+  ],
+  "spacing": 4
+}

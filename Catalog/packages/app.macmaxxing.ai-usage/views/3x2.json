@@ -1,0 +1,94 @@
+{
+  "type": "hstack",
+  "children": [
+    {
+      "type": "when",
+      "condition": "state.by2.hasData",
+      "then": {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "spacer"
+          },
+          {
+            "type": "ring",
+            "label": "",
+            "percent": "state.by2.leftNum"
+          },
+          {
+            "type": "text",
+            "text": "{{state.by2.tightName}}",
+            "style": "body"
+          },
+          {
+            "type": "spacer"
+          }
+        ],
+        "spacing": 4
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.by2.isEmpty",
+      "then": {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "text",
+            "text": "{{t.noSession}}",
+            "style": "title"
+          },
+          {
+            "type": "text",
+            "text": "{{t.noSessionBody}}",
+            "style": "body"
+          }
+        ],
+        "spacing": 2
+      }
+    },
+    {
+      "type": "vstack",
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.by2.p0",
+          "then": {
+            "type": "progress",
+            "value": "state.by2.p0.left",
+            "label": "{{state.by2.p0.name}}"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.by2.p1",
+          "then": {
+            "type": "progress",
+            "value": "state.by2.p1.left",
+            "label": "{{state.by2.p1.name}}"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.by2.p2",
+          "then": {
+            "type": "progress",
+            "value": "state.by2.p2.left",
+            "label": "{{state.by2.p2.name}}"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.by2.p3",
+          "then": {
+            "type": "progress",
+            "value": "state.by2.p3.left",
+            "label": "{{state.by2.p3.name}}"
+          }
+        }
+      ],
+      "spacing": 7
+    }
+  ],
+  "spacing": 18
+}

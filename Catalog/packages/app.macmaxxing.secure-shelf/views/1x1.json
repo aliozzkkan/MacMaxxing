@@ -1,0 +1,34 @@
+{
+  "type": "dropTarget",
+  "accepts": [
+    "file",
+    "url",
+    "text",
+    "image"
+  ],
+  "action": "dropped",
+  "child": {
+    "type": "vstack",
+    "spacing": 2,
+    "children": [
+      {
+        "type": "when",
+        "condition": "state.isLocked",
+        "then": {
+          "type": "text",
+          "text": "{{t.locked}}",
+          "style": "body"
+        }
+      },
+      {
+        "type": "when",
+        "condition": "state.isUnlocked",
+        "then": {
+          "type": "value",
+          "label": "{{t.shelf}}",
+          "value": "{{state.itemCount}}"
+        }
+      }
+    ]
+  }
+}

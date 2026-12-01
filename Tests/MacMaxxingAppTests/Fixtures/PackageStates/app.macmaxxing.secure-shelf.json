@@ -1,0 +1,24 @@
+{
+  "empty": {
+    "hasItems": false, "isImageSelected": false, "isLocked": true, "isNoteSelected": false, "isUnlocked": false,
+    "itemCount": 0, "items": [], "noteHandle": "", "previewHandle": "", "selectedId": ""
+  },
+  "full": {
+    "hasItems": true, "isImageSelected": false, "isLocked": false, "isNoteSelected": false, "isUnlocked": true,
+    "itemCount": 3,
+    "items": [
+      {"id": "1", "name": "Pasaport.pdf", "symbol": "doc", "preview": ""},
+      {"id": "2", "name": "Not", "symbol": "note.text", "preview": ""},
+      {"id": "3", "name": "Fotoğraf.png", "symbol": "photo", "preview": ""}
+    ],
+    "noteHandle": "", "previewHandle": "", "selectedId": ""
+  },
+  "longText": {
+    "hasItems": true, "isImageSelected": false, "isLocked": false, "isNoteSelected": false, "isUnlocked": true,
+    "itemCount": 1284,
+    "items": [
+      {"id": "1", "name": "Çok uzun bir dosya adı taşıyan ve kartın güvenli alanına sığmayan şifreli belge taraması final sürüm.pdf", "symbol": "doc", "preview": ""}
+    ],
+    "noteHandle": "", "previewHandle": "", "selectedId": ""
+  }
+}

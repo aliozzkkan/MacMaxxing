@@ -1,0 +1,20 @@
+{
+  "addPlaceholder": "اكتب ملاحظة…",
+  "deleteConfirm": "حذف",
+  "deleteMessage": "سيتم حذف هذه الملاحظة نهائيًا.",
+  "deleteNote": "حذف الملاحظة",
+  "deleteTitle": "هل تريد حذف هذه الملاحظة؟",
+  "edit": "تحرير",
+  "emptyHint": "لا توجد ملاحظات بعد. اكتب ثم اضغط Return.",
+  "emptyNote": "هذه الملاحظة فارغة",
+  "emptyShort": "لا توجد ملاحظات بعد",
+  "newNote": "ملاحظة جديدة",
+  "noteList": "الملاحظات",
+  "notes": "ملاحظات",
+  "notesCount": "{{state.count}} ملاحظات",
+  "openWindow": "فتح في نافذة",
+  "preview": "معاينة",
+  "renderMarkdown": "عرض الملاحظات بصيغة Markdown",
+  "widget.summary": "اكتب ملاحظاتك السريعة وحرّرها واعرضها بصيغة Markdown؛ وهي نفس ملاحظات نافذة الملاحظات.",
+  "widget.title": "ملاحظات سريعة"
+}

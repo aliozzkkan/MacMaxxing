@@ -1,0 +1,17 @@
+/* pl translations for macOS permission prompts. */
+"NSCameraUsageDescription" = "MacMaxxing używa wbudowanej lub podłączonej kamery zewnętrznej do podglądu i nagrywania wideo.";
+"NSMicrophoneUsageDescription" = "MacMaxxing używa mikrofonu do śledzenia słów w prompterze, przewijania głosem i nagrywania dźwięku.";
+"NSSpeechRecognitionUsageDescription" = "Prompter MacMaxxing używa rozpoznawania mowy do zaznaczania czytanych słów w tekście.";
+"NSAppleEventsUsageDescription" = "MacMaxxing komunikuje się z aplikacjami muzycznymi i przeglądarkami, aby wyświetlać informacje o odtwarzaniu i sterować mediami.";
+"NSBluetoothAlwaysUsageDescription" = "MacMaxxing używa Bluetooth do wyświetlania i kontrolowania poziomu baterii oraz redukcji hałasu w słuchawkach Sony.";
+"NSDesktopFolderUsageDescription" = "MacMaxxing uzyskuje dostęp do folderu Biurko, aby wyświetlać, podglądać i na życzenie przenosić zrzuty ekranu do Kosza.";
+"NSCalendarsFullAccessUsageDescription" = "MacMaxxing uzyskuje dostęp do kalendarza, aby wyświetlać dzisiejsze wydarzenia w panelu.";
+"NSCalendarsUsageDescription" = "MacMaxxing uzyskuje dostęp do kalendarza, aby wyświetlać dzisiejsze wydarzenia w panelu.";
+"NSRemindersFullAccessUsageDescription" = "MacMaxxing uzyskuje dostęp do przypomnień, aby wyświetlać dzisiejsze przypomnienia w panelu.";
+"NSRemindersUsageDescription" = "MacMaxxing uzyskuje dostęp do przypomnień, aby wyświetlać dzisiejsze przypomnienia w panelu.";
+
+"NSAudioCaptureUsageDescription" = "MacMaxxing korzysta z dźwięku systemowego do regulacji głośności aplikacji i kształtu fali reagującego na muzykę. Dźwięk jest przetwarzany tylko na tym Macu i nigdy nie jest nagrywany.";
+
+"NSLocationWhenInUseUsageDescription" = "MacMaxxing używa przybliżonej lokalizacji, aby pokazywać lokalną pogodę w widżecie Pogoda. Lokalizacja jest wymagana tylko po dodaniu lub otwarciu widżetu.";
+"NSLocationUsageDescription" = "MacMaxxing używa przybliżonej lokalizacji, aby pokazywać lokalną pogodę w widżecie Pogoda. Lokalizacja jest wymagana tylko po dodaniu lub otwarciu widżetu.";
+"NSLocalNetworkUsageDescription" = "MacMaxxing wyszukuje urządzenia w Twojej sieci lokalnej, aby wysyłać wybrane pliki na urządzenia LocalSend. Pliki trafiają tylko na wybrane przez Ciebie urządzenie.";

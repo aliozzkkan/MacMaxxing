@@ -1,0 +1,4 @@
+{
+  "tr": "Kamera izni reddedildiyse düğme artık Sistem Ayarları'ndaki Kamera gizlilik sayfasını açar; bir sorun olursa kısa bir hata mesajı gösterilir. Özet metni gerçek davranışı anlatacak şekilde düzeltildi.",
+  "en": "When camera access is denied, the button now opens the Camera privacy page in System Settings, and a short error message appears if something goes wrong. The summary now describes what the widget actually does."
+}

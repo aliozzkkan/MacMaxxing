@@ -1,0 +1,14 @@
+{
+  "type": "hstack",
+  "spacing": 10,
+  "children": [
+    {
+      "type": "spacer"
+    },
+    {
+      "type": "button",
+      "title": "{{t.title}}",
+      "action": "run"
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "empty": {
+    "countText": "0",
+    "items": [],
+    "shares": [],
+    "topIcon": "",
+    "topName": "--",
+    "topShare": "",
+    "topWatts": "--"
+  },
+  "full": {
+    "countText": "6",
+    "items": [
+      {
+        "detail": "~4.2 W · %30",
+        "icon": "",
+        "id": "a0",
+        "name": "Google Chrome",
+        "share": 30,
+        "watts": 4.2
+      },
+      {
+        "detail": "~3.7 W · %26",
+        "icon": "",
+        "id": "a1",
+        "name": "Xcode",
+        "share": 26,
+        "watts": 3.7
+      },
+      {
+        "detail": "~3.2 W · %22",
+        "icon": "",
+        "id": "a2",
+        "name": "WindowServer",
+        "share": 22,
+        "watts": 3.2
+      },
+      {
+        "detail": "~2.7 W · %18",
+        "icon": "",
+        "id": "a3",
+        "name": "Slack",
+        "share": 18,
+        "watts": 2.7
+      },
+      {
+        "detail": "~2.2 W · %14",
+        "icon": "",
+        "id": "a4",
+        "name": "Safari",
+        "share": 14,
+        "watts": 2.2
+      },
+      {
+        "detail": "~1.7 W · %10",
+        "icon": "",
+        "id": "a5",
+        "name": "Finder",
+        "share": 10,
+        "watts": 1.7000000000000002
+      }
+    ],
+    "shares": [
+      {
+        "label": "Google Chrome",
+        "value": 4.2
+      },
+      {
+        "label": "Xcode",
+        "value": 3.7
+      },
+      {
+        "label": "WindowServer",
+        "value": 3.2
+      },
+      {
+        "label": "Slack",
+        "value": 2.7
+      },
+      {
+        "label": "Safari",
+        "value": 2.2
+      },
+      {
+        "label": "Finder",
+        "value": 1.7000000000000002
+      }
+    ],
+    "topIcon": "",
+    "topName": "Google Chrome",
+    "topShare": "%30",
+    "topWatts": "~4.2 W"
+  },
+  "longText": {
+    "countText": "6",
+    "items": [
+      {
+        "detail": "~4.2 W · %30",
+        "icon": "",
+        "id": "a0",
+        "name": "Google Chrome Helper (Renderer) çok uzun uygulama adı",
+        "share": 30,
+        "watts": 4.2
+      },
+      {
+        "detail": "~3.7 W · %26",
+        "icon": "",
+        "id": "a1",
+        "name": "Xcode Helper (Renderer) çok uzun uygulama adı",
+        "share": 26,
+        "watts": 3.7
+      },
+      {
+        "detail": "~3.2 W · %22",
+        "icon": "",
+        "id": "a2",
+        "name": "WindowServer Helper (Renderer) çok uzun uygulama adı",
+        "share": 22,
+        "watts": 3.2
+      },
+      {
+        "detail": "~2.7 W · %18",
+        "icon": "",
+        "id": "a3",
+        "name": "Slack Helper (Renderer) çok uzun uygulama adı",
+        "share": 18,
+        "watts": 2.7
+      },
+      {
+        "detail": "~2.2 W · %14",
+        "icon": "",
+        "id": "a4",
+        "name": "Safari Helper (Renderer) çok uzun uygulama adı",
+        "share": 14,
+        "watts": 2.2
+      },
+      {
+        "detail": "~1.7 W · %10",
+        "icon": "",
+        "id": "a5",
+        "name": "Finder Helper (Renderer) çok uzun uygulama adı",
+        "share": 10,
+        "watts": 1.7000000000000002
+      }
+    ],
+    "shares": [
+      {
+        "label": "Google Chrome Helper (Renderer) çok uzun uygulama adı",
+        "value": 4.2
+      },
+      {
+        "label": "Xcode Helper (Renderer) çok uzun uygulama adı",
+        "value": 3.7
+      },
+      {
+        "label": "WindowServer Helper (Renderer) çok uzun uygulama adı",
+        "value": 3.2
+      },
+      {
+        "label": "Slack Helper (Renderer) çok uzun uygulama adı",
+        "value": 2.7
+      },
+      {
+        "label": "Safari Helper (Renderer) çok uzun uygulama adı",
+        "value": 2.2
+      },
+      {
+        "label": "Finder Helper (Renderer) çok uzun uygulama adı",
+        "value": 1.7000000000000002
+      }
+    ],
+    "topIcon": "",
+    "topName": "Google Chrome Helper (Renderer) çok uzun uygulama adı",
+    "topShare": "%30",
+    "topWatts": "~4.2 W"
+  }
+}

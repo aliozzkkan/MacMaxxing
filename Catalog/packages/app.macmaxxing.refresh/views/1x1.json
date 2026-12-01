@@ -1,0 +1,11 @@
+{
+  "type": "vstack",
+  "spacing": 0,
+  "children": [
+    {
+      "type": "button",
+      "title": "{{t.title}}",
+      "action": "run"
+    }
+  ]
+}

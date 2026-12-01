@@ -1,0 +1,118 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "when",
+      "condition": "state.hasItems",
+      "then": {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "grid",
+            "items": "state.grid3",
+            "columns": 3,
+            "thumbnail": "thumbnail",
+            "title": "time",
+            "action": "preview",
+            "menu": [
+              {
+                "title": "{{t.readText}}",
+                "action": "readText",
+                "symbol": "text.viewfinder"
+              },
+              {
+                "title": "{{t.reveal}}",
+                "action": "reveal",
+                "symbol": "folder"
+              },
+              {
+                "title": "{{t.trash}}",
+                "action": "trash",
+                "symbol": "trash",
+                "confirm": {
+                  "title": "{{t.trashTitle}}",
+                  "message": "{{t.trashMessage}}",
+                  "destructiveTitle": "{{t.trash}}"
+                }
+              }
+            ]
+          },
+          {
+            "type": "hstack",
+            "children": [
+              {
+                "type": "text",
+                "text": "{{t.countLabel}}",
+                "style": "body"
+              },
+              {
+                "type": "spacer"
+              },
+              {
+                "type": "when",
+                "condition": "state.hasItems",
+                "then": {
+                  "type": "text",
+                  "text": "{{t.todayLabel}}",
+                  "style": "body"
+                }
+              }
+            ],
+            "spacing": 6
+          }
+        ],
+        "spacing": 4
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.showStatus",
+      "then": {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "when",
+            "condition": "state.needsAccess",
+            "then": {
+              "type": "vstack",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "{{t.accessNeeded}}",
+                  "style": "body"
+                },
+                {
+                  "type": "button",
+                  "title": "{{t.grant}}",
+                  "action": "requestAccess",
+                  "symbol": "folder.badge.plus"
+                }
+              ],
+              "spacing": 6
+            }
+          },
+          {
+            "type": "when",
+            "condition": "state.isFailed",
+            "then": {
+              "type": "text",
+              "text": "{{t.failed}}",
+              "style": "body"
+            }
+          },
+          {
+            "type": "when",
+            "condition": "state.isEmpty",
+            "then": {
+              "type": "text",
+              "text": "{{t.empty}}",
+              "style": "body"
+            }
+          }
+        ],
+        "spacing": 6
+      }
+    }
+  ],
+  "spacing": 4
+}

@@ -1,0 +1,16 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "text",
+      "text": "{{state.count}}",
+      "style": "value"
+    },
+    {
+      "type": "text",
+      "text": "{{t.notes}}",
+      "style": "caption"
+    }
+  ],
+  "spacing": 1
+}

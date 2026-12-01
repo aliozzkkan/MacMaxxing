@@ -1,0 +1,199 @@
+{
+  "full": {
+    "isReady": true,
+    "isEmpty": false,
+    "isUnavailable": false,
+    "summary": "3 açık port",
+    "caption": "3 işlem bağlantı bekliyor",
+    "total": 3,
+    "rows": [
+      {
+        "title": "Node.js",
+        "value": ":3000",
+        "detail": "Yalnızca bu Mac · PID 4242"
+      },
+      {
+        "title": "PostgreSQL",
+        "value": ":5432",
+        "detail": "Yalnızca bu Mac · PID 5301"
+      },
+      {
+        "title": "Python",
+        "value": ":8000",
+        "detail": "Yalnızca bu Mac · PID 6120"
+      }
+    ],
+    "items": [
+      {
+        "id": "4242-3000",
+        "title": "Node.js",
+        "detail": ":3000 · Yalnızca bu Mac"
+      },
+      {
+        "id": "5301-5432",
+        "title": "PostgreSQL",
+        "detail": ":5432 · Yalnızca bu Mac"
+      },
+      {
+        "id": "6120-8000",
+        "title": "Python",
+        "detail": ":8000 · Yalnızca bu Mac"
+      }
+    ],
+    "chart": [
+      {
+        "label": "Node.js",
+        "value": 33
+      },
+      {
+        "label": "PostgreSQL",
+        "value": 33
+      },
+      {
+        "label": "Python",
+        "value": 33
+      }
+    ],
+    "selectedId": "",
+    "hasSelected": false,
+    "noSelection": true,
+    "selected": null
+  },
+  "empty": {
+    "isReady": false,
+    "isEmpty": true,
+    "isUnavailable": false,
+    "summary": "Açık sunucu yok",
+    "caption": "Bağlantı bekleyen TCP portu bulunamadı",
+    "total": 0,
+    "rows": [],
+    "items": [],
+    "chart": [],
+    "selectedId": "",
+    "hasSelected": false,
+    "noSelection": false,
+    "selected": null
+  },
+  "longText": {
+    "isReady": true,
+    "isEmpty": false,
+    "isUnavailable": false,
+    "summary": "30 açık port",
+    "caption": "12 işlem · 22 port daha",
+    "total": 30,
+    "rows": [
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": ":9000",
+        "detail": "Yerel ağa açık · PID 1000"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": ":9001",
+        "detail": "Yerel ağa açık · PID 1001"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": ":9002",
+        "detail": "Yerel ağa açık · PID 1002"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": ":9003",
+        "detail": "Yerel ağa açık · PID 1003"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": ":9004",
+        "detail": "Yerel ağa açık · PID 1004"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": ":9005",
+        "detail": "Yerel ağa açık · PID 1005"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": ":9006",
+        "detail": "Yerel ağa açık · PID 1006"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": ":9007",
+        "detail": "Yerel ağa açık · PID 1007"
+      }
+    ],
+    "items": [
+      {
+        "id": "1000-9000",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": ":9000 · Yerel ağa açık"
+      },
+      {
+        "id": "1001-9001",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": ":9001 · Yerel ağa açık"
+      },
+      {
+        "id": "1002-9002",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": ":9002 · Yerel ağa açık"
+      },
+      {
+        "id": "1003-9003",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": ":9003 · Yerel ağa açık"
+      },
+      {
+        "id": "1004-9004",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": ":9004 · Yerel ağa açık"
+      },
+      {
+        "id": "1005-9005",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": ":9005 · Yerel ağa açık"
+      },
+      {
+        "id": "1006-9006",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": ":9006 · Yerel ağa açık"
+      },
+      {
+        "id": "1007-9007",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": ":9007 · Yerel ağa açık"
+      },
+      {
+        "id": "1008-9008",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": ":9008 · Yerel ağa açık"
+      },
+      {
+        "id": "1009-9009",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": ":9009 · Yerel ağa açık"
+      },
+      {
+        "id": "1010-9010",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": ":9010 · Yerel ağa açık"
+      },
+      {
+        "id": "1011-9011",
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "detail": ":9011 · Yerel ağa açık"
+      }
+    ],
+    "chart": [
+      {
+        "label": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": 100
+      }
+    ],
+    "selectedId": "",
+    "hasSelected": false,
+    "noSelection": true,
+    "selected": null
+  }
+}

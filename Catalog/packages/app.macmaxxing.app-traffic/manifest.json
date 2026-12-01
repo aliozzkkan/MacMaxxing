@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "id": "app.macmaxxing.app-traffic",
+  "version": "1.0.0",
+  "minimumHostVersion": "1.0.0",
+  "author": {
+    "name": "Appnor",
+    "url": "https://macmaxxing.appnor.io"
+  },
+  "componentKitVersion": 2,
+  "allowedNetworkHosts": [],
+  "presentation": {
+    "title": "Uygulama Trafiği",
+    "summary": "Hangi uygulamaların interneti kullandığını gösterir; uygulamanın internetini keser veya hızını sınırlar.",
+    "category": "tools",
+    "systemImageName": "arrow.up.arrow.down.circle",
+    "accentHex": "0A84FF",
+    "defaultSize": "2x3",
+    "allowedSizes": [
+      "1x1",
+      "2x1",
+      "3x1",
+      "4x1",
+      "2x2",
+      "3x2",
+      "4x2",
+      "2x3",
+      "3x3",
+      "4x3",
+      "2x4",
+      "4x4"
+    ]
+  },
+  "capabilities": [
+    {
+      "name": "network.apps",
+      "version": 1
+    },
+    {
+      "name": "network.control",
+      "version": 1
+    }
+  ],
+  "refreshIntervalSeconds": 5,
+  "defaultSettings": {
+    "maximumRows": 5,
+    "sort": "total",
+    "refreshIntervalSeconds": 2
+  }
+}

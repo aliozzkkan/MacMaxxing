@@ -1,0 +1,17 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "text",
+      "text": "{{state.favShort}}",
+      "style": "body"
+    },
+    {
+      "type": "button",
+      "title": "",
+      "action": "favCopy",
+      "symbol": "doc.on.doc"
+    }
+  ],
+  "spacing": 4
+}

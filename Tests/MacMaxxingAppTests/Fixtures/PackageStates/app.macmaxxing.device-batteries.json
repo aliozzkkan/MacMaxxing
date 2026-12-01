@@ -1,0 +1,126 @@
+{
+  "full": {
+    "isReady": true,
+    "isEmpty": false,
+    "isUnavailable": false,
+    "hasLow": true,
+    "allGood": false,
+    "summary": "3 bağlı cihaz",
+    "caption": "AirPods Pro pili düşük",
+    "lowText": "AirPods Pro pili düşük",
+    "lowest": {
+      "name": "AirPods Pro",
+      "percent": 18,
+      "valueText": "%18"
+    },
+    "rows": [
+      {
+        "title": "AirPods Pro",
+        "value": "%18",
+        "detail": "Pil düşük"
+      },
+      {
+        "title": "Magic Keyboard",
+        "value": "%84"
+      },
+      {
+        "title": "Magic Mouse",
+        "value": "%62"
+      }
+    ],
+    "chart": [
+      {
+        "label": "AirPods Pro",
+        "value": 18
+      },
+      {
+        "label": "Magic Keyboard",
+        "value": 84
+      },
+      {
+        "label": "Magic Mouse",
+        "value": 62
+      }
+    ]
+  },
+  "empty": {
+    "isReady": false,
+    "isEmpty": true,
+    "isUnavailable": false,
+    "hasLow": false,
+    "allGood": false,
+    "summary": "Cihaz bulunamadı",
+    "caption": "",
+    "lowText": "",
+    "lowest": null,
+    "rows": [],
+    "chart": []
+  },
+  "longText": {
+    "isReady": true,
+    "isEmpty": false,
+    "isUnavailable": false,
+    "hasLow": false,
+    "allGood": true,
+    "summary": "6 bağlı cihaz",
+    "caption": "",
+    "lowText": "",
+    "lowest": {
+      "name": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı0",
+      "percent": 71,
+      "valueText": "%71"
+    },
+    "rows": [
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı0",
+        "value": "%71"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı1",
+        "value": "%71"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı2",
+        "value": "%71"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı3",
+        "value": "%71"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı4",
+        "value": "%71"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı5",
+        "value": "%71"
+      }
+    ],
+    "chart": [
+      {
+        "label": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı0",
+        "value": 71
+      },
+      {
+        "label": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı1",
+        "value": 71
+      },
+      {
+        "label": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı2",
+        "value": 71
+      },
+      {
+        "label": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı3",
+        "value": 71
+      },
+      {
+        "label": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı4",
+        "value": 71
+      },
+      {
+        "label": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı5",
+        "value": 71
+      }
+    ]
+  }
+}

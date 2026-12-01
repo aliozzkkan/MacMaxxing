@@ -1,0 +1,14 @@
+{
+  "error": "Something went wrong. Try again.",
+  "grant": "Permitir",
+  "needed": "Permissão de câmera necessária",
+  "openSettings": "Open Camera Settings",
+  "openStudio": "Abrir Estúdio",
+  "ready": "Câmera pronta",
+  "record": "Iniciar gravação",
+  "recording": "Gravando",
+  "studio": "Estúdio de Câmera",
+  "waiting": "Câmera em espera",
+  "widget.summary": "Abre o Estúdio de câmera e mostra o status de permissão e gravação.",
+  "widget.title": "Câmera"
+}

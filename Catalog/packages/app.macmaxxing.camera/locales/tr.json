@@ -1,0 +1,14 @@
+{
+  "error": "Bir sorun oluştu, tekrar dene.",
+  "grant": "İzin ver",
+  "needed": "Kamera izni gerekiyor",
+  "openSettings": "Kamera Ayarlarını Aç",
+  "openStudio": "Stüdyoyu Aç",
+  "ready": "Kamera hazır",
+  "record": "Kaydı başlat",
+  "recording": "Kaydediliyor",
+  "studio": "Kamera Stüdyosu",
+  "waiting": "Kamera bekliyor",
+  "widget.summary": "Kamera Stüdyosu'nu açar, izin ve kayıt durumunu gösterir.",
+  "widget.title": "Kamera"
+}

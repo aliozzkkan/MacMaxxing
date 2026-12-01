@@ -1,0 +1,86 @@
+{
+  "full": {
+    "playing": true,
+    "hasTrack": true,
+    "isIdle": false,
+    "title": "Gece Yolculuğu",
+    "artist": "Sanatçı Adı",
+    "album": "Albüm Adı",
+    "appName": "Müzik",
+    "subtitle": "Sanatçı Adı",
+    "artwork": "",
+    "elapsed": 61,
+    "duration": 215,
+    "rate": 1,
+    "at": 1800000000,
+    "canSeek": true,
+    "hasSource": true,
+    "queue": [
+      {
+        "id": "0",
+        "title": "Gece Yolculuğu 1",
+        "detail": "Sanatçı Adı"
+      },
+      {
+        "id": "1",
+        "title": "Gece Yolculuğu 2",
+        "detail": "Sanatçı Adı"
+      }
+    ],
+    "hasQueue": true
+  },
+  "empty": {
+    "playing": false,
+    "hasTrack": false,
+    "isIdle": true,
+    "title": "",
+    "artist": "",
+    "album": "",
+    "appName": "",
+    "subtitle": "",
+    "artwork": "",
+    "elapsed": 0,
+    "duration": 0,
+    "rate": 0,
+    "at": 1800000000,
+    "canSeek": false,
+    "hasSource": false,
+    "queue": [],
+    "hasQueue": false
+  },
+  "longText": {
+    "playing": true,
+    "hasTrack": true,
+    "isIdle": false,
+    "title": "Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı ",
+    "artist": "Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı ",
+    "album": "Çok uzun bir albüm adı Çok uzun bir albüm adı Çok uzun bir albüm adı Çok uzun bir albüm adı Çok uzun bir albüm adı Çok uzun bir albüm adı Çok uzun bir albüm adı Çok uzun bir albüm adı ",
+    "appName": "Müzik",
+    "subtitle": "Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı ",
+    "artwork": "",
+    "elapsed": 61,
+    "duration": 215,
+    "rate": 1,
+    "at": 1800000000,
+    "canSeek": true,
+    "hasSource": true,
+    "queue": [
+      {
+        "id": "0",
+        "title": "Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı  1",
+        "detail": "Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı "
+      },
+      {
+        "id": "1",
+        "title": "Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı  2",
+        "detail": "Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı "
+      },
+      {
+        "id": "2",
+        "title": "Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı Çok uzun bir şarkı adı  3",
+        "detail": "Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı Çok uzun bir sanatçı adı "
+      }
+    ],
+    "hasQueue": true
+  }
+}

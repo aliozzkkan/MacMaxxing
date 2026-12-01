@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "id": "app.macmaxxing.quick-notes",
+  "version": "1.0.0",
+  "minimumHostVersion": "2.0.0",
+  "author": {
+    "name": "Appnor",
+    "url": "https://macmaxxing.appnor.io"
+  },
+  "componentKitVersion": 2,
+  "allowedNetworkHosts": [],
+  "presentation": {
+    "title": "Hızlı Notlar",
+    "summary": "Hızlı notlarını yaz, Markdown önizle; not penceresiyle aynı notları kullanır.",
+    "category": "productivity",
+    "systemImageName": "note.text",
+    "accentHex": "FFB340",
+    "defaultSize": "2x2",
+    "allowedSizes": [
+      "1x1",
+      "2x1",
+      "3x1",
+      "4x1",
+      "2x2",
+      "3x2",
+      "4x2",
+      "2x3",
+      "3x3",
+      "4x3",
+      "2x4",
+      "4x4"
+    ]
+  },
+  "capabilities": [
+    {
+      "name": "notes.scratchpad",
+      "version": 1
+    }
+  ],
+  "refreshIntervalSeconds": 60,
+  "defaultSettings": {
+    "renderMarkdown": true
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "when",
+      "condition": "state.notMuted",
+      "then": {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "text",
+            "text": "{{t.volumePct}}",
+            "style": "value"
+          },
+          {
+            "type": "text",
+            "text": "{{t.volume}}",
+            "style": "caption"
+          }
+        ],
+        "spacing": 0
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.isMuted",
+      "then": {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "symbol",
+            "name": "speaker.slash.fill"
+          },
+          {
+            "type": "text",
+            "text": "{{t.muted}}",
+            "style": "caption"
+          }
+        ],
+        "spacing": 2
+      }
+    }
+  ],
+  "spacing": 0
+}

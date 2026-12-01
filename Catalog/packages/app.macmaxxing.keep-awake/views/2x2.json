@@ -1,0 +1,137 @@
+{
+  "type": "vstack",
+  "spacing": 6,
+  "children": [
+    {
+      "type": "vstack",
+      "spacing": 0,
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.isTimed",
+          "then": {
+            "type": "text",
+            "text": "{{t.awakeRemaining}}",
+            "style": "caption"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isIndefinite",
+          "then": {
+            "type": "text",
+            "text": "{{t.awake}}",
+            "style": "caption"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isIdle",
+          "then": {
+            "type": "text",
+            "text": "{{t.status}}",
+            "style": "caption"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isTimed",
+          "then": {
+            "type": "countdown",
+            "until": "state.endsAt",
+            "style": "value"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isIndefinite",
+          "then": {
+            "type": "text",
+            "text": "{{t.indef}}",
+            "style": "value"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isIdle",
+          "then": {
+            "type": "text",
+            "text": "{{t.off}}",
+            "style": "value"
+          }
+        }
+      ]
+    },
+    {
+      "type": "when",
+      "condition": "state.isTimed",
+      "then": {
+        "type": "progress",
+        "value": "state.progress",
+        "label": ""
+      }
+    },
+    {
+      "type": "vstack",
+      "spacing": 0,
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.isActive",
+          "then": {
+            "type": "text",
+            "text": "{{t.awakeNote}}",
+            "style": "caption"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isIdle",
+          "then": {
+            "type": "text",
+            "text": "{{t.idleNote}}",
+            "style": "caption"
+          }
+        }
+      ]
+    },
+    {
+      "type": "spacer"
+    },
+    {
+      "type": "when",
+      "condition": "state.isActive",
+      "then": {
+        "type": "button",
+        "title": "{{t.stop}}",
+        "action": "stop",
+        "symbol": "stop.fill"
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.isIdle",
+      "then": {
+        "type": "hstack",
+        "spacing": 6,
+        "children": [
+          {
+            "type": "when",
+            "condition": "state.isIdle",
+            "then": {
+              "type": "button",
+              "title": "{{t.start}}",
+              "action": "start15",
+              "symbol": "play.fill"
+            }
+          },
+          {
+            "type": "button",
+            "title": "{{t.h1s}}",
+            "action": "start60"
+          }
+        ]
+      }
+    }
+  ]
+}

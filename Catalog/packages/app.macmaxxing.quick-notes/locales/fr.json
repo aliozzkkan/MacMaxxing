@@ -1,0 +1,20 @@
+{
+  "addPlaceholder": "Écrire une note…",
+  "deleteConfirm": "Supprimer",
+  "deleteMessage": "Cette note sera supprimée définitivement.",
+  "deleteNote": "Supprimer la note",
+  "deleteTitle": "Supprimer cette note ?",
+  "edit": "Modifier",
+  "emptyHint": "Pas encore de notes. Tape puis appuie sur Retour.",
+  "emptyNote": "Cette note est vide",
+  "emptyShort": "Pas encore de notes",
+  "newNote": "Nouvelle note",
+  "noteList": "Notes",
+  "notes": "Notes",
+  "notesCount": "{{state.count}} notes",
+  "openWindow": "Ouvrir dans la fenêtre",
+  "preview": "Aperçu",
+  "renderMarkdown": "Afficher les notes en Markdown",
+  "widget.summary": "Écris, modifie et prévisualise tes notes rapides en Markdown ; ce sont les mêmes notes que dans la fenêtre de notes.",
+  "widget.title": "Notes rapides"
+}

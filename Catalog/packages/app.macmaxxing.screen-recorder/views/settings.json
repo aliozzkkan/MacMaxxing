@@ -1,0 +1,32 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "text",
+      "text": "{{t.defaultTarget}}",
+      "style": "caption"
+    },
+    {
+      "type": "picker",
+      "key": "defaultTarget",
+      "options": "display,window,area",
+      "style": "segmented"
+    },
+    {
+      "type": "toggle",
+      "title": "{{t.systemAudio}}",
+      "key": "systemAudio"
+    },
+    {
+      "type": "toggle",
+      "title": "{{t.microphone}}",
+      "key": "microphone"
+    },
+    {
+      "type": "toggle",
+      "title": "{{t.countdownOpt}}",
+      "key": "countdown"
+    }
+  ],
+  "spacing": 10
+}

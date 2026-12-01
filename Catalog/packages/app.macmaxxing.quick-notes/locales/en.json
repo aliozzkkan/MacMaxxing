@@ -1,0 +1,20 @@
+{
+  "addPlaceholder": "Write a note…",
+  "deleteConfirm": "Delete",
+  "deleteMessage": "This note is deleted permanently.",
+  "deleteNote": "Delete note",
+  "deleteTitle": "Delete this note?",
+  "edit": "Edit",
+  "emptyHint": "No notes yet. Type and press Return.",
+  "emptyNote": "This note is empty",
+  "emptyShort": "No notes yet",
+  "newNote": "New note",
+  "noteList": "Notes",
+  "notes": "Notes",
+  "notesCount": "{{state.count}} notes",
+  "openWindow": "Open in window",
+  "preview": "Preview",
+  "renderMarkdown": "Show notes as Markdown",
+  "widget.summary": "Write, edit and preview your quick notes as Markdown; it uses the same notes as the notes window.",
+  "widget.title": "Quick Notes"
+}

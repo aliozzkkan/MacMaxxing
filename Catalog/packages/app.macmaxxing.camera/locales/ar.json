@@ -1,0 +1,14 @@
+{
+  "error": "Something went wrong. Try again.",
+  "grant": "السماح",
+  "needed": "إذن الكاميرا مطلوب",
+  "openSettings": "Open Camera Settings",
+  "openStudio": "فتح الاستوديو",
+  "ready": "الكاميرا جاهزة",
+  "record": "بدء التسجيل",
+  "recording": "جارٍ التسجيل",
+  "studio": "استوديو الكاميرا",
+  "waiting": "الكاميرا في وضع الاستعداد",
+  "widget.summary": "يفتح استوديو الكاميرا ويعرض حالة الإذن والتسجيل.",
+  "widget.title": "الكاميرا"
+}

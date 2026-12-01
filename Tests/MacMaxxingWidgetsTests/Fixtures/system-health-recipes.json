@@ -1,0 +1,1935 @@
+{
+  "views": {
+    "1x1": {
+      "type": "hstack",
+      "spacing": 0,
+      "children": [
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "when",
+          "condition": "state.settings.showCPU",
+          "then": {
+            "type": "vstack",
+            "spacing": 0,
+            "children": [
+              {
+                "type": "when",
+                "condition": "state.isOk",
+                "then": {
+                  "type": "stat",
+                  "label": "{{t.cpu}}",
+                  "value": "{{state.cpu.text}}",
+                  "tone": "positive",
+                  "style": "value"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.isWarning",
+                "then": {
+                  "type": "stat",
+                  "label": "{{t.cpu}}",
+                  "value": "{{state.cpu.text}}",
+                  "tone": "warning",
+                  "style": "value"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.isCritical",
+                "then": {
+                  "type": "stat",
+                  "label": "{{t.cpu}}",
+                  "value": "{{state.cpu.text}}",
+                  "tone": "critical",
+                  "style": "value"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.isMeasuring",
+                "then": {
+                  "type": "stat",
+                  "label": "{{t.cpu}}",
+                  "value": "{{state.cpu.text}}",
+                  "tone": "neutral",
+                  "style": "value"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "spacer"
+        }
+      ]
+    },
+    "2x1": {
+      "type": "hstack",
+      "spacing": 8,
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.settings.showCPU",
+          "then": {
+            "type": "vstack",
+            "spacing": 0,
+            "children": [
+              {
+                "type": "when",
+                "condition": "state.isOk",
+                "then": {
+                  "type": "stat",
+                  "label": "{{t.cpu}}",
+                  "value": "{{state.cpu.text}}",
+                  "tone": "positive",
+                  "style": "value"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.isWarning",
+                "then": {
+                  "type": "stat",
+                  "label": "{{t.cpu}}",
+                  "value": "{{state.cpu.text}}",
+                  "tone": "warning",
+                  "style": "value"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.isCritical",
+                "then": {
+                  "type": "stat",
+                  "label": "{{t.cpu}}",
+                  "value": "{{state.cpu.text}}",
+                  "tone": "critical",
+                  "style": "value"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.isMeasuring",
+                "then": {
+                  "type": "stat",
+                  "label": "{{t.cpu}}",
+                  "value": "{{state.cpu.text}}",
+                  "tone": "neutral",
+                  "style": "value"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "when",
+          "condition": "state.settings.showMemory",
+          "then": {
+            "type": "stat",
+            "label": "{{t.memory}}",
+            "value": "{{state.memory.text}}",
+            "tone": "neutral",
+            "style": "value"
+          }
+        }
+      ]
+    },
+    "3x1": {
+      "type": "hstack",
+      "spacing": 10,
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.settings.showCPU",
+          "then": {
+            "type": "vstack",
+            "spacing": 0,
+            "children": [
+              {
+                "type": "when",
+                "condition": "state.isOk",
+                "then": {
+                  "type": "stat",
+                  "label": "{{t.cpu}}",
+                  "value": "{{state.cpu.text}}",
+                  "tone": "positive",
+                  "style": "value"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.isWarning",
+                "then": {
+                  "type": "stat",
+                  "label": "{{t.cpu}}",
+                  "value": "{{state.cpu.text}}",
+                  "tone": "warning",
+                  "style": "value"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.isCritical",
+                "then": {
+                  "type": "stat",
+                  "label": "{{t.cpu}}",
+                  "value": "{{state.cpu.text}}",
+                  "tone": "critical",
+                  "style": "value"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.isMeasuring",
+                "then": {
+                  "type": "stat",
+                  "label": "{{t.cpu}}",
+                  "value": "{{state.cpu.text}}",
+                  "tone": "neutral",
+                  "style": "value"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "when",
+          "condition": "state.settings.showMemory",
+          "then": {
+            "type": "stat",
+            "label": "{{t.memory}}",
+            "value": "{{state.memory.text}}",
+            "tone": "neutral",
+            "style": "value"
+          }
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "vstack",
+          "spacing": 0,
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.isOk",
+              "then": {
+                "type": "badge",
+                "text": "{{state.thermal.label}}",
+                "tone": "positive"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isWarning",
+              "then": {
+                "type": "badge",
+                "text": "{{state.thermal.label}}",
+                "tone": "warning"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isCritical",
+              "then": {
+                "type": "badge",
+                "text": "{{state.thermal.label}}",
+                "tone": "critical"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isMeasuring",
+              "then": {
+                "type": "badge",
+                "text": "{{t.monitoring}}",
+                "tone": "neutral"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "4x1": {
+      "type": "hstack",
+      "spacing": 10,
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.settings.showCPU",
+          "then": {
+            "type": "vstack",
+            "spacing": 0,
+            "children": [
+              {
+                "type": "when",
+                "condition": "state.isOk",
+                "then": {
+                  "type": "stat",
+                  "label": "{{t.cpu}}",
+                  "value": "{{state.cpu.text}}",
+                  "tone": "positive",
+                  "style": "value"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.isWarning",
+                "then": {
+                  "type": "stat",
+                  "label": "{{t.cpu}}",
+                  "value": "{{state.cpu.text}}",
+                  "tone": "warning",
+                  "style": "value"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.isCritical",
+                "then": {
+                  "type": "stat",
+                  "label": "{{t.cpu}}",
+                  "value": "{{state.cpu.text}}",
+                  "tone": "critical",
+                  "style": "value"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.isMeasuring",
+                "then": {
+                  "type": "stat",
+                  "label": "{{t.cpu}}",
+                  "value": "{{state.cpu.text}}",
+                  "tone": "neutral",
+                  "style": "value"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "when",
+          "condition": "state.settings.showMemory",
+          "then": {
+            "type": "stat",
+            "label": "{{t.memory}}",
+            "value": "{{state.memory.text}}",
+            "tone": "neutral",
+            "style": "value"
+          }
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "when",
+          "condition": "state.settings.showDisk",
+          "then": {
+            "type": "stat",
+            "label": "{{t.disk}}",
+            "value": "{{state.disk.text}}",
+            "tone": "neutral",
+            "style": "value"
+          }
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "vstack",
+          "spacing": 0,
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.isOk",
+              "then": {
+                "type": "badge",
+                "text": "{{state.thermal.label}}",
+                "tone": "positive"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isWarning",
+              "then": {
+                "type": "badge",
+                "text": "{{state.thermal.label}}",
+                "tone": "warning"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isCritical",
+              "then": {
+                "type": "badge",
+                "text": "{{state.thermal.label}}",
+                "tone": "critical"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isMeasuring",
+              "then": {
+                "type": "badge",
+                "text": "{{t.monitoring}}",
+                "tone": "neutral"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "3x3": {
+      "type": "vstack",
+      "spacing": 6,
+      "children": [
+        {
+          "type": "hstack",
+          "spacing": 12,
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.settings.showCPU",
+              "then": {
+                "type": "ring",
+                "label": "{{t.cpu}}",
+                "percent": "{{state.cpu.value}}"
+              }
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "vstack",
+              "spacing": 8,
+              "children": [
+                {
+                  "type": "vstack",
+                  "spacing": 0,
+                  "children": [
+                    {
+                      "type": "when",
+                      "condition": "state.isOk",
+                      "then": {
+                        "type": "badge",
+                        "text": "{{state.thermal.label}}",
+                        "tone": "positive"
+                      }
+                    },
+                    {
+                      "type": "when",
+                      "condition": "state.isWarning",
+                      "then": {
+                        "type": "badge",
+                        "text": "{{state.thermal.label}}",
+                        "tone": "warning"
+                      }
+                    },
+                    {
+                      "type": "when",
+                      "condition": "state.isCritical",
+                      "then": {
+                        "type": "badge",
+                        "text": "{{state.thermal.label}}",
+                        "tone": "critical"
+                      }
+                    },
+                    {
+                      "type": "when",
+                      "condition": "state.isMeasuring",
+                      "then": {
+                        "type": "badge",
+                        "text": "{{t.monitoring}}",
+                        "tone": "neutral"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "when",
+                  "condition": "state.settings.showNetwork",
+                  "then": {
+                    "type": "vstack",
+                    "spacing": 6,
+                    "children": [
+                      {
+                        "type": "value",
+                        "label": "{{t.download}}",
+                        "value": "{{state.network.down}}"
+                      },
+                      {
+                        "type": "value",
+                        "label": "{{t.upload}}",
+                        "value": "{{state.network.up}}"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "vstack",
+          "spacing": 4,
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.settings.showMemory",
+              "then": {
+                "type": "bar",
+                "label": "{{t.memory}}",
+                "percent": "{{state.memory.value}}"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.settings.showGPU",
+              "then": {
+                "type": "bar",
+                "label": "{{t.gpu}}",
+                "percent": "{{state.gpu.value}}"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.settings.showDisk",
+              "then": {
+                "type": "bar",
+                "label": "{{t.disk}}",
+                "percent": "{{state.disk.value}}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "4x3": {
+      "type": "vstack",
+      "spacing": 8,
+      "children": [
+        {
+          "type": "hstack",
+          "spacing": 10,
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.settings.showCPU",
+              "then": {
+                "type": "value",
+                "label": "{{t.cpu}}",
+                "value": "{{state.cpu.text}}"
+              }
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "when",
+              "condition": "state.settings.showMemory",
+              "then": {
+                "type": "value",
+                "label": "{{t.memory}}",
+                "value": "{{state.memory.text}}"
+              }
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "when",
+              "condition": "state.settings.showGPU",
+              "then": {
+                "type": "value",
+                "label": "{{t.gpu}}",
+                "value": "{{state.gpu.text}}"
+              }
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "when",
+              "condition": "state.settings.showDisk",
+              "then": {
+                "type": "value",
+                "label": "{{t.disk}}",
+                "value": "{{state.disk.text}}"
+              }
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "kind": "line",
+          "series": "state.history",
+          "isLive": false
+        },
+        {
+          "type": "hstack",
+          "spacing": 10,
+          "children": [
+            {
+              "type": "vstack",
+              "spacing": 0,
+              "children": [
+                {
+                  "type": "when",
+                  "condition": "state.isOk",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{state.thermal.label}}",
+                    "tone": "positive"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isWarning",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{state.thermal.label}}",
+                    "tone": "warning"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isCritical",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{state.thermal.label}}",
+                    "tone": "critical"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isMeasuring",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{t.monitoring}}",
+                    "tone": "neutral"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "when",
+              "condition": "state.settings.showNetwork",
+              "then": {
+                "type": "hstack",
+                "spacing": 14,
+                "children": [
+                  {
+                    "type": "value",
+                    "label": "{{t.download}}",
+                    "value": "{{state.network.down}}"
+                  },
+                  {
+                    "type": "value",
+                    "label": "{{t.upload}}",
+                    "value": "{{state.network.up}}"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "4x4": {
+      "type": "vstack",
+      "spacing": 10,
+      "children": [
+        {
+          "type": "hstack",
+          "spacing": 12,
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.settings.showCPU",
+              "then": {
+                "type": "ring",
+                "label": "{{t.cpu}}",
+                "percent": "{{state.cpu.value}}"
+              }
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "vstack",
+              "spacing": 8,
+              "children": [
+                {
+                  "type": "spacer"
+                },
+                {
+                  "type": "when",
+                  "condition": "state.settings.showMemory",
+                  "then": {
+                    "type": "bar",
+                    "label": "{{t.memory}}",
+                    "percent": "{{state.memory.value}}"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.settings.showGPU",
+                  "then": {
+                    "type": "bar",
+                    "label": "{{t.gpu}}",
+                    "percent": "{{state.gpu.value}}"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.settings.showDisk",
+                  "then": {
+                    "type": "bar",
+                    "label": "{{t.disk}}",
+                    "percent": "{{state.disk.value}}"
+                  }
+                },
+                {
+                  "type": "spacer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "kind": "line",
+          "series": "state.history",
+          "isLive": false
+        },
+        {
+          "type": "hstack",
+          "spacing": 10,
+          "children": [
+            {
+              "type": "vstack",
+              "spacing": 0,
+              "children": [
+                {
+                  "type": "when",
+                  "condition": "state.isOk",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{state.thermal.label}}",
+                    "tone": "positive"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isWarning",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{state.thermal.label}}",
+                    "tone": "warning"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isCritical",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{state.thermal.label}}",
+                    "tone": "critical"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isMeasuring",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{t.monitoring}}",
+                    "tone": "neutral"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "when",
+              "condition": "state.settings.showNetwork",
+              "then": {
+                "type": "hstack",
+                "spacing": 14,
+                "children": [
+                  {
+                    "type": "value",
+                    "label": "{{t.download}}",
+                    "value": "{{state.network.down}}"
+                  },
+                  {
+                    "type": "value",
+                    "label": "{{t.upload}}",
+                    "value": "{{state.network.up}}"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2x2": {
+      "type": "vstack",
+      "spacing": 4,
+      "children": [
+        {
+          "type": "hstack",
+          "spacing": 6,
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.settings.showCPU",
+              "then": {
+                "type": "vstack",
+                "spacing": 0,
+                "children": [
+                  {
+                    "type": "when",
+                    "condition": "state.isOk",
+                    "then": {
+                      "type": "stat",
+                      "label": "{{t.cpu}}",
+                      "value": "{{state.cpu.text}}",
+                      "tone": "positive",
+                      "style": "value"
+                    }
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.isWarning",
+                    "then": {
+                      "type": "stat",
+                      "label": "{{t.cpu}}",
+                      "value": "{{state.cpu.text}}",
+                      "tone": "warning",
+                      "style": "value"
+                    }
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.isCritical",
+                    "then": {
+                      "type": "stat",
+                      "label": "{{t.cpu}}",
+                      "value": "{{state.cpu.text}}",
+                      "tone": "critical",
+                      "style": "value"
+                    }
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.isMeasuring",
+                    "then": {
+                      "type": "stat",
+                      "label": "{{t.cpu}}",
+                      "value": "{{state.cpu.text}}",
+                      "tone": "neutral",
+                      "style": "value"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "vstack",
+              "spacing": 0,
+              "children": [
+                {
+                  "type": "when",
+                  "condition": "state.isOk",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{state.thermal.label}}",
+                    "tone": "positive"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isWarning",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{state.thermal.label}}",
+                    "tone": "warning"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isCritical",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{state.thermal.label}}",
+                    "tone": "critical"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isMeasuring",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{t.monitoring}}",
+                    "tone": "neutral"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "when",
+          "condition": "state.settings.showMemory",
+          "then": {
+            "type": "bar",
+            "label": "{{t.memory}}",
+            "percent": "{{state.memory.value}}"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.settings.showGPU",
+          "then": {
+            "type": "bar",
+            "label": "{{t.gpu}}",
+            "percent": "{{state.gpu.value}}"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.settings.showDisk",
+          "then": {
+            "type": "bar",
+            "label": "{{t.disk}}",
+            "percent": "{{state.disk.value}}"
+          }
+        }
+      ]
+    },
+    "3x2": {
+      "type": "vstack",
+      "spacing": 6,
+      "children": [
+        {
+          "type": "hstack",
+          "spacing": 10,
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.settings.showCPU",
+              "then": {
+                "type": "value",
+                "label": "{{t.cpu}}",
+                "value": "{{state.cpu.text}}"
+              }
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "when",
+              "condition": "state.settings.showMemory",
+              "then": {
+                "type": "value",
+                "label": "{{t.memory}}",
+                "value": "{{state.memory.text}}"
+              }
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "vstack",
+              "spacing": 0,
+              "children": [
+                {
+                  "type": "when",
+                  "condition": "state.isOk",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{state.thermal.label}}",
+                    "tone": "positive"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isWarning",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{state.thermal.label}}",
+                    "tone": "warning"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isCritical",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{state.thermal.label}}",
+                    "tone": "critical"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isMeasuring",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{t.monitoring}}",
+                    "tone": "neutral"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "kind": "line",
+          "series": "state.history",
+          "isLive": false,
+          "seriesInfo": [
+            {
+              "key": "cpu",
+              "label": "{{t.cpu}}",
+              "unit": "%"
+            }
+          ]
+        }
+      ]
+    },
+    "4x2": {
+      "type": "vstack",
+      "spacing": 8,
+      "children": [
+        {
+          "type": "hstack",
+          "spacing": 8,
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.settings.showCPU",
+              "then": {
+                "type": "vstack",
+                "spacing": 0,
+                "children": [
+                  {
+                    "type": "when",
+                    "condition": "state.isOk",
+                    "then": {
+                      "type": "stat",
+                      "label": "{{t.cpu}}",
+                      "value": "{{state.cpu.text}}",
+                      "tone": "positive",
+                      "style": "value"
+                    }
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.isWarning",
+                    "then": {
+                      "type": "stat",
+                      "label": "{{t.cpu}}",
+                      "value": "{{state.cpu.text}}",
+                      "tone": "warning",
+                      "style": "value"
+                    }
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.isCritical",
+                    "then": {
+                      "type": "stat",
+                      "label": "{{t.cpu}}",
+                      "value": "{{state.cpu.text}}",
+                      "tone": "critical",
+                      "style": "value"
+                    }
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.isMeasuring",
+                    "then": {
+                      "type": "stat",
+                      "label": "{{t.cpu}}",
+                      "value": "{{state.cpu.text}}",
+                      "tone": "neutral",
+                      "style": "value"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "when",
+              "condition": "state.settings.showMemory",
+              "then": {
+                "type": "stat",
+                "label": "{{t.memory}}",
+                "value": "{{state.memory.text}}",
+                "tone": "neutral",
+                "style": "value"
+              }
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "when",
+              "condition": "state.settings.showGPU",
+              "then": {
+                "type": "stat",
+                "label": "{{t.gpu}}",
+                "value": "{{state.gpu.text}}",
+                "tone": "neutral",
+                "style": "value"
+              }
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "when",
+              "condition": "state.settings.showDisk",
+              "then": {
+                "type": "stat",
+                "label": "{{t.disk}}",
+                "value": "{{state.disk.text}}",
+                "tone": "neutral",
+                "style": "value"
+              }
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "vstack",
+              "spacing": 0,
+              "children": [
+                {
+                  "type": "when",
+                  "condition": "state.isOk",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{state.thermal.label}}",
+                    "tone": "positive"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isWarning",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{state.thermal.label}}",
+                    "tone": "warning"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isCritical",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{state.thermal.label}}",
+                    "tone": "critical"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isMeasuring",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{t.monitoring}}",
+                    "tone": "neutral"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "kind": "line",
+          "series": "state.history",
+          "isLive": false
+        }
+      ]
+    },
+    "2x3": {
+      "type": "vstack",
+      "spacing": 8,
+      "children": [
+        {
+          "type": "hstack",
+          "spacing": 6,
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.settings.showCPU",
+              "then": {
+                "type": "vstack",
+                "spacing": 0,
+                "children": [
+                  {
+                    "type": "when",
+                    "condition": "state.isOk",
+                    "then": {
+                      "type": "stat",
+                      "label": "{{t.cpu}}",
+                      "value": "{{state.cpu.text}}",
+                      "tone": "positive",
+                      "style": "value"
+                    }
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.isWarning",
+                    "then": {
+                      "type": "stat",
+                      "label": "{{t.cpu}}",
+                      "value": "{{state.cpu.text}}",
+                      "tone": "warning",
+                      "style": "value"
+                    }
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.isCritical",
+                    "then": {
+                      "type": "stat",
+                      "label": "{{t.cpu}}",
+                      "value": "{{state.cpu.text}}",
+                      "tone": "critical",
+                      "style": "value"
+                    }
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.isMeasuring",
+                    "then": {
+                      "type": "stat",
+                      "label": "{{t.cpu}}",
+                      "value": "{{state.cpu.text}}",
+                      "tone": "neutral",
+                      "style": "value"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "vstack",
+              "spacing": 0,
+              "children": [
+                {
+                  "type": "when",
+                  "condition": "state.isOk",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{state.thermal.label}}",
+                    "tone": "positive"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isWarning",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{state.thermal.label}}",
+                    "tone": "warning"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isCritical",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{state.thermal.label}}",
+                    "tone": "critical"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isMeasuring",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{t.monitoring}}",
+                    "tone": "neutral"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "panel",
+          "spacing": 6,
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.settings.showMemory",
+              "then": {
+                "type": "bar",
+                "label": "{{t.memory}}",
+                "percent": "{{state.memory.value}}"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.settings.showGPU",
+              "then": {
+                "type": "bar",
+                "label": "{{t.gpu}}",
+                "percent": "{{state.gpu.value}}"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.settings.showDisk",
+              "then": {
+                "type": "bar",
+                "label": "{{t.disk}}",
+                "percent": "{{state.disk.value}}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "2x4": {
+      "type": "vstack",
+      "spacing": 8,
+      "children": [
+        {
+          "type": "hstack",
+          "spacing": 6,
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.settings.showCPU",
+              "then": {
+                "type": "vstack",
+                "spacing": 0,
+                "children": [
+                  {
+                    "type": "when",
+                    "condition": "state.isOk",
+                    "then": {
+                      "type": "stat",
+                      "label": "{{t.cpu}}",
+                      "value": "{{state.cpu.text}}",
+                      "tone": "positive",
+                      "style": "value"
+                    }
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.isWarning",
+                    "then": {
+                      "type": "stat",
+                      "label": "{{t.cpu}}",
+                      "value": "{{state.cpu.text}}",
+                      "tone": "warning",
+                      "style": "value"
+                    }
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.isCritical",
+                    "then": {
+                      "type": "stat",
+                      "label": "{{t.cpu}}",
+                      "value": "{{state.cpu.text}}",
+                      "tone": "critical",
+                      "style": "value"
+                    }
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.isMeasuring",
+                    "then": {
+                      "type": "stat",
+                      "label": "{{t.cpu}}",
+                      "value": "{{state.cpu.text}}",
+                      "tone": "neutral",
+                      "style": "value"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "vstack",
+              "spacing": 0,
+              "children": [
+                {
+                  "type": "when",
+                  "condition": "state.isOk",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{state.thermal.label}}",
+                    "tone": "positive"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isWarning",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{state.thermal.label}}",
+                    "tone": "warning"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isCritical",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{state.thermal.label}}",
+                    "tone": "critical"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isMeasuring",
+                  "then": {
+                    "type": "badge",
+                    "text": "{{t.monitoring}}",
+                    "tone": "neutral"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "kind": "line",
+          "series": "state.history",
+          "isLive": false
+        },
+        {
+          "type": "panel",
+          "spacing": 6,
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.settings.showMemory",
+              "then": {
+                "type": "bar",
+                "label": "{{t.memory}}",
+                "percent": "{{state.memory.value}}"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.settings.showGPU",
+              "then": {
+                "type": "bar",
+                "label": "{{t.gpu}}",
+                "percent": "{{state.gpu.value}}"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.settings.showDisk",
+              "then": {
+                "type": "bar",
+                "label": "{{t.disk}}",
+                "percent": "{{state.disk.value}}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "detail": {
+      "type": "vstack",
+      "spacing": 12,
+      "children": [
+        {
+          "type": "hstack",
+          "spacing": 8,
+          "children": [
+            {
+              "type": "text",
+              "text": "{{t.subtitle}}",
+              "style": "caption"
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "when",
+              "condition": "state.isOk",
+              "then": {
+                "type": "badge",
+                "text": "{{state.thermal.label}}",
+                "tone": "positive"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isWarning",
+              "then": {
+                "type": "badge",
+                "text": "{{state.thermal.label}}",
+                "tone": "warning"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isCritical",
+              "then": {
+                "type": "badge",
+                "text": "{{state.thermal.label}}",
+                "tone": "critical"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isMeasuring",
+              "then": {
+                "type": "badge",
+                "text": "{{t.monitoring}}",
+                "tone": "neutral"
+              }
+            }
+          ]
+        },
+        {
+          "type": "hstack",
+          "spacing": 14,
+          "children": [
+            {
+              "type": "vstack",
+              "children": [
+                {
+                  "type": "when",
+                  "condition": "state.isOk",
+                  "then": {
+                    "type": "vstack",
+                    "spacing": 3,
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "{{t.okTitle}}",
+                        "style": "title"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{{t.okDetail}}",
+                        "style": "body"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isWarning",
+                  "then": {
+                    "type": "vstack",
+                    "spacing": 3,
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "{{t.warningTitle}}",
+                        "style": "title"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{{t.warningDetail}}",
+                        "style": "body"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isCritical",
+                  "then": {
+                    "type": "vstack",
+                    "spacing": 3,
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "{{t.criticalTitle}}",
+                        "style": "title"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{{t.criticalDetail}}",
+                        "style": "body"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isMeasuring",
+                  "then": {
+                    "type": "vstack",
+                    "spacing": 3,
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "{{t.measuringTitle}}",
+                        "style": "title"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{{t.measuringDetail}}",
+                        "style": "body"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "when",
+              "condition": "state.peak",
+              "then": {
+                "type": "value",
+                "label": "{{t.peakLoad}}",
+                "value": "{{state.peak.text}}",
+                "unit": "{{state.peak.label}}"
+              }
+            }
+          ]
+        },
+        {
+          "type": "hstack",
+          "spacing": 18,
+          "children": [
+            {
+              "type": "vstack",
+              "spacing": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "text": "{{t.resourceUsage}}",
+                  "style": "body"
+                },
+                {
+                  "type": "chart",
+                  "kind": "line",
+                  "series": "state.history",
+                  "isLive": false
+                },
+                {
+                  "type": "text",
+                  "text": "{{t.scaleNote}}",
+                  "style": "caption"
+                }
+              ]
+            },
+            {
+              "type": "vstack",
+              "spacing": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "text": "{{t.measurementDetails}}",
+                  "style": "body"
+                },
+                {
+                  "type": "rows",
+                  "items": "state.rows",
+                  "title": "title",
+                  "value": "value"
+                },
+                {
+                  "type": "spacer"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "settings": {
+      "type": "vstack",
+      "spacing": 10,
+      "children": [
+        {
+          "type": "text",
+          "text": "{{t.refreshInterval}}",
+          "style": "caption"
+        },
+        {
+          "type": "picker",
+          "key": "refreshIntervalSeconds",
+          "options": "5,10,30,60",
+          "style": "segmented"
+        },
+        {
+          "type": "toggle",
+          "title": "{{t.alerts}}",
+          "key": "alerts"
+        },
+        {
+          "type": "text",
+          "text": "{{t.alertsNote}}",
+          "style": "caption"
+        },
+        {
+          "type": "toggle",
+          "title": "{{t.cpu}}",
+          "key": "showCPU"
+        },
+        {
+          "type": "toggle",
+          "title": "{{t.memory}}",
+          "key": "showMemory"
+        },
+        {
+          "type": "toggle",
+          "title": "{{t.gpu}}",
+          "key": "showGPU"
+        },
+        {
+          "type": "toggle",
+          "title": "{{t.disk}}",
+          "key": "showDisk"
+        },
+        {
+          "type": "toggle",
+          "title": "{{t.networkSpeed}}",
+          "key": "showNetwork"
+        },
+        {
+          "type": "toggle",
+          "title": "{{t.thermal}}",
+          "key": "showThermal"
+        },
+        {
+          "type": "toggle",
+          "title": "{{t.uptime}}",
+          "key": "showUptime"
+        }
+      ]
+    }
+  },
+  "locale": {
+    "alerts": "Sistem sağlığı uyarıları",
+    "alertsNote": "Uzun süren yüksek CPU yükü, yüksek bellek kullanımı, düşük disk alanı ve ciddi ısınmada bildirir.",
+    "cpu": "CPU",
+    "criticalDetail": "{{state.pressure.label}} kritik eşiğe ulaştı. Ağır işleri azaltıp Mac’in soğumasına izin verin.",
+    "criticalTitle": "Kaynak baskısı kritik",
+    "disk": "Disk",
+    "download": "İndirme",
+    "gpu": "GPU",
+    "measurementDetails": "Ölçüm ayrıntıları",
+    "measuringDetail": "Kaynak kullanımı okununca anlık baskı ve olası darboğaz burada açıklanacak.",
+    "measuringTitle": "Ölçümler hazırlanıyor",
+    "memory": "Bellek",
+    "monitoring": "İzleniyor",
+    "networkSpeed": "Ağ hızı",
+    "okDetail": "Ölçülen kaynaklarda belirgin baskı görünmüyor. En yüksek anlık kullanım {{state.peak.label}} üzerinde.",
+    "okTitle": "Sistem dengeli çalışıyor",
+    "peakLoad": "EN YÜKSEK YÜK",
+    "refreshInterval": "Yenileme aralığı (saniye)",
+    "resourceUsage": "Kaynak kullanımı",
+    "scaleNote": "Tüm kaynaklar ortak %0–100 ölçeğinde gösterilir",
+    "subtitle": "İşlemci, bellek, grafik, disk ve termal görünüm",
+    "thermal": "Termal durum",
+    "upload": "Yükleme",
+    "uptime": "Çalışma süresi",
+    "warningDetail": "{{state.pressure.label}} anlık olarak yükseldi. Süreklilik gösterirse etkin uygulamaları kontrol edin.",
+    "warningTitle": "Yük yakından izlenmeli",
+    "widget.summary": "CPU, GPU, bellek, disk, ağ, sıcaklık ve çalışma süresini ayrıntılı gösterir.",
+    "widget.title": "Sistem Sağlığı"
+  },
+  "sampleState": {
+    "cpu": {
+      "value": 38,
+      "label": "CPU",
+      "text": "%38",
+      "detail": "Yük ortalaması 1.84, 2.01, 1.92",
+      "severity": 0
+    },
+    "memory": {
+      "value": 67,
+      "label": "Bellek",
+      "text": "%67",
+      "detail": "17G used (2G wired), 7G unused.",
+      "severity": 0
+    },
+    "gpu": {
+      "value": 18,
+      "label": "GPU",
+      "text": "%18",
+      "detail": "Apple grafik birimi",
+      "severity": 0
+    },
+    "disk": {
+      "value": 72,
+      "label": "Disk",
+      "text": "%72",
+      "detail": "142 GB boş",
+      "severity": 0
+    },
+    "network": {
+      "down": "8,4 MB/sn",
+      "up": "1,2 MB/sn",
+      "downText": "↓ 8,4 MB/sn",
+      "upText": "↑ 1,2 MB/sn",
+      "upLabel": " "
+    },
+    "thermal": {
+      "title": "Termal durum",
+      "label": "Normal",
+      "detail": "Sistem rahat çalışıyor"
+    },
+    "uptime": {
+      "title": "Çalışma süresi",
+      "label": "3 gün 7 sa",
+      "detail": "Son yeniden başlatmadan beri"
+    },
+    "rows": [
+      {
+        "id": "cpu",
+        "title": "CPU",
+        "value": "%38",
+        "detail": "Yük ortalaması 1.84, 2.01, 1.92"
+      },
+      {
+        "id": "memory",
+        "title": "Bellek",
+        "value": "%67",
+        "detail": "17G used (2G wired), 7G unused."
+      },
+      {
+        "id": "gpu",
+        "title": "GPU",
+        "value": "%18",
+        "detail": "Apple grafik birimi"
+      },
+      {
+        "id": "disk",
+        "title": "Disk",
+        "value": "%72",
+        "detail": "142 GB boş"
+      },
+      {
+        "id": "network",
+        "title": "Ağ",
+        "value": "↓ 8,4 MB/sn",
+        "detail": "↑ 1,2 MB/sn"
+      },
+      {
+        "id": "thermal",
+        "title": "Termal durum",
+        "value": "Normal",
+        "detail": "Sistem rahat çalışıyor"
+      },
+      {
+        "id": "uptime",
+        "title": "Çalışma süresi",
+        "value": "3 gün 7 sa",
+        "detail": "Son yeniden başlatmadan beri"
+      }
+    ],
+    "history": [
+      {
+        "t": 0,
+        "cpu": 22,
+        "memory": 61
+      },
+      {
+        "t": 2,
+        "cpu": 35,
+        "memory": 62
+      },
+      {
+        "t": 4,
+        "cpu": 28,
+        "memory": 64
+      },
+      {
+        "t": 6,
+        "cpu": 47,
+        "memory": 66
+      },
+      {
+        "t": 8,
+        "cpu": 31,
+        "memory": 65
+      },
+      {
+        "t": 10,
+        "cpu": 38,
+        "memory": 67
+      }
+    ],
+    "summary": "CPU %38",
+    "secondary": "RAM %67 · Normal",
+    "footer": "Normal · 3 gün 7 sa",
+    "status": "ok",
+    "peak": {
+      "label": "Disk",
+      "text": "%72"
+    },
+    "pressure": {
+      "label": "Termal durum"
+    },
+    "isOk": true,
+    "isWarning": false,
+    "isCritical": false,
+    "isMeasuring": false,
+    "settings": {
+      "alerts": false,
+      "refreshIntervalSeconds": 5,
+      "showCPU": true,
+      "showMemory": true,
+      "showGPU": true,
+      "showDisk": true,
+      "showNetwork": true,
+      "showThermal": true,
+      "showUptime": true
+    }
+  }
+}

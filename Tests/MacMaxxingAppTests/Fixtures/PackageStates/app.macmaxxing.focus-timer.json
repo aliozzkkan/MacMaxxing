@@ -1,0 +1,132 @@
+{
+  "full": {
+    "isRunning": true,
+    "isPaused": false,
+    "isIdle": false,
+    "notRunning": false,
+    "isFocus": true,
+    "isShort": false,
+    "isLong": false,
+    "isBreak": false,
+    "idleFocus": false,
+    "idleBreak": false,
+    "canSkip": true,
+    "endsAt": 4102444800,
+    "remainingText": "38479253:31",
+    "lengthText": "25",
+    "progress": 0,
+    "cycleText": "3/4",
+    "untilLong": "2",
+    "showLongSoon": true,
+    "completedToday": "3",
+    "minutesToday": "75",
+    "hasSessions": true,
+    "noSessions": false,
+    "hourly": [
+      {
+        "label": "09",
+        "value": 2
+      },
+      {
+        "label": "10",
+        "value": 0
+      },
+      {
+        "label": "11",
+        "value": 1
+      }
+    ],
+    "insightBreak": false,
+    "insightNone": false,
+    "insightSome": true
+  },
+  "empty": {
+    "isRunning": false,
+    "isPaused": false,
+    "isIdle": true,
+    "notRunning": true,
+    "isFocus": true,
+    "isShort": false,
+    "isLong": false,
+    "isBreak": false,
+    "idleFocus": true,
+    "idleBreak": false,
+    "canSkip": false,
+    "endsAt": 0,
+    "remainingText": "25:00",
+    "lengthText": "25",
+    "progress": 0,
+    "cycleText": "1/4",
+    "untilLong": "4",
+    "showLongSoon": false,
+    "completedToday": "0",
+    "minutesToday": "0",
+    "hasSessions": false,
+    "noSessions": true,
+    "hourly": [],
+    "insightBreak": false,
+    "insightNone": true,
+    "insightSome": false
+  },
+  "longText": {
+    "isRunning": false,
+    "isPaused": true,
+    "isIdle": false,
+    "notRunning": true,
+    "isFocus": false,
+    "isShort": false,
+    "isLong": true,
+    "isBreak": true,
+    "idleFocus": false,
+    "idleBreak": false,
+    "canSkip": true,
+    "endsAt": 0,
+    "remainingText": "90:00",
+    "lengthText": "90",
+    "progress": 0,
+    "cycleText": "12/12",
+    "untilLong": "0",
+    "showLongSoon": false,
+    "completedToday": "28",
+    "minutesToday": "1680",
+    "hasSessions": true,
+    "noSessions": false,
+    "hourly": [
+      {
+        "label": "12",
+        "value": 1
+      },
+      {
+        "label": "13",
+        "value": 2
+      },
+      {
+        "label": "14",
+        "value": 3
+      },
+      {
+        "label": "15",
+        "value": 4
+      },
+      {
+        "label": "16",
+        "value": 1
+      },
+      {
+        "label": "17",
+        "value": 2
+      },
+      {
+        "label": "18",
+        "value": 3
+      },
+      {
+        "label": "19",
+        "value": 4
+      }
+    ],
+    "insightBreak": true,
+    "insightNone": false,
+    "insightSome": false
+  }
+}

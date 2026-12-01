@@ -1,0 +1,17 @@
+/* en translations for macOS permission prompts. */
+"NSCameraUsageDescription" = "MacMaxxing uses the built-in or connected external camera for camera preview and video recording.";
+"NSMicrophoneUsageDescription" = "MacMaxxing uses the microphone for teleprompter word tracking, voice scrolling, and adding audio to camera recordings.";
+"NSSpeechRecognitionUsageDescription" = "MacMaxxing teleprompter uses speech recognition to highlight spoken words on the text.";
+"NSAppleEventsUsageDescription" = "MacMaxxing communicates with music and browser apps to display now playing info and control media playback.";
+"NSBluetoothAlwaysUsageDescription" = "MacMaxxing uses Bluetooth to display and control battery and noise cancellation settings for your Sony headphones.";
+"NSDesktopFolderUsageDescription" = "MacMaxxing accesses the Desktop folder to list, preview, and optionally move screenshots to the Trash.";
+"NSCalendarsFullAccessUsageDescription" = "MacMaxxing accesses your calendar to display today's events in the panel.";
+"NSCalendarsUsageDescription" = "MacMaxxing accesses your calendar to display today's events in the panel.";
+"NSRemindersFullAccessUsageDescription" = "MacMaxxing accesses reminders to display today's reminders in the panel.";
+"NSRemindersUsageDescription" = "MacMaxxing accesses reminders to display today's reminders in the panel.";
+
+"NSAudioCaptureUsageDescription" = "MacMaxxing accesses system audio for per-app volume controls and the music-reactive waveform. Audio is processed only on this Mac and is never recorded.";
+
+"NSLocationWhenInUseUsageDescription" = "MacMaxxing uses your approximate location to show local weather in the Weather widget. Location is only requested when you add or open the widget.";
+"NSLocationUsageDescription" = "MacMaxxing uses your approximate location to show local weather in the Weather widget. Location is only requested when you add or open the widget.";
+"NSLocalNetworkUsageDescription" = "MacMaxxing looks for devices on your local network so it can send the files you choose to LocalSend devices. Files go only to the device you select.";

@@ -1,0 +1,94 @@
+{
+  "type": "hstack",
+  "children": [
+    {
+      "type": "when",
+      "condition": "state.hasBattery",
+      "then": {
+        "type": "ring",
+        "label": "",
+        "percent": "state.batteryPercent"
+      }
+    },
+    {
+      "type": "vstack",
+      "children": [
+        {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.isCharging",
+              "then": {
+                "type": "stat",
+                "label": "{{t.statusLabel}}",
+                "value": "{{state.primaryNum}}",
+                "unit": "W",
+                "tone": "positive"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isNotCharging",
+              "then": {
+                "type": "stat",
+                "label": "{{t.statusLabel}}",
+                "value": "{{state.primaryNum}}",
+                "unit": "W",
+                "tone": "accent"
+              }
+            }
+          ],
+          "spacing": 0
+        },
+        {
+          "type": "hstack",
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.isCharging",
+              "then": {
+                "type": "text",
+                "text": "{{t.charging}}",
+                "style": "body"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isNotCharging",
+              "then": {
+                "type": "text",
+                "text": "{{t.onBattery}}",
+                "style": "body"
+              }
+            }
+          ],
+          "spacing": 0
+        },
+        {
+          "type": "hstack",
+          "children": [
+            {
+              "type": "value",
+              "label": "{{t.incoming}}",
+              "value": "{{state.inNum}}",
+              "unit": "W"
+            },
+            {
+              "type": "value",
+              "label": "{{t.load}}",
+              "value": "{{state.loadNum}}",
+              "unit": "W"
+            }
+          ],
+          "spacing": 18
+        }
+      ],
+      "spacing": 6
+    },
+    {
+      "type": "spacer"
+    }
+  ],
+  "spacing": 16
+}

@@ -1,0 +1,17 @@
+/* ja translations for macOS permission prompts. */
+"NSCameraUsageDescription" = "MacMaxxingは、カメラのプレビューとビデオ録画のために内蔵または接続された外部カメラを使用します。";
+"NSMicrophoneUsageDescription" = "MacMaxxingは、プロンプターの文字追従、音声スクロール、ビデオ録画の音声入力にマイクを使用します。";
+"NSSpeechRecognitionUsageDescription" = "MacMaxxingテレプロンプターは、読み上げられたテキスト上の単語を強調表示するために音声認識を使用します。";
+"NSAppleEventsUsageDescription" = "MacMaxxingは、再生中のメディア情報を表示しメディアコントロールを操作するために、音楽およびブラウザアプリと通信します。";
+"NSBluetoothAlwaysUsageDescription" = "MacMaxxingは、Sony製ヘッドホンのバッテリーおよびノイズキャンセリング設定を表示・操作するためにBluetoothを使用します。";
+"NSDesktopFolderUsageDescription" = "MacMaxxingは、スクリーンショットの一覧表示、プレビュー、および要求に応じたゴミ箱への移動のためにデスクトップフォルダにアクセスします。";
+"NSCalendarsFullAccessUsageDescription" = "MacMaxxingは、今日のカレンダーイベントをパネルに表示するためにカレンダーにアクセスします。";
+"NSCalendarsUsageDescription" = "MacMaxxingは、今日のカレンダーイベントをパネルに表示するためにカレンダーにアクセスします。";
+"NSRemindersFullAccessUsageDescription" = "MacMaxxingは、今日のリマインダーをパネルに表示するためにリマインダーにアクセスします。";
+"NSRemindersUsageDescription" = "MacMaxxingは、今日のリマインダーをパネルに表示するためにリマインダーにアクセスします。";
+
+"NSAudioCaptureUsageDescription" = "MacMaxxingは、アプリごとの音量調整と音楽に反応する波形のためにシステムオーディオにアクセスします。音声はこのMac上でのみ処理され、録音されません。";
+
+"NSLocationWhenInUseUsageDescription" = "MacMaxxingは、天気ウィジェットで現在地の天気を表示するために、おおよその位置情報を使用します。位置情報はウィジェットを追加または開いたときにのみ要求されます。";
+"NSLocationUsageDescription" = "MacMaxxingは、天気ウィジェットで現在地の天気を表示するために、おおよその位置情報を使用します。位置情報はウィジェットを追加または開いたときにのみ要求されます。";
+"NSLocalNetworkUsageDescription" = "MacMaxxing は、選択したファイルを LocalSend デバイスへ送信するために、ローカルネットワーク上のデバイスを検索します。ファイルは選択したデバイスにのみ送信されます。";

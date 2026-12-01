@@ -1,0 +1,303 @@
+{
+  "type": "vstack",
+  "spacing": 12,
+  "children": [
+    {
+      "type": "hstack",
+      "spacing": 8,
+      "children": [
+        {
+          "type": "text",
+          "text": "{{t.subtitle}}",
+          "style": "caption"
+        },
+        {
+          "type": "spacer"
+        }
+      ]
+    },
+    {
+      "type": "hstack",
+      "spacing": 18,
+      "children": [
+        {
+          "type": "vstack",
+          "spacing": 6,
+          "children": [
+            {
+              "type": "hstack",
+              "spacing": 14,
+              "children": [
+                {
+                  "type": "stat",
+                  "label": "{{t.down}}",
+                  "value": "{{state.downRate}}",
+                  "tone": "neutral",
+                  "style": "value"
+                },
+                {
+                  "type": "stat",
+                  "label": "{{t.up}}",
+                  "value": "{{state.upRate}}",
+                  "tone": "neutral",
+                  "style": "value"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "{{t.appsTitle}}",
+              "style": "body"
+            },
+            {
+              "type": "list",
+              "items": "state.allItems",
+              "id": "id",
+              "title": "name",
+              "detail": "detail",
+              "symbol": "sym",
+              "image": "icon",
+              "action": "select",
+              "selection": "state.selectedId",
+              "menu": [
+                {
+                  "title": "{{t.menuBlock}}",
+                  "action": "block",
+                  "symbol": "nosign",
+                  "confirm": {
+                    "title": "{{t.confirmTitle}}",
+                    "message": "{{t.confirmMessage}}",
+                    "destructiveTitle": "{{t.menuBlock}}"
+                  }
+                },
+                {
+                  "title": "{{t.menuUnblock}}",
+                  "action": "unblock",
+                  "symbol": "checkmark.circle"
+                },
+                {
+                  "title": "{{t.menuLimit}}",
+                  "action": "limit1024",
+                  "symbol": "tortoise"
+                },
+                {
+                  "title": "{{t.menuUnlimit}}",
+                  "action": "unlimit",
+                  "symbol": "speedometer"
+                }
+              ],
+              "emptyText": "{{t.waiting}}"
+            }
+          ]
+        },
+        {
+          "type": "vstack",
+          "spacing": 10,
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.hasSelected",
+              "then": {
+                "type": "vstack",
+                "spacing": 8,
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "{{state.selected.name}}",
+                    "style": "title"
+                  },
+                  {
+                    "type": "hstack",
+                    "spacing": 6,
+                    "children": [
+                      {
+                        "type": "when",
+                        "condition": "state.selected.blocked",
+                        "then": {
+                          "type": "badge",
+                          "text": "{{t.blocked}}",
+                          "tone": "critical"
+                        }
+                      },
+                      {
+                        "type": "when",
+                        "condition": "state.selected.limited",
+                        "then": {
+                          "type": "badge",
+                          "text": "{{state.selected.limitText}}",
+                          "tone": "warning"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "hstack",
+                    "spacing": 12,
+                    "children": [
+                      {
+                        "type": "stat",
+                        "label": "{{t.rateDown}}",
+                        "value": "{{state.selected.downRate}}",
+                        "tone": "neutral",
+                        "style": "value"
+                      },
+                      {
+                        "type": "stat",
+                        "label": "{{t.rateUp}}",
+                        "value": "{{state.selected.upRate}}",
+                        "tone": "neutral",
+                        "style": "value"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "hstack",
+                    "spacing": 12,
+                    "children": [
+                      {
+                        "type": "stat",
+                        "label": "{{t.totalIn}}",
+                        "value": "{{state.selected.totalIn}}",
+                        "tone": "neutral",
+                        "style": "value"
+                      },
+                      {
+                        "type": "stat",
+                        "label": "{{t.totalOut}}",
+                        "value": "{{state.selected.totalOut}}",
+                        "tone": "neutral",
+                        "style": "value"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.selected.notBlocked",
+                    "then": {
+                      "type": "button",
+                      "title": "{{t.menuBlock}}",
+                      "action": "block",
+                      "symbol": "nosign",
+                      "confirm": {
+                        "title": "{{t.confirmTitle}}",
+                        "message": "{{t.confirmMessage}}",
+                        "destructiveTitle": "{{t.menuBlock}}"
+                      }
+                    }
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.selected.blocked",
+                    "then": {
+                      "type": "button",
+                      "title": "{{t.menuUnblock}}",
+                      "action": "unblock",
+                      "symbol": "checkmark.circle"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": "{{t.limitTitle}}",
+                    "style": "caption"
+                  },
+                  {
+                    "type": "hstack",
+                    "spacing": 6,
+                    "children": [
+                      {
+                        "type": "button",
+                        "title": "{{t.limit256}}",
+                        "action": "limit256",
+                        "symbol": "tortoise"
+                      },
+                      {
+                        "type": "button",
+                        "title": "{{t.limit1024}}",
+                        "action": "limit1024",
+                        "symbol": "tortoise"
+                      },
+                      {
+                        "type": "button",
+                        "title": "{{t.limit5120}}",
+                        "action": "limit5120",
+                        "symbol": "hare"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.selected.limited",
+                    "then": {
+                      "type": "button",
+                      "title": "{{t.unlimit}}",
+                      "action": "unlimit",
+                      "symbol": "speedometer"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.noSelection",
+              "then": {
+                "type": "text",
+                "text": "{{t.noSelection}}",
+                "style": "body"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.needsEngine",
+              "then": {
+                "type": "vstack",
+                "spacing": 6,
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "{{t.engineTitle}}",
+                    "style": "title"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{{t.engineBody}}",
+                    "style": "caption"
+                  },
+                  {
+                    "type": "button",
+                    "title": "{{t.enableEngine}}",
+                    "action": "enableEngine",
+                    "symbol": "lock.shield"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.engineUnavailable",
+              "then": {
+                "type": "vstack",
+                "spacing": 6,
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "{{t.unavailableTitle}}",
+                    "style": "title"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{{t.unavailableBody}}",
+                    "style": "caption"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "spacer"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

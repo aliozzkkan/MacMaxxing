@@ -1,0 +1,20 @@
+{
+  "empty": {
+    "isMuted": false,
+    "notMuted": true,
+    "volume": 40,
+    "volumeText": "--"
+  },
+  "full": {
+    "isMuted": false,
+    "notMuted": true,
+    "volume": 40,
+    "volumeText": "%40"
+  },
+  "longText": {
+    "isMuted": true,
+    "notMuted": false,
+    "volume": 40,
+    "volumeText": "%100"
+  }
+}

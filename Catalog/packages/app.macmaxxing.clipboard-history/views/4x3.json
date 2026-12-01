@@ -1,0 +1,66 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "hstack",
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.settings.showSearch",
+          "then": {
+            "type": "textField",
+            "key": "query",
+            "placeholder": "{{t.search}}",
+            "action": "search"
+          }
+        }
+      ],
+      "spacing": 8
+    },
+    {
+      "type": "list",
+      "items": "state.list4x3",
+      "id": "id",
+      "title": "title",
+      "symbol": "sym",
+      "image": "image",
+      "action": "copy",
+      "menu": [
+        {
+          "title": "{{t.copy}}",
+          "action": "copy",
+          "symbol": "doc.on.doc"
+        },
+        {
+          "title": "{{t.copyClean}}",
+          "action": "copyClean",
+          "symbol": "link"
+        },
+        {
+          "title": "{{t.pin}}",
+          "action": "pin",
+          "symbol": "pin"
+        },
+        {
+          "title": "{{t.paste}}",
+          "action": "paste",
+          "symbol": "text.badge.checkmark"
+        }
+      ],
+      "emptyText": "{{t.empty}}"
+    },
+    {
+      "type": "spacer"
+    },
+    {
+      "type": "when",
+      "condition": "state.hasItems",
+      "then": {
+        "type": "text",
+        "text": "{{t.text}} {{state.kinds.0.text}} · {{t.link}} {{state.kinds.0.link}} · {{t.file}} {{state.kinds.0.file}} · {{t.image}} {{state.kinds.0.image}}",
+        "style": "body"
+      }
+    }
+  ],
+  "spacing": 4
+}

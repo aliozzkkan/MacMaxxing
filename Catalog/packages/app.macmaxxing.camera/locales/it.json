@@ -1,0 +1,14 @@
+{
+  "error": "Something went wrong. Try again.",
+  "grant": "Consenti",
+  "needed": "Autorizzazione fotocamera richiesta",
+  "openSettings": "Open Camera Settings",
+  "openStudio": "Apri Studio",
+  "ready": "Fotocamera pronta",
+  "record": "Avvia registrazione",
+  "recording": "Registrazione in corso",
+  "studio": "Camera Studio",
+  "waiting": "Fotocamera in attesa",
+  "widget.summary": "Apre lo Studio fotocamera e mostra lo stato di permessi e registrazione.",
+  "widget.title": "Fotocamera"
+}

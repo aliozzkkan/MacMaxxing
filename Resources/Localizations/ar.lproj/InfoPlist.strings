@@ -1,0 +1,17 @@
+/* ar translations for macOS permission prompts. */
+"NSCameraUsageDescription" = "يستخدم MacMaxxing الكاميرا المدمجة أو المتصلة لمعاينة الكاميرا وتسجيل الفيديو.";
+"NSMicrophoneUsageDescription" = "يستخدم MacMaxxing الميكروفون لتتبع كلمات الملقن الصوتي والتمرير الصوتي وتسجيل الصوت.";
+"NSSpeechRecognitionUsageDescription" = "يستخدم ملقن MacMaxxing التعرف على الكلام لتمييز الكلمات المنطوقة على النص.";
+"NSAppleEventsUsageDescription" = "يتواصل MacMaxxing مع تطبيقات الموسيقى والمتصفح لعرض معلومات التشغيل والتحكم في الوسائط.";
+"NSBluetoothAlwaysUsageDescription" = "يستخدم MacMaxxing البلوتوث لعرض والتحكم في إعدادات البطارية وإلغاء الضوضاء لسماعات Sony.";
+"NSDesktopFolderUsageDescription" = "يصل MacMaxxing إلى مجلد سطح المكتب لعرض لقطات الشاشة ومعاينتها ونقلها إلى سلة المهملات بناءً على طلبك.";
+"NSCalendarsFullAccessUsageDescription" = "يصل MacMaxxing إلى تقويمك لعرض أحداث اليوم في اللوحة.";
+"NSCalendarsUsageDescription" = "يصل MacMaxxing إلى تقويمك لعرض أحداث اليوم في اللوحة.";
+"NSRemindersFullAccessUsageDescription" = "يصل MacMaxxing إلى التذكيرات لعرض تذكيرات اليوم في اللوحة.";
+"NSRemindersUsageDescription" = "يصل MacMaxxing إلى التذكيرات لعرض تذكيرات اليوم في اللوحة.";
+
+"NSAudioCaptureUsageDescription" = "يصل MacMaxxing إلى صوت النظام لضبط مستوى صوت كل تطبيق ولشكل الموجة المتفاعل مع الموسيقى. تتم معالجة الصوت على هذا الـ Mac فقط ولا يتم تسجيله أبدًا.";
+
+"NSLocationWhenInUseUsageDescription" = "يستخدم MacMaxxing موقعك التقريبي لعرض طقس منطقتك في ودجت الطقس. لا يُطلب الموقع إلا عند إضافة الودجت أو فتحه.";
+"NSLocationUsageDescription" = "يستخدم MacMaxxing موقعك التقريبي لعرض طقس منطقتك في ودجت الطقس. لا يُطلب الموقع إلا عند إضافة الودجت أو فتحه.";
+"NSLocalNetworkUsageDescription" = "يبحث MacMaxxing عن الأجهزة على شبكتك المحلية لإرسال الملفات التي تختارها إلى أجهزة LocalSend. تُرسل الملفات إلى الجهاز الذي تحدده فقط.";

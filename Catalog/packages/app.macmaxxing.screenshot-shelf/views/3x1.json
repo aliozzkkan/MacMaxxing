@@ -1,0 +1,36 @@
+{
+  "type": "hstack",
+  "children": [
+    {
+      "type": "when",
+      "condition": "state.hasItems",
+      "then": {
+        "type": "dragSource",
+        "handle": "{{state.latestFile}}",
+        "child": {
+          "type": "image",
+          "handle": "{{state.latestThumbnail}}",
+          "fallbackSymbol": "photo",
+          "shape": "rounded"
+        }
+      }
+    },
+    {
+      "type": "vstack",
+      "children": [
+        {
+          "type": "text",
+          "text": "{{state.count}}",
+          "style": "value"
+        },
+        {
+          "type": "text",
+          "text": "{{t.shortCount}}",
+          "style": "body"
+        }
+      ],
+      "spacing": 1
+    }
+  ],
+  "spacing": 8
+}

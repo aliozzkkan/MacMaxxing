@@ -1,0 +1,33 @@
+{
+  "capabilities": {
+    "focus.timer.snapshot": {
+      "phase": "focus",
+      "runState": "running",
+      "remainingSeconds": 900,
+      "totalSeconds": 1500,
+      "endsAt": 1790000900,
+      "progress": 40,
+      "completedInCycle": 2,
+      "completedToday": 3,
+      "minutesToday": 75,
+      "hourly": [
+        {
+          "label": "09",
+          "value": 2
+        },
+        {
+          "label": "10",
+          "value": 1
+        }
+      ],
+      "config": {
+        "focusMinutes": 25,
+        "shortBreakMinutes": 5,
+        "longBreakMinutes": 15,
+        "sessionsBeforeLongBreak": 4,
+        "autoStartBreaks": true,
+        "notifications": true
+      }
+    }
+  }
+}

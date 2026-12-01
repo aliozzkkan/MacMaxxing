@@ -1,0 +1,100 @@
+{
+  "type": "vstack",
+  "spacing": 4,
+  "children": [
+    {
+      "type": "hstack",
+      "spacing": 0,
+      "children": [
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "vstack",
+          "spacing": 0,
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.isRunning",
+              "then": {
+                "type": "countdown",
+                "until": "state.endsAt",
+                "style": "title"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.notRunning",
+              "then": {
+                "type": "text",
+                "text": "{{state.remainingText}}",
+                "style": "title"
+              }
+            }
+          ]
+        },
+        {
+          "type": "spacer"
+        }
+      ]
+    },
+    {
+      "type": "hstack",
+      "spacing": 0,
+      "children": [
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "vstack",
+          "spacing": 0,
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.isRunning",
+              "then": {
+                "type": "button",
+                "title": "",
+                "action": "toggle",
+                "symbol": "pause.fill"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isPaused",
+              "then": {
+                "type": "button",
+                "title": "",
+                "action": "toggle",
+                "symbol": "play.fill"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.idleFocus",
+              "then": {
+                "type": "button",
+                "title": "",
+                "action": "toggle",
+                "symbol": "play.fill"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.idleBreak",
+              "then": {
+                "type": "button",
+                "title": "",
+                "action": "toggle",
+                "symbol": "play.fill"
+              }
+            }
+          ]
+        },
+        {
+          "type": "spacer"
+        }
+      ]
+    }
+  ]
+}

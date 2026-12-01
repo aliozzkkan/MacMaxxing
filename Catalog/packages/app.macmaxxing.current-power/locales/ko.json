@@ -1,0 +1,23 @@
+{
+  "adapter": "충전기",
+  "batPct": "{{state.batteryPercent}}%",
+  "battery": "배터리",
+  "charging": "Charging",
+  "comfortable": "균형",
+  "compact": "컴팩트",
+  "density": "모양",
+  "detailed": "세부사항",
+  "details": "측정 세부사항",
+  "flow": "전력 흐름",
+  "incoming": "입력",
+  "load": "출력",
+  "onBattery": "On battery",
+  "peak": "Peak",
+  "refreshInterval": "새로고침 간격(초)",
+  "remaining": "예상",
+  "statusLabel": "Battery power",
+  "subtitle": "현재 전력",
+  "trend": "Trend",
+  "widget.summary": "현재 와트, 배터리, 충전 상태 및 전력 그래프를 표시합니다.",
+  "widget.title": "전원 센터"
+}

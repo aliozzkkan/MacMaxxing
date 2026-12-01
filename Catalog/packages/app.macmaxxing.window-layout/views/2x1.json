@@ -1,0 +1,115 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "when",
+      "condition": "state.ready",
+      "then": {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "vstack",
+            "children": [
+              {
+                "type": "when",
+                "condition": "state.lineApp",
+                "then": {
+                  "type": "text",
+                  "text": "{{t.target}}",
+                  "style": "caption"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.lineNoApp",
+                "then": {
+                  "type": "text",
+                  "text": "{{t.noTarget}}",
+                  "style": "caption"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.lineDone",
+                "then": {
+                  "type": "text",
+                  "text": "{{t.fbDone}}",
+                  "style": "caption"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.lineNoWindow",
+                "then": {
+                  "type": "text",
+                  "text": "{{t.fbNoWindow}}",
+                  "style": "caption"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.lineNotResizable",
+                "then": {
+                  "type": "text",
+                  "text": "{{t.fbNotResizable}}",
+                  "style": "caption"
+                }
+              }
+            ],
+            "spacing": 0
+          },
+          {
+            "type": "hstack",
+            "children": [
+              {
+                "type": "button",
+                "title": "",
+                "action": "do:leftHalf",
+                "symbol": "rectangle.lefthalf.filled",
+                "fill": true
+              },
+              {
+                "type": "button",
+                "title": "",
+                "action": "do:rightHalf",
+                "symbol": "rectangle.righthalf.filled",
+                "fill": true
+              },
+              {
+                "type": "button",
+                "title": "",
+                "action": "do:maximize",
+                "symbol": "arrow.up.left.and.arrow.down.right",
+                "fill": true
+              }
+            ],
+            "spacing": 6
+          }
+        ],
+        "spacing": 5
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.needsAccess",
+      "then": {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "text",
+            "text": "{{t.needAccess}}",
+            "style": "caption"
+          },
+          {
+            "type": "button",
+            "title": "{{t.grant}}",
+            "action": "access",
+            "symbol": "lock.shield",
+            "fill": true
+          }
+        ],
+        "spacing": 6
+      }
+    }
+  ]
+}

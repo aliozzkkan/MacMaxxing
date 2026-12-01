@@ -1,0 +1,106 @@
+{
+  "full": {
+    "isReady": true,
+    "isEmpty": false,
+    "needsAccess": false,
+    "isDenied": false,
+    "isUnavailable": false,
+    "summary": "Faturayı öde",
+    "caption": "Bugün",
+    "count": 5,
+    "rows": [
+      {
+        "title": "Faturayı öde",
+        "value": "Bugün"
+      },
+      {
+        "title": "Raporu gönder",
+        "value": "Bugün"
+      },
+      {
+        "title": "Diş randevusu",
+        "value": "24.10.2026"
+      },
+      {
+        "title": "Market alışverişi",
+        "value": "Bugün"
+      },
+      {
+        "title": "Yedekleri kontrol et",
+        "value": "Bugün"
+      }
+    ],
+    "priorityChart": [
+      {
+        "label": "Yüksek",
+        "value": 40
+      },
+      {
+        "label": "Orta",
+        "value": 20
+      },
+      {
+        "label": "Düşük",
+        "value": 20
+      },
+      {
+        "label": "Öncelik yok",
+        "value": 20
+      }
+    ]
+  },
+  "empty": {
+    "isReady": false,
+    "isEmpty": true,
+    "needsAccess": false,
+    "isDenied": false,
+    "isUnavailable": false,
+    "summary": "",
+    "caption": "",
+    "count": 0,
+    "rows": [],
+    "priorityChart": []
+  },
+  "longText": {
+    "isReady": true,
+    "isEmpty": false,
+    "needsAccess": false,
+    "isDenied": false,
+    "isUnavailable": false,
+    "summary": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+    "caption": "24.10.2026",
+    "count": 12,
+    "rows": [
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "24.10.2026"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "24.10.2026"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "24.10.2026"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "24.10.2026"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "24.10.2026"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "24.10.2026"
+      }
+    ],
+    "priorityChart": [
+      {
+        "label": "Yüksek",
+        "value": 100
+      }
+    ]
+  }
+}

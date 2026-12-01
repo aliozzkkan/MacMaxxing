@@ -1,0 +1,29 @@
+{
+  "empty": {
+    "hasScript": false,
+    "isEmpty": true,
+    "isFinished": false,
+    "isReady": false,
+    "isRunning": false,
+    "preview": "Metni ekleyip kaydırmayı başlat",
+    "wordCount": 0
+  },
+  "full": {
+    "hasScript": true,
+    "isEmpty": false,
+    "isFinished": false,
+    "isReady": true,
+    "isRunning": false,
+    "preview": "Merhaba, bugün yeni ürünümüzü tanıtıyoruz ve sizinle üç önemli özelliği paylaşmak istiyorum…",
+    "wordCount": 120
+  },
+  "longText": {
+    "hasScript": true,
+    "isEmpty": false,
+    "isFinished": false,
+    "isReady": false,
+    "isRunning": true,
+    "preview": "Çok uzun bir konuşma metninin ilk satırları burada kırpılarak gösterilir ve kartın güvenli alanını taşırmamalıdır çünkü ana makine kırpar…",
+    "wordCount": 12840
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "type": "vstack",
+  "spacing": 6,
+  "children": [
+    {
+      "type": "hstack",
+      "spacing": 0,
+      "children": [
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "vstack",
+          "spacing": 0,
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.isFocus",
+              "then": {
+                "type": "ring",
+                "label": "{{t.phaseFocus}}",
+                "percent": "state.progress"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isShort",
+              "then": {
+                "type": "ring",
+                "label": "{{t.phaseShort}}",
+                "percent": "state.progress"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isLong",
+              "then": {
+                "type": "ring",
+                "label": "{{t.phaseLong}}",
+                "percent": "state.progress"
+              }
+            }
+          ]
+        },
+        {
+          "type": "spacer"
+        }
+      ]
+    },
+    {
+      "type": "hstack",
+      "spacing": 0,
+      "children": [
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "vstack",
+          "spacing": 2,
+          "children": [
+            {
+              "type": "vstack",
+              "spacing": 0,
+              "children": [
+                {
+                  "type": "when",
+                  "condition": "state.isFocus",
+                  "then": {
+                    "type": "text",
+                    "text": "{{t.phaseFocus}}",
+                    "style": "caption"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isShort",
+                  "then": {
+                    "type": "text",
+                    "text": "{{t.phaseShort}}",
+                    "style": "caption"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isLong",
+                  "then": {
+                    "type": "text",
+                    "text": "{{t.phaseLong}}",
+                    "style": "caption"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "vstack",
+              "spacing": 0,
+              "children": [
+                {
+                  "type": "when",
+                  "condition": "state.isRunning",
+                  "then": {
+                    "type": "countdown",
+                    "until": "state.endsAt",
+                    "style": "hero"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.notRunning",
+                  "then": {
+                    "type": "text",
+                    "text": "{{state.remainingText}}",
+                    "style": "hero"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "spacer"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "{{t.cycleLine}}",
+      "style": "caption"
+    },
+    {
+      "type": "spacer"
+    },
+    {
+      "type": "hstack",
+      "spacing": 6,
+      "children": [
+        {
+          "type": "vstack",
+          "spacing": 0,
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.isRunning",
+              "then": {
+                "type": "button",
+                "title": "{{t.pause}}",
+                "action": "toggle",
+                "symbol": "pause.fill"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isPaused",
+              "then": {
+                "type": "button",
+                "title": "{{t.resume}}",
+                "action": "toggle",
+                "symbol": "play.fill"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.idleFocus",
+              "then": {
+                "type": "button",
+                "title": "{{t.start}}",
+                "action": "toggle",
+                "symbol": "play.fill"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.idleBreak",
+              "then": {
+                "type": "button",
+                "title": "{{t.startBreak}}",
+                "action": "toggle",
+                "symbol": "play.fill"
+              }
+            }
+          ]
+        },
+        {
+          "type": "when",
+          "condition": "state.canSkip",
+          "then": {
+            "type": "button",
+            "title": "",
+            "action": "skip",
+            "symbol": "forward.end.fill"
+          }
+        }
+      ]
+    }
+  ]
+}

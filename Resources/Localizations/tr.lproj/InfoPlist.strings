@@ -1,0 +1,16 @@
+/* Turkish source text for macOS permission prompts. */
+"NSCameraUsageDescription" = "MacMaxxing kamera önizlemesi ve video kaydı için dahili veya bağlı harici kamerayı kullanır.";
+"NSMicrophoneUsageDescription" = "MacMaxxing teleprompter kelime takibi, sesle kaydırma ve kamera kayıtlarına ses eklemek için mikrofonu kullanır.";
+"NSSpeechRecognitionUsageDescription" = "MacMaxxing teleprompter, okuduğunuz kelimeleri metin üzerinde işaretlemek için konuşma tanımayı kullanır.";
+"NSAppleEventsUsageDescription" = "MacMaxxing, çalan medyanın bilgisini göstermek ve medya kontrollerini çalıştırmak için müzik ve tarayıcı uygulamalarıyla iletişim kurar.";
+"NSBluetoothAlwaysUsageDescription" = "MacMaxxing, Sony kulaklığınızın pil ve gürültü engelleme ayarlarını göstermek ve kontrol etmek için Bluetooth kullanır.";
+"NSDesktopFolderUsageDescription" = "MacMaxxing ekran görüntülerini listelemek, önizlemek ve isteğinizle Çöp Sepeti'ne taşımak için Masaüstü klasörüne erişir.";
+"NSCalendarsFullAccessUsageDescription" = "MacMaxxing bugünkü takvim etkinliklerini panelde göstermek için takvime erişir.";
+"NSCalendarsUsageDescription" = "MacMaxxing bugünkü takvim etkinliklerini panelde göstermek için takvime erişir.";
+"NSRemindersFullAccessUsageDescription" = "MacMaxxing bugünkü hatırlatıcıları panelde göstermek için hatırlatıcılara erişir.";
+"NSRemindersUsageDescription" = "MacMaxxing bugünkü hatırlatıcıları panelde göstermek için hatırlatıcılara erişir.";
+"NSAudioCaptureUsageDescription" = "MacMaxxing, uygulama ses ayarları ve müziğe tepki veren dalga formu için sistem sesine erişir. Ses yalnızca bu Mac'te işlenir, kaydedilmez.";
+
+"NSLocationWhenInUseUsageDescription" = "MacMaxxing, bulunduğun yerin hava durumunu Hava Durumu widget'ında göstermek için yaklaşık konumunu kullanır. Konum yalnızca widget'ı eklediğinde veya açtığında istenir.";
+"NSLocationUsageDescription" = "MacMaxxing, bulunduğun yerin hava durumunu Hava Durumu widget'ında göstermek için yaklaşık konumunu kullanır. Konum yalnızca widget'ı eklediğinde veya açtığında istenir.";
+"NSLocalNetworkUsageDescription" = "MacMaxxing, seçtiğiniz dosyaları yerel ağınızdaki LocalSend cihazlarına göndermek için ağdaki cihazları arar. Dosyalar yalnızca seçtiğiniz cihaza gönderilir.";

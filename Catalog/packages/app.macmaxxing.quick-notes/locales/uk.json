@@ -1,0 +1,20 @@
+{
+  "addPlaceholder": "Напишіть нотатку…",
+  "deleteConfirm": "Видалити",
+  "deleteMessage": "Нотатку буде видалено остаточно.",
+  "deleteNote": "Видалити нотатку",
+  "deleteTitle": "Видалити цю нотатку?",
+  "edit": "Редагувати",
+  "emptyHint": "Нотаток поки немає. Введіть і натисніть Return.",
+  "emptyNote": "Нотатка порожня",
+  "emptyShort": "Нотаток поки немає",
+  "newNote": "Нова нотатка",
+  "noteList": "Нотатки",
+  "notes": "Нотатки",
+  "notesCount": "{{state.count}} нотаток",
+  "openWindow": "Відкрити у вікні",
+  "preview": "Перегляд",
+  "renderMarkdown": "Показувати нотатки як Markdown",
+  "widget.summary": "Пишіть, редагуйте та переглядайте швидкі нотатки в Markdown; це ті самі нотатки, що й у вікні нотаток.",
+  "widget.title": "Швидкі нотатки"
+}

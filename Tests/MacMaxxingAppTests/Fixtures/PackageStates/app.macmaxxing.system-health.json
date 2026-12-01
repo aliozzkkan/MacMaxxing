@@ -1,0 +1,283 @@
+{
+  "empty" : {
+    "cpu" : {
+      "label" : "CPU",
+      "severity" : 0,
+      "text" : "--"
+    },
+    "disk" : {
+      "label" : "DISK",
+      "severity" : 0,
+      "text" : "--"
+    },
+    "footer" : "-- · --",
+    "gpu" : {
+      "label" : "GPU",
+      "severity" : 0,
+      "text" : "--"
+    },
+    "history" : [
+
+    ],
+    "isCritical" : false,
+    "isMeasuring" : true,
+    "isOk" : false,
+    "isWarning" : false,
+    "memory" : {
+      "label" : "MEMORY",
+      "severity" : 0,
+      "text" : "--"
+    },
+    "network" : {
+      "down" : "Measuring",
+      "downText" : "Measuring",
+      "up" : "Measuring",
+      "upLabel" : " ",
+      "upText" : ""
+    },
+    "peak" : null,
+    "pressure" : {
+      "label" : "Thermal status"
+    },
+    "rows" : [
+
+    ],
+    "secondary" : "",
+    "status" : "ok",
+    "summary" : "",
+    "thermal" : {
+      "label" : "--",
+      "title" : "Thermal status"
+    },
+    "uptime" : {
+      "label" : "--",
+      "title" : "Uptime"
+    }
+  },
+  "full" : {
+    "cpu" : {
+      "detail" : "Load average 1.84, 2.01, 1.92",
+      "label" : "CPU",
+      "severity" : 0,
+      "text" : "%38",
+      "value" : 38
+    },
+    "disk" : {
+      "detail" : "142 GB boş",
+      "label" : "Disk",
+      "severity" : 0,
+      "text" : "%72",
+      "value" : 72
+    },
+    "footer" : "Normal · 3 gün 7 sa",
+    "gpu" : {
+      "detail" : "Apple grafik birimi",
+      "label" : "GPU",
+      "severity" : 0,
+      "text" : "%18",
+      "value" : 18
+    },
+    "history" : [
+      {
+        "cpu" : 38,
+        "memory" : 67,
+        "t" : 1792999944.3182049
+      }
+    ],
+    "isCritical" : false,
+    "isMeasuring" : false,
+    "isOk" : true,
+    "isWarning" : false,
+    "memory" : {
+      "detail" : "17G used (2G wired), 7G unused.",
+      "label" : "Bellek",
+      "severity" : 0,
+      "text" : "%67",
+      "value" : 67
+    },
+    "network" : {
+      "down" : "8,4 MB/sn",
+      "downText" : "↓ 8,4 MB/sn",
+      "up" : "1,2 MB/sn",
+      "upLabel" : " ",
+      "upText" : "↑ 1,2 MB/sn"
+    },
+    "peak" : {
+      "label" : "Disk",
+      "text" : "%72"
+    },
+    "pressure" : {
+      "label" : "Termal durum"
+    },
+    "rows" : [
+      {
+        "detail" : "Load average 1.84, 2.01, 1.92",
+        "id" : "cpu",
+        "title" : "CPU",
+        "value" : "%38"
+      },
+      {
+        "detail" : "17G used (2G wired), 7G unused.",
+        "id" : "memory",
+        "title" : "Bellek",
+        "value" : "%67"
+      },
+      {
+        "detail" : "Apple grafik birimi",
+        "id" : "gpu",
+        "title" : "GPU",
+        "value" : "%18"
+      },
+      {
+        "detail" : "142 GB boş",
+        "id" : "disk",
+        "title" : "Disk",
+        "value" : "%72"
+      },
+      {
+        "detail" : "↑ 1,2 MB/sn",
+        "id" : "network",
+        "title" : "Ağ",
+        "value" : "↓ 8,4 MB/sn"
+      },
+      {
+        "detail" : "Sistem rahat çalışıyor",
+        "id" : "thermal",
+        "title" : "Termal durum",
+        "value" : "Normal"
+      },
+      {
+        "detail" : "Son yeniden başlatmadan beri",
+        "id" : "uptime",
+        "title" : "Çalışma süresi",
+        "value" : "3 gün 7 sa"
+      }
+    ],
+    "secondary" : "RAM %67 · Normal",
+    "status" : "ok",
+    "summary" : "CPU %38",
+    "thermal" : {
+      "detail" : "Sistem rahat çalışıyor",
+      "label" : "Normal",
+      "title" : "Termal durum"
+    },
+    "uptime" : {
+      "detail" : "Son yeniden başlatmadan beri",
+      "label" : "3 gün 7 sa",
+      "title" : "Çalışma süresi"
+    }
+  },
+  "longText" : {
+    "cpu" : {
+      "detail" : "Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+      "label" : "CPU Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+      "severity" : 2,
+      "text" : "%91 Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+      "value" : 91
+    },
+    "disk" : {
+      "detail" : "Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+      "label" : "Disk Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+      "severity" : 0,
+      "text" : "%72 Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+      "value" : 72
+    },
+    "footer" : "Kritik Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı  · 3 gün 7 sa Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+    "gpu" : {
+      "detail" : "Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+      "label" : "GPU Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+      "severity" : 0,
+      "text" : "%18 Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+      "value" : 18
+    },
+    "history" : [
+      {
+        "cpu" : 91,
+        "memory" : 97,
+        "t" : 1792999944.351146
+      }
+    ],
+    "isCritical" : true,
+    "isMeasuring" : false,
+    "isOk" : false,
+    "isWarning" : false,
+    "memory" : {
+      "detail" : "Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+      "label" : "Bellek Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+      "severity" : 2,
+      "text" : "%97 Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+      "value" : 97
+    },
+    "network" : {
+      "down" : "8,4 MB/sn Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı",
+      "downText" : "↓ 8,4 MB/sn Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı",
+      "up" : "Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+      "upLabel" : " ",
+      "upText" : "↑ Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı "
+    },
+    "peak" : {
+      "label" : "Bellek Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+      "text" : "%97 Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı "
+    },
+    "pressure" : {
+      "label" : "Bellek Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı "
+    },
+    "rows" : [
+      {
+        "detail" : "Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+        "id" : "cpu",
+        "title" : "CPU Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+        "value" : "%91 Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı "
+      },
+      {
+        "detail" : "Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+        "id" : "memory",
+        "title" : "Bellek Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+        "value" : "%97 Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı "
+      },
+      {
+        "detail" : "Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+        "id" : "gpu",
+        "title" : "GPU Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+        "value" : "%18 Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı "
+      },
+      {
+        "detail" : "Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+        "id" : "disk",
+        "title" : "Disk Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+        "value" : "%72 Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı "
+      },
+      {
+        "detail" : "Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+        "id" : "network",
+        "title" : "Ağ Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+        "value" : "↓ 8,4 MB/sn Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı "
+      },
+      {
+        "detail" : "Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+        "id" : "thermal",
+        "title" : "Termal durum Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+        "value" : "Kritik Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı "
+      },
+      {
+        "detail" : "Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+        "id" : "uptime",
+        "title" : "Çalışma süresi Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+        "value" : "3 gün 7 sa Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı "
+      }
+    ],
+    "secondary" : "Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+    "status" : "critical",
+    "summary" : "CPU %91",
+    "thermal" : {
+      "detail" : "Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+      "label" : "Kritik Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+      "title" : "Termal durum Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı "
+    },
+    "uptime" : {
+      "detail" : "Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+      "label" : "3 gün 7 sa Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı ",
+      "title" : "Çalışma süresi Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı Çok uzun ölçüm ayrıntısı "
+    }
+  }
+}

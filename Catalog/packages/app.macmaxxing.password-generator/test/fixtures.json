@@ -1,0 +1,19 @@
+{
+  "capabilities": {
+    "dev.tools.password": {
+      "ok": true,
+      "output": "k7#Qm2vL9x!Rt4Zp8nWe",
+      "entropyBits": 131.1,
+      "strength": "veryStrong"
+    },
+    "dev.tools.passphrase": {
+      "ok": true,
+      "output": "maple-river-copper-lantern-quiet",
+      "entropyBits": 53.7,
+      "strength": "fair"
+    },
+    "dev.tools.copy": {
+      "ok": true
+    }
+  }
+}

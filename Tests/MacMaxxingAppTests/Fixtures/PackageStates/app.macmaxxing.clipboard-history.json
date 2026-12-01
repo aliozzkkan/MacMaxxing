@@ -1,0 +1,129 @@
+{
+  "full": {
+    "items": [
+      {
+        "id": "item-0",
+        "title": "Toplantı notları",
+        "detail": "",
+        "sym": "pin.fill",
+        "image": ""
+      },
+      {
+        "id": "item-1",
+        "title": "https://example.com/docs?id=7",
+        "detail": "example.com",
+        "sym": "link",
+        "image": ""
+      },
+      {
+        "id": "item-2",
+        "title": "Rapor.pdf",
+        "detail": "2 MB",
+        "sym": "doc",
+        "image": ""
+      },
+      {
+        "id": "item-3",
+        "title": "Panodan görsel",
+        "detail": "800 × 600",
+        "sym": "photo",
+        "image": ""
+      },
+      {
+        "id": "item-4",
+        "title": "Alışveriş listesi",
+        "detail": "",
+        "sym": "text.alignleft",
+        "image": ""
+      },
+      {
+        "id": "item-5",
+        "title": "swift build --build-tests",
+        "detail": "",
+        "sym": "text.alignleft",
+        "image": ""
+      },
+      {
+        "id": "item-6",
+        "title": "https://appnor.io",
+        "detail": "appnor.io",
+        "sym": "link",
+        "image": ""
+      },
+      {
+        "id": "item-7",
+        "title": "Yarınki sunum",
+        "detail": "",
+        "sym": "text.alignleft",
+        "image": ""
+      },
+      {
+        "id": "item-8",
+        "title": "Fatura.xlsx",
+        "detail": "120 KB",
+        "sym": "doc",
+        "image": ""
+      }
+    ],
+    "count": 9,
+    "hasItems": true,
+    "latest": "Toplantı notları",
+    "kinds": [
+      {
+        "t": 0,
+        "text": 4,
+        "link": 2,
+        "file": 2,
+        "image": 1
+      }
+    ],
+    "feedback": {}
+  },
+  "empty": {
+    "items": [],
+    "count": 0,
+    "hasItems": false,
+    "latest": "",
+    "kinds": [
+      {
+        "t": 0,
+        "text": 0,
+        "link": 0,
+        "file": 0,
+        "image": 0
+      }
+    ],
+    "feedback": {}
+  },
+  "longText": {
+    "items": [
+      {
+        "id": "item-0",
+        "title": "Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı ",
+        "detail": "Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı ",
+        "sym": "pin.fill",
+        "image": ""
+      },
+      {
+        "id": "item-1",
+        "title": "https://example.com/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/uzun-yol/",
+        "detail": "Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı ",
+        "sym": "link",
+        "image": ""
+      }
+    ],
+    "count": 2,
+    "hasItems": true,
+    "latest": "Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı Çok uzun bir pano satırı ",
+    "kinds": [
+      {
+        "t": 0,
+        "text": 1,
+        "link": 1,
+        "file": 0,
+        "image": 0
+      }
+    ],
+    "feedback": {}
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "addPlaceholder": "Schrijf een notitie…",
+  "deleteConfirm": "Verwijderen",
+  "deleteMessage": "Deze notitie wordt definitief verwijderd.",
+  "deleteNote": "Notitie verwijderen",
+  "deleteTitle": "Deze notitie verwijderen?",
+  "edit": "Bewerken",
+  "emptyHint": "Nog geen notities. Typ en druk op Return.",
+  "emptyNote": "Deze notitie is leeg",
+  "emptyShort": "Nog geen notities",
+  "newNote": "Nieuwe notitie",
+  "noteList": "Notities",
+  "notes": "Notities",
+  "notesCount": "{{state.count}} notities",
+  "openWindow": "Openen in venster",
+  "preview": "Voorbeeld",
+  "renderMarkdown": "Notities als Markdown tonen",
+  "widget.summary": "Schrijf, bewerk en bekijk je snelle notities als Markdown; het zijn dezelfde notities als in het notitievenster.",
+  "widget.title": "Snelle notities"
+}

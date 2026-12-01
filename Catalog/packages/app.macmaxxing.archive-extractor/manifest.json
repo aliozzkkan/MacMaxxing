@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "id": "app.macmaxxing.archive-extractor",
+  "version": "1.0.0",
+  "minimumHostVersion": "2.0.2",
+  "author": {
+    "name": "Appnor",
+    "url": "https://macmaxxing.appnor.io"
+  },
+  "presentation": {
+    "title": "Arşiv Aç",
+    "summary": "ZIP, RAR, 7z ve TAR arşivlerini cihazında açar.",
+    "category": "tools",
+    "systemImageName": "archivebox",
+    "accentHex": "FF9F0A",
+    "defaultSize": "3x2",
+    "allowedSizes": [
+      "1x1",
+      "2x1",
+      "3x1",
+      "4x1",
+      "2x2",
+      "3x2",
+      "4x2",
+      "2x3",
+      "3x3",
+      "4x3",
+      "2x4",
+      "4x4"
+    ]
+  },
+  "componentKitVersion": 2,
+  "capabilities": [
+    {
+      "name": "files.archive",
+      "version": 1
+    }
+  ],
+  "allowedNetworkHosts": [],
+  "refreshIntervalSeconds": 30,
+  "defaultSettings": {
+    "revealWhenDone": true,
+    "refreshIntervalSeconds": 30
+  }
+}

@@ -1,0 +1,358 @@
+{
+  "type": "dropTarget",
+  "accepts": [
+    "url",
+    "text"
+  ],
+  "action": "dropped",
+  "child": {
+    "type": "vstack",
+    "children": [
+      {
+        "type": "when",
+        "condition": "state.isDownloading",
+        "then": {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "hstack",
+              "children": [
+                {
+                  "type": "spacer"
+                },
+                {
+                  "type": "ring",
+                  "label": "",
+                  "percent": "state.progress"
+                },
+                {
+                  "type": "spacer"
+                }
+              ],
+              "spacing": 0
+            },
+            {
+              "type": "hstack",
+              "children": [
+                {
+                  "type": "spacer"
+                },
+                {
+                  "type": "vstack",
+                  "children": [
+                    {
+                      "type": "when",
+                      "condition": "state.isIdle",
+                      "then": {
+                        "type": "text",
+                        "text": "{{t.dropShort}}",
+                        "style": "title"
+                      }
+                    },
+                    {
+                      "type": "when",
+                      "condition": "state.isPreparing",
+                      "then": {
+                        "type": "text",
+                        "text": "{{t.preparing}}",
+                        "style": "title"
+                      }
+                    },
+                    {
+                      "type": "when",
+                      "condition": "state.isDownloading",
+                      "then": {
+                        "type": "text",
+                        "text": "{{t.downloading}}",
+                        "style": "title"
+                      }
+                    },
+                    {
+                      "type": "when",
+                      "condition": "state.isFinished",
+                      "then": {
+                        "type": "text",
+                        "text": "{{t.finishedShort}}",
+                        "style": "title"
+                      }
+                    },
+                    {
+                      "type": "when",
+                      "condition": "state.isFailed",
+                      "then": {
+                        "type": "text",
+                        "text": "{{t.failedShort}}",
+                        "style": "title"
+                      }
+                    },
+                    {
+                      "type": "when",
+                      "condition": "state.isCancelled",
+                      "then": {
+                        "type": "text",
+                        "text": "{{t.cancelled}}",
+                        "style": "title"
+                      }
+                    }
+                  ],
+                  "spacing": 0
+                },
+                {
+                  "type": "spacer"
+                }
+              ],
+              "spacing": 0
+            },
+            {
+              "type": "spacer"
+            }
+          ],
+          "spacing": 4
+        }
+      },
+      {
+        "type": "when",
+        "condition": "state.notDownloading",
+        "then": {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "panel",
+              "spacing": 6,
+              "children": [
+                {
+                  "type": "vstack",
+                  "children": [
+                    {
+                      "type": "hstack",
+                      "children": [
+                        {
+                          "type": "spacer"
+                        },
+                        {
+                          "type": "vstack",
+                          "children": [
+                            {
+                              "type": "when",
+                              "condition": "state.isIdle",
+                              "then": {
+                                "type": "symbol",
+                                "name": "arrow.down.to.line.compact"
+                              }
+                            },
+                            {
+                              "type": "when",
+                              "condition": "state.isCancelled",
+                              "then": {
+                                "type": "symbol",
+                                "name": "arrow.down.to.line.compact"
+                              }
+                            },
+                            {
+                              "type": "when",
+                              "condition": "state.isPreparing",
+                              "then": {
+                                "type": "symbol",
+                                "name": "hourglass"
+                              }
+                            },
+                            {
+                              "type": "when",
+                              "condition": "state.isFinished",
+                              "then": {
+                                "type": "symbol",
+                                "name": "checkmark.circle.fill"
+                              }
+                            },
+                            {
+                              "type": "when",
+                              "condition": "state.isFailed",
+                              "then": {
+                                "type": "symbol",
+                                "name": "exclamationmark.triangle.fill"
+                              }
+                            }
+                          ],
+                          "spacing": 0
+                        },
+                        {
+                          "type": "spacer"
+                        }
+                      ],
+                      "spacing": 0
+                    },
+                    {
+                      "type": "hstack",
+                      "children": [
+                        {
+                          "type": "spacer"
+                        },
+                        {
+                          "type": "vstack",
+                          "children": [
+                            {
+                              "type": "when",
+                              "condition": "state.isIdle",
+                              "then": {
+                                "type": "text",
+                                "text": "{{t.dropShort}}",
+                                "style": "title"
+                              }
+                            },
+                            {
+                              "type": "when",
+                              "condition": "state.isPreparing",
+                              "then": {
+                                "type": "text",
+                                "text": "{{t.preparing}}",
+                                "style": "title"
+                              }
+                            },
+                            {
+                              "type": "when",
+                              "condition": "state.isDownloading",
+                              "then": {
+                                "type": "text",
+                                "text": "{{t.downloading}}",
+                                "style": "title"
+                              }
+                            },
+                            {
+                              "type": "when",
+                              "condition": "state.isFinished",
+                              "then": {
+                                "type": "text",
+                                "text": "{{t.finishedShort}}",
+                                "style": "title"
+                              }
+                            },
+                            {
+                              "type": "when",
+                              "condition": "state.isFailed",
+                              "then": {
+                                "type": "text",
+                                "text": "{{t.failedShort}}",
+                                "style": "title"
+                              }
+                            },
+                            {
+                              "type": "when",
+                              "condition": "state.isCancelled",
+                              "then": {
+                                "type": "text",
+                                "text": "{{t.cancelled}}",
+                                "style": "title"
+                              }
+                            }
+                          ],
+                          "spacing": 0
+                        },
+                        {
+                          "type": "spacer"
+                        }
+                      ],
+                      "spacing": 0
+                    },
+                    {
+                      "type": "hstack",
+                      "children": [
+                        {
+                          "type": "spacer"
+                        },
+                        {
+                          "type": "vstack",
+                          "children": [
+                            {
+                              "type": "when",
+                              "condition": "state.hasSubtitle",
+                              "then": {
+                                "type": "text",
+                                "text": "{{state.subtitle}}",
+                                "style": "caption"
+                              }
+                            },
+                            {
+                              "type": "when",
+                              "condition": "state.isIdle",
+                              "then": {
+                                "type": "text",
+                                "text": "{{t.hintDrop}}",
+                                "style": "caption"
+                              }
+                            },
+                            {
+                              "type": "when",
+                              "condition": "state.isCancelled",
+                              "then": {
+                                "type": "text",
+                                "text": "{{t.hintDrop}}",
+                                "style": "caption"
+                              }
+                            }
+                          ],
+                          "spacing": 0
+                        },
+                        {
+                          "type": "spacer"
+                        }
+                      ],
+                      "spacing": 0
+                    }
+                  ],
+                  "spacing": 3
+                }
+              ]
+            },
+            {
+              "type": "spacer"
+            }
+          ],
+          "spacing": 0
+        }
+      },
+      {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "when",
+            "condition": "state.canPaste",
+            "then": {
+              "type": "button",
+              "title": "{{t.paste}}",
+              "action": "paste",
+              "symbol": "doc.on.clipboard",
+              "fill": true
+            }
+          },
+          {
+            "type": "when",
+            "condition": "state.isBusy",
+            "then": {
+              "type": "button",
+              "title": "{{t.cancel}}",
+              "action": "cancel",
+              "symbol": "xmark.circle",
+              "fill": true
+            }
+          },
+          {
+            "type": "when",
+            "condition": "state.isFinished",
+            "then": {
+              "type": "button",
+              "title": "{{t.reveal}}",
+              "action": "reveal",
+              "symbol": "folder",
+              "fill": true
+            }
+          }
+        ],
+        "spacing": 6
+      }
+    ],
+    "spacing": 8
+  }
+}

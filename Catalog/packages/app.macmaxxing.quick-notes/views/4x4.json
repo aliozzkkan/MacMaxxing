@@ -1,0 +1,95 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "hstack",
+      "children": [
+        {
+          "type": "list",
+          "items": "state.notes",
+          "id": "id",
+          "title": "title",
+          "emptyText": "{{t.emptyShort}}",
+          "detail": "detail",
+          "action": "select",
+          "selection": "state.selectedId",
+          "menu": [
+            {
+              "title": "{{t.openWindow}}",
+              "action": "openWindow",
+              "symbol": "macwindow"
+            },
+            {
+              "title": "{{t.deleteNote}}",
+              "action": "delete",
+              "symbol": "trash",
+              "confirm": {
+                "title": "{{t.deleteTitle}}",
+                "message": "{{t.deleteMessage}}",
+                "destructiveTitle": "{{t.deleteConfirm}}"
+              }
+            }
+          ]
+        },
+        {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "text",
+              "text": "{{state.selTitle}}",
+              "style": "title"
+            },
+            {
+              "type": "when",
+              "condition": "state.selHas",
+              "then": {
+                "type": "vstack",
+                "children": [
+                  {
+                    "type": "when",
+                    "condition": "state.mdOn",
+                    "then": {
+                      "type": "text",
+                      "text": "{{state.selText}}",
+                      "style": "body",
+                      "markdown": true
+                    }
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.mdOff",
+                    "then": {
+                      "type": "text",
+                      "text": "{{state.selText}}",
+                      "style": "body"
+                    }
+                  }
+                ],
+                "spacing": 0
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.selEmpty",
+              "then": {
+                "type": "text",
+                "text": "{{t.emptyNote}}",
+                "style": "caption"
+              }
+            }
+          ],
+          "spacing": 4
+        }
+      ],
+      "spacing": 10
+    },
+    {
+      "type": "textField",
+      "key": "quick",
+      "placeholder": "{{t.addPlaceholder}}",
+      "action": "draft",
+      "submit": "append"
+    }
+  ],
+  "spacing": 6
+}

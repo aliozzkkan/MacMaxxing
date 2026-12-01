@@ -1,0 +1,66 @@
+{
+  "type": "hstack",
+  "spacing": 0,
+  "children": [
+    {
+      "type": "spacer"
+    },
+    {
+      "type": "when",
+      "condition": "state.settings.showCPU",
+      "then": {
+        "type": "vstack",
+        "spacing": 0,
+        "children": [
+          {
+            "type": "when",
+            "condition": "state.isOk",
+            "then": {
+              "type": "stat",
+              "label": "{{t.cpu}}",
+              "value": "{{state.cpu.text}}",
+              "tone": "positive",
+              "style": "value"
+            }
+          },
+          {
+            "type": "when",
+            "condition": "state.isWarning",
+            "then": {
+              "type": "stat",
+              "label": "{{t.cpu}}",
+              "value": "{{state.cpu.text}}",
+              "tone": "warning",
+              "style": "value"
+            }
+          },
+          {
+            "type": "when",
+            "condition": "state.isCritical",
+            "then": {
+              "type": "stat",
+              "label": "{{t.cpu}}",
+              "value": "{{state.cpu.text}}",
+              "tone": "critical",
+              "style": "value"
+            }
+          },
+          {
+            "type": "when",
+            "condition": "state.isMeasuring",
+            "then": {
+              "type": "stat",
+              "label": "{{t.cpu}}",
+              "value": "{{state.cpu.text}}",
+              "tone": "neutral",
+              "style": "value"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "spacer"
+    }
+  ]
+}

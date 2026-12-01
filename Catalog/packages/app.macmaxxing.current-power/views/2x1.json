@@ -1,0 +1,50 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "spacer"
+    },
+    {
+      "type": "text",
+      "text": "{{state.primary}}",
+      "style": "value"
+    },
+    {
+      "type": "hstack",
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.isCharging",
+          "then": {
+            "type": "text",
+            "text": "{{t.charging}}",
+            "style": "caption"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isNotCharging",
+          "then": {
+            "type": "text",
+            "text": "{{t.onBattery}}",
+            "style": "caption"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.hasBattery",
+          "then": {
+            "type": "text",
+            "text": "· {{t.batPct}}",
+            "style": "caption"
+          }
+        }
+      ],
+      "spacing": 4
+    },
+    {
+      "type": "spacer"
+    }
+  ],
+  "spacing": 1
+}

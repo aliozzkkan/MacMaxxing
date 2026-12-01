@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>tr</string>
+	<key>CFBundleDisplayName</key>
+	<string>MacMaxxing</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>MacMaxxing Widget</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.local.macmaxxing.widget-package</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleExecutable</key>
+	<string>MacMaxxing</string>
+	<key>CFBundleIconFile</key>
+	<string>MacMaxxing.icns</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.local.MacMaxxing</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>MacMaxxing</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>2.0.2</string>
+	<key>CFBundleVersion</key>
+	<string>202</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSMultipleInstancesProhibited</key>
+	<true/>
+	<key>LSUIElement</key>
+	<true/>
+	<key>MacMaxxingReleaseChannel</key>
+	<string>beta</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>MacMaxxing, çalan medyanın bilgisini göstermek ve medya kontrollerini çalıştırmak için müzik ve tarayıcı uygulamalarıyla iletişim kurar.</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>MacMaxxing, uygulama ses ayarları ve müziğe tepki veren dalga formu için sistem sesine erişir. Ses yalnızca bu Mac'te işlenir, kaydedilmez.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>MacMaxxing, Sony kulaklığınızın pil ve gürültü engelleme ayarlarını göstermek ve kontrol etmek için Bluetooth kullanır.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>MacMaxxing bugünkü takvim etkinliklerini panelde göstermek için takvime erişir.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>MacMaxxing bugünkü takvim etkinliklerini panelde göstermek için takvime erişir.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>MacMaxxing kamera önizlemesi ve video kaydı için dahili veya bağlı harici kamerayı kullanır.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>MacMaxxing ekran görüntülerini listelemek, önizlemek ve isteğinizle Çöp Sepeti'ne taşımak için Masaüstü klasörüne erişir.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>MacMaxxing, seçtiğiniz dosyaları yerel ağınızdaki LocalSend cihazlarına göndermek için ağdaki cihazları arar. Dosyalar yalnızca seçtiğiniz cihaza gönderilir.</string>
+	<key>NSLocationUsageDescription</key>
+	<string>MacMaxxing, bulunduğun yerin hava durumunu Hava Durumu widget'ında göstermek için yaklaşık konumunu kullanır. Konum yalnızca widget'ı eklediğinde veya açtığında istenir.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>MacMaxxing, bulunduğun yerin hava durumunu Hava Durumu widget'ında göstermek için yaklaşık konumunu kullanır. Konum yalnızca widget'ı eklediğinde veya açtığında istenir.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>MacMaxxing teleprompter kelime takibi, sesle kaydırma ve kamera kayıtlarına ses eklemek için mikrofonu kullanır.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>MacMaxxing bugünkü hatırlatıcıları panelde göstermek için hatırlatıcılara erişir.</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>MacMaxxing bugünkü hatırlatıcıları panelde göstermek için hatırlatıcılara erişir.</string>
+	<key>NSServices</key>
+	<array>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>MacMaxxing rafına ekle</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>addFilesToShelf</string>
+			<key>NSPortName</key>
+			<string>MacMaxxing</string>
+			<key>NSSendFileTypes</key>
+			<array>
+				<string>public.item</string>
+			</array>
+			<key>NSSendTypes</key>
+			<array>
+				<string>NSFilenamesPboardType</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>MacMaxxing rafına metin ekle</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>addTextToShelf</string>
+			<key>NSPortName</key>
+			<string>MacMaxxing</string>
+			<key>NSSendTypes</key>
+			<array>
+				<string>public.plain-text</string>
+				<string>NSStringPboardType</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>MacMaxxing teleprompter, okuduğunuz kelimeleri metin üzerinde işaretlemek için konuşma tanımayı kullanır.</string>
+	<key>SUAllowsAutomaticUpdates</key>
+	<true/>
+	<key>SUAutomaticallyUpdate</key>
+	<false/>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUFeedURL</key>
+	<string>https://macmaxxing.appnor.io/sparkle/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>V/SrS/VNH6TefXpmlO52oowBeZ3r85+pMj17ZBj4fkw=</string>
+	<key>SUVerifyUpdateBeforeExtraction</key>
+	<true/>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>MacMaxxing Widget</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.local.macmaxxing.widget-package</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>mxwidget</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

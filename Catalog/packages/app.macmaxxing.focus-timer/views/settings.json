@@ -1,0 +1,64 @@
+{
+  "type": "vstack",
+  "spacing": 10,
+  "children": [
+    {
+      "type": "text",
+      "text": "{{t.focusLength}}",
+      "style": "caption"
+    },
+    {
+      "type": "stepper",
+      "key": "focusMinutes",
+      "min": 1,
+      "max": 180,
+      "step": 5
+    },
+    {
+      "type": "text",
+      "text": "{{t.shortLength}}",
+      "style": "caption"
+    },
+    {
+      "type": "stepper",
+      "key": "shortBreakMinutes",
+      "min": 1,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "type": "text",
+      "text": "{{t.longLength}}",
+      "style": "caption"
+    },
+    {
+      "type": "stepper",
+      "key": "longBreakMinutes",
+      "min": 1,
+      "max": 90,
+      "step": 5
+    },
+    {
+      "type": "text",
+      "text": "{{t.sessionsLabel}}",
+      "style": "caption"
+    },
+    {
+      "type": "stepper",
+      "key": "sessionsBeforeLongBreak",
+      "min": 2,
+      "max": 12,
+      "step": 1
+    },
+    {
+      "type": "toggle",
+      "title": "{{t.autoBreaks}}",
+      "key": "autoStartBreaks"
+    },
+    {
+      "type": "toggle",
+      "title": "{{t.notifications}}",
+      "key": "notificationsEnabled"
+    }
+  ]
+}

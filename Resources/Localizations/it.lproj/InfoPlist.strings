@@ -1,0 +1,17 @@
+/* it translations for macOS permission prompts. */
+"NSCameraUsageDescription" = "MacMaxxing usa la fotocamera integrata o esterna collegata per l’anteprima e la registrazione video.";
+"NSMicrophoneUsageDescription" = "MacMaxxing usa il microfono per il tracciamento delle parole del teleprompter, lo scorrimento vocale e l’audio delle registrazioni.";
+"NSSpeechRecognitionUsageDescription" = "Il teleprompter di MacMaxxing usa il riconoscimento vocale per evidenziare le parole lette nel testo.";
+"NSAppleEventsUsageDescription" = "MacMaxxing comunica con app musicali e browser per mostrare le informazioni sui brani in riproduzione e gestire i controlli multimediali.";
+"NSBluetoothAlwaysUsageDescription" = "MacMaxxing usa il Bluetooth per visualizzare e controllare la batteria e la cancellazione del rumore delle cuffie Sony.";
+"NSDesktopFolderUsageDescription" = "MacMaxxing accede alla cartella Scrivania per elencare, visualizzare in anteprima e spostare gli screenshot nel Cestino su richiesta.";
+"NSCalendarsFullAccessUsageDescription" = "MacMaxxing accede al calendario per mostrare gli eventi di oggi nel pannello.";
+"NSCalendarsUsageDescription" = "MacMaxxing accede al calendario per mostrare gli eventi di oggi nel pannello.";
+"NSRemindersFullAccessUsageDescription" = "MacMaxxing accede ai promemoria per mostrare quelli di oggi nel pannello.";
+"NSRemindersUsageDescription" = "MacMaxxing accede ai promemoria per mostrare quelli di oggi nel pannello.";
+
+"NSAudioCaptureUsageDescription" = "MacMaxxing accede all’audio di sistema per il volume di ogni app e per la forma d’onda che reagisce alla musica. L’audio viene elaborato solo su questo Mac e non viene mai registrato.";
+
+"NSLocationWhenInUseUsageDescription" = "MacMaxxing usa la tua posizione approssimativa per mostrare il meteo locale nel widget Meteo. La posizione viene richiesta solo quando aggiungi o apri il widget.";
+"NSLocationUsageDescription" = "MacMaxxing usa la tua posizione approssimativa per mostrare il meteo locale nel widget Meteo. La posizione viene richiesta solo quando aggiungi o apri il widget.";
+"NSLocalNetworkUsageDescription" = "MacMaxxing cerca i dispositivi nella tua rete locale per inviare i file scelti ai dispositivi LocalSend. I file vengono inviati solo al dispositivo che selezioni.";

@@ -1,0 +1,17 @@
+/* pt-BR translations for macOS permission prompts. */
+"NSCameraUsageDescription" = "O MacMaxxing usa a câmera integrada ou externa conectada para pré-visualização e gravação de vídeo.";
+"NSMicrophoneUsageDescription" = "O MacMaxxing usa o microfone para rastreamento de palavras do teleprompter, rolagem por voz e áudio em gravações.";
+"NSSpeechRecognitionUsageDescription" = "O teleprompter do MacMaxxing usa reconhecimento de voz para destacar as palavras lidas no texto.";
+"NSAppleEventsUsageDescription" = "O MacMaxxing se comunica com aplicativos de música e navegadores para exibir informações de reprodução e controlar mídia.";
+"NSBluetoothAlwaysUsageDescription" = "O MacMaxxing usa Bluetooth para exibir e controlar a bateria e o cancelamento de ruído dos seus fones Sony.";
+"NSDesktopFolderUsageDescription" = "O MacMaxxing acessa a pasta Mesa para listar, pré-visualizar e mover capturas de tela para o Lixo quando solicitado.";
+"NSCalendarsFullAccessUsageDescription" = "O MacMaxxing acessa seu calendário para exibir os eventos de hoje no painel.";
+"NSCalendarsUsageDescription" = "O MacMaxxing acessa seu calendário para exibir os eventos de hoje no painel.";
+"NSRemindersFullAccessUsageDescription" = "O MacMaxxing acessa os lembretes para exibir os lembretes de hoje no painel.";
+"NSRemindersUsageDescription" = "O MacMaxxing acessa os lembretes para exibir os lembretes de hoje no painel.";
+
+"NSAudioCaptureUsageDescription" = "O MacMaxxing acessa o áudio do sistema para o volume de cada app e para a forma de onda que reage à música. O áudio é processado apenas neste Mac e nunca é gravado.";
+
+"NSLocationWhenInUseUsageDescription" = "O MacMaxxing usa sua localização aproximada para mostrar o clima local no widget Clima. A localização só é solicitada ao adicionar ou abrir o widget.";
+"NSLocationUsageDescription" = "O MacMaxxing usa sua localização aproximada para mostrar o clima local no widget Clima. A localização só é solicitada ao adicionar ou abrir o widget.";
+"NSLocalNetworkUsageDescription" = "O MacMaxxing procura dispositivos na sua rede local para enviar os arquivos que você escolher a dispositivos LocalSend. Os arquivos vão apenas para o dispositivo que você selecionar.";

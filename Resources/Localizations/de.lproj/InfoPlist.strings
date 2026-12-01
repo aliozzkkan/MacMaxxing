@@ -1,0 +1,17 @@
+/* de translations for macOS permission prompts. */
+"NSCameraUsageDescription" = "MacMaxxing verwendet die integrierte oder angeschlossene externe Kamera für die Kameravorschau und Videoaufzeichnung.";
+"NSMicrophoneUsageDescription" = "MacMaxxing verwendet das Mikrofon für Teleprompter-Wortverfolgung, Sprachscrolling und Tonaufnahmen.";
+"NSSpeechRecognitionUsageDescription" = "Der MacMaxxing-Teleprompter verwendet Spracherkennung, um gesprochene Wörter im Text hervorzuheben.";
+"NSAppleEventsUsageDescription" = "MacMaxxing kommuniziert mit Musik- und Browser-Apps, um Wiedergabeinformationen anzuzeigen und Medien zu steuern.";
+"NSBluetoothAlwaysUsageDescription" = "MacMaxxing verwendet Bluetooth, um Akku- und Geräuschunterdrückungseinstellungen für Ihre Sony-Kopfhörer anzuzeigen und zu steuern.";
+"NSDesktopFolderUsageDescription" = "MacMaxxing greift auf den Schreibtisch-Ordner zu, um Screenshots aufzulisten, vorzuschauen und auf Wunsch in den Papierkorb zu verschieben.";
+"NSCalendarsFullAccessUsageDescription" = "MacMaxxing greift auf Ihren Kalender zu, um die heutigen Ereignisse im Panel anzuzeigen.";
+"NSCalendarsUsageDescription" = "MacMaxxing greift auf Ihren Kalender zu, um die heutigen Ereignisse im Panel anzuzeigen.";
+"NSRemindersFullAccessUsageDescription" = "MacMaxxing greift auf Erinnerungen zu, um die heutigen Erinnerungen im Panel anzuzeigen.";
+"NSRemindersUsageDescription" = "MacMaxxing greift auf Erinnerungen zu, um die heutigen Erinnerungen im Panel anzuzeigen.";
+
+"NSAudioCaptureUsageDescription" = "MacMaxxing greift auf Systemaudio zu, um die Lautstärke einzelner Apps und die auf Musik reagierende Wellenform zu ermöglichen. Audio wird nur auf diesem Mac verarbeitet und nie aufgenommen.";
+
+"NSLocationWhenInUseUsageDescription" = "MacMaxxing verwendet deinen ungefähren Standort, um im Wetter-Widget das lokale Wetter anzuzeigen. Der Standort wird nur beim Hinzufügen oder Öffnen des Widgets abgefragt.";
+"NSLocationUsageDescription" = "MacMaxxing verwendet deinen ungefähren Standort, um im Wetter-Widget das lokale Wetter anzuzeigen. Der Standort wird nur beim Hinzufügen oder Öffnen des Widgets abgefragt.";
+"NSLocalNetworkUsageDescription" = "MacMaxxing sucht Geräte in deinem lokalen Netzwerk, um die von dir gewählten Dateien an LocalSend-Geräte zu senden. Dateien gehen nur an das Gerät, das du auswählst.";

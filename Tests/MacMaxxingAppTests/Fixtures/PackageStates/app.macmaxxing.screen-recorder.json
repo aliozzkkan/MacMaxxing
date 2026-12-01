@@ -1,0 +1,194 @@
+{
+  "full": {
+    "tDisplay": true,
+    "audioNone": false,
+    "recent": [
+      {
+        "id": "Ekran Kaydı 2026-11-05 10.00.00.mov",
+        "title": "Ekran Kaydı 2026-11-05 10.00.00",
+        "detail": "5 Kas 2026 10:01 · 4,5 MB",
+        "symbol": "film"
+      },
+      {
+        "id": "Ekran Kaydı 2026-11-04 16.20.11.mov",
+        "title": "Ekran Kaydı 2026-11-04 16.20.11",
+        "detail": "4 Kas 2026 16:25 · 128 MB",
+        "symbol": "film"
+      }
+    ],
+    "showIdle": true,
+    "canRecord": true,
+    "audioSystem": true,
+    "lastVisible": true,
+    "lastIdle": true,
+    "hasLast": true,
+    "lastName": "Ekran Kaydı 2026-11-05 10.00.00",
+    "lastDuration": "1:23",
+    "lastLine": "1:23 · 4,5 MB",
+    "lastDate": "5 Kas 2026 10:01"
+  },
+  "empty": {
+    "showIdle": true,
+    "canRecord": true,
+    "tDisplay": true,
+    "audioNone": true,
+    "recent": []
+  },
+  "longText": {
+    "tDisplay": false,
+    "audioNone": false,
+    "recent": [
+      {
+        "id": "Ekran Kaydı 2026-11-05 10.00.00.mov",
+        "title": "Ekran Kaydı 2026-11-05 10.00.00",
+        "detail": "5 Kas 2026 10:01 · 4,5 MB",
+        "symbol": "film"
+      },
+      {
+        "id": "Ekran Kaydı 2026-11-04 16.20.11.mov",
+        "title": "Ekran Kaydı 2026-11-04 16.20.11",
+        "detail": "4 Kas 2026 16:25 · 128 MB",
+        "symbol": "film"
+      }
+    ],
+    "showIdle": true,
+    "canRecord": true,
+    "audioSystem": true,
+    "lastVisible": true,
+    "lastIdle": true,
+    "hasLast": true,
+    "lastName": "Ekran Kaydı çok uzun bir toplantı kaydı adı 2026-11-05 10.00.00 ve devamı",
+    "lastDuration": "12:34:56",
+    "lastLine": "12:34:56 · 1,23 GB",
+    "lastDate": "5 Kas 2026 10:01",
+    "tWindow": true,
+    "audioMic": true
+  },
+  "recording": {
+    "tDisplay": true,
+    "audioNone": false,
+    "recent": [
+      {
+        "id": "Ekran Kaydı 2026-11-05 10.00.00.mov",
+        "title": "Ekran Kaydı 2026-11-05 10.00.00",
+        "detail": "5 Kas 2026 10:01 · 4,5 MB",
+        "symbol": "film"
+      },
+      {
+        "id": "Ekran Kaydı 2026-11-04 16.20.11.mov",
+        "title": "Ekran Kaydı 2026-11-04 16.20.11",
+        "detail": "4 Kas 2026 16:25 · 128 MB",
+        "symbol": "film"
+      }
+    ],
+    "showRecording": true,
+    "startedAt": 4102444800,
+    "targetLine": "Çok uzun bir pencere başlığı örneği",
+    "audioSystem": true,
+    "audioMic": true,
+    "hasLast": true,
+    "lastName": "Ekran Kaydı 2026-11-05 10.00.00",
+    "lastDuration": "1:23",
+    "lastLine": "1:23 · 4,5 MB",
+    "lastDate": "5 Kas 2026 10:01"
+  },
+  "preparing": {
+    "tDisplay": true,
+    "audioNone": true,
+    "recent": [
+      {
+        "id": "Ekran Kaydı 2026-11-05 10.00.00.mov",
+        "title": "Ekran Kaydı 2026-11-05 10.00.00",
+        "detail": "5 Kas 2026 10:01 · 4,5 MB",
+        "symbol": "film"
+      },
+      {
+        "id": "Ekran Kaydı 2026-11-04 16.20.11.mov",
+        "title": "Ekran Kaydı 2026-11-04 16.20.11",
+        "detail": "4 Kas 2026 16:25 · 128 MB",
+        "symbol": "film"
+      }
+    ],
+    "showPreparing": true,
+    "countdown": "3",
+    "targetLine": "Alan 1280×720"
+  },
+  "finishing": {
+    "tDisplay": true,
+    "audioNone": true,
+    "recent": [
+      {
+        "id": "Ekran Kaydı 2026-11-05 10.00.00.mov",
+        "title": "Ekran Kaydı 2026-11-05 10.00.00",
+        "detail": "5 Kas 2026 10:01 · 4,5 MB",
+        "symbol": "film"
+      },
+      {
+        "id": "Ekran Kaydı 2026-11-04 16.20.11.mov",
+        "title": "Ekran Kaydı 2026-11-04 16.20.11",
+        "detail": "4 Kas 2026 16:25 · 128 MB",
+        "symbol": "film"
+      }
+    ],
+    "showFinishing": true
+  },
+  "finished": {
+    "tDisplay": true,
+    "audioNone": true,
+    "recent": [
+      {
+        "id": "Ekran Kaydı 2026-11-05 10.00.00.mov",
+        "title": "Ekran Kaydı 2026-11-05 10.00.00",
+        "detail": "5 Kas 2026 10:01 · 4,5 MB",
+        "symbol": "film"
+      },
+      {
+        "id": "Ekran Kaydı 2026-11-04 16.20.11.mov",
+        "title": "Ekran Kaydı 2026-11-04 16.20.11",
+        "detail": "4 Kas 2026 16:25 · 128 MB",
+        "symbol": "film"
+      }
+    ],
+    "showFinished": true,
+    "canRecord": true,
+    "lastVisible": true,
+    "hasLast": true,
+    "lastName": "Ekran Kaydı 2026-11-05 10.00.00",
+    "lastDuration": "1:23",
+    "lastLine": "1:23 · 4,5 MB",
+    "lastDate": "5 Kas 2026 10:01"
+  },
+  "failed": {
+    "tDisplay": true,
+    "audioNone": true,
+    "recent": [
+      {
+        "id": "Ekran Kaydı 2026-11-05 10.00.00.mov",
+        "title": "Ekran Kaydı 2026-11-05 10.00.00",
+        "detail": "5 Kas 2026 10:01 · 4,5 MB",
+        "symbol": "film"
+      },
+      {
+        "id": "Ekran Kaydı 2026-11-04 16.20.11.mov",
+        "title": "Ekran Kaydı 2026-11-04 16.20.11",
+        "detail": "4 Kas 2026 16:25 · 128 MB",
+        "symbol": "film"
+      }
+    ],
+    "showFailed": true,
+    "canRecord": true,
+    "errorText": "Ekran kaydı izni verilmemiş.",
+    "lastVisible": true,
+    "lastIdle": true,
+    "hasLast": true,
+    "lastName": "Ekran Kaydı 2026-11-05 10.00.00",
+    "lastDuration": "1:23",
+    "lastLine": "1:23 · 4,5 MB",
+    "lastDate": "5 Kas 2026 10:01"
+  },
+  "unavailable": {
+    "unavailable": true,
+    "tDisplay": true,
+    "recent": []
+  }
+}

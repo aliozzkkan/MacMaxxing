@@ -1,0 +1,20 @@
+{
+  "addPlaceholder": "寫筆記…",
+  "deleteConfirm": "刪除",
+  "deleteMessage": "此筆記將被永久刪除。",
+  "deleteNote": "刪除筆記",
+  "deleteTitle": "要刪除這則筆記嗎？",
+  "edit": "編輯",
+  "emptyHint": "還沒有筆記。輸入後按 Return。",
+  "emptyNote": "此筆記為空",
+  "emptyShort": "還沒有筆記",
+  "newNote": "新增筆記",
+  "noteList": "筆記",
+  "notes": "筆記",
+  "notesCount": "{{state.count}} 則",
+  "openWindow": "在視窗中打開",
+  "preview": "預覽",
+  "renderMarkdown": "以 Markdown 顯示筆記",
+  "widget.summary": "撰寫、編輯並以 Markdown 預覽快速筆記，與筆記視窗使用同一份筆記。",
+  "widget.title": "快速筆記"
+}

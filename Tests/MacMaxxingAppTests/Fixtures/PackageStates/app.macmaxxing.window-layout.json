@@ -1,0 +1,42 @@
+{
+  "full": {
+    "ready": true,
+    "appName": "Safari",
+    "favSymbol": "arrow.up.left.and.arrow.down.right",
+    "favTitle": "Büyüt",
+    "captionFav": true,
+    "lineApp": true
+  },
+  "empty": {
+    "needsAccess": true,
+    "favSymbol": "arrow.up.left.and.arrow.down.right",
+    "favTitle": "Büyüt"
+  },
+  "longText": {
+    "ready": true,
+    "appName": "Adobe Photoshop Beta Çalışma Alanı Önizleme",
+    "favSymbol": "rectangle.center.inset.filled",
+    "favTitle": "Orta üçte bir çok uzun başlık",
+    "lineDone": true
+  },
+  "noTarget": {
+    "ready": true,
+    "favSymbol": "arrow.up.left.and.arrow.down.right",
+    "favTitle": "Büyüt",
+    "captionFav": true,
+    "lineNoApp": true
+  },
+  "noWindow": {
+    "ready": true,
+    "favSymbol": "arrow.up.left.and.arrow.down.right",
+    "favTitle": "Büyüt",
+    "lineNoWindow": true
+  },
+  "notResizable": {
+    "ready": true,
+    "appName": "Safari",
+    "favSymbol": "arrow.up.left.and.arrow.down.right",
+    "favTitle": "Büyüt",
+    "lineNotResizable": true
+  }
+}

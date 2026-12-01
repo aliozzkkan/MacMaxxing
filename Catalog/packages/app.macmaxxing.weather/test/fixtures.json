@@ -1,0 +1,109 @@
+{
+  "capabilities": {
+    "weather.current.snapshot": {
+      "status": "ok",
+      "place": "Istanbul",
+      "units": "metric",
+      "temperature": 21,
+      "feelsLike": 19,
+      "windSpeed": 14,
+      "humidity": 58,
+      "code": 2,
+      "symbol": "cloud.sun",
+      "condition": "Partly cloudy",
+      "group": "cloudy",
+      "isDay": true,
+      "high": 24,
+      "low": 15,
+      "fetchedAt": 1790000000,
+      "isStale": false,
+      "hourly": [
+        {
+          "t": 1790000000,
+          "hour": "12",
+          "temperature": 21,
+          "symbol": "cloud.sun",
+          "code": 2,
+          "isCurrent": true
+        },
+        {
+          "t": 1790003600,
+          "hour": "13",
+          "temperature": 21,
+          "symbol": "cloud.sun",
+          "code": 2
+        },
+        {
+          "t": 1790007200,
+          "hour": "14",
+          "temperature": 21,
+          "symbol": "cloud.sun",
+          "code": 2
+        },
+        {
+          "t": 1790010800,
+          "hour": "15",
+          "temperature": 20,
+          "symbol": "cloud.sun",
+          "code": 2
+        },
+        {
+          "t": 1790014400,
+          "hour": "16",
+          "temperature": 20,
+          "symbol": "cloud.sun",
+          "code": 2
+        },
+        {
+          "t": 1790018000,
+          "hour": "17",
+          "temperature": 20,
+          "symbol": "cloud.sun",
+          "code": 2
+        },
+        {
+          "t": 1790021600,
+          "hour": "18",
+          "temperature": 19,
+          "symbol": "cloud.sun",
+          "code": 2
+        },
+        {
+          "t": 1790025200,
+          "hour": "19",
+          "temperature": 19,
+          "symbol": "cloud.sun",
+          "code": 2
+        },
+        {
+          "t": 1790028800,
+          "hour": "20",
+          "temperature": 19,
+          "symbol": "cloud.sun",
+          "code": 2
+        },
+        {
+          "t": 1790032400,
+          "hour": "21",
+          "temperature": 18,
+          "symbol": "cloud.sun",
+          "code": 2
+        },
+        {
+          "t": 1790036000,
+          "hour": "22",
+          "temperature": 18,
+          "symbol": "cloud.sun",
+          "code": 2
+        },
+        {
+          "t": 1790039600,
+          "hour": "23",
+          "temperature": 18,
+          "symbol": "cloud.sun",
+          "code": 2
+        }
+      ]
+    }
+  }
+}

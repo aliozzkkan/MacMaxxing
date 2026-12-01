@@ -1,0 +1,23 @@
+{
+  "adapter": "Şarj aleti",
+  "batPct": "%{{state.batteryPercent}}",
+  "battery": "Pil",
+  "charging": "Şarj oluyor",
+  "comfortable": "Dengeli",
+  "compact": "Kompakt",
+  "density": "Görünüm",
+  "detailed": "Detaylı",
+  "details": "Ölçüm ayrıntıları",
+  "flow": "GÜÇ AKIŞI",
+  "incoming": "Giren",
+  "load": "Çıkan",
+  "onBattery": "Pilden çalışıyor",
+  "peak": "Üst değer",
+  "refreshInterval": "Yenileme aralığı (saniye)",
+  "remaining": "Tahmini",
+  "statusLabel": "Pil gücü",
+  "subtitle": "Anlık Güç",
+  "trend": "Eğilim",
+  "widget.summary": "Anlık watt, pil, şarj durumu ve güç grafiğini gösterir.",
+  "widget.title": "Güç Merkezi"
+}

@@ -1,0 +1,28 @@
+{
+  "type": "vstack",
+  "spacing": 10,
+  "children": [
+    {
+      "type": "text",
+      "text": "{{t.cityLabel}}",
+      "style": "caption"
+    },
+    {
+      "type": "textField",
+      "key": "city",
+      "placeholder": "{{t.cityPlaceholder}}",
+      "action": "citySearch"
+    },
+    {
+      "type": "text",
+      "text": "{{t.unitsLabel}}",
+      "style": "caption"
+    },
+    {
+      "type": "picker",
+      "key": "units",
+      "options": "metric,imperial",
+      "style": "segmented"
+    }
+  ]
+}

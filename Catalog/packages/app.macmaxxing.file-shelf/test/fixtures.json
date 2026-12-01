@@ -1,0 +1,27 @@
+{
+  "capabilities": {
+    "files.shelf.list": {
+      "items": [
+        {
+          "id": "f1",
+          "name": "a.txt",
+          "kind": "file",
+          "size": 2048
+        }
+      ]
+    },
+    "files.shelf.jobs": {
+      "jobs": [
+        {
+          "id": "j1",
+          "kind": "compressVideo",
+          "title": "Tatil videosu uzun dosya adı.mov",
+          "label": "Video sıkıştırılıyor",
+          "progress": 0.42,
+          "state": "running",
+          "message": ""
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "full": {
+    "providerOptions": [
+      {
+        "value": "codex",
+        "label": "Codex"
+      },
+      {
+        "value": "github-copilot",
+        "label": "GitHub Copilot"
+      },
+      {
+        "value": "claude",
+        "label": "Claude"
+      },
+      {
+        "value": "cursor",
+        "label": "Cursor"
+      },
+      {
+        "value": "windsurf",
+        "label": "Windsurf"
+      },
+      {
+        "value": "gemini-code-assist",
+        "label": "Gemini Code Assist"
+      }
+    ],
+    "hasData": true,
+    "isEmpty": false,
+    "maxUsed": 72,
+    "maxUsedText": "72%",
+    "leastText": "28%",
+    "caption": "Codex · Claude · Cursor",
+    "rows": [
+      {
+        "title": "Codex",
+        "value": "72%",
+        "detail": "Haftalık"
+      },
+      {
+        "title": "Claude",
+        "value": "41%",
+        "detail": "5 saat"
+      },
+      {
+        "title": "Cursor",
+        "value": "18%",
+        "detail": "Aylık"
+      },
+      {
+        "title": "GitHub Copilot",
+        "value": "--",
+        "detail": "AI oturumu bulunamadı"
+      }
+    ],
+    "chart": [
+      {
+        "label": "Codex",
+        "value": 72
+      },
+      {
+        "label": "Claude",
+        "value": 41
+      },
+      {
+        "label": "Cursor",
+        "value": 18
+      }
+    ],
+    "slots": [
+      {
+        "name": "Codex · Haftalık",
+        "used": 72,
+        "usedText": "72%",
+        "hasReset": true,
+        "resetAt": 1793130087
+      },
+      {
+        "name": "Claude · 5 saat",
+        "used": 41,
+        "usedText": "41%",
+        "hasReset": true,
+        "resetAt": 1793047287
+      },
+      {
+        "name": "Cursor · Aylık",
+        "used": 18,
+        "usedText": "18%",
+        "hasReset": false,
+        "resetAt": 0
+      }
+    ]
+  },
+  "empty": {
+    "providerOptions": [
+      {
+        "value": "codex",
+        "label": "Codex"
+      },
+      {
+        "value": "github-copilot",
+        "label": "GitHub Copilot"
+      },
+      {
+        "value": "claude",
+        "label": "Claude"
+      },
+      {
+        "value": "cursor",
+        "label": "Cursor"
+      },
+      {
+        "value": "windsurf",
+        "label": "Windsurf"
+      },
+      {
+        "value": "gemini-code-assist",
+        "label": "Gemini Code Assist"
+      }
+    ],
+    "hasData": false,
+    "isEmpty": true,
+    "maxUsed": 0,
+    "maxUsedText": "0%",
+    "leastText": "100%",
+    "caption": "",
+    "rows": [
+      {
+        "title": "Codex",
+        "value": "--",
+        "detail": "AI oturumu bulunamadı"
+      }
+    ],
+    "chart": [],
+    "slots": []
+  },
+  "longText": {
+    "providerOptions": [
+      {
+        "value": "codex",
+        "label": "Codex"
+      },
+      {
+        "value": "github-copilot",
+        "label": "GitHub Copilot"
+      },
+      {
+        "value": "claude",
+        "label": "Claude"
+      },
+      {
+        "value": "cursor",
+        "label": "Cursor"
+      },
+      {
+        "value": "windsurf",
+        "label": "Windsurf"
+      },
+      {
+        "value": "gemini-code-assist",
+        "label": "Gemini Code Assist"
+      }
+    ],
+    "hasData": true,
+    "isEmpty": false,
+    "maxUsed": 100,
+    "maxUsedText": "100%",
+    "leastText": "0%",
+    "caption": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı0 · Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı1 · Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı2 · Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı3",
+    "rows": [
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı0",
+        "value": "100%",
+        "detail": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı1",
+        "value": "100%",
+        "detail": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı2",
+        "value": "100%",
+        "detail": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı3",
+        "value": "100%",
+        "detail": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı"
+      }
+    ],
+    "chart": [
+      {
+        "label": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı0",
+        "value": 100
+      },
+      {
+        "label": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı1",
+        "value": 100
+      },
+      {
+        "label": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı2",
+        "value": 100
+      },
+      {
+        "label": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı3",
+        "value": 100
+      }
+    ],
+    "slots": [
+      {
+        "name": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı0 · Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "used": 100,
+        "usedText": "100%",
+        "hasReset": true,
+        "resetAt": 1793130087
+      },
+      {
+        "name": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı1 · Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "used": 100,
+        "usedText": "100%",
+        "hasReset": true,
+        "resetAt": 1793130087
+      },
+      {
+        "name": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı2 · Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "used": 100,
+        "usedText": "100%",
+        "hasReset": true,
+        "resetAt": 1793130087
+      },
+      {
+        "name": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı3 · Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "used": 100,
+        "usedText": "100%",
+        "hasReset": true,
+        "resetAt": 1793130087
+      }
+    ]
+  }
+}

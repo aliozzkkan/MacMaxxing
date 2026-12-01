@@ -1,0 +1,224 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "when",
+      "condition": "state.ready",
+      "then": {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "vstack",
+            "children": [
+              {
+                "type": "when",
+                "condition": "state.lineApp",
+                "then": {
+                  "type": "text",
+                  "text": "{{t.target}}",
+                  "style": "caption"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.lineNoApp",
+                "then": {
+                  "type": "text",
+                  "text": "{{t.noTarget}}",
+                  "style": "caption"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.lineDone",
+                "then": {
+                  "type": "text",
+                  "text": "{{t.fbDone}}",
+                  "style": "caption"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.lineNoWindow",
+                "then": {
+                  "type": "text",
+                  "text": "{{t.fbNoWindow}}",
+                  "style": "caption"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.lineNotResizable",
+                "then": {
+                  "type": "text",
+                  "text": "{{t.fbNotResizable}}",
+                  "style": "caption"
+                }
+              }
+            ],
+            "spacing": 0
+          },
+          {
+            "type": "hstack",
+            "children": [
+              {
+                "type": "button",
+                "title": "",
+                "action": "do:leftHalf",
+                "symbol": "rectangle.lefthalf.filled",
+                "fill": true
+              },
+              {
+                "type": "button",
+                "title": "",
+                "action": "do:rightHalf",
+                "symbol": "rectangle.righthalf.filled",
+                "fill": true
+              },
+              {
+                "type": "button",
+                "title": "",
+                "action": "do:topHalf",
+                "symbol": "rectangle.tophalf.filled",
+                "fill": true
+              },
+              {
+                "type": "button",
+                "title": "",
+                "action": "do:bottomHalf",
+                "symbol": "rectangle.bottomhalf.filled",
+                "fill": true
+              }
+            ],
+            "spacing": 4
+          },
+          {
+            "type": "spacer"
+          },
+          {
+            "type": "hstack",
+            "children": [
+              {
+                "type": "button",
+                "title": "",
+                "action": "do:topLeftQuarter",
+                "symbol": "rectangle.inset.topleft.filled",
+                "fill": true
+              },
+              {
+                "type": "button",
+                "title": "",
+                "action": "do:topRightQuarter",
+                "symbol": "rectangle.inset.topright.filled",
+                "fill": true
+              },
+              {
+                "type": "button",
+                "title": "",
+                "action": "do:bottomLeftQuarter",
+                "symbol": "rectangle.inset.bottomleft.filled",
+                "fill": true
+              },
+              {
+                "type": "button",
+                "title": "",
+                "action": "do:bottomRightQuarter",
+                "symbol": "rectangle.inset.bottomright.filled",
+                "fill": true
+              }
+            ],
+            "spacing": 4
+          },
+          {
+            "type": "spacer"
+          },
+          {
+            "type": "hstack",
+            "children": [
+              {
+                "type": "button",
+                "title": "",
+                "action": "do:leftThird",
+                "symbol": "rectangle.leadingthird.inset.filled",
+                "fill": true
+              },
+              {
+                "type": "button",
+                "title": "",
+                "action": "do:centerThird",
+                "symbol": "rectangle.center.inset.filled",
+                "fill": true
+              },
+              {
+                "type": "button",
+                "title": "",
+                "action": "do:rightThird",
+                "symbol": "rectangle.trailingthird.inset.filled",
+                "fill": true
+              }
+            ],
+            "spacing": 6
+          },
+          {
+            "type": "spacer"
+          },
+          {
+            "type": "hstack",
+            "children": [
+              {
+                "type": "button",
+                "title": "",
+                "action": "do:maximize",
+                "symbol": "arrow.up.left.and.arrow.down.right",
+                "fill": true
+              },
+              {
+                "type": "button",
+                "title": "",
+                "action": "do:center",
+                "symbol": "plus.rectangle",
+                "fill": true
+              },
+              {
+                "type": "button",
+                "title": "",
+                "action": "do:restore",
+                "symbol": "arrow.uturn.backward",
+                "fill": true
+              }
+            ],
+            "spacing": 6
+          }
+        ],
+        "spacing": 6
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.needsAccess",
+      "then": {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "text",
+            "text": "{{t.needAccess}}",
+            "style": "caption"
+          },
+          {
+            "type": "text",
+            "text": "{{t.accessNote}}",
+            "style": "body"
+          },
+          {
+            "type": "button",
+            "title": "{{t.grant}}",
+            "action": "access",
+            "symbol": "lock.shield",
+            "fill": true
+          }
+        ],
+        "spacing": 6
+      }
+    }
+  ]
+}

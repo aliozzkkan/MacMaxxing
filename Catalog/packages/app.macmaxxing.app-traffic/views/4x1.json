@@ -1,0 +1,52 @@
+{
+  "type": "hstack",
+  "spacing": 18,
+  "children": [
+    {
+      "type": "stat",
+      "label": "{{t.down}}",
+      "value": "{{state.downRate}}",
+      "tone": "neutral",
+      "style": "value"
+    },
+    {
+      "type": "stat",
+      "label": "{{t.up}}",
+      "value": "{{state.upRate}}",
+      "tone": "neutral",
+      "style": "value"
+    },
+    {
+      "type": "vstack",
+      "spacing": 2,
+      "children": [
+        {
+          "type": "text",
+          "text": "{{t.topApps}}",
+          "style": "caption"
+        },
+        {
+          "type": "text",
+          "text": "{{state.topName}}",
+          "style": "body"
+        }
+      ]
+    },
+    {
+      "type": "vstack",
+      "spacing": 2,
+      "children": [
+        {
+          "type": "text",
+          "text": "{{t.total}}",
+          "style": "caption"
+        },
+        {
+          "type": "text",
+          "text": "{{state.totalText}}",
+          "style": "body"
+        }
+      ]
+    }
+  ]
+}

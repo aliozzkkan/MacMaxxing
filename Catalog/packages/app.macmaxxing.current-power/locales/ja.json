@@ -1,0 +1,23 @@
+{
+  "adapter": "充電器",
+  "batPct": "{{state.batteryPercent}}%",
+  "battery": "バッテリー",
+  "charging": "Charging",
+  "comfortable": "バランス",
+  "compact": "コンパクト",
+  "density": "外観",
+  "detailed": "詳細",
+  "details": "測定の詳細",
+  "flow": "電力フロー",
+  "incoming": "入力",
+  "load": "送信",
+  "onBattery": "On battery",
+  "peak": "Peak",
+  "refreshInterval": "更新間隔（秒）",
+  "remaining": "推定",
+  "statusLabel": "Battery power",
+  "subtitle": "現在の電力",
+  "trend": "Trend",
+  "widget.summary": "現在のワット数、バッテリー、充電状態、電力グラフを表示します。",
+  "widget.title": "パワーセンター"
+}

@@ -1,0 +1,4 @@
+{
+  "tr": "Sıradaki etkinlik gece yarısından sonra başlasa da gösterilir, toplantı bağlantısı olan etkinliklere katılma düğmesi eklendi, izin reddedildiğinde Sistem Ayarları açılır ve takvim değişiklikleri anında yansır.",
+  "en": "The next event now shows even when it starts after midnight, events with a meeting link get a join button, the denied state can open System Settings, and calendar changes appear instantly."
+}

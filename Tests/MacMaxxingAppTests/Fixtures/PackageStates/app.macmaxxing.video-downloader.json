@@ -1,0 +1,19 @@
+{
+  "empty": {
+    "canStart": true, "hasMessage": false, "hasTitle": false, "isBusy": false, "isCancelled": false,
+    "isDownloading": false, "isFailed": false, "isFinished": false, "isIdle": true, "isPreparing": false,
+    "lastFile": "", "message": "", "progress": 0, "state": "idle", "title": ""
+  },
+  "full": {
+    "canStart": false, "hasMessage": true, "hasTitle": true, "isBusy": true, "isCancelled": false,
+    "isDownloading": true, "isFailed": false, "isFinished": false, "isIdle": false, "isPreparing": false,
+    "lastFile": "", "message": "Video indiriliyor", "progress": 42, "state": "downloading", "title": "Örnek video başlığı"
+  },
+  "longText": {
+    "canStart": true, "hasMessage": true, "hasTitle": true, "isBusy": false, "isCancelled": false,
+    "isDownloading": false, "isFailed": true, "isFinished": false, "isIdle": false, "isPreparing": false,
+    "lastFile": "", "message": "Video indirilemedi: bağlantı çok uzun bir hata açıklaması döndürdü ve bu metin kartın güvenli alanına sığmayacak kadar uzundur.",
+    "progress": 0, "state": "failed",
+    "title": "Çok uzun bir video başlığı kartın güvenli alanını taşırmamalıdır çünkü ana makine uzun metni kırpar ve gösterir"
+  }
+}

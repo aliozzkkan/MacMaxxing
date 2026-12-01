@@ -1,0 +1,63 @@
+{
+  "type": "vstack",
+  "spacing": 6,
+  "children": [
+    {
+      "type": "hstack",
+      "spacing": 14,
+      "children": [
+        {
+          "type": "stat",
+          "label": "{{t.down}}",
+          "value": "{{state.downRate}}",
+          "tone": "neutral",
+          "style": "value"
+        },
+        {
+          "type": "stat",
+          "label": "{{t.up}}",
+          "value": "{{state.upRate}}",
+          "tone": "neutral",
+          "style": "value"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "items": "state.top2",
+      "id": "id",
+      "title": "name",
+      "detail": "detail",
+      "symbol": "sym",
+      "image": "icon",
+      "menu": [
+        {
+          "title": "{{t.menuBlock}}",
+          "action": "block",
+          "symbol": "nosign",
+          "confirm": {
+            "title": "{{t.confirmTitle}}",
+            "message": "{{t.confirmMessage}}",
+            "destructiveTitle": "{{t.menuBlock}}"
+          }
+        },
+        {
+          "title": "{{t.menuUnblock}}",
+          "action": "unblock",
+          "symbol": "checkmark.circle"
+        },
+        {
+          "title": "{{t.menuLimit}}",
+          "action": "limit1024",
+          "symbol": "tortoise"
+        },
+        {
+          "title": "{{t.menuUnlimit}}",
+          "action": "unlimit",
+          "symbol": "speedometer"
+        }
+      ],
+      "emptyText": "{{t.waiting}}"
+    }
+  ]
+}

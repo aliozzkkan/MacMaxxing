@@ -1,0 +1,91 @@
+{
+  "type": "vstack",
+  "spacing": 6,
+  "children": [
+    {
+      "type": "hstack",
+      "spacing": 10,
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.settings.showCPU",
+          "then": {
+            "type": "value",
+            "label": "{{t.cpu}}",
+            "value": "{{state.cpu.text}}"
+          }
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "when",
+          "condition": "state.settings.showMemory",
+          "then": {
+            "type": "value",
+            "label": "{{t.memory}}",
+            "value": "{{state.memory.text}}"
+          }
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "vstack",
+          "spacing": 0,
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.isOk",
+              "then": {
+                "type": "badge",
+                "text": "{{state.thermal.label}}",
+                "tone": "positive"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isWarning",
+              "then": {
+                "type": "badge",
+                "text": "{{state.thermal.label}}",
+                "tone": "warning"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isCritical",
+              "then": {
+                "type": "badge",
+                "text": "{{state.thermal.label}}",
+                "tone": "critical"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.isMeasuring",
+              "then": {
+                "type": "badge",
+                "text": "{{t.monitoring}}",
+                "tone": "neutral"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chart",
+      "kind": "line",
+      "series": "state.history",
+      "isLive": false,
+      "seriesInfo": [
+        {
+          "key": "cpu",
+          "label": "{{t.cpu}}",
+          "unit": "%"
+        }
+      ]
+    }
+  ]
+}

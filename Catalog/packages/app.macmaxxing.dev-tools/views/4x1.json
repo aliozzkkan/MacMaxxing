@@ -1,0 +1,56 @@
+{
+  "type": "hstack",
+  "children": [
+    {
+      "type": "vstack",
+      "children": [
+        {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.favIsUuid",
+              "then": {
+                "type": "text",
+                "text": "{{t.uuid}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.favIsTime",
+              "then": {
+                "type": "text",
+                "text": "{{t.time}}",
+                "style": "caption"
+              }
+            }
+          ],
+          "spacing": 0
+        },
+        {
+          "type": "text",
+          "text": "{{state.favValue}}",
+          "style": "body"
+        }
+      ],
+      "spacing": 1
+    },
+    {
+      "type": "spacer"
+    },
+    {
+      "type": "button",
+      "title": "{{t.regenerate}}",
+      "action": "favNew",
+      "symbol": "arrow.clockwise"
+    },
+    {
+      "type": "button",
+      "title": "{{t.copy}}",
+      "action": "favCopy",
+      "symbol": "doc.on.doc"
+    }
+  ],
+  "spacing": 6
+}

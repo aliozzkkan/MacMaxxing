@@ -1,0 +1,26 @@
+{
+  "empty": {
+    "canRecord": false,
+    "isAuthorized": false,
+    "isDenied": false,
+    "isRecording": false,
+    "isUndecided": true,
+    "permission": "notDetermined"
+  },
+  "full": {
+    "canRecord": true,
+    "isAuthorized": true,
+    "isDenied": false,
+    "isRecording": false,
+    "isUndecided": false,
+    "permission": "authorized"
+  },
+  "longText": {
+    "canRecord": false,
+    "isAuthorized": true,
+    "isDenied": false,
+    "isRecording": true,
+    "isUndecided": false,
+    "permission": "authorized"
+  }
+}

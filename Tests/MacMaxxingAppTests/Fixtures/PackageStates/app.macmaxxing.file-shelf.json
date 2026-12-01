@@ -1,0 +1,115 @@
+{
+  "full": {
+    "items": [
+      {
+        "id": "f_0",
+        "name": "Rapor.pdf",
+        "detail": "2.1 MB",
+        "sym": "doc",
+        "icon": ""
+      },
+      {
+        "id": "f_1",
+        "name": "Sunum.key",
+        "detail": "14.0 MB",
+        "sym": "doc",
+        "icon": ""
+      },
+      {
+        "id": "f_2",
+        "name": "appnor.io",
+        "detail": "",
+        "sym": "link",
+        "icon": ""
+      },
+      {
+        "id": "f_3",
+        "name": "Not alındı",
+        "detail": "",
+        "sym": "text",
+        "icon": ""
+      },
+      {
+        "id": "f_4",
+        "name": "Fatura.xlsx",
+        "detail": "120 KB",
+        "sym": "doc",
+        "icon": ""
+      },
+      {
+        "id": "f_5",
+        "name": "Logo.png",
+        "detail": "48 KB",
+        "sym": "doc",
+        "icon": ""
+      },
+      {
+        "id": "f_6",
+        "name": "Taslak.docx",
+        "detail": "300 KB",
+        "sym": "doc",
+        "icon": ""
+      }
+    ],
+    "count": 7,
+    "hasItems": true,
+    "latest": "Taslak.docx",
+    "latestFile": "",
+    "hasLatestFile": false,
+    "kinds": [
+      {
+        "t": 0,
+        "file": 5,
+        "link": 1,
+        "text": 1
+      }
+    ]
+  },
+  "empty": {
+    "items": [],
+    "count": 0,
+    "hasItems": false,
+    "latest": "",
+    "latestFile": "",
+    "hasLatestFile": false,
+    "kinds": [
+      {
+        "t": 0,
+        "file": 0,
+        "link": 0,
+        "text": 0
+      }
+    ]
+  },
+  "longText": {
+    "items": [
+      {
+        "id": "f_0",
+        "name": "Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı .pdf",
+        "detail": "2.1 MB",
+        "sym": "doc",
+        "icon": ""
+      },
+      {
+        "id": "f_1",
+        "name": "Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı ",
+        "detail": "",
+        "sym": "text",
+        "icon": ""
+      }
+    ],
+    "count": 2,
+    "hasItems": true,
+    "latest": "Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı Çok uzun bir dosya adı ",
+    "latestFile": "",
+    "hasLatestFile": false,
+    "kinds": [
+      {
+        "t": 0,
+        "file": 1,
+        "link": 0,
+        "text": 1
+      }
+    ]
+  }
+}

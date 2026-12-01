@@ -1,0 +1,103 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "text",
+      "text": "{{t.settingMode}}",
+      "style": "caption"
+    },
+    {
+      "type": "picker",
+      "key": "mode",
+      "options": "password,passphrase",
+      "style": "segmented"
+    },
+    {
+      "type": "text",
+      "text": "{{t.settingLength}}",
+      "style": "caption"
+    },
+    {
+      "type": "stepper",
+      "key": "length",
+      "min": 4,
+      "max": 128,
+      "step": 1
+    },
+    {
+      "type": "text",
+      "text": "{{t.settingClasses}}",
+      "style": "caption"
+    },
+    {
+      "type": "toggle",
+      "title": "{{t.classLower}}",
+      "key": "lower"
+    },
+    {
+      "type": "toggle",
+      "title": "{{t.classUpper}}",
+      "key": "upper"
+    },
+    {
+      "type": "toggle",
+      "title": "{{t.classDigits}}",
+      "key": "digits"
+    },
+    {
+      "type": "toggle",
+      "title": "{{t.classSymbols}}",
+      "key": "symbols"
+    },
+    {
+      "type": "toggle",
+      "title": "{{t.excludeAmbiguous}}",
+      "key": "excludeAmbiguous"
+    },
+    {
+      "type": "text",
+      "text": "{{t.settingWords}}",
+      "style": "caption"
+    },
+    {
+      "type": "stepper",
+      "key": "words",
+      "min": 3,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "type": "text",
+      "text": "{{t.settingSeparator}}",
+      "style": "caption"
+    },
+    {
+      "type": "picker",
+      "key": "separator",
+      "options": "dash,dot,underscore,space",
+      "style": "segmented"
+    },
+    {
+      "type": "toggle",
+      "title": "{{t.capitalize}}",
+      "key": "capitalize"
+    },
+    {
+      "type": "toggle",
+      "title": "{{t.includeNumber}}",
+      "key": "includeNumber"
+    },
+    {
+      "type": "text",
+      "text": "{{t.settingClear}}",
+      "style": "caption"
+    },
+    {
+      "type": "picker",
+      "key": "clearAfter",
+      "options": "off,s30,s60,s90",
+      "style": "segmented"
+    }
+  ],
+  "spacing": 10
+}

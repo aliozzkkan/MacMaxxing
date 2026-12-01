@@ -1,0 +1,83 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "when",
+      "condition": "state.by2.hasData",
+      "then": {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "vstack",
+            "children": [
+              {
+                "type": "text",
+                "text": "{{t.lowest}}",
+                "style": "caption"
+              },
+              {
+                "type": "text",
+                "text": "{{state.by2.tightName}}",
+                "style": "body"
+              },
+              {
+                "type": "text",
+                "text": "{{state.by2.tightMetric}}",
+                "style": "caption"
+              }
+            ],
+            "spacing": 2
+          },
+          {
+            "type": "spacer"
+          },
+          {
+            "type": "ring",
+            "label": "",
+            "percent": "state.by2.leftNum"
+          }
+        ],
+        "spacing": 8
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.by2.isEmpty",
+      "then": {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "text",
+            "text": "{{t.noSession}}",
+            "style": "title"
+          },
+          {
+            "type": "text",
+            "text": "{{t.noSessionBody}}",
+            "style": "body"
+          }
+        ],
+        "spacing": 2
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.by2.p0",
+      "then": {
+        "type": "progress",
+        "value": "state.by2.p0.left",
+        "label": "{{state.by2.p0.name}}"
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.by2.p1",
+      "then": {
+        "type": "progress",
+        "value": "state.by2.p1.left",
+        "label": "{{state.by2.p1.name}}"
+      }
+    }
+  ],
+  "spacing": 12
+}

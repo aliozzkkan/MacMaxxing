@@ -1,0 +1,20 @@
+{
+  "addPlaceholder": "Napisz notatkę…",
+  "deleteConfirm": "Usuń",
+  "deleteMessage": "Ta notatka zostanie usunięta na stałe.",
+  "deleteNote": "Usuń notatkę",
+  "deleteTitle": "Usunąć tę notatkę?",
+  "edit": "Edytuj",
+  "emptyHint": "Brak notatek. Wpisz i naciśnij Return.",
+  "emptyNote": "Ta notatka jest pusta",
+  "emptyShort": "Brak notatek",
+  "newNote": "Nowa notatka",
+  "noteList": "Notatki",
+  "notes": "Notatki",
+  "notesCount": "{{state.count}} notatek",
+  "openWindow": "Otwórz w oknie",
+  "preview": "Podgląd",
+  "renderMarkdown": "Pokaż notatki jako Markdown",
+  "widget.summary": "Pisz, edytuj i podglądaj szybkie notatki w Markdown; to te same notatki, co w oknie notatek.",
+  "widget.title": "Szybkie notatki"
+}

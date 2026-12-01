@@ -1,0 +1,14 @@
+{
+  "error": "Something went wrong. Try again.",
+  "grant": "Toestaan",
+  "needed": "Cameratoegang vereist",
+  "openSettings": "Open Camera Settings",
+  "openStudio": "Open studio",
+  "ready": "Camera gereed",
+  "record": "Start opname",
+  "recording": "Opnemen",
+  "studio": "Camera Studio",
+  "waiting": "Camera stand-by",
+  "widget.summary": "Opent de camerastudio en toont de machtigings- en opnamestatus.",
+  "widget.title": "Camera"
+}

@@ -1,0 +1,109 @@
+{
+  "type": "dropTarget",
+  "accepts": [
+    "file"
+  ],
+  "action": "dropped",
+  "child": {
+    "type": "hstack",
+    "children": [
+      {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "when",
+            "condition": "state.stRunning",
+            "then": {
+              "type": "text",
+              "text": "{{t.extracting}}",
+              "style": "caption"
+            }
+          },
+          {
+            "type": "when",
+            "condition": "state.stDone",
+            "then": {
+              "type": "text",
+              "text": "{{t.opened}}",
+              "style": "caption"
+            }
+          },
+          {
+            "type": "when",
+            "condition": "state.stCancelled",
+            "then": {
+              "type": "text",
+              "text": "{{t.cancelled}}",
+              "style": "caption"
+            }
+          },
+          {
+            "type": "when",
+            "condition": "state.errUnsupported",
+            "then": {
+              "type": "text",
+              "text": "{{t.errUnsupported}}",
+              "style": "caption"
+            }
+          },
+          {
+            "type": "when",
+            "condition": "state.errEncrypted",
+            "then": {
+              "type": "text",
+              "text": "{{t.errEncrypted}}",
+              "style": "caption"
+            }
+          },
+          {
+            "type": "when",
+            "condition": "state.errUnsafe",
+            "then": {
+              "type": "text",
+              "text": "{{t.errUnsafe}}",
+              "style": "caption"
+            }
+          },
+          {
+            "type": "when",
+            "condition": "state.errFailed",
+            "then": {
+              "type": "text",
+              "text": "{{t.errFailed}}",
+              "style": "caption"
+            }
+          },
+          {
+            "type": "when",
+            "condition": "state.hasJobs",
+            "then": {
+              "type": "text",
+              "text": "{{state.latest}}",
+              "style": "body"
+            }
+          },
+          {
+            "type": "when",
+            "condition": "state.noJobs",
+            "then": {
+              "type": "text",
+              "text": "{{t.drop}}",
+              "style": "body"
+            }
+          }
+        ],
+        "spacing": 2
+      },
+      {
+        "type": "spacer"
+      },
+      {
+        "type": "button",
+        "title": "{{t.choose}}",
+        "action": "choose",
+        "symbol": "doc.badge.plus"
+      }
+    ],
+    "spacing": 8
+  }
+}

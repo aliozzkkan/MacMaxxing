@@ -1,0 +1,118 @@
+{
+  "type": "dropTarget",
+  "accepts": [
+    "file",
+    "url",
+    "text"
+  ],
+  "action": "dropped",
+  "child": {
+    "type": "vstack",
+    "children": [
+      {
+        "type": "list",
+        "items": "state.items",
+        "id": "id",
+        "title": "name",
+        "detail": "detail",
+        "symbol": "sym",
+        "image": "icon",
+        "action": "open",
+        "menu": [
+          {
+            "title": "{{t.open}}",
+            "action": "open",
+            "symbol": "arrow.up.forward.app"
+          },
+          {
+            "title": "{{t.reveal}}",
+            "action": "reveal",
+            "symbol": "folder"
+          },
+          {
+            "title": "{{t.quickLook}}",
+            "action": "quickLook",
+            "symbol": "eye"
+          },
+          {
+            "title": "{{t.copyFile}}",
+            "action": "copyFile",
+            "symbol": "doc.on.doc"
+          },
+          {
+            "title": "{{t.copyPath}}",
+            "action": "copyPath",
+            "symbol": "link"
+          },
+          {
+            "title": "{{t.zip}}",
+            "action": "zip",
+            "symbol": "doc.zipper"
+          },
+          {
+            "title": "{{t.toJPG}}",
+            "action": "toJPEG",
+            "symbol": "photo"
+          },
+          {
+            "title": "{{t.toPNG}}",
+            "action": "toPNG",
+            "symbol": "photo.on.rectangle"
+          },
+          {
+            "title": "{{t.toHEIC}}",
+            "action": "toHEIC",
+            "symbol": "photo"
+          },
+          {
+            "title": "{{t.toTIFF}}",
+            "action": "toTIFF",
+            "symbol": "photo"
+          },
+          {
+            "title": "{{t.resize1280}}",
+            "action": "resize1280",
+            "symbol": "arrow.down.right.and.arrow.up.left"
+          },
+          {
+            "title": "{{t.resize640}}",
+            "action": "resize640",
+            "symbol": "arrow.down.right.and.arrow.up.left"
+          },
+          {
+            "title": "{{t.removeBackground}}",
+            "action": "removeBackground",
+            "symbol": "person.and.background.dotted"
+          },
+          {
+            "title": "{{t.compressVideo}}",
+            "action": "compressVideo",
+            "symbol": "film"
+          },
+          {
+            "title": "{{t.mergePDF}}",
+            "action": "mergePDF",
+            "symbol": "doc.richtext"
+          },
+          {
+            "title": "{{t.airDrop}}",
+            "action": "airDrop",
+            "symbol": "dot.radiowaves.left.and.right"
+          },
+          {
+            "title": "{{t.remove}}",
+            "action": "remove",
+            "symbol": "xmark.circle",
+            "confirm": {
+              "title": "{{t.removeTitle}}",
+              "message": "{{t.removeMessage}}",
+              "destructiveTitle": "{{t.remove}}"
+            }
+          }
+        ],
+        "emptyText": "{{t.empty}}"
+      }
+    ],
+    "spacing": 6
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "hstack",
+      "children": [
+        {
+          "type": "text",
+          "text": "{{t.subtitle}}",
+          "style": "caption"
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "when",
+          "condition": "state.ready",
+          "then": {
+            "type": "text",
+            "text": "{{t.target}}",
+            "style": "caption"
+          }
+        }
+      ]
+    },
+    {
+      "type": "when",
+      "condition": "state.ready",
+      "then": {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "vstack",
+            "children": [
+              {
+                "type": "text",
+                "text": "{{t.grpHalves}}",
+                "style": "caption"
+              },
+              {
+                "type": "hstack",
+                "children": [
+                  {
+                    "type": "button",
+                    "title": "{{t.leftHalf}}",
+                    "action": "do:leftHalf",
+                    "symbol": "rectangle.lefthalf.filled",
+                    "fill": true
+                  },
+                  {
+                    "type": "button",
+                    "title": "{{t.rightHalf}}",
+                    "action": "do:rightHalf",
+                    "symbol": "rectangle.righthalf.filled",
+                    "fill": true
+                  },
+                  {
+                    "type": "button",
+                    "title": "{{t.topHalf}}",
+                    "action": "do:topHalf",
+                    "symbol": "rectangle.tophalf.filled",
+                    "fill": true
+                  },
+                  {
+                    "type": "button",
+                    "title": "{{t.bottomHalf}}",
+                    "action": "do:bottomHalf",
+                    "symbol": "rectangle.bottomhalf.filled",
+                    "fill": true
+                  }
+                ],
+                "spacing": 6
+              }
+            ],
+            "spacing": 4
+          },
+          {
+            "type": "vstack",
+            "children": [
+              {
+                "type": "text",
+                "text": "{{t.grpQuarters}}",
+                "style": "caption"
+              },
+              {
+                "type": "hstack",
+                "children": [
+                  {
+                    "type": "button",
+                    "title": "{{t.topLeftQuarter}}",
+                    "action": "do:topLeftQuarter",
+                    "symbol": "rectangle.inset.topleft.filled",
+                    "fill": true
+                  },
+                  {
+                    "type": "button",
+                    "title": "{{t.topRightQuarter}}",
+                    "action": "do:topRightQuarter",
+                    "symbol": "rectangle.inset.topright.filled",
+                    "fill": true
+                  },
+                  {
+                    "type": "button",
+                    "title": "{{t.bottomLeftQuarter}}",
+                    "action": "do:bottomLeftQuarter",
+                    "symbol": "rectangle.inset.bottomleft.filled",
+                    "fill": true
+                  },
+                  {
+                    "type": "button",
+                    "title": "{{t.bottomRightQuarter}}",
+                    "action": "do:bottomRightQuarter",
+                    "symbol": "rectangle.inset.bottomright.filled",
+                    "fill": true
+                  }
+                ],
+                "spacing": 6
+              }
+            ],
+            "spacing": 4
+          },
+          {
+            "type": "vstack",
+            "children": [
+              {
+                "type": "text",
+                "text": "{{t.grpThirds}}",
+                "style": "caption"
+              },
+              {
+                "type": "hstack",
+                "children": [
+                  {
+                    "type": "button",
+                    "title": "{{t.leftThird}}",
+                    "action": "do:leftThird",
+                    "symbol": "rectangle.leadingthird.inset.filled",
+                    "fill": true
+                  },
+                  {
+                    "type": "button",
+                    "title": "{{t.centerThird}}",
+                    "action": "do:centerThird",
+                    "symbol": "rectangle.center.inset.filled",
+                    "fill": true
+                  },
+                  {
+                    "type": "button",
+                    "title": "{{t.rightThird}}",
+                    "action": "do:rightThird",
+                    "symbol": "rectangle.trailingthird.inset.filled",
+                    "fill": true
+                  },
+                  {
+                    "type": "button",
+                    "title": "{{t.leftTwoThirds}}",
+                    "action": "do:leftTwoThirds",
+                    "symbol": "rectangle.leadinghalf.inset.filled",
+                    "fill": true
+                  },
+                  {
+                    "type": "button",
+                    "title": "{{t.rightTwoThirds}}",
+                    "action": "do:rightTwoThirds",
+                    "symbol": "rectangle.trailinghalf.inset.filled",
+                    "fill": true
+                  }
+                ],
+                "spacing": 6
+              }
+            ],
+            "spacing": 4
+          },
+          {
+            "type": "vstack",
+            "children": [
+              {
+                "type": "text",
+                "text": "{{t.grpWindow}}",
+                "style": "caption"
+              },
+              {
+                "type": "hstack",
+                "children": [
+                  {
+                    "type": "button",
+                    "title": "{{t.maximize}}",
+                    "action": "do:maximize",
+                    "symbol": "arrow.up.left.and.arrow.down.right",
+                    "fill": true
+                  },
+                  {
+                    "type": "button",
+                    "title": "{{t.center}}",
+                    "action": "do:center",
+                    "symbol": "plus.rectangle",
+                    "fill": true
+                  },
+                  {
+                    "type": "button",
+                    "title": "{{t.restore}}",
+                    "action": "do:restore",
+                    "symbol": "arrow.uturn.backward",
+                    "fill": true
+                  },
+                  {
+                    "type": "button",
+                    "title": "{{t.previousDisplay}}",
+                    "action": "do:previousDisplay",
+                    "symbol": "rectangle.lefthalf.inset.filled.arrow.left",
+                    "fill": true
+                  },
+                  {
+                    "type": "button",
+                    "title": "{{t.nextDisplay}}",
+                    "action": "do:nextDisplay",
+                    "symbol": "rectangle.righthalf.inset.filled.arrow.right",
+                    "fill": true
+                  }
+                ],
+                "spacing": 6
+              }
+            ],
+            "spacing": 4
+          }
+        ],
+        "spacing": 10
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.needsAccess",
+      "then": {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "text",
+            "text": "{{t.needAccess}}",
+            "style": "caption"
+          },
+          {
+            "type": "text",
+            "text": "{{t.accessNote}}",
+            "style": "body"
+          },
+          {
+            "type": "button",
+            "title": "{{t.grant}}",
+            "action": "access",
+            "symbol": "lock.shield",
+            "fill": true
+          }
+        ],
+        "spacing": 6
+      }
+    }
+  ],
+  "spacing": 12
+}

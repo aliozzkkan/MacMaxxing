@@ -1,0 +1,30 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "text",
+      "text": "{{t.itemsCount}}",
+      "style": "title"
+    },
+    {
+      "type": "when",
+      "condition": "state.latestDetail",
+      "then": {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "symbol",
+            "name": "{{state.latestSym}}"
+          },
+          {
+            "type": "text",
+            "text": "{{state.latestDetail}}",
+            "style": "caption"
+          }
+        ],
+        "spacing": 4
+      }
+    }
+  ],
+  "spacing": 3
+}

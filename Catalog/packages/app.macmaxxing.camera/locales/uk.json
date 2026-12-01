@@ -1,0 +1,14 @@
+{
+  "error": "Something went wrong. Try again.",
+  "grant": "Дозволити",
+  "needed": "Потрібен дозвіл на доступ до камери",
+  "openSettings": "Open Camera Settings",
+  "openStudio": "Відкрити студію",
+  "ready": "Камера готова",
+  "record": "Почати запис",
+  "recording": "Запис",
+  "studio": "Студія камери",
+  "waiting": "Камера в режимі очікування",
+  "widget.summary": "Відкриває студію камери та показує стан дозволу й запису.",
+  "widget.title": "Камера"
+}

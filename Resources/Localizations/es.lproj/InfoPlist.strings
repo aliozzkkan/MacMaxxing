@@ -1,0 +1,17 @@
+/* es translations for macOS permission prompts. */
+"NSCameraUsageDescription" = "MacMaxxing utiliza la cámara integrada o externa conectada para la vista previa y la grabación de video.";
+"NSMicrophoneUsageDescription" = "MacMaxxing utiliza el micrófono para el seguimiento de palabras del teleprompter, el desplazamiento por voz y el audio de grabaciones.";
+"NSSpeechRecognitionUsageDescription" = "El teleprompter de MacMaxxing utiliza el reconocimiento de voz para resaltar las palabras leídas en el texto.";
+"NSAppleEventsUsageDescription" = "MacMaxxing se comunica con apps de música y navegadores para mostrar información de reproducción y controlar medios.";
+"NSBluetoothAlwaysUsageDescription" = "MacMaxxing utiliza Bluetooth para mostrar y controlar la batería y la cancelación de ruido de tus auriculares Sony.";
+"NSDesktopFolderUsageDescription" = "MacMaxxing accede a la carpeta Escritorio para listar, previsualizar y mover capturas de pantalla a la Papelera si lo solicitas.";
+"NSCalendarsFullAccessUsageDescription" = "MacMaxxing accede a tu calendario para mostrar los eventos de hoy en el panel.";
+"NSCalendarsUsageDescription" = "MacMaxxing accede a tu calendario para mostrar los eventos de hoy en el panel.";
+"NSRemindersFullAccessUsageDescription" = "MacMaxxing accede a los recordatorios para mostrar los de hoy en el panel.";
+"NSRemindersUsageDescription" = "MacMaxxing accede a los recordatorios para mostrar los de hoy en el panel.";
+
+"NSAudioCaptureUsageDescription" = "MacMaxxing accede al audio del sistema para el volumen de cada app y la forma de onda que reacciona a la música. El audio solo se procesa en este Mac y nunca se graba.";
+
+"NSLocationWhenInUseUsageDescription" = "MacMaxxing usa tu ubicación aproximada para mostrar el tiempo local en el widget Clima. La ubicación solo se solicita al añadir o abrir el widget.";
+"NSLocationUsageDescription" = "MacMaxxing usa tu ubicación aproximada para mostrar el tiempo local en el widget Clima. La ubicación solo se solicita al añadir o abrir el widget.";
+"NSLocalNetworkUsageDescription" = "MacMaxxing busca dispositivos en tu red local para enviar los archivos que elijas a dispositivos LocalSend. Los archivos solo se envían al dispositivo que selecciones.";

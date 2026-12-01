@@ -1,0 +1,136 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "when",
+      "condition": "state.by3.hasData",
+      "then": {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "ring",
+            "label": "",
+            "percent": "state.by3.leftNum"
+          },
+          {
+            "type": "vstack",
+            "children": [
+              {
+                "type": "text",
+                "text": "{{t.mostUsed}}",
+                "style": "caption"
+              },
+              {
+                "type": "text",
+                "text": "{{state.by3.tightName}}",
+                "style": "title"
+              },
+              {
+                "type": "text",
+                "text": "{{state.by3.tightMetric}}",
+                "style": "body"
+              },
+              {
+                "type": "when",
+                "condition": "state.by3.isLow",
+                "then": {
+                  "type": "badge",
+                  "text": "{{t.low}}",
+                  "tone": "warning"
+                }
+              }
+            ],
+            "spacing": 6
+          },
+          {
+            "type": "spacer"
+          },
+          {
+            "type": "when",
+            "condition": "state.by3.hasNextReset",
+            "then": {
+              "type": "vstack",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "{{t.nextReset}}",
+                  "style": "caption"
+                },
+                {
+                  "type": "countdown",
+                  "until": "state.by3.nextReset",
+                  "style": "title"
+                }
+              ],
+              "spacing": 2
+            }
+          }
+        ],
+        "spacing": 16
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.by3.isEmpty",
+      "then": {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "text",
+            "text": "{{t.noSession}}",
+            "style": "title"
+          },
+          {
+            "type": "text",
+            "text": "{{t.noSessionBody}}",
+            "style": "body"
+          }
+        ],
+        "spacing": 2
+      }
+    },
+    {
+      "type": "panel",
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.by3.q0",
+          "then": {
+            "type": "progress",
+            "value": "state.by3.q0.left",
+            "label": "{{state.by3.q0.label}}"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.by3.q1",
+          "then": {
+            "type": "progress",
+            "value": "state.by3.q1.left",
+            "label": "{{state.by3.q1.label}}"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.by3.q2",
+          "then": {
+            "type": "progress",
+            "value": "state.by3.q2.left",
+            "label": "{{state.by3.q2.label}}"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.by3.q3",
+          "then": {
+            "type": "progress",
+            "value": "state.by3.q3.left",
+            "label": "{{state.by3.q3.label}}"
+          }
+        }
+      ],
+      "spacing": 7
+    }
+  ],
+  "spacing": 8
+}

@@ -1,0 +1,72 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "hstack",
+      "children": [
+        {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.by2.hasData",
+              "then": {
+                "type": "text",
+                "text": "{{state.by2.leastText}} {{t.left}}",
+                "style": "value"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.by2.isEmpty",
+              "then": {
+                "type": "text",
+                "text": "{{t.noSession}}",
+                "style": "value"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.by2.hasData",
+              "then": {
+                "type": "text",
+                "text": "{{state.by2.caption}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.by2.isEmpty",
+              "then": {
+                "type": "text",
+                "text": "{{t.noSessionBody}}",
+                "style": "caption"
+              }
+            }
+          ],
+          "spacing": 2
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "when",
+          "condition": "state.by2.hasData",
+          "then": {
+            "type": "ring",
+            "label": "{{t.usage}}",
+            "percent": "{{state.by2.maxUsed}}"
+          }
+        }
+      ],
+      "spacing": 8
+    },
+    {
+      "type": "rows",
+      "items": "state.by2.rows",
+      "title": "title",
+      "value": "value"
+    }
+  ],
+  "spacing": 8
+}

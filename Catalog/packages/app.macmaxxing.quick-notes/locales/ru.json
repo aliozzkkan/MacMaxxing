@@ -1,0 +1,20 @@
+{
+  "addPlaceholder": "Напишите заметку…",
+  "deleteConfirm": "Удалить",
+  "deleteMessage": "Заметка будет удалена безвозвратно.",
+  "deleteNote": "Удалить заметку",
+  "deleteTitle": "Удалить эту заметку?",
+  "edit": "Правка",
+  "emptyHint": "Заметок пока нет. Введите и нажмите Return.",
+  "emptyNote": "Заметка пуста",
+  "emptyShort": "Заметок пока нет",
+  "newNote": "Новая заметка",
+  "noteList": "Заметки",
+  "notes": "Заметки",
+  "notesCount": "{{state.count}} заметок",
+  "openWindow": "Открыть в окне",
+  "preview": "Просмотр",
+  "renderMarkdown": "Показывать заметки как Markdown",
+  "widget.summary": "Пишите, редактируйте и просматривайте быстрые заметки в Markdown; это те же заметки, что и в окне заметок.",
+  "widget.title": "Быстрые заметки"
+}

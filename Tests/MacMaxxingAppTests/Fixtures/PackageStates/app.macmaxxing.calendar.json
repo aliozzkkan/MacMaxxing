@@ -1,0 +1,224 @@
+{
+  "full": {
+    "isReady": true,
+    "isEmpty": false,
+    "needsAccess": false,
+    "isDenied": false,
+    "summary": "Tasarım gözden geçirme",
+    "caption": "10:00 – 11:00",
+    "count": 4,
+    "rows": [
+      {
+        "title": "Tasarım gözden geçirme",
+        "value": "10:00"
+      },
+      {
+        "title": "Öğle yemeği",
+        "value": "12:30"
+      },
+      {
+        "title": "Haftalık planlama",
+        "value": "14:00"
+      },
+      {
+        "title": "Birebir görüşme",
+        "value": "16:30"
+      }
+    ],
+    "busyChart": [
+      {
+        "label": "11:00",
+        "value": 14
+      },
+      {
+        "label": "12:00",
+        "value": 86
+      },
+      {
+        "label": "13:00",
+        "value": 31
+      },
+      {
+        "label": "14:00",
+        "value": 75
+      },
+      {
+        "label": "15:00",
+        "value": 69
+      },
+      {
+        "label": "16:00",
+        "value": 50
+      },
+      {
+        "label": "17:00",
+        "value": 0
+      },
+      {
+        "label": "18:00",
+        "value": 0
+      },
+      {
+        "label": "19:00",
+        "value": 0
+      },
+      {
+        "label": "20:00",
+        "value": 0
+      },
+      {
+        "label": "21:00",
+        "value": 0
+      },
+      {
+        "label": "22:00",
+        "value": 0
+      }
+    ]
+  },
+  "empty": {
+    "isReady": false,
+    "isEmpty": true,
+    "needsAccess": false,
+    "isDenied": false,
+    "summary": "",
+    "caption": "",
+    "count": 0,
+    "rows": [],
+    "busyChart": [
+      {
+        "label": "11:00",
+        "value": 0
+      },
+      {
+        "label": "12:00",
+        "value": 0
+      },
+      {
+        "label": "13:00",
+        "value": 0
+      },
+      {
+        "label": "14:00",
+        "value": 0
+      },
+      {
+        "label": "15:00",
+        "value": 0
+      },
+      {
+        "label": "16:00",
+        "value": 0
+      },
+      {
+        "label": "17:00",
+        "value": 0
+      },
+      {
+        "label": "18:00",
+        "value": 0
+      },
+      {
+        "label": "19:00",
+        "value": 0
+      },
+      {
+        "label": "20:00",
+        "value": 0
+      },
+      {
+        "label": "21:00",
+        "value": 0
+      },
+      {
+        "label": "22:00",
+        "value": 0
+      }
+    ]
+  },
+  "longText": {
+    "isReady": true,
+    "isEmpty": false,
+    "needsAccess": false,
+    "isDenied": false,
+    "summary": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+    "caption": "10:00 – 11:00",
+    "count": 10,
+    "rows": [
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "10:00"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "10:00"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "10:00"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "10:00"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "10:00"
+      },
+      {
+        "title": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+        "value": "10:00"
+      }
+    ],
+    "busyChart": [
+      {
+        "label": "11:00",
+        "value": 29
+      },
+      {
+        "label": "12:00",
+        "value": 100
+      },
+      {
+        "label": "13:00",
+        "value": 100
+      },
+      {
+        "label": "14:00",
+        "value": 0
+      },
+      {
+        "label": "15:00",
+        "value": 0
+      },
+      {
+        "label": "16:00",
+        "value": 0
+      },
+      {
+        "label": "17:00",
+        "value": 0
+      },
+      {
+        "label": "18:00",
+        "value": 0
+      },
+      {
+        "label": "19:00",
+        "value": 0
+      },
+      {
+        "label": "20:00",
+        "value": 0
+      },
+      {
+        "label": "21:00",
+        "value": 0
+      },
+      {
+        "label": "22:00",
+        "value": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "type": "hstack",
+  "spacing": 0,
+  "children": [
+    {
+      "type": "vstack",
+      "spacing": 0,
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.isTimed",
+          "then": {
+            "type": "text",
+            "text": "{{t.awakeRemaining}}",
+            "style": "caption"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isIndefinite",
+          "then": {
+            "type": "text",
+            "text": "{{t.awake}}",
+            "style": "caption"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isIdle",
+          "then": {
+            "type": "text",
+            "text": "{{t.status}}",
+            "style": "caption"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isTimed",
+          "then": {
+            "type": "countdown",
+            "until": "state.endsAt",
+            "style": "value"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isIndefinite",
+          "then": {
+            "type": "text",
+            "text": "{{t.indef}}",
+            "style": "value"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isIdle",
+          "then": {
+            "type": "text",
+            "text": "{{t.off}}",
+            "style": "value"
+          }
+        }
+      ]
+    },
+    {
+      "type": "spacer"
+    }
+  ]
+}

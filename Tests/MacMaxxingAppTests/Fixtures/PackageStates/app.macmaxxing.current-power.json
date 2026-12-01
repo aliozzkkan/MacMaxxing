@@ -1,0 +1,208 @@
+{
+  "empty": {
+    "adapterName": "--",
+    "batteryPercent": 0,
+    "batteryText": "--",
+    "flow": [],
+    "history": [],
+    "incomingText": "--",
+    "insight": {
+      "detail": "",
+      "isCritical": false,
+      "isGood": false,
+      "isNeutral": false,
+      "isWarning": false,
+      "title": "",
+      "trend": ""
+    },
+    "isDetailed": false,
+    "isNotDetailed": true,
+    "loadText": "--",
+    "primary": "--",
+    "timeRemaining": "Süre belirlenemedi"
+  },
+  "full": {
+    "adapterName": "96 W",
+    "batteryPercent": 87,
+    "batteryText": "%87",
+    "flow": [
+      {
+        "label": "Giren",
+        "value": 30.2
+      },
+      {
+        "label": "Çıkan",
+        "value": 17.8
+      }
+    ],
+    "history": [
+      {
+        "in": 28,
+        "load": 14,
+        "t": 1000
+      },
+      {
+        "in": 29,
+        "load": 15,
+        "t": 1002
+      },
+      {
+        "in": 30,
+        "load": 16,
+        "t": 1004
+      },
+      {
+        "in": 31,
+        "load": 17,
+        "t": 1006
+      },
+      {
+        "in": 32,
+        "load": 18,
+        "t": 1008
+      },
+      {
+        "in": 28,
+        "load": 19,
+        "t": 1010
+      },
+      {
+        "in": 29,
+        "load": 20,
+        "t": 1012
+      },
+      {
+        "in": 30,
+        "load": 14,
+        "t": 1014
+      },
+      {
+        "in": 31,
+        "load": 15,
+        "t": 1016
+      },
+      {
+        "in": 32,
+        "load": 16,
+        "t": 1018
+      },
+      {
+        "in": 28,
+        "load": 17,
+        "t": 1020
+      },
+      {
+        "in": 29,
+        "load": 18,
+        "t": 1022
+      }
+    ],
+    "incomingText": "30.2 W",
+    "insight": {
+      "detail": "Adaptör Mac'i besliyor ve bataryaya net güç gidiyor.",
+      "isCritical": false,
+      "isGood": true,
+      "isNeutral": false,
+      "isWarning": false,
+      "title": "Şarj sağlıklı",
+      "trend": "Tüketim stabil"
+    },
+    "isDetailed": true,
+    "isNotDetailed": false,
+    "loadText": "17.8 W",
+    "primary": "+12.4 W",
+    "timeRemaining": "1 sa 20 dk sonra dolu"
+  },
+  "longText": {
+    "adapterName": "96 W",
+    "batteryPercent": 87,
+    "batteryText": "%87",
+    "flow": [
+      {
+        "label": "Giren",
+        "value": 30.2
+      },
+      {
+        "label": "Çıkan",
+        "value": 17.8
+      }
+    ],
+    "history": [
+      {
+        "in": 28,
+        "load": 14,
+        "t": 1000
+      },
+      {
+        "in": 29,
+        "load": 15,
+        "t": 1002
+      },
+      {
+        "in": 30,
+        "load": 16,
+        "t": 1004
+      },
+      {
+        "in": 31,
+        "load": 17,
+        "t": 1006
+      },
+      {
+        "in": 32,
+        "load": 18,
+        "t": 1008
+      },
+      {
+        "in": 28,
+        "load": 19,
+        "t": 1010
+      },
+      {
+        "in": 29,
+        "load": 20,
+        "t": 1012
+      },
+      {
+        "in": 30,
+        "load": 14,
+        "t": 1014
+      },
+      {
+        "in": 31,
+        "load": 15,
+        "t": 1016
+      },
+      {
+        "in": 32,
+        "load": 16,
+        "t": 1018
+      },
+      {
+        "in": 28,
+        "load": 17,
+        "t": 1020
+      },
+      {
+        "in": 29,
+        "load": 18,
+        "t": 1022
+      }
+    ],
+    "incomingText": "30.2 W",
+    "insight": {
+      "detail": "Mac yük altında bataryadan da destek alıyor olabilir. Mac yük altında bataryadan da destek alıyor olabilir. Mac yük altında bataryadan da destek alıyor olabilir. Mac yük altında bataryadan da destek alıyor olabilir. ",
+      "isCritical": false,
+      "isGood": true,
+      "isNeutral": false,
+      "isWarning": false,
+      "title": "Adaptör yetmiyor ve bu çok uzun bir başlık olarak görünür Adaptör yetmiyor ve bu çok uzun bir başlık olarak görünür ",
+      "trend": "Tüketim yükseliyor Tüketim yükseliyor Tüketim yükseliyor "
+    },
+    "isDetailed": true,
+    "isNotDetailed": false,
+    "loadText": "17.8 W",
+    "primary": "+12.4 W",
+    "timeRemaining": "12 sa 59 dk sonra dolu ve çok uzun bir açıklama"
+  }
+}

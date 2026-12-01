@@ -1,0 +1,192 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "hstack",
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.hasBattery",
+          "then": {
+            "type": "ring",
+            "label": "",
+            "percent": "state.batteryPercent"
+          }
+        },
+        {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "vstack",
+              "children": [
+                {
+                  "type": "when",
+                  "condition": "state.isCharging",
+                  "then": {
+                    "type": "stat",
+                    "label": "{{t.statusLabel}}",
+                    "value": "{{state.primaryNum}}",
+                    "unit": "W",
+                    "tone": "positive"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isNotCharging",
+                  "then": {
+                    "type": "stat",
+                    "label": "{{t.statusLabel}}",
+                    "value": "{{state.primaryNum}}",
+                    "unit": "W",
+                    "tone": "accent"
+                  }
+                }
+              ],
+              "spacing": 0
+            },
+            {
+              "type": "hstack",
+              "children": [
+                {
+                  "type": "when",
+                  "condition": "state.isCharging",
+                  "then": {
+                    "type": "text",
+                    "text": "{{t.charging}}",
+                    "style": "body"
+                  }
+                },
+                {
+                  "type": "when",
+                  "condition": "state.isNotCharging",
+                  "then": {
+                    "type": "text",
+                    "text": "{{t.onBattery}}",
+                    "style": "body"
+                  }
+                }
+              ],
+              "spacing": 0
+            }
+          ],
+          "spacing": 4
+        },
+        {
+          "type": "spacer"
+        }
+      ],
+      "spacing": 14
+    },
+    {
+      "type": "panel",
+      "title": "{{t.details}}",
+      "spacing": 6,
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.hasBattery",
+          "then": {
+            "type": "hstack",
+            "children": [
+              {
+                "type": "text",
+                "text": "{{t.battery}}",
+                "style": "caption"
+              },
+              {
+                "type": "spacer"
+              },
+              {
+                "type": "text",
+                "text": "{{t.batPct}}",
+                "style": "body"
+              }
+            ],
+            "spacing": 6
+          }
+        },
+        {
+          "type": "hstack",
+          "children": [
+            {
+              "type": "text",
+              "text": "{{t.incoming}}",
+              "style": "caption"
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "text",
+              "text": "{{state.incomingText}}",
+              "style": "body"
+            }
+          ],
+          "spacing": 6
+        },
+        {
+          "type": "hstack",
+          "children": [
+            {
+              "type": "text",
+              "text": "{{t.load}}",
+              "style": "caption"
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "text",
+              "text": "{{state.loadText}}",
+              "style": "body"
+            }
+          ],
+          "spacing": 6
+        },
+        {
+          "type": "hstack",
+          "children": [
+            {
+              "type": "text",
+              "text": "{{t.adapter}}",
+              "style": "caption"
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "text",
+              "text": "{{state.adapterName}}",
+              "style": "body"
+            }
+          ],
+          "spacing": 6
+        },
+        {
+          "type": "when",
+          "condition": "state.hasRemaining",
+          "then": {
+            "type": "hstack",
+            "children": [
+              {
+                "type": "text",
+                "text": "{{t.remaining}}",
+                "style": "caption"
+              },
+              {
+                "type": "spacer"
+              },
+              {
+                "type": "text",
+                "text": "{{state.timeRemaining}}",
+                "style": "body"
+              }
+            ],
+            "spacing": 6
+          }
+        }
+      ]
+    }
+  ],
+  "spacing": 10
+}

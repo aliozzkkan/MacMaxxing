@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "id": "community.example.clock",
+  "version": "1.0.0",
+  "minimumHostVersion": "1.0.0",
+  "author": { "name": "Example" },
+  "presentation": {
+    "title": "Saat",
+    "summary": "Saati gösterir.",
+    "category": "tools",
+    "systemImageName": "clock",
+    "defaultSize": "2x3",
+    "allowedSizes": ["2x3", "2x4"]
+  },
+  "componentKitVersion": 2,
+  "capabilities": [{ "name": "test.clock", "version": 1 }],
+  "allowedNetworkHosts": [],
+  "refreshIntervalSeconds": 60,
+  "defaultSettings": { "showSeconds": false }
+}

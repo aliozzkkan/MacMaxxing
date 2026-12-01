@@ -1,0 +1,131 @@
+{
+  "type": "dropTarget",
+  "accepts": [
+    "url",
+    "text"
+  ],
+  "action": "dropped",
+  "child": {
+    "type": "vstack",
+    "children": [
+      {
+        "type": "when",
+        "condition": "state.isDownloading",
+        "then": {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "text",
+              "text": "{{t.progressPct}}",
+              "style": "value"
+            },
+            {
+              "type": "text",
+              "text": "{{t.dlTiny}}",
+              "style": "caption"
+            }
+          ],
+          "spacing": 0
+        }
+      },
+      {
+        "type": "when",
+        "condition": "state.isIdle",
+        "then": {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "text",
+              "text": "{{t.dropTiny}}",
+              "style": "title"
+            },
+            {
+              "type": "text",
+              "text": "{{t.linkTiny}}",
+              "style": "caption"
+            }
+          ],
+          "spacing": 0
+        }
+      },
+      {
+        "type": "when",
+        "condition": "state.isCancelled",
+        "then": {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "text",
+              "text": "{{t.dropTiny}}",
+              "style": "title"
+            },
+            {
+              "type": "text",
+              "text": "{{t.linkTiny}}",
+              "style": "caption"
+            }
+          ],
+          "spacing": 0
+        }
+      },
+      {
+        "type": "when",
+        "condition": "state.isPreparing",
+        "then": {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "symbol",
+              "name": "hourglass"
+            },
+            {
+              "type": "text",
+              "text": "{{t.prepShort}}",
+              "style": "caption"
+            }
+          ],
+          "spacing": 2
+        }
+      },
+      {
+        "type": "when",
+        "condition": "state.isFinished",
+        "then": {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "symbol",
+              "name": "checkmark.circle.fill"
+            },
+            {
+              "type": "text",
+              "text": "{{t.doneTiny}}",
+              "style": "caption"
+            }
+          ],
+          "spacing": 2
+        }
+      },
+      {
+        "type": "when",
+        "condition": "state.isFailed",
+        "then": {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "symbol",
+              "name": "exclamationmark.triangle.fill"
+            },
+            {
+              "type": "text",
+              "text": "{{t.failTiny}}",
+              "style": "caption"
+            }
+          ],
+          "spacing": 2
+        }
+      }
+    ],
+    "spacing": 0
+  }
+}

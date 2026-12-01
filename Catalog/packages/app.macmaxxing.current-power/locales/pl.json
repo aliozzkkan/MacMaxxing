@@ -1,0 +1,23 @@
+{
+  "adapter": "Ładowarka",
+  "batPct": "{{state.batteryPercent}}%",
+  "battery": "Bateria",
+  "charging": "Charging",
+  "comfortable": "Zrównoważony",
+  "compact": "Kompaktowy",
+  "density": "Wygląd",
+  "detailed": "Szczegółowy",
+  "details": "Szczegóły pomiaru",
+  "flow": "PRZEPŁYW MOCY",
+  "incoming": "Wejście",
+  "load": "Wyjście",
+  "onBattery": "On battery",
+  "peak": "Peak",
+  "refreshInterval": "Interwał odświeżania (sekundy)",
+  "remaining": "Szacunkowe",
+  "statusLabel": "Battery power",
+  "subtitle": "Bieżąca moc",
+  "trend": "Trend",
+  "widget.summary": "Pokazuje bieżącą moc w watach, baterię, status ładowania i wykres zasilania.",
+  "widget.title": "Centrum zasilania"
+}

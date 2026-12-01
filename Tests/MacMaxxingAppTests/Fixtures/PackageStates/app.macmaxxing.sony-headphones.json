@@ -1,0 +1,24 @@
+{
+  "empty": {
+    "ambientLevel": 0, "battery": 0, "deviceName": "WH-1000XM6", "devices": [], "hasBattery": false,
+    "hasDevices": false, "isAmbient": false, "isCharging": false, "isConnected": false, "isConnecting": true,
+    "isNoiseCancelling": false, "isNoiseOff": false, "isOffline": false
+  },
+  "full": {
+    "ambientLevel": 12, "battery": 78, "deviceName": "WH-1000XM6",
+    "devices": [
+      {"id": "AA:BB:CC:DD:EE:01", "name": "MacBook Pro", "symbol": "checkmark.circle.fill"},
+      {"id": "AA:BB:CC:DD:EE:02", "name": "iPhone", "symbol": "circle"}
+    ],
+    "hasBattery": true, "hasDevices": true, "isAmbient": true, "isCharging": false, "isConnected": true,
+    "isConnecting": false, "isNoiseCancelling": false, "isNoiseOff": false, "isOffline": false
+  },
+  "longText": {
+    "ambientLevel": 20, "battery": 100, "deviceName": "Sony WH-1000XM6 Wireless Noise Cancelling Headphones Limited Edition",
+    "devices": [
+      {"id": "AA:BB:CC:DD:EE:01", "name": "Çok uzun bir cihaz adı taşıyan çok uzun bir Bluetooth cihazı", "symbol": "checkmark.circle.fill"}
+    ],
+    "hasBattery": true, "hasDevices": true, "isAmbient": false, "isCharging": true, "isConnected": true,
+    "isConnecting": false, "isNoiseCancelling": true, "isNoiseOff": false, "isOffline": false
+  }
+}

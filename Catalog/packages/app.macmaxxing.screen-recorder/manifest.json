@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "id": "app.macmaxxing.screen-recorder",
+  "version": "1.0.0",
+  "minimumHostVersion": "2.0.0",
+  "author": {
+    "name": "Appnor",
+    "url": "https://macmaxxing.appnor.io"
+  },
+  "componentKitVersion": 2,
+  "allowedNetworkHosts": [],
+  "presentation": {
+    "title": "Ekran Kaydı",
+    "summary": "Ekranı, bir pencereyi veya seçtiğin alanı tek dokunuşla kaydeder; kayıt süresi canlı görünür.",
+    "category": "tools",
+    "systemImageName": "record.circle",
+    "accentHex": "FF453A",
+    "defaultSize": "2x2",
+    "allowedSizes": [
+      "1x1",
+      "2x1",
+      "3x1",
+      "4x1",
+      "2x2",
+      "3x2",
+      "4x2",
+      "2x3",
+      "3x3",
+      "4x3",
+      "2x4",
+      "4x4"
+    ]
+  },
+  "capabilities": [
+    {
+      "name": "screen.recorder",
+      "version": 1
+    }
+  ],
+  "refreshIntervalSeconds": 30,
+  "defaultSettings": {
+    "defaultTarget": "display",
+    "systemAudio": false,
+    "microphone": false,
+    "countdown": true
+  }
+}

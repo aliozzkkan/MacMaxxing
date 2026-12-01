@@ -1,0 +1,61 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "hstack",
+      "children": [
+        {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "text",
+              "text": "{{t.statusLabel}}",
+              "style": "caption"
+            },
+            {
+              "type": "text",
+              "text": "{{state.primary}}",
+              "style": "value"
+            }
+          ],
+          "spacing": 2
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "when",
+          "condition": "state.hasBattery",
+          "then": {
+            "type": "ring",
+            "label": "",
+            "percent": "state.batteryPercent"
+          }
+        }
+      ],
+      "spacing": 6
+    },
+    {
+      "type": "hstack",
+      "children": [
+        {
+          "type": "value",
+          "label": "{{t.incoming}}",
+          "value": "{{state.inNum}}",
+          "unit": "W"
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "value",
+          "label": "{{t.load}}",
+          "value": "{{state.loadNum}}",
+          "unit": "W"
+        }
+      ],
+      "spacing": 8
+    }
+  ],
+  "spacing": 10
+}

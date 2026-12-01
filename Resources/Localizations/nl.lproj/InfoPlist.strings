@@ -1,0 +1,17 @@
+/* nl translations for macOS permission prompts. */
+"NSCameraUsageDescription" = "MacMaxxing gebruikt de ingebouwde of aangesloten externe camera voor cameravoorbeeld en video-opname.";
+"NSMicrophoneUsageDescription" = "MacMaxxing gebruikt de microfoon voor teleprompter-woordtracking, spraakgestuurd scrollen en audio bij video-opnamen.";
+"NSSpeechRecognitionUsageDescription" = "De MacMaxxing-teleprompter gebruikt spraakherkenning om uitgesproken woorden in de tekst te markeren.";
+"NSAppleEventsUsageDescription" = "MacMaxxing communiceert met muziek- en browser-apps om afspeelinformatie te tonen en media te bedienen.";
+"NSBluetoothAlwaysUsageDescription" = "MacMaxxing gebruikt Bluetooth om de batterij- en ruisonderdrukkingsinstellingen van uw Sony-koptelefoon weer te geven en te bedienen.";
+"NSDesktopFolderUsageDescription" = "MacMaxxing heeft toegang tot de map Bureaublad om schermafbeeldingen weer te geven, te bekijken en optioneel naar de Prullenmand te verplaatsen.";
+"NSCalendarsFullAccessUsageDescription" = "MacMaxxing heeft toegang tot uw agenda om de activiteiten van vandaag in het paneel te tonen.";
+"NSCalendarsUsageDescription" = "MacMaxxing heeft toegang tot uw agenda om de activiteiten van vandaag in het paneel te tonen.";
+"NSRemindersFullAccessUsageDescription" = "MacMaxxing heeft toegang tot herinneringen om de herinneringen van vandaag in het paneel te tonen.";
+"NSRemindersUsageDescription" = "MacMaxxing heeft toegang tot herinneringen om de herinneringen van vandaag in het paneel te tonen.";
+
+"NSAudioCaptureUsageDescription" = "MacMaxxing gebruikt systeemaudio voor het volume per app en de golfvorm die op muziek reageert. Audio wordt alleen op deze Mac verwerkt en nooit opgenomen.";
+
+"NSLocationWhenInUseUsageDescription" = "MacMaxxing gebruikt je geschatte locatie om het lokale weer in de Weer-widget te tonen. Locatie wordt alleen gevraagd wanneer je de widget toevoegt of opent.";
+"NSLocationUsageDescription" = "MacMaxxing gebruikt je geschatte locatie om het lokale weer in de Weer-widget te tonen. Locatie wordt alleen gevraagd wanneer je de widget toevoegt of opent.";
+"NSLocalNetworkUsageDescription" = "MacMaxxing zoekt naar apparaten op je lokale netwerk om de bestanden die je kiest naar LocalSend-apparaten te sturen. Bestanden gaan alleen naar het apparaat dat je selecteert.";

@@ -1,0 +1,97 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "hstack",
+      "children": [
+        {
+          "type": "text",
+          "text": "{{t.volumePct}}",
+          "style": "value"
+        },
+        {
+          "type": "text",
+          "text": "{{t.volume}}",
+          "style": "caption"
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "when",
+          "condition": "state.isMuted",
+          "then": {
+            "type": "badge",
+            "text": "{{t.muted}}",
+            "tone": "warning"
+          }
+        }
+      ],
+      "spacing": 6
+    },
+    {
+      "type": "progress",
+      "value": "state.level",
+      "label": ""
+    },
+    {
+      "type": "spacer"
+    },
+    {
+      "type": "vstack",
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.isMuted",
+          "then": {
+            "type": "button",
+            "title": "{{t.unmute}}",
+            "action": "toggleMute",
+            "symbol": "",
+            "fill": true
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.notMuted",
+          "then": {
+            "type": "button",
+            "title": "{{t.mute}}",
+            "action": "toggleMute",
+            "symbol": "",
+            "fill": true
+          }
+        }
+      ],
+      "spacing": 0
+    },
+    {
+      "type": "hstack",
+      "children": [
+        {
+          "type": "button",
+          "title": "",
+          "action": "volumeDown",
+          "symbol": "speaker.wave.1",
+          "fill": true
+        },
+        {
+          "type": "button",
+          "title": "",
+          "action": "volumeUp",
+          "symbol": "speaker.wave.3",
+          "fill": true
+        },
+        {
+          "type": "button",
+          "title": "",
+          "action": "displaySleep",
+          "symbol": "display",
+          "fill": true
+        }
+      ],
+      "spacing": 6
+    }
+  ],
+  "spacing": 6
+}

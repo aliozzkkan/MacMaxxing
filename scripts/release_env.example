@@ -1,0 +1,23 @@
+# Copy this file to your shell environment or GitHub Actions secrets.
+# Do not commit real credentials.
+
+# Preferred notarization auth: a keychain profile created once with
+#   xcrun notarytool store-credentials "MacMaxxing-notary" ...
+export NOTARY_KEYCHAIN_PROFILE="MacMaxxing-notary"
+
+# CI alternative: App Store Connect API key (keeps secrets out of argv).
+# export NOTARY_API_KEY_P8="<contents of the .p8 file>"
+# export NOTARY_API_KEY_ID="ABC123DEFG"
+# export NOTARY_API_ISSUER_ID="00000000-0000-0000-0000-000000000000"
+
+# Last-resort fallback only (password is visible in process arguments).
+export APPLE_ID="developer@example.com"
+export APPLE_TEAM_ID="ABCDE12345"
+export APPLE_APP_SPECIFIC_PASSWORD="xxxx-xxxx-xxxx-xxxx"
+
+# Local Developer ID signing identity.
+export DEVELOPER_ID_APPLICATION="Developer ID Application: Your Name (ABCDE12345)"
+
+# Sparkle EdDSA private key exported from `generate_keys -x`.
+# Store only in GitHub Actions secrets; never commit the real value.
+export SPARKLE_PRIVATE_KEY="base64-private-key"

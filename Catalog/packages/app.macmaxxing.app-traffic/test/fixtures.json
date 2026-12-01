@@ -1,0 +1,74 @@
+{
+  "capabilities": {
+    "network.apps.top": {
+      "totalDownBps": 1572864,
+      "totalUpBps": 61440,
+      "items": [
+        {
+          "id": "com.apple.Safari",
+          "name": "Safari",
+          "bundleID": "com.apple.Safari",
+          "icon": "",
+          "downBps": 1258291,
+          "upBps": 40960,
+          "totalIn": 734003200,
+          "totalOut": 10485760
+        },
+        {
+          "id": "com.spotify.client",
+          "name": "Spotify",
+          "bundleID": "com.spotify.client",
+          "icon": "",
+          "downBps": 204800,
+          "upBps": 2048,
+          "totalIn": 52428800,
+          "totalOut": 1048576
+        },
+        {
+          "id": "com.tinyspeck.slackmacgap",
+          "name": "Slack",
+          "bundleID": "com.tinyspeck.slackmacgap",
+          "icon": "",
+          "downBps": 71680,
+          "upBps": 18432,
+          "totalIn": 8388608,
+          "totalOut": 2097152
+        },
+        {
+          "id": "com.dropbox.client",
+          "name": "Dropbox",
+          "bundleID": "com.dropbox.client",
+          "icon": "",
+          "downBps": 0,
+          "upBps": 512,
+          "totalIn": 1048576,
+          "totalOut": 314572800
+        },
+        {
+          "id": "com.apple.mail",
+          "name": "Mail",
+          "bundleID": "com.apple.mail",
+          "icon": "",
+          "downBps": 2048,
+          "upBps": 0,
+          "totalIn": 4194304,
+          "totalOut": 65536
+        }
+      ]
+    },
+    "network.control.status": {
+      "engine": "needsApproval",
+      "rules": {
+        "com.dropbox.client": {
+          "blocked": true
+        },
+        "com.spotify.client": {
+          "blocked": false,
+          "limitKBps": 1024
+        }
+      },
+      "blockCount": 1,
+      "limitCount": 1
+    }
+  }
+}

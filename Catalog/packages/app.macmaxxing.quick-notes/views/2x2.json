@@ -1,0 +1,75 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "vstack",
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.hasNotes",
+          "then": {
+            "type": "vstack",
+            "children": [
+              {
+                "type": "text",
+                "text": "{{state.selTitle}}",
+                "style": "title"
+              },
+              {
+                "type": "when",
+                "condition": "state.selHas",
+                "then": {
+                  "type": "vstack",
+                  "children": [
+                    {
+                      "type": "when",
+                      "condition": "state.mdOn",
+                      "then": {
+                        "type": "text",
+                        "text": "{{state.selHead}}",
+                        "style": "body",
+                        "markdown": true
+                      }
+                    },
+                    {
+                      "type": "when",
+                      "condition": "state.mdOff",
+                      "then": {
+                        "type": "text",
+                        "text": "{{state.selHead}}",
+                        "style": "body"
+                      }
+                    }
+                  ],
+                  "spacing": 0
+                }
+              }
+            ],
+            "spacing": 3
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.noNotes",
+          "then": {
+            "type": "text",
+            "text": "{{t.emptyHint}}",
+            "style": "caption"
+          }
+        }
+      ],
+      "spacing": 0
+    },
+    {
+      "type": "spacer"
+    },
+    {
+      "type": "textField",
+      "key": "quick",
+      "placeholder": "{{t.addPlaceholder}}",
+      "action": "draft",
+      "submit": "append"
+    }
+  ],
+  "spacing": 6
+}

@@ -1,0 +1,23 @@
+{
+  "adapter": "Alimentatore",
+  "batPct": "{{state.batteryPercent}}%",
+  "battery": "Batteria",
+  "charging": "Charging",
+  "comfortable": "Bilanciato",
+  "compact": "Compatto",
+  "density": "Aspetto",
+  "detailed": "Dettagliato",
+  "details": "Dettagli misurazione",
+  "flow": "FLUSSO DI ENERGIA",
+  "incoming": "In ingresso",
+  "load": "In uscita",
+  "onBattery": "On battery",
+  "peak": "Peak",
+  "refreshInterval": "Intervallo di aggiornamento (secondi)",
+  "remaining": "Stimato",
+  "statusLabel": "Battery power",
+  "subtitle": "Potenza attuale",
+  "trend": "Trend",
+  "widget.summary": "Mostra potenza attuale in watt, batteria, stato di ricarica e grafico di alimentazione.",
+  "widget.title": "Centro consumi"
+}

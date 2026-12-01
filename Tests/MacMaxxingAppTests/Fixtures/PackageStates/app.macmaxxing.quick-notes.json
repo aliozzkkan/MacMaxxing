@@ -1,0 +1,120 @@
+{
+  "full": {
+    "count": 8,
+    "notes": [
+      {
+        "id": "n1",
+        "title": "Toplantı notları",
+        "detail": "Perşembe sunumu için **üç madde** hazırla"
+      },
+      {
+        "id": "n2",
+        "title": "Alışveriş",
+        "detail": "süt, ekmek, zeytin"
+      },
+      {
+        "id": "n3",
+        "title": "Fikirler",
+        "detail": "Widget için yeni bir hızlı ekleme alanı"
+      },
+      {
+        "id": "n4",
+        "title": "Kodlama",
+        "detail": "swift build -j 4"
+      },
+      {
+        "id": "n5",
+        "title": "Okuma listesi",
+        "detail": "Liquid Glass tasarım notları"
+      },
+      {
+        "id": "n6",
+        "title": "Yemek",
+        "detail": "Salı akşamı makarna"
+      },
+      {
+        "id": "n7",
+        "title": "Seyahat",
+        "detail": "Bilet ve otel kontrolü"
+      },
+      {
+        "id": "n8",
+        "title": "Hediye",
+        "detail": "Doğum günü için kitap"
+      }
+    ],
+    "selectedId": "n1",
+    "hasNotes": true,
+    "noNotes": false,
+    "latestLine": "Perşembe sunumu için **üç madde** hazırla",
+    "selTitle": "Toplantı notları",
+    "selText": "# Toplantı notları\n\n- Perşembe sunumu için **üç madde** hazırla\n- Taslağı `Markdown` olarak paylaş\n- Geri bildirimleri topla\n\n> Unutma: kısa tut\n\n1. Giriş\n2. Gelişme\n3. Sonuç",
+    "selHead": "# Toplantı notları\n- Perşembe sunumu için **üç madde** hazırla\n- Taslağı `Markdown` olarak paylaş",
+    "selTail": "> Unutma: kısa tut\n1. Giriş\n2. Gelişme\n3. Sonuç",
+    "selEmpty": false,
+    "selHas": true,
+    "mdOn": true,
+    "mdOff": false,
+    "editorHandle": "h_00000000-0000-0000-0000-000000000001",
+    "showEditor": true,
+    "showPreview": false,
+    "isEditing": true
+  },
+  "empty": {
+    "count": 1,
+    "notes": [
+      {
+        "id": "n1",
+        "title": "Yeni not",
+        "detail": ""
+      }
+    ],
+    "selectedId": "n1",
+    "hasNotes": false,
+    "noNotes": true,
+    "latestLine": "",
+    "selTitle": "Yeni not",
+    "selText": "",
+    "selHead": "",
+    "selTail": "",
+    "selEmpty": true,
+    "selHas": false,
+    "mdOn": true,
+    "mdOff": false,
+    "editorHandle": "h_00000000-0000-0000-0000-000000000001",
+    "showEditor": true,
+    "showPreview": false,
+    "isEditing": true
+  },
+  "longText": {
+    "count": 2,
+    "notes": [
+      {
+        "id": "n1",
+        "title": "Çok uzun bir not başlığı Çok uzun bir not başlığı Çok uzun bir not başlığı Çok uzun bir not başlığı ",
+        "detail": "Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen "
+      },
+      {
+        "id": "n2",
+        "title": "Çok uzun bir not başlığı Çok uzun bir not başlığı Çok uzun bir not başlığı Çok uzun bir not başlığı ",
+        "detail": "Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen "
+      }
+    ],
+    "selectedId": "n1",
+    "hasNotes": true,
+    "noNotes": false,
+    "latestLine": "Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen ",
+    "selTitle": "Çok uzun bir not başlığı Çok uzun bir not başlığı Çok uzun bir not başlığı Çok uzun bir not başlığı ",
+    "selText": "Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen \nÇok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen \nÇok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen \nÇok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen \nÇok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen \nÇok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen \nÇok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen \nÇok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen \nÇok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen \nÇok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen \nÇok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen \nÇok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen \n",
+    "selHead": "Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen \nÇok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen \nÇok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen ",
+    "selTail": "Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen \nÇok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen \nÇok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen \nÇok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen Çok uzun bir not satırı hiç bitmeyen ",
+    "selEmpty": false,
+    "selHas": true,
+    "mdOn": true,
+    "mdOff": false,
+    "editorHandle": "h_00000000-0000-0000-0000-000000000001",
+    "showEditor": true,
+    "showPreview": false,
+    "isEditing": true
+  }
+}

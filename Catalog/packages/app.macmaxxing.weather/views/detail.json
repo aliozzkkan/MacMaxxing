@@ -1,0 +1,351 @@
+{
+  "type": "vstack",
+  "spacing": 12,
+  "children": [
+    {
+      "type": "hstack",
+      "spacing": 8,
+      "children": [
+        {
+          "type": "text",
+          "text": "{{state.placeText}}",
+          "style": "caption"
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "when",
+          "condition": "state.isFresh",
+          "then": {
+            "type": "badge",
+            "text": "{{t.fresh}}",
+            "tone": "positive"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isStale",
+          "then": {
+            "type": "badge",
+            "text": "{{t.stale}}",
+            "tone": "warning"
+          }
+        }
+      ]
+    },
+    {
+      "type": "when",
+      "condition": "state.hasData",
+      "then": {
+        "type": "vstack",
+        "spacing": 12,
+        "children": [
+          {
+            "type": "hstack",
+            "spacing": 12,
+            "children": [
+              {
+                "type": "symbol",
+                "name": "{{state.symbol}}"
+              },
+              {
+                "type": "text",
+                "text": "{{state.tempText}}",
+                "style": "hero"
+              },
+              {
+                "type": "vstack",
+                "spacing": 3,
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "{{state.condText}}",
+                    "style": "title"
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.insightRainNow",
+                    "then": {
+                      "type": "text",
+                      "text": "{{t.insightRainNow}}",
+                      "style": "body"
+                    }
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.insightRain",
+                    "then": {
+                      "type": "text",
+                      "text": "{{t.insightRain}}",
+                      "style": "body"
+                    }
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.insightFeelsLower",
+                    "then": {
+                      "type": "text",
+                      "text": "{{t.insightFeelsLower}}",
+                      "style": "body"
+                    }
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.insightFeelsHigher",
+                    "then": {
+                      "type": "text",
+                      "text": "{{t.insightFeelsHigher}}",
+                      "style": "body"
+                    }
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.insightWarming",
+                    "then": {
+                      "type": "text",
+                      "text": "{{t.insightWarming}}",
+                      "style": "body"
+                    }
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.insightCooling",
+                    "then": {
+                      "type": "text",
+                      "text": "{{t.insightCooling}}",
+                      "style": "body"
+                    }
+                  },
+                  {
+                    "type": "when",
+                    "condition": "state.insightSteady",
+                    "then": {
+                      "type": "text",
+                      "text": "{{t.insightSteady}}",
+                      "style": "body"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "spacer"
+              }
+            ]
+          },
+          {
+            "type": "hstack",
+            "spacing": 18,
+            "children": [
+              {
+                "type": "vstack",
+                "spacing": 6,
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "{{t.chartTitle}}",
+                    "style": "body"
+                  },
+                  {
+                    "type": "chart",
+                    "kind": "line",
+                    "series": "state.hourlyChart",
+                    "isLive": false,
+                    "seriesInfo": [
+                      {
+                        "key": "temp",
+                        "label": "{{t.temp}}",
+                        "unit": "{{state.unitSymbol}}"
+                      }
+                    ],
+                    "legend": false,
+                    "accessibilityLabel": "{{t.chartA11y}}"
+                  },
+                  {
+                    "type": "text",
+                    "text": "{{t.chartNote}}",
+                    "style": "caption"
+                  }
+                ]
+              },
+              {
+                "type": "vstack",
+                "spacing": 6,
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "{{t.details}}",
+                    "style": "body"
+                  },
+                  {
+                    "type": "vstack",
+                    "spacing": 8,
+                    "children": [
+                      {
+                        "type": "hstack",
+                        "spacing": 10,
+                        "children": [
+                          {
+                            "type": "value",
+                            "label": "{{t.feels}}",
+                            "value": "{{state.feelsText}}"
+                          },
+                          {
+                            "type": "value",
+                            "label": "{{t.wind}}",
+                            "value": "{{state.windText}}"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "hstack",
+                        "spacing": 10,
+                        "children": [
+                          {
+                            "type": "value",
+                            "label": "{{t.humidity}}",
+                            "value": "{{state.humidityText}}"
+                          },
+                          {
+                            "type": "value",
+                            "label": "{{t.range}}",
+                            "value": "{{state.minHourlyText}} – {{state.maxHourlyText}}"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "hstack",
+                        "spacing": 10,
+                        "children": [
+                          {
+                            "type": "value",
+                            "label": "{{t.highLowLabel}}",
+                            "value": "{{t.highLow}}"
+                          },
+                          {
+                            "type": "value",
+                            "label": "{{t.updated}}",
+                            "value": "{{state.updatedText}}"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "value",
+                        "label": "{{t.source}}",
+                        "value": "Open-Meteo"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "spacer"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "vstack",
+      "spacing": 6,
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.isLoading",
+          "then": {
+            "type": "text",
+            "text": "{{t.loading}}",
+            "style": "body"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.needsLocation",
+          "then": {
+            "type": "vstack",
+            "spacing": 6,
+            "children": [
+              {
+                "type": "text",
+                "text": "{{t.needsLocationTitle}}",
+                "style": "title"
+              },
+              {
+                "type": "text",
+                "text": "{{t.needsLocationBody}}",
+                "style": "caption"
+              },
+              {
+                "type": "button",
+                "title": "{{t.grant}}",
+                "action": "requestAccess",
+                "symbol": "location"
+              }
+            ]
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.denied",
+          "then": {
+            "type": "vstack",
+            "spacing": 6,
+            "children": [
+              {
+                "type": "text",
+                "text": "{{t.deniedTitle}}",
+                "style": "title"
+              },
+              {
+                "type": "text",
+                "text": "{{t.deniedBody}}",
+                "style": "caption"
+              }
+            ]
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.notFound",
+          "then": {
+            "type": "vstack",
+            "spacing": 6,
+            "children": [
+              {
+                "type": "text",
+                "text": "{{t.notFoundTitle}}",
+                "style": "title"
+              },
+              {
+                "type": "text",
+                "text": "{{t.notFoundBody}}",
+                "style": "caption"
+              }
+            ]
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.offline",
+          "then": {
+            "type": "vstack",
+            "spacing": 6,
+            "children": [
+              {
+                "type": "text",
+                "text": "{{t.offlineTitle}}",
+                "style": "title"
+              },
+              {
+                "type": "text",
+                "text": "{{t.offlineBody}}",
+                "style": "caption"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

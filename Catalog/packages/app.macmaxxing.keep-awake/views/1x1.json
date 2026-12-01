@@ -1,0 +1,45 @@
+{
+  "type": "hstack",
+  "spacing": 0,
+  "children": [
+    {
+      "type": "spacer"
+    },
+    {
+      "type": "vstack",
+      "spacing": 0,
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.isTimed",
+          "then": {
+            "type": "countdown",
+            "until": "state.endsAt",
+            "style": "value"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isIndefinite",
+          "then": {
+            "type": "text",
+            "text": "{{t.infinity}}",
+            "style": "value"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isIdle",
+          "then": {
+            "type": "text",
+            "text": "{{t.off}}",
+            "style": "title"
+          }
+        }
+      ]
+    },
+    {
+      "type": "spacer"
+    }
+  ]
+}

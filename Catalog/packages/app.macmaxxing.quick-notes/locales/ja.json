@@ -1,0 +1,20 @@
+{
+  "addPlaceholder": "メモを書く…",
+  "deleteConfirm": "削除",
+  "deleteMessage": "このメモは完全に削除されます。",
+  "deleteNote": "メモを削除",
+  "deleteTitle": "このメモを削除しますか？",
+  "edit": "編集",
+  "emptyHint": "メモはまだありません。入力して Return を押します。",
+  "emptyNote": "このメモは空です",
+  "emptyShort": "メモはまだありません",
+  "newNote": "新規メモ",
+  "noteList": "メモ",
+  "notes": "メモ",
+  "notesCount": "{{state.count}} 件",
+  "openWindow": "ウィンドウで開く",
+  "preview": "プレビュー",
+  "renderMarkdown": "メモをMarkdownで表示",
+  "widget.summary": "クイックメモを書いて編集し、Markdownでプレビューできます。メモウィンドウと同じメモを使います。",
+  "widget.title": "クイックメモ"
+}

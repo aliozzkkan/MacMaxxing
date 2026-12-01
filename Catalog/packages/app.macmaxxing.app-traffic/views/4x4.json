@@ -1,0 +1,92 @@
+{
+  "type": "vstack",
+  "spacing": 8,
+  "children": [
+    {
+      "type": "hstack",
+      "spacing": 18,
+      "children": [
+        {
+          "type": "stat",
+          "label": "{{t.down}}",
+          "value": "{{state.downRate}}",
+          "tone": "neutral",
+          "style": "hero"
+        },
+        {
+          "type": "stat",
+          "label": "{{t.up}}",
+          "value": "{{state.upRate}}",
+          "tone": "neutral",
+          "style": "hero"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "{{t.topApps}}",
+      "style": "caption"
+    },
+    {
+      "type": "list",
+      "items": "state.items",
+      "id": "id",
+      "title": "name",
+      "detail": "detail",
+      "symbol": "sym",
+      "image": "icon",
+      "menu": [
+        {
+          "title": "{{t.menuBlock}}",
+          "action": "block",
+          "symbol": "nosign",
+          "confirm": {
+            "title": "{{t.confirmTitle}}",
+            "message": "{{t.confirmMessage}}",
+            "destructiveTitle": "{{t.menuBlock}}"
+          }
+        },
+        {
+          "title": "{{t.menuUnblock}}",
+          "action": "unblock",
+          "symbol": "checkmark.circle"
+        },
+        {
+          "title": "{{t.menuLimit}}",
+          "action": "limit1024",
+          "symbol": "tortoise"
+        },
+        {
+          "title": "{{t.menuUnlimit}}",
+          "action": "unlimit",
+          "symbol": "speedometer"
+        }
+      ],
+      "emptyText": "{{t.waiting}}"
+    },
+    {
+      "type": "vstack",
+      "spacing": 2,
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.hintNeeds",
+          "then": {
+            "type": "text",
+            "text": "{{t.hintNeeds}}",
+            "style": "caption"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.hintUnavailable",
+          "then": {
+            "type": "text",
+            "text": "{{t.hintUnavailable}}",
+            "style": "caption"
+          }
+        }
+      ]
+    }
+  ]
+}

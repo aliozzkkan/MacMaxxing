@@ -1,0 +1,23 @@
+{
+  "adapter": "الشاحن",
+  "batPct": "{{state.batteryPercent}}%",
+  "battery": "البطارية",
+  "charging": "Charging",
+  "comfortable": "متوازن",
+  "compact": "مدمج",
+  "density": "المظهر",
+  "detailed": "مفصل",
+  "details": "تفاصيل القياس",
+  "flow": "تدفق الطاقة",
+  "incoming": "الوارد",
+  "load": "الإخراج",
+  "onBattery": "On battery",
+  "peak": "Peak",
+  "refreshInterval": "فترة التحديث (بالثواني)",
+  "remaining": "تقديري",
+  "statusLabel": "Battery power",
+  "subtitle": "الطاقة الحالية",
+  "trend": "Trend",
+  "widget.summary": "يعرض الواط الحالي وحالة البطارية والشحن ومخطط الطاقة.",
+  "widget.title": "مركز الطاقة"
+}

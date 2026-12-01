@@ -1,0 +1,52 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "spacer"
+    },
+    {
+      "type": "when",
+      "condition": "state.by1.hasData",
+      "then": {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "text",
+            "text": "{{t.leftPct}}",
+            "style": "value"
+          },
+          {
+            "type": "text",
+            "text": "{{t.left}}",
+            "style": "caption"
+          }
+        ],
+        "spacing": 0
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.by1.isEmpty",
+      "then": {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "text",
+            "text": "--",
+            "style": "value"
+          },
+          {
+            "type": "text",
+            "text": "{{t.noSessionShort}}",
+            "style": "caption"
+          }
+        ],
+        "spacing": 0
+      }
+    },
+    {
+      "type": "spacer"
+    }
+  ],
+  "spacing": 0
+}

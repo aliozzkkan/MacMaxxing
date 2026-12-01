@@ -1,0 +1,53 @@
+{
+  "full": {
+    "hasData": true,
+    "isRunning": false,
+    "isOk": true,
+    "isNone": false,
+    "summary": "2 saat önce",
+    "caption": "Son başarılı yedekleme",
+    "statusText": "Hazır",
+    "hasLast": true,
+    "lastBackupText": "26 Eki 2026 09:12",
+    "hasNext": true,
+    "nextBackup": 1793043087,
+    "hasDestination": true,
+    "destination": "Yedek Diski",
+    "hasProgress": false,
+    "progress": 0
+  },
+  "empty": {
+    "hasData": true,
+    "isRunning": false,
+    "isOk": false,
+    "isNone": true,
+    "summary": "Yedekleme bulunamadı",
+    "caption": "Son başarılı yedekleme",
+    "statusText": "Hazır",
+    "hasLast": false,
+    "lastBackupText": "",
+    "hasNext": false,
+    "nextBackup": 0,
+    "hasDestination": false,
+    "destination": "",
+    "hasProgress": false,
+    "progress": 0
+  },
+  "longText": {
+    "hasData": true,
+    "isRunning": true,
+    "isOk": false,
+    "isNone": false,
+    "summary": "Yedekleniyor",
+    "caption": "Time Machine çalışıyor",
+    "statusText": "Devam ediyor",
+    "hasLast": true,
+    "lastBackupText": "26 Eki 2026 09:12 ve çok uzun bir açıklama metni",
+    "hasNext": false,
+    "nextBackup": 0,
+    "hasDestination": true,
+    "destination": "Çok uzun bir başlık: çeyreklik planlama, bütçe gözden geçirme ve ekip senkronizasyonu toplantısı",
+    "hasProgress": true,
+    "progress": 42
+  }
+}

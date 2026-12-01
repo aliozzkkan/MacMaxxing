@@ -1,0 +1,17 @@
+/* ko translations for macOS permission prompts. */
+"NSCameraUsageDescription" = "MacMaxxing은 카메라 미리보기 및 비디오 녹화를 위해 내장 또는 연결된 외장 카메라를 사용합니다.";
+"NSMicrophoneUsageDescription" = "MacMaxxing은 텔레프롬프터 단어 추적, 음성 스크롤 및 비디오 녹화 오디오를 위해 마이크를 사용합니다.";
+"NSSpeechRecognitionUsageDescription" = "MacMaxxing 텔레프롬프터는 텍스트에서 읽은 단어를 강조 표시하기 위해 음성 인식을 사용합니다.";
+"NSAppleEventsUsageDescription" = "MacMaxxing은 재생 중인 미디어 정보를 표시하고 미디어 제어를 실행하기 위해 음악 및 브라우저 앱과 통신합니다.";
+"NSBluetoothAlwaysUsageDescription" = "MacMaxxing은 Sony 헤드폰의 배터리 및 노이즈 캔슬링 설정을 표시하고 제어하기 위해 Bluetooth를 사용합니다.";
+"NSDesktopFolderUsageDescription" = "MacMaxxing은 스크린샷을 목록화하고 미리 보며 요청 시 휴지통으로 이동하기 위해 데스크탑 폴더에 접근합니다.";
+"NSCalendarsFullAccessUsageDescription" = "MacMaxxing은 오늘의 캘린더 이벤트를 패널에 표시하기 위해 캘린더에 접근합니다.";
+"NSCalendarsUsageDescription" = "MacMaxxing은 오늘의 캘린더 이벤트를 패널에 표시하기 위해 캘린더에 접근합니다.";
+"NSRemindersFullAccessUsageDescription" = "MacMaxxing은 오늘의 미리 알림을 패널에 표시하기 위해 미리 알림에 접근합니다.";
+"NSRemindersUsageDescription" = "MacMaxxing은 오늘의 미리 알림을 패널에 표시하기 위해 미리 알림에 접근합니다.";
+
+"NSAudioCaptureUsageDescription" = "MacMaxxing은 앱별 음량 조절과 음악에 반응하는 파형을 위해 시스템 오디오에 접근합니다. 오디오는 이 Mac에서만 처리되며 녹음되지 않습니다.";
+
+"NSLocationWhenInUseUsageDescription" = "MacMaxxing은 날씨 위젯에 현재 위치의 날씨를 표시하기 위해 대략적인 위치를 사용합니다. 위치는 위젯을 추가하거나 열 때만 요청됩니다.";
+"NSLocationUsageDescription" = "MacMaxxing은 날씨 위젯에 현재 위치의 날씨를 표시하기 위해 대략적인 위치를 사용합니다. 위치는 위젯을 추가하거나 열 때만 요청됩니다.";
+"NSLocalNetworkUsageDescription" = "MacMaxxing은 선택한 파일을 LocalSend 기기로 보내기 위해 로컬 네트워크의 기기를 검색합니다. 파일은 선택한 기기로만 전송됩니다.";

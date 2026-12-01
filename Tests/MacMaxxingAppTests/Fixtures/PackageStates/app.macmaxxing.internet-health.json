@@ -1,0 +1,63 @@
+{
+  "full": {
+    "isTesting": false,
+    "isOffline": false,
+    "isOnline": true,
+    "isGood": true,
+    "isSlow": false,
+    "isWeak": false,
+    "canTest": true,
+    "hasPing": true,
+    "headline": "412 Mbps",
+    "statusText": "Bağlantı iyi",
+    "pingText": "18.4 ms",
+    "lossText": "0%",
+    "downloadText": "412 Mbps",
+    "measuredText": "5 dk önce",
+    "history": [
+      {
+        "t": 1793040087.932,
+        "ping": 18.4
+      }
+    ]
+  },
+  "empty": {
+    "isTesting": false,
+    "isOffline": true,
+    "isOnline": false,
+    "isGood": false,
+    "isSlow": false,
+    "isWeak": false,
+    "canTest": true,
+    "hasPing": false,
+    "headline": "",
+    "statusText": "İnternet yok",
+    "pingText": "--",
+    "lossText": "--",
+    "downloadText": "--",
+    "measuredText": "--",
+    "history": []
+  },
+  "longText": {
+    "isTesting": true,
+    "isOffline": false,
+    "isOnline": false,
+    "isGood": false,
+    "isSlow": false,
+    "isWeak": false,
+    "canTest": false,
+    "hasPing": true,
+    "headline": "1432 Mbps",
+    "statusText": "Bağlantı yavaş ve oldukça uzun bir durum açıklaması",
+    "pingText": "188.2 ms",
+    "lossText": "12%",
+    "downloadText": "1432 Mbps",
+    "measuredText": "3 gün önce",
+    "history": [
+      {
+        "t": 1793040087.976,
+        "ping": 188.2
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "id": "app.macmaxxing.focus-timer",
+  "version": "1.0.0",
+  "minimumHostVersion": "2.0.0",
+  "author": {
+    "name": "Appnor",
+    "url": "https://macmaxxing.appnor.io"
+  },
+  "componentKitVersion": 2,
+  "allowedNetworkHosts": [],
+  "presentation": {
+    "title": "Odak Zamanlayıcı",
+    "summary": "Pomodoro ile odak ve mola süreni yönetir; panel kapalıyken de çalışır.",
+    "category": "productivity",
+    "systemImageName": "timer",
+    "accentHex": "FF6B4D",
+    "defaultSize": "2x2",
+    "allowedSizes": [
+      "1x1",
+      "2x1",
+      "3x1",
+      "4x1",
+      "2x2",
+      "3x2",
+      "4x2",
+      "2x3",
+      "3x3",
+      "4x3",
+      "2x4",
+      "4x4"
+    ]
+  },
+  "capabilities": [
+    {
+      "name": "focus.timer",
+      "version": 1
+    }
+  ],
+  "refreshIntervalSeconds": 60,
+  "defaultSettings": {
+    "focusMinutes": 25,
+    "shortBreakMinutes": 5,
+    "longBreakMinutes": 15,
+    "sessionsBeforeLongBreak": 4,
+    "autoStartBreaks": true,
+    "notificationsEnabled": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "empty": {
+    "endsAt": 0,
+    "isActive": false,
+    "isIdle": true,
+    "isIndefinite": false,
+    "isTimed": false
+  },
+  "full": {
+    "endsAt": 4102444800,
+    "isActive": true,
+    "isIdle": false,
+    "isIndefinite": false,
+    "isTimed": true
+  },
+  "longText": {
+    "endsAt": 0,
+    "isActive": true,
+    "isIdle": false,
+    "isIndefinite": true,
+    "isTimed": false
+  }
+}

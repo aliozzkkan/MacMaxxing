@@ -1,0 +1,108 @@
+{
+  "generator" : "Tests\/MacMaxxingAppTests\/MarketingScreenshotRenderingTests.swift (MACMAXXING_MARKETING_RENDER_OUTPUT)",
+  "images" : [
+    {
+      "file" : "01-dashboard.png",
+      "pixels" : {
+        "height" : 1004,
+        "width" : 1541
+      },
+      "sample_data" : "Invented sample data; nothing read from the host Mac.",
+      "shows" : "Full dashboard with a mix of widgets"
+    },
+    {
+      "file" : "02-ai-usage-center.png",
+      "pixels" : {
+        "height" : 1064,
+        "width" : 1424
+      },
+      "sample_data" : "Invented sample data; nothing read from the host Mac.",
+      "shows" : "AI Usage Center"
+    },
+    {
+      "file" : "03-media-capsule.png",
+      "pixels" : {
+        "height" : 640,
+        "width" : 1344
+      },
+      "sample_data" : "Invented sample data; nothing read from the host Mac.",
+      "shows" : "Persistent media capsule, compact and expanded"
+    },
+    {
+      "file" : "04-clipboard-history.png",
+      "pixels" : {
+        "height" : 1064,
+        "width" : 1424
+      },
+      "sample_data" : "Invented sample data; nothing read from the host Mac.",
+      "shows" : "Clipboard history"
+    },
+    {
+      "file" : "05-secure-shelf.png",
+      "pixels" : {
+        "height" : 1064,
+        "width" : 1424
+      },
+      "sample_data" : "Invented sample data; nothing read from the host Mac.",
+      "shows" : "Secure Shelf (Touch ID protected vault)"
+    },
+    {
+      "file" : "06-file-shelf.png",
+      "pixels" : {
+        "height" : 1064,
+        "width" : 1424
+      },
+      "sample_data" : "Invented sample data; nothing read from the host Mac.",
+      "shows" : "File Shelf"
+    },
+    {
+      "file" : "07-keep-awake.png",
+      "pixels" : {
+        "height" : 1064,
+        "width" : 1424
+      },
+      "sample_data" : "Invented sample data; nothing read from the host Mac.",
+      "shows" : "Keep Awake"
+    },
+    {
+      "file" : "08-system-health.png",
+      "pixels" : {
+        "height" : 1064,
+        "width" : 1424
+      },
+      "sample_data" : "Invented sample data; nothing read from the host Mac.",
+      "shows" : "System Health"
+    },
+    {
+      "file" : "09-power.png",
+      "pixels" : {
+        "height" : 1064,
+        "width" : 1424
+      },
+      "sample_data" : "Invented sample data; nothing read from the host Mac.",
+      "shows" : "Power Center"
+    },
+    {
+      "file" : "10-internet-health.png",
+      "pixels" : {
+        "height" : 1064,
+        "width" : 1424
+      },
+      "sample_data" : "Invented sample data; nothing read from the host Mac.",
+      "shows" : "Internet Health"
+    },
+    {
+      "file" : "11-widget-library.png",
+      "pixels" : {
+        "height" : 1928,
+        "width" : 1984
+      },
+      "sample_data" : "Invented sample data; nothing read from the host Mac.",
+      "shows" : "Widget library"
+    }
+  ],
+  "language" : "en",
+  "provenance" : "Native SwiftUI views rendered offscreen from the app target; framing backdrop and shadow only. Not live screen captures.",
+  "scale" : 2,
+  "version" : "1.1.7"
+}

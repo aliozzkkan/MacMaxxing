@@ -1,0 +1,151 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "hstack",
+      "children": [
+        {
+          "type": "symbol",
+          "name": "camera.fill"
+        },
+        {
+          "type": "text",
+          "text": "{{t.studio}}",
+          "style": "title"
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "when",
+          "condition": "state.isRecording",
+          "then": {
+            "type": "badge",
+            "text": "{{t.recording}}",
+            "tone": "critical"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isAuthorized",
+          "then": {
+            "type": "badge",
+            "text": "{{t.ready}}",
+            "tone": "positive"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isUndecided",
+          "then": {
+            "type": "badge",
+            "text": "{{t.waiting}}",
+            "tone": "neutral"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isDenied",
+          "then": {
+            "type": "badge",
+            "text": "{{t.needed}}",
+            "tone": "warning"
+          }
+        }
+      ],
+      "spacing": 8
+    },
+    {
+      "type": "hstack",
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.isAuthorized",
+          "then": {
+            "type": "text",
+            "text": "{{t.ready}}",
+            "style": "body"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isUndecided",
+          "then": {
+            "type": "text",
+            "text": "{{t.waiting}}",
+            "style": "body"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isDenied",
+          "then": {
+            "type": "text",
+            "text": "{{t.needed}}",
+            "style": "body"
+          }
+        }
+      ],
+      "spacing": 4
+    },
+    {
+      "type": "spacer"
+    },
+    {
+      "type": "vstack",
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.isUndecided",
+          "then": {
+            "type": "button",
+            "title": "{{t.grant}}",
+            "action": "primary",
+            "symbol": "camera.fill"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isAuthorized",
+          "then": {
+            "type": "button",
+            "title": "{{t.openStudio}}",
+            "action": "primary",
+            "symbol": "camera.fill"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isDenied",
+          "then": {
+            "type": "button",
+            "title": "{{t.openSettings}}",
+            "action": "settings",
+            "symbol": "gearshape"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.hasError",
+          "then": {
+            "type": "text",
+            "text": "{{t.error}}",
+            "style": "caption"
+          }
+        }
+      ],
+      "spacing": 0
+    },
+    {
+      "type": "when",
+      "condition": "state.canRecord",
+      "then": {
+        "type": "button",
+        "title": "{{t.record}}",
+        "action": "record",
+        "symbol": "record.circle"
+      }
+    }
+  ],
+  "spacing": 12
+}

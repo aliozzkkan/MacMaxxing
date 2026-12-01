@@ -1,0 +1,20 @@
+.build/
+dist/
+.DS_Store
+
+# Yerel denemeler, kullanıcı verileri ve yayın hazırlığı
+.qa/
+.local/
+.env
+.env.*
+!.env.example
+*.p12
+*.p8
+*.pfx
+*.keychain-db
+*.mobileprovision
+scripts/release_env.local
+xcuserdata/
+*.pem
+*.cer
+scripts/release_env

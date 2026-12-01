@@ -1,0 +1,23 @@
+{
+  "adapter": "Netzteil",
+  "batPct": "{{state.batteryPercent}}%",
+  "battery": "Batterie",
+  "charging": "Charging",
+  "comfortable": "Ausgeglichen",
+  "compact": "Kompakt",
+  "density": "Erscheinungsbild",
+  "detailed": "Detailliert",
+  "details": "Messdetails",
+  "flow": "STROMFLUSS",
+  "incoming": "Eingang",
+  "load": "Ausgang",
+  "onBattery": "On battery",
+  "peak": "Peak",
+  "refreshInterval": "Aktualisierungsintervall (Sekunden)",
+  "remaining": "Geschätzt",
+  "statusLabel": "Battery power",
+  "subtitle": "Aktuelle Leistung",
+  "trend": "Trend",
+  "widget.summary": "Zeigt aktuelle Watt, Batterie, Ladestatus und ein Leistungsdiagramm an.",
+  "widget.title": "Energiezentrale"
+}

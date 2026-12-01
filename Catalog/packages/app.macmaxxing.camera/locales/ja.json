@@ -1,0 +1,14 @@
+{
+  "error": "Something went wrong. Try again.",
+  "grant": "許可",
+  "needed": "カメラのアクセス権が必要です",
+  "openSettings": "Open Camera Settings",
+  "openStudio": "スタジオを開く",
+  "ready": "カメラ準備完了",
+  "record": "録画を開始",
+  "recording": "録画中",
+  "studio": "カメラスタジオ",
+  "waiting": "カメラ待機中",
+  "widget.summary": "カメラスタジオを開き、アクセス権と録画の状態を表示します。",
+  "widget.title": "カメラ"
+}

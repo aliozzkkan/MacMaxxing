@@ -1,0 +1,23 @@
+{
+  "adapter": "充电器",
+  "batPct": "{{state.batteryPercent}}%",
+  "battery": "电池",
+  "charging": "Charging",
+  "comfortable": "均衡",
+  "compact": "紧凑",
+  "density": "外观",
+  "detailed": "详细",
+  "details": "测量详情",
+  "flow": "能量流向",
+  "incoming": "流入",
+  "load": "流出",
+  "onBattery": "On battery",
+  "peak": "Peak",
+  "refreshInterval": "刷新间隔（秒）",
+  "remaining": "预估",
+  "statusLabel": "Battery power",
+  "subtitle": "当前功耗",
+  "trend": "Trend",
+  "widget.summary": "显示当前瓦数、电池、充电状态和功耗图表。",
+  "widget.title": "电源中心"
+}

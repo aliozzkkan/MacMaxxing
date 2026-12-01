@@ -1,0 +1,28 @@
+{
+  "capabilities": {
+    "calendar.events.upcoming": {
+      "status": "ok",
+      "events": [
+        {
+          "id": "fixture-1@4102444800",
+          "title": "Haftalık planlama",
+          "start": 4102444800,
+          "end": 4102448400,
+          "timeRange": "10:00 – 11:00",
+          "calendarColor": "FF453A",
+          "meetingURL": "https://meet.google.com/abc-defg-hij",
+          "service": "Google Meet"
+        }
+      ]
+    },
+    "calendar.events.requestAccess": {
+      "status": "ok"
+    },
+    "calendar.events.join": {
+      "opened": true
+    },
+    "calendar.events.openPrivacySettings": {
+      "opened": true
+    }
+  }
+}

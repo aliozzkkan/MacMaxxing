@@ -1,0 +1,34 @@
+{
+  "capabilities": {
+    "window.layout.status": {
+      "trusted": true,
+      "featureEnabled": false,
+      "targetApp": "Safari",
+      "gap": 4,
+      "gapOptions": [
+        0,
+        4,
+        8,
+        12
+      ]
+    },
+    "window.layout.actions": {
+      "actions": [
+        {
+          "id": "maximize",
+          "title": "Pencereyi büyüt",
+          "shortTitle": "Büyüt",
+          "symbol": "arrow.up.left.and.arrow.down.right",
+          "group": "window"
+        },
+        {
+          "id": "leftHalf",
+          "title": "Pencereyi sola yasla",
+          "shortTitle": "Sol yarım",
+          "symbol": "rectangle.lefthalf.filled",
+          "group": "halves"
+        }
+      ]
+    }
+  }
+}

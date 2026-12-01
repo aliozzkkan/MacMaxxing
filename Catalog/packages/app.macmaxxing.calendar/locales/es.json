@@ -1,0 +1,22 @@
+{
+  "chartAccessibility": "Porcentaje de las próximas horas ocupado por eventos",
+  "chartNote": "Cada barra es el porcentaje de una hora ocupado por eventos",
+  "chartTitle": "Flujo del día",
+  "deniedHint": "Permite el acceso al calendario en Ajustes del Sistema",
+  "eventsTitle": "Eventos de hoy",
+  "grantAccess": "Dar permiso de calendario",
+  "join": "Unirse a la reunión",
+  "loadFailed": "No se pudo leer el calendario",
+  "maximumRows": "Líneas máximas",
+  "needsAccess": "Se requiere permiso de Calendario",
+  "needsAccessHint": "Concede acceso al calendario para ver reuniones",
+  "noEvents": "No hay eventos hoy",
+  "noEventsBody": "Tu calendario no muestra eventos con hora para hoy. Los eventos de todo el día no aparecen en esta vista.",
+  "openSettings": "Abrir Ajustes del Sistema",
+  "permission": "Permiso requerido",
+  "refreshInterval": "Intervalo de actualización (segundos)",
+  "subtitle": "Eventos de hoy",
+  "today": "Hoy",
+  "widget.summary": "Muestra los próximos eventos de hoy y el estado de los permisos.",
+  "widget.title": "Calendario"
+}

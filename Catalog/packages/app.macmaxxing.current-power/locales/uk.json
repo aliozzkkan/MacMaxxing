@@ -1,0 +1,23 @@
+{
+  "adapter": "Зарядний пристрій",
+  "batPct": "{{state.batteryPercent}}%",
+  "battery": "Акумулятор",
+  "charging": "Charging",
+  "comfortable": "Збалансований",
+  "compact": "Компактний",
+  "density": "Вигляд",
+  "detailed": "Докладно",
+  "details": "Деталі вимірювання",
+  "flow": "ПОТІК ЕНЕРГІЇ",
+  "incoming": "Вхідні",
+  "load": "Вихідні",
+  "onBattery": "On battery",
+  "peak": "Peak",
+  "refreshInterval": "Інтервал оновлення (секунди)",
+  "remaining": "Оцінка",
+  "statusLabel": "Battery power",
+  "subtitle": "Поточна потужність",
+  "trend": "Trend",
+  "widget.summary": "Показує поточну потужність, акумулятор, стан заряджання та графік живлення.",
+  "widget.title": "Центр живлення"
+}

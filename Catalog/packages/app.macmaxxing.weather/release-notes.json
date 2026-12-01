@@ -1,0 +1,4 @@
+{
+  "tr": "Saatlik tahmin artık saatin hangi dakikasında olursan ol bir sonraki saati atlamıyor. Birden fazla hava durumu widgetı farklı şehirleri birbirini bozmadan gösterir; internet yokken şehir araması \"bulunamadı\" yerine \"alınamadı\" der ve başka bir şehrin eski verisi gösterilmez.",
+  "en": "The hourly strip no longer skips the next hour late in the hour. Multiple weather widgets can show different cities without overwriting each other; with no internet a city lookup now reports \"couldn't load\" instead of \"not found\", and another city's stale data is never shown."
+}

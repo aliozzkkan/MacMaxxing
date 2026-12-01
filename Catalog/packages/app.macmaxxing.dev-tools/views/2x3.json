@@ -1,0 +1,272 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "picker",
+      "key": "tool",
+      "options": "base64,json,hash,jwt,url,uuid,time,qr,case",
+      "style": "menu"
+    },
+    {
+      "type": "vstack",
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.isBase64",
+          "then": {
+            "type": "picker",
+            "key": "base64Mode",
+            "options": "encode,decode",
+            "style": "segmented"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isJson",
+          "then": {
+            "type": "picker",
+            "key": "jsonMode",
+            "options": "pretty,minify",
+            "style": "segmented"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isHash",
+          "then": {
+            "type": "picker",
+            "key": "hashAlgorithm",
+            "options": "md5,sha1,sha256,sha512",
+            "style": "menu"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isUrl",
+          "then": {
+            "type": "picker",
+            "key": "urlMode",
+            "options": "encode,decode",
+            "style": "segmented"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.isCase",
+          "then": {
+            "type": "picker",
+            "key": "caseStyle",
+            "options": "camel,snake,kebab",
+            "style": "menu"
+          }
+        }
+      ],
+      "spacing": 0
+    },
+    {
+      "type": "when",
+      "condition": "state.needsInput",
+      "then": {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "textField",
+            "key": "input",
+            "placeholder": "{{t.inputPlaceholder}}",
+            "action": "input",
+            "value": "state.inputText"
+          },
+          {
+            "type": "button",
+            "title": "",
+            "action": "paste",
+            "symbol": "doc.on.clipboard"
+          }
+        ],
+        "spacing": 6
+      }
+    },
+    {
+      "type": "vstack",
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.isQr",
+          "then": {
+            "type": "when",
+            "condition": "state.hasQr",
+            "then": {
+              "type": "text",
+              "text": "{{t.qrReady}}",
+              "style": "caption"
+            }
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.notQr",
+          "then": {
+            "type": "when",
+            "condition": "state.hasOutput",
+            "then": {
+              "type": "text",
+              "text": "{{state.outputMd}}",
+              "style": "body",
+              "markdown": true
+            }
+          }
+        },
+        {
+          "type": "vstack",
+          "children": [
+            {
+              "type": "when",
+              "condition": "state.err_tooLarge",
+              "then": {
+                "type": "text",
+                "text": "{{t.err_tooLarge}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.err_invalidBase64",
+              "then": {
+                "type": "text",
+                "text": "{{t.err_invalidBase64}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.err_notText",
+              "then": {
+                "type": "text",
+                "text": "{{t.err_notText}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.err_invalidJSON",
+              "then": {
+                "type": "text",
+                "text": "{{t.err_invalidJSON}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.err_invalidJWT",
+              "then": {
+                "type": "text",
+                "text": "{{t.err_invalidJWT}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.err_invalidURL",
+              "then": {
+                "type": "text",
+                "text": "{{t.err_invalidURL}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.err_invalidTime",
+              "then": {
+                "type": "text",
+                "text": "{{t.err_invalidTime}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.err_qrTooLong",
+              "then": {
+                "type": "text",
+                "text": "{{t.err_qrTooLong}}",
+                "style": "caption"
+              }
+            },
+            {
+              "type": "when",
+              "condition": "state.errGeneric",
+              "then": {
+                "type": "text",
+                "text": "{{t.err_generic}}",
+                "style": "caption"
+              }
+            }
+          ],
+          "spacing": 0
+        },
+        {
+          "type": "when",
+          "condition": "state.waiting",
+          "then": {
+            "type": "text",
+            "text": "{{t.emptyHint}}",
+            "style": "caption"
+          }
+        }
+      ],
+      "spacing": 4
+    },
+    {
+      "type": "spacer"
+    },
+    {
+      "type": "hstack",
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.isUuid",
+          "then": {
+            "type": "button",
+            "title": "",
+            "action": "regenerate",
+            "symbol": "arrow.clockwise"
+          }
+        },
+        {
+          "type": "spacer"
+        },
+        {
+          "type": "when",
+          "condition": "state.canCopy",
+          "then": {
+            "type": "vstack",
+            "children": [
+              {
+                "type": "when",
+                "condition": "state.notCopied",
+                "then": {
+                  "type": "button",
+                  "title": "{{t.copy}}",
+                  "action": "copy",
+                  "symbol": "doc.on.doc"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.copied",
+                "then": {
+                  "type": "button",
+                  "title": "{{t.copied}}",
+                  "action": "copy",
+                  "symbol": "checkmark"
+                }
+              }
+            ],
+            "spacing": 0
+          }
+        }
+      ],
+      "spacing": 6
+    }
+  ],
+  "spacing": 6
+}

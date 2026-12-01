@@ -1,0 +1,11 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "toggle",
+      "title": "{{t.revealWhenDone}}",
+      "key": "revealWhenDone"
+    }
+  ],
+  "spacing": 10
+}

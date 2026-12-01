@@ -1,0 +1,30 @@
+{
+  "capabilities": {
+    "notes.scratchpad.list": {
+      "count": 2,
+      "items": [
+        {
+          "id": "11111111-1111-1111-1111-111111111111",
+          "title": "Toplantı",
+          "preview": "İlk satır\nİkinci satır",
+          "updatedAt": 1790000000
+        },
+        {
+          "id": "22222222-2222-2222-2222-222222222222",
+          "title": "Alışveriş",
+          "preview": "süt",
+          "updatedAt": 1789990000
+        }
+      ]
+    },
+    "notes.scratchpad.read": {
+      "id": "11111111-1111-1111-1111-111111111111",
+      "title": "Toplantı",
+      "text": "İlk satır\nİkinci satır"
+    },
+    "notes.scratchpad.editor": {
+      "handle": "h_00000000-0000-0000-0000-000000000001",
+      "id": "11111111-1111-1111-1111-111111111111"
+    }
+  }
+}

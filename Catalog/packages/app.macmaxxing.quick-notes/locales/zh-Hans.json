@@ -1,0 +1,20 @@
+{
+  "addPlaceholder": "写笔记…",
+  "deleteConfirm": "删除",
+  "deleteMessage": "此笔记将被永久删除。",
+  "deleteNote": "删除笔记",
+  "deleteTitle": "要删除这条笔记吗？",
+  "edit": "编辑",
+  "emptyHint": "还没有笔记。输入后按 Return。",
+  "emptyNote": "此笔记为空",
+  "emptyShort": "还没有笔记",
+  "newNote": "新建笔记",
+  "noteList": "笔记",
+  "notes": "笔记",
+  "notesCount": "{{state.count}} 条",
+  "openWindow": "在窗口中打开",
+  "preview": "预览",
+  "renderMarkdown": "以 Markdown 显示笔记",
+  "widget.summary": "撰写、编辑并以 Markdown 预览快速笔记，与笔记窗口使用同一份笔记。",
+  "widget.title": "快速笔记"
+}

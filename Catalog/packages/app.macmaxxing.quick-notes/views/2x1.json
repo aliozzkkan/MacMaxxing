@@ -1,0 +1,37 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "textField",
+      "key": "quick",
+      "placeholder": "{{t.addPlaceholder}}",
+      "action": "draft",
+      "submit": "append"
+    },
+    {
+      "type": "vstack",
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.hasNotes",
+          "then": {
+            "type": "text",
+            "text": "{{state.latestLine}}",
+            "style": "caption"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.noNotes",
+          "then": {
+            "type": "text",
+            "text": "{{t.emptyShort}}",
+            "style": "caption"
+          }
+        }
+      ],
+      "spacing": 0
+    }
+  ],
+  "spacing": 4
+}

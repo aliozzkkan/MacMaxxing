@@ -1,0 +1,20 @@
+{
+  "addPlaceholder": "Not yaz…",
+  "deleteConfirm": "Sil",
+  "deleteMessage": "Bu not kalıcı olarak silinir.",
+  "deleteNote": "Notu sil",
+  "deleteTitle": "Not silinsin mi?",
+  "edit": "Düzenle",
+  "emptyHint": "Henüz not yok. Yazıp Return’e bas.",
+  "emptyNote": "Bu not boş",
+  "emptyShort": "Henüz not yok",
+  "newNote": "Yeni not",
+  "noteList": "Notlar",
+  "notes": "Not",
+  "notesCount": "{{state.count}} not",
+  "openWindow": "Pencerede aç",
+  "preview": "Önizleme",
+  "renderMarkdown": "Notları Markdown olarak göster",
+  "widget.summary": "Hızlı notlarını yaz, düzenle ve Markdown olarak önizle; not penceresiyle aynı notları kullanır.",
+  "widget.title": "Hızlı Notlar"
+}

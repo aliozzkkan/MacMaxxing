@@ -1,0 +1,97 @@
+{
+  "type": "hstack",
+  "spacing": 8,
+  "children": [
+    {
+      "type": "when",
+      "condition": "state.hasData",
+      "then": {
+        "type": "hstack",
+        "spacing": 8,
+        "children": [
+          {
+            "type": "symbol",
+            "name": "{{state.symbol}}"
+          },
+          {
+            "type": "vstack",
+            "spacing": 0,
+            "children": [
+              {
+                "type": "text",
+                "text": "{{state.tempText}}",
+                "style": "value"
+              },
+              {
+                "type": "text",
+                "text": "{{state.condText}}",
+                "style": "caption"
+              }
+            ]
+          },
+          {
+            "type": "spacer"
+          },
+          {
+            "type": "vstack",
+            "spacing": 2,
+            "children": [
+              {
+                "type": "text",
+                "text": "{{t.highLow}}",
+                "style": "caption"
+              },
+              {
+                "type": "text",
+                "text": "{{t.feelsLine}}",
+                "style": "caption"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "vstack",
+      "spacing": 2,
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.isLoading",
+          "then": {
+            "type": "text",
+            "text": "{{t.loading}}",
+            "style": "caption"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.noLocation",
+          "then": {
+            "type": "text",
+            "text": "{{t.shortLocation}}",
+            "style": "caption"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.notFound",
+          "then": {
+            "type": "text",
+            "text": "{{t.shortCity}}",
+            "style": "caption"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.offline",
+          "then": {
+            "type": "text",
+            "text": "{{t.shortOffline}}",
+            "style": "caption"
+          }
+        }
+      ]
+    }
+  ]
+}

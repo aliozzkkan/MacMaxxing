@@ -1,0 +1,21 @@
+{
+  "capabilities": {
+    "dev.tools.uuid": {
+      "ok": true,
+      "output": "3f2b8c1e-5a47-4d09-9c3e-7d1a2b6f8e40"
+    },
+    "dev.tools.timestamp": {
+      "ok": true,
+      "fromEpoch": true,
+      "epoch": 1790000000,
+      "epochMs": 1790000000000,
+      "utc": "2026-09-21T14:13:20Z",
+      "local": "2026-09-21T17:13:20+03:00",
+      "output": "2026-09-21T17:13:20+03:00\n2026-09-21T14:13:20Z"
+    },
+    "dev.tools.jsonFormat": {
+      "ok": true,
+      "output": "{}"
+    }
+  }
+}

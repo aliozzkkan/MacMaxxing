@@ -1,0 +1,4 @@
+{
+  "tr": "İlk sürüm: güçlü parola ve akılda kalır parola cümlesi üretir; kopyalama pano geçmişine girmez ve süre sonunda pano temizlenebilir.",
+  "en": "First release: generates strong passwords and memorable passphrases; copying stays out of clipboard history and the clipboard can be cleared after a delay."
+}

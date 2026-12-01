@@ -1,0 +1,23 @@
+{
+  "adapter": "Oplader",
+  "batPct": "{{state.batteryPercent}}%",
+  "battery": "Batterij",
+  "charging": "Charging",
+  "comfortable": "Gebalanceerd",
+  "compact": "Compact",
+  "density": "Weergave",
+  "detailed": "Gedetailleerd",
+  "details": "Meetdetails",
+  "flow": "STROOMVERLOOP",
+  "incoming": "Inkomend",
+  "load": "Uitvoer",
+  "onBattery": "On battery",
+  "peak": "Peak",
+  "refreshInterval": "Vernieuwingsinterval (seconden)",
+  "remaining": "Geschat",
+  "statusLabel": "Battery power",
+  "subtitle": "Actueel vermogen",
+  "trend": "Trend",
+  "widget.summary": "Toont huidig wattage, batterij, laadstatus en vermogensgrafiek.",
+  "widget.title": "Energiecentrum"
+}

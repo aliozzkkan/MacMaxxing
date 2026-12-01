@@ -1,0 +1,52 @@
+import SwiftUI
+
+private struct WidgetPanelIsLightKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+public extension EnvironmentValues {
+    /// Liquid Glass paneli açık temada çiziliyor mu. Varsayılan `false`: her şey eskisi gibi beyaz
+    /// ön planla çizilir. Panel kökü yalnızca açık cam gerçekten çizilirken `true` yapar.
+    var widgetPanelIsLight: Bool {
+        get { self[WidgetPanelIsLightKey.self] }
+        set { self[WidgetPanelIsLightKey.self] = newValue }
+    }
+}
+
+/// Panel temasına göre değişen anlamsal ön plan stili.
+///
+/// Koyu panelde (`widgetPanelIsLight == false`) tam olarak `Color.white.opacity(x)` çözülür, yani
+/// çıktı piksel piksel eskisiyle aynıdır. Açık panelde aynı opaklık koyu mürekkebe çevrilir.
+public struct WidgetInkStyle: ShapeStyle {
+    public let darkAlpha: Double
+
+    public init(_ darkAlpha: Double = 1) {
+        self.darkAlpha = darkAlpha
+    }
+
+    public func resolve(in environment: EnvironmentValues) -> Color {
+        WidgetInk.color(darkAlpha, isLight: environment.widgetPanelIsLight)
+    }
+}
+
+public enum WidgetInk {
+    /// Açık panelde metin ve çizgi rengi.
+    public static let lightInk = (red: 0.04, green: 0.06, blue: 0.10)
+
+    /// Koyu paneldeki beyaz opaklığının açık paneldeki karşılığı. Soluk dolgu ve çizgiler (<0,2)
+    /// hafif kalır; metin düzeyleri (>=0,2) açık zeminde okunur kalacak biçimde güçlendirilir.
+    public static func lightAlpha(forDarkAlpha x: Double) -> Double {
+        let x = min(max(x, 0), 1)
+        if x < 0.2 { return x * 0.8 }
+        return min(1, 0.16 + (x - 0.2) * 1.15)
+    }
+
+    public static func color(_ x: Double, isLight: Bool) -> Color {
+        guard isLight else { return Color.white.opacity(x) }
+        return Color(red: lightInk.red, green: lightInk.green, blue: lightInk.blue)
+            .opacity(lightAlpha(forDarkAlpha: x))
+    }
+
+    /// Koyu panelde `white.opacity(x)`, açık panelde koyu mürekkep.
+    public static func fg(_ x: Double = 1) -> WidgetInkStyle { WidgetInkStyle(x) }
+}

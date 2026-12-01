@@ -1,0 +1,4 @@
+{
+  "tr": "gh daha çok konumda aranır, oturum durumu doğru algılanır, okunmamış sayısı 200'e kadar sayılır ve CI etkinliği doğru adlandırılır.",
+  "en": "gh is found in more locations, sign-in state is detected correctly, unread counts go up to 200, and CI activity is labelled accurately."
+}

@@ -1,0 +1,201 @@
+{
+  "type": "vstack",
+  "children": [
+    {
+      "type": "when",
+      "condition": "state.unavailable",
+      "then": {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "symbol",
+            "name": "exclamationmark.triangle"
+          },
+          {
+            "type": "text",
+            "text": "{{t.needsMac15}}",
+            "style": "body"
+          }
+        ],
+        "spacing": 6
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.showIdle",
+      "then": {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "vstack",
+            "children": [
+              {
+                "type": "when",
+                "condition": "state.tDisplay",
+                "then": {
+                  "type": "text",
+                  "text": "{{t.display}}",
+                  "style": "caption"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.tWindow",
+                "then": {
+                  "type": "text",
+                  "text": "{{t.window}}",
+                  "style": "caption"
+                }
+              },
+              {
+                "type": "when",
+                "condition": "state.tArea",
+                "then": {
+                  "type": "text",
+                  "text": "{{t.area}}",
+                  "style": "caption"
+                }
+              }
+            ],
+            "spacing": 0
+          },
+          {
+            "type": "button",
+            "title": "{{t.record}}",
+            "action": "record",
+            "symbol": "record.circle",
+            "fill": true
+          }
+        ],
+        "spacing": 4
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.showPreparing",
+      "then": {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "text",
+            "text": "{{state.countdown}}",
+            "style": "title"
+          },
+          {
+            "type": "spacer"
+          },
+          {
+            "type": "button",
+            "title": "",
+            "action": "cancel",
+            "symbol": "xmark"
+          }
+        ],
+        "spacing": 8
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.showRecording",
+      "then": {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "symbol",
+            "name": "circle.fill"
+          },
+          {
+            "type": "elapsed",
+            "base": "0",
+            "rate": "1",
+            "at": "state.startedAt"
+          },
+          {
+            "type": "spacer"
+          },
+          {
+            "type": "button",
+            "title": "",
+            "action": "stop",
+            "symbol": "stop.fill"
+          }
+        ],
+        "spacing": 6
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.showFinishing",
+      "then": {
+        "type": "text",
+        "text": "{{t.stateSaving}}",
+        "style": "body"
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.showFinished",
+      "then": {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "text",
+            "text": "{{state.lastLine}}",
+            "style": "caption"
+          },
+          {
+            "type": "hstack",
+            "children": [
+              {
+                "type": "button",
+                "title": "",
+                "action": "open",
+                "symbol": "play.fill",
+                "fill": true
+              },
+              {
+                "type": "button",
+                "title": "",
+                "action": "reveal",
+                "symbol": "folder",
+                "fill": true
+              },
+              {
+                "type": "button",
+                "title": "",
+                "action": "shelf",
+                "symbol": "tray.and.arrow.down",
+                "fill": true
+              }
+            ],
+            "spacing": 6
+          }
+        ],
+        "spacing": 4
+      }
+    },
+    {
+      "type": "when",
+      "condition": "state.showFailed",
+      "then": {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "text",
+            "text": "{{t.stateFailed}}",
+            "style": "caption"
+          },
+          {
+            "type": "button",
+            "title": "{{t.retry}}",
+            "action": "record",
+            "symbol": "arrow.clockwise",
+            "fill": true
+          }
+        ],
+        "spacing": 4
+      }
+    }
+  ],
+  "spacing": 4
+}

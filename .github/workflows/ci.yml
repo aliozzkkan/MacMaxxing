@@ -1,0 +1,24 @@
+name: Source CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # The sources are developed and tested with Xcode 27; use the newest Xcode 27 on the runner.
+      - name: Select Xcode
+        run: |
+          xcode="$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)"
+          if [ -z "$xcode" ]; then echo "Xcode 27 is not installed on this runner" >&2; ls -d /Applications/Xcode*.app >&2; exit 1; fi
+          echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
+          "$xcode/Contents/Developer/usr/bin/xcodebuild" -version
+      - run: python3 -m unittest discover -s scripts/tests
+      - run: python3 scripts/extract_localizations.py --check
+      - run: python3 scripts/check_localization_coverage.py
+      - run: python3 scripts/check_localizations.py --strict
+      - run: ./scripts/release_check.sh

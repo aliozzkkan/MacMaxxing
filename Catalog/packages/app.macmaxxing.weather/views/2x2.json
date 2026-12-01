@@ -1,0 +1,155 @@
+{
+  "type": "vstack",
+  "spacing": 4,
+  "children": [
+    {
+      "type": "when",
+      "condition": "state.hasData",
+      "then": {
+        "type": "vstack",
+        "spacing": 3,
+        "children": [
+          {
+            "type": "hstack",
+            "spacing": 6,
+            "children": [
+              {
+                "type": "symbol",
+                "name": "{{state.symbol}}"
+              },
+              {
+                "type": "text",
+                "text": "{{state.tempText}}",
+                "style": "hero"
+              },
+              {
+                "type": "spacer"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "{{state.condText}}",
+            "style": "body"
+          },
+          {
+            "type": "text",
+            "text": "{{t.highLow}}",
+            "style": "caption"
+          },
+          {
+            "type": "text",
+            "text": "{{t.feelsLine}}",
+            "style": "caption"
+          },
+          {
+            "type": "text",
+            "text": "{{t.windLine}}",
+            "style": "caption"
+          }
+        ]
+      }
+    },
+    {
+      "type": "vstack",
+      "spacing": 6,
+      "children": [
+        {
+          "type": "when",
+          "condition": "state.isLoading",
+          "then": {
+            "type": "text",
+            "text": "{{t.loading}}",
+            "style": "body"
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.needsLocation",
+          "then": {
+            "type": "vstack",
+            "spacing": 6,
+            "children": [
+              {
+                "type": "text",
+                "text": "{{t.needsLocationTitle}}",
+                "style": "title"
+              },
+              {
+                "type": "text",
+                "text": "{{t.needsLocationBody}}",
+                "style": "caption"
+              },
+              {
+                "type": "button",
+                "title": "{{t.grant}}",
+                "action": "requestAccess",
+                "symbol": "location"
+              }
+            ]
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.denied",
+          "then": {
+            "type": "vstack",
+            "spacing": 6,
+            "children": [
+              {
+                "type": "text",
+                "text": "{{t.deniedTitle}}",
+                "style": "title"
+              },
+              {
+                "type": "text",
+                "text": "{{t.deniedBody}}",
+                "style": "caption"
+              }
+            ]
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.notFound",
+          "then": {
+            "type": "vstack",
+            "spacing": 6,
+            "children": [
+              {
+                "type": "text",
+                "text": "{{t.notFoundTitle}}",
+                "style": "title"
+              },
+              {
+                "type": "text",
+                "text": "{{t.notFoundBody}}",
+                "style": "caption"
+              }
+            ]
+          }
+        },
+        {
+          "type": "when",
+          "condition": "state.offline",
+          "then": {
+            "type": "vstack",
+            "spacing": 6,
+            "children": [
+              {
+                "type": "text",
+                "text": "{{t.offlineTitle}}",
+                "style": "title"
+              },
+              {
+                "type": "text",
+                "text": "{{t.offlineBody}}",
+                "style": "caption"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
