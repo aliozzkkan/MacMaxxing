@@ -618,7 +618,9 @@ final class SystemHealthPackageMigrationTests: LocalizedTestCase {
         XCTAssertNil(SystemHealthCapability.permission, "no consent needed")
         XCTAssertTrue(manifest.allowedNetworkHosts.isEmpty)
         // Ruling 25: every language the app ships.
-        XCTAssertEqual(Set(manifest.languages), Set(L10n.availableLanguages.filter { $0 != "Base" }))
+        // Bundle localization names are lowercased by some toolchains (pt-br); the app matches them case-insensitively.
+        XCTAssertEqual(Set(manifest.languages.map { $0.lowercased() }),
+                       Set(L10n.availableLanguages.filter { $0 != "Base" }.map { $0.lowercased() }))
         for key in try XCTUnwrap(PackageMigrationTable.entry(forLegacy: "systemHealth")).settings.map(\.setting) {
             XCTAssertNotNil(manifest.defaultSettings[key], "migrated setting \(key) must be declared")
         }

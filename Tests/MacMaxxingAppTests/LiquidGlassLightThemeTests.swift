@@ -83,6 +83,11 @@ final class LiquidGlassLightThemeTests: LocalizedTestCase {
 
         let layers = LiquidGlassRefraction.glassLayers(in: try XCTUnwrap(host.layer))
         let layer = try XCTUnwrap(layers.first, "Cam katmanı bulunamadı")
+        // The private glass filter was tuned on macOS 27; earlier systems expose other inputs and the app
+        // then keeps the system's default glass (`supports` is false), which is the intended fallback.
+        if ProcessInfo.processInfo.operatingSystemVersion.majorVersion < 27 {
+            throw XCTSkip("Cam filtresi ayarı macOS 27 için yapıldı; bu sistemde varsayılan cam kullanılır.")
+        }
         XCTAssertTrue(LiquidGlassRefraction.supports(layer), "Filtre girdileri değişmiş")
         LiquidGlassRefraction.apply(to: layer)
         let wanted = LiquidGlassRefraction.values(for: layer.bounds.size)
