@@ -130,7 +130,7 @@ def export(root, destination):
     workflows = destination / ".github/workflows"
     workflows.mkdir(parents=True, exist_ok=True)
     (workflows / "ci.yml").write_text("""name: Source CI
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -141,11 +141,12 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      # The sources are developed and tested with Xcode 27; use the newest Xcode 27 on the runner.
+      # Developed with Xcode 27; prefer it, otherwise use the newest Xcode 26 on the runner.
       - name: Select Xcode
         run: |
           xcode="$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)"
-          if [ -z "$xcode" ]; then echo "Xcode 27 is not installed on this runner" >&2; ls -d /Applications/Xcode*.app >&2; exit 1; fi
+          [ -n "$xcode" ] || xcode="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)"
+          if [ -z "$xcode" ]; then echo "No Xcode 26 or 27 on this runner" >&2; ls -d /Applications/Xcode*.app >&2; exit 1; fi
           echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
           "$xcode/Contents/Developer/usr/bin/xcodebuild" -version
       - run: python3 -m unittest discover -s scripts/tests
