@@ -9,13 +9,13 @@
 Un centre de contrôle natif logé dans l’encoche. Widgets, étagères, historique du presse-papiers,<br />
 usage de l’IA, énergie et santé du système — à un coup d’œil, en haut de votre écran.
 
-[![Version](https://img.shields.io/badge/version-2.0.2-2ea44f?style=flat-square&labelColor=0d1117)](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.2)
+[![Version](https://img.shields.io/badge/version-2.0.3-2ea44f?style=flat-square&labelColor=0d1117)](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.3)
 [![macOS](https://img.shields.io/badge/macOS-14%2B-1f2937?style=flat-square&logo=apple&logoColor=white&labelColor=0d1117)](#compatibilité)
 [![Apple Silicon](https://img.shields.io/badge/Apple_Silicon-native-1f2937?style=flat-square&logo=apple&logoColor=white&labelColor=0d1117)](#compatibilité)
 [![Swift](https://img.shields.io/badge/Swift-6-F05138?style=flat-square&logo=swift&logoColor=white&labelColor=0d1117)](../../Package.swift)
 [![Licence : GPLv3](https://img.shields.io/badge/licence-GPLv3-1f2937?style=flat-square&labelColor=0d1117)](../../LICENSE)
 
-**[Télécharger pour Mac](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.2)** &nbsp;·&nbsp; **[Site web](https://macmaxxing.appnor.io/)** &nbsp;·&nbsp; **[Documentation](#documentation)**
+**[Télécharger pour Mac](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.3)** &nbsp;·&nbsp; **[Site web](https://macmaxxing.appnor.io/)** &nbsp;·&nbsp; **[Documentation](#documentation)**
 
 [English](../../README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · **Français** · [Español](README.es.md)
 
@@ -39,7 +39,7 @@ Sur un MacBook à encoche, MacMaxxing transforme la zone autour de l’encoche e
 brew install --cask aliozzkkan/tap/macmaxxing
 ```
 
-**DMG** — téléchargez la [dernière version](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.2), ouvrez-la et faites glisser **MacMaxxing.app** dans **Applications**. Les versions sont signées Developer ID et notariées par Apple ; l’app se met à jour via Sparkle.
+**DMG** — téléchargez la [dernière version](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.3), ouvrez-la et faites glisser **MacMaxxing.app** dans **Applications**. Les versions sont signées Developer ID et notariées par Apple ; l’app se met à jour via Sparkle.
 
 <details>
 <summary>Mettre à jour une installation Homebrew existante</summary>
@@ -119,7 +119,7 @@ brew upgrade --cask --greedy aliozzkkan/tap/macmaxxing
 - **Palette de commandes enrichie (2.0.2).** Sélecteur d’emojis, lanceur d’apps, recherche tolérante aux fautes qui favorise vos usages et liste « Récents ».
 - **Corrections importantes.** Hide Notch fonctionne aussi sur les fonds d’écran clairs, « Se connecter à Claude Code » ne bloque plus l’app et le panneau se ferme quand vous cliquez à l’extérieur. Les mises à jour intégrées refonctionnent depuis la 2.0.1 ; si vous êtes en 2.0.0, installez la 2.0.2 à la main une fois (`brew upgrade --cask macmaxxing` ou le bouton Télécharger).
 
-Notes complètes : [docs/releases/2.0.2.md](../../docs/releases/2.0.2.md) et [docs/releases/2.0.0.md](../../docs/releases/2.0.0.md) (en turc).
+Notes complètes : [docs/releases/2.0.3.md](../../docs/releases/2.0.3.md) et [docs/releases/2.0.0.md](../../docs/releases/2.0.0.md) (en turc).
 
 ## Prise en main
 
@@ -249,7 +249,7 @@ Voir [CONTRIBUTING.md](../../CONTRIBUTING.md), les [standards d’ingénierie](.
 
 ## Documentation
 
-[Notes de version](../../docs/releases/2.0.2.md) · [Confidentialité](../../PRIVACY.md) · [Secure Shelf](../../docs/SECURE_SHELF.md) · [Widget SDK](../../docs/WIDGET_SDK.md) · [Outils de productivité](../../docs/PRODUCTIVITY_TOOLS.md) · [Localisation](../../docs/LOCALIZATION.md) · [Feuille de route](../../ROADMAP.md)
+[Notes de version](../../docs/releases/2.0.3.md) · [Confidentialité](../../PRIVACY.md) · [Secure Shelf](../../docs/SECURE_SHELF.md) · [Widget SDK](../../docs/WIDGET_SDK.md) · [Outils de productivité](../../docs/PRODUCTIVITY_TOOLS.md) · [Localisation](../../docs/LOCALIZATION.md) · [Feuille de route](../../ROADMAP.md)
 
 ## Licence
 

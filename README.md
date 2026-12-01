@@ -9,13 +9,13 @@
 A native control center that lives in the notch. Widgets, shelves, clipboard history,<br />
 AI usage, power and system health — one glance away at the top of your screen.
 
-[![Version](https://img.shields.io/badge/version-2.0.2-2ea44f?style=flat-square&labelColor=0d1117)](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.2)
+[![Version](https://img.shields.io/badge/version-2.0.3-2ea44f?style=flat-square&labelColor=0d1117)](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.3)
 [![macOS](https://img.shields.io/badge/macOS-14%2B-1f2937?style=flat-square&logo=apple&logoColor=white&labelColor=0d1117)](#compatibility)
 [![Apple Silicon](https://img.shields.io/badge/Apple_Silicon-native-1f2937?style=flat-square&logo=apple&logoColor=white&labelColor=0d1117)](#compatibility)
 [![Swift](https://img.shields.io/badge/Swift-6-F05138?style=flat-square&logo=swift&logoColor=white&labelColor=0d1117)](Package.swift)
 [![License: GPLv3](https://img.shields.io/badge/license-GPLv3-1f2937?style=flat-square&labelColor=0d1117)](LICENSE)
 
-**[Download for Mac](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.2)** &nbsp;·&nbsp; **[Website](https://macmaxxing.appnor.io/)** &nbsp;·&nbsp; **[Docs](#documentation)**
+**[Download for Mac](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.3)** &nbsp;·&nbsp; **[Website](https://macmaxxing.appnor.io/)** &nbsp;·&nbsp; **[Docs](#documentation)**
 
 **English** · [Türkçe](docs/readme/README.tr.md) · [Deutsch](docs/readme/README.de.md) · [Français](docs/readme/README.fr.md) · [Español](docs/readme/README.es.md)
 
@@ -39,7 +39,7 @@ On a MacBook with a notch, MacMaxxing turns the area around it into a compact ho
 brew install --cask aliozzkkan/tap/macmaxxing
 ```
 
-**DMG** — download the [latest release](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.2), open it and drag **MacMaxxing.app** into **Applications**. Releases are Developer ID signed and notarized by Apple, and the app updates itself through Sparkle.
+**DMG** — download the [latest release](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.3), open it and drag **MacMaxxing.app** into **Applications**. Releases are Developer ID signed and notarized by Apple, and the app updates itself through Sparkle.
 
 <details>
 <summary>Updating an existing Homebrew install</summary>
@@ -119,7 +119,7 @@ brew upgrade --cask --greedy aliozzkkan/tap/macmaxxing
 - **Command palette upgrades (2.0.2).** An emoji picker, an app launcher, typo-tolerant search that favors what you use most, and a "Recents" list.
 - **Fixes that matter.** Hide Notch now works on light wallpapers, "Connect to Claude Code" no longer locks the app up, and the panel closes when you click outside it. In-app updates work again from 2.0.1 on; if you are on 2.0.0, install 2.0.2 once by hand (`brew upgrade --cask macmaxxing` or the Download button).
 
-Full notes: [docs/releases/2.0.2.md](docs/releases/2.0.2.md) and [docs/releases/2.0.0.md](docs/releases/2.0.0.md) (Turkish).
+Full notes: [docs/releases/2.0.3.md](docs/releases/2.0.3.md) and [docs/releases/2.0.0.md](docs/releases/2.0.0.md) (Turkish).
 
 ## Get started
 
@@ -249,7 +249,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), the [engineering standards](docs/ENGINEE
 
 ## Documentation
 
-[Release notes](docs/releases/2.0.2.md) · [Privacy](PRIVACY.md) · [Secure Shelf](docs/SECURE_SHELF.md) · [Widget SDK](docs/WIDGET_SDK.md) · [Productivity tools](docs/PRODUCTIVITY_TOOLS.md) · [Localization](docs/LOCALIZATION.md) · [Roadmap](ROADMAP.md)
+[Release notes](docs/releases/2.0.3.md) · [Privacy](PRIVACY.md) · [Secure Shelf](docs/SECURE_SHELF.md) · [Widget SDK](docs/WIDGET_SDK.md) · [Productivity tools](docs/PRODUCTIVITY_TOOLS.md) · [Localization](docs/LOCALIZATION.md) · [Roadmap](ROADMAP.md)
 
 ## License
 

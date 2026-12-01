@@ -9,13 +9,13 @@
 Un centro de control nativo que vive en el notch. Widgets, estantes, historial del portapapeles,<br />
 uso de IA, energía y estado del sistema — a un vistazo, en la parte superior de tu pantalla.
 
-[![Versión](https://img.shields.io/badge/versi%C3%B3n-2.0.2-2ea44f?style=flat-square&labelColor=0d1117)](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.2)
+[![Versión](https://img.shields.io/badge/versi%C3%B3n-2.0.3-2ea44f?style=flat-square&labelColor=0d1117)](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.3)
 [![macOS](https://img.shields.io/badge/macOS-14%2B-1f2937?style=flat-square&logo=apple&logoColor=white&labelColor=0d1117)](#compatibilidad)
 [![Apple Silicon](https://img.shields.io/badge/Apple_Silicon-native-1f2937?style=flat-square&logo=apple&logoColor=white&labelColor=0d1117)](#compatibilidad)
 [![Swift](https://img.shields.io/badge/Swift-6-F05138?style=flat-square&logo=swift&logoColor=white&labelColor=0d1117)](../../Package.swift)
 [![Licencia: GPLv3](https://img.shields.io/badge/licencia-GPLv3-1f2937?style=flat-square&labelColor=0d1117)](../../LICENSE)
 
-**[Descargar para Mac](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.2)** &nbsp;·&nbsp; **[Sitio web](https://macmaxxing.appnor.io/)** &nbsp;·&nbsp; **[Documentación](#documentación)**
+**[Descargar para Mac](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.3)** &nbsp;·&nbsp; **[Sitio web](https://macmaxxing.appnor.io/)** &nbsp;·&nbsp; **[Documentación](#documentación)**
 
 [English](../../README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Español**
 
@@ -39,7 +39,7 @@ En un MacBook con notch, MacMaxxing convierte la zona que lo rodea en un espacio
 brew install --cask aliozzkkan/tap/macmaxxing
 ```
 
-**DMG** — descarga la [última versión](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.2), ábrela y arrastra **MacMaxxing.app** a **Aplicaciones**. Las versiones están firmadas con Developer ID y notarizadas por Apple; la app se actualiza con Sparkle.
+**DMG** — descarga la [última versión](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.3), ábrela y arrastra **MacMaxxing.app** a **Aplicaciones**. Las versiones están firmadas con Developer ID y notarizadas por Apple; la app se actualiza con Sparkle.
 
 <details>
 <summary>Actualizar una instalación existente de Homebrew</summary>
@@ -119,7 +119,7 @@ brew upgrade --cask --greedy aliozzkkan/tap/macmaxxing
 - **Paleta de comandos mejorada (2.0.2).** Selector de emojis, lanzador de apps, búsqueda tolerante a erratas que prioriza lo que más usas y lista de «Recientes».
 - **Correcciones importantes.** Hide Notch funciona también con fondos de pantalla claros, «Conectar con Claude Code» ya no bloquea la app y el panel se cierra al hacer clic fuera. Las actualizaciones integradas vuelven a funcionar desde la 2.0.1; si usas la 2.0.0, instala la 2.0.2 a mano una vez (`brew upgrade --cask macmaxxing` o el botón Descargar).
 
-Notas completas: [docs/releases/2.0.2.md](../../docs/releases/2.0.2.md) y [docs/releases/2.0.0.md](../../docs/releases/2.0.0.md) (en turco).
+Notas completas: [docs/releases/2.0.3.md](../../docs/releases/2.0.3.md) y [docs/releases/2.0.0.md](../../docs/releases/2.0.0.md) (en turco).
 
 ## Primeros pasos
 
@@ -249,7 +249,7 @@ Consulta [CONTRIBUTING.md](../../CONTRIBUTING.md), los [estándares de ingenier�
 
 ## Documentación
 
-[Notas de versión](../../docs/releases/2.0.2.md) · [Privacidad](../../PRIVACY.md) · [Secure Shelf](../../docs/SECURE_SHELF.md) · [Widget SDK](../../docs/WIDGET_SDK.md) · [Herramientas de productividad](../../docs/PRODUCTIVITY_TOOLS.md) · [Localización](../../docs/LOCALIZATION.md) · [Hoja de ruta](../../ROADMAP.md)
+[Notas de versión](../../docs/releases/2.0.3.md) · [Privacidad](../../PRIVACY.md) · [Secure Shelf](../../docs/SECURE_SHELF.md) · [Widget SDK](../../docs/WIDGET_SDK.md) · [Herramientas de productividad](../../docs/PRODUCTIVITY_TOOLS.md) · [Localización](../../docs/LOCALIZATION.md) · [Hoja de ruta](../../ROADMAP.md)
 
 ## Licencia
 

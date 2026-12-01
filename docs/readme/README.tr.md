@@ -9,13 +9,13 @@
 Çentikte yaşayan yerel bir kontrol merkezi. Widgetlar, raflar, pano geçmişi,<br />
 AI kullanımı, güç ve sistem sağlığı — ekranının üst kenarında, bir bakış uzağında.
 
-[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-2.0.2-2ea44f?style=flat-square&labelColor=0d1117)](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.2)
+[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-2.0.3-2ea44f?style=flat-square&labelColor=0d1117)](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.3)
 [![macOS](https://img.shields.io/badge/macOS-14%2B-1f2937?style=flat-square&logo=apple&logoColor=white&labelColor=0d1117)](#uyumluluk)
 [![Apple Silicon](https://img.shields.io/badge/Apple_Silicon-native-1f2937?style=flat-square&logo=apple&logoColor=white&labelColor=0d1117)](#uyumluluk)
 [![Swift](https://img.shields.io/badge/Swift-6-F05138?style=flat-square&logo=swift&logoColor=white&labelColor=0d1117)](../../Package.swift)
 [![Lisans: GPLv3](https://img.shields.io/badge/lisans-GPLv3-1f2937?style=flat-square&labelColor=0d1117)](../../LICENSE)
 
-**[Mac için indir](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.2)** &nbsp;·&nbsp; **[Web sitesi](https://macmaxxing.appnor.io/)** &nbsp;·&nbsp; **[Belgeler](#belgeler)**
+**[Mac için indir](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.3)** &nbsp;·&nbsp; **[Web sitesi](https://macmaxxing.appnor.io/)** &nbsp;·&nbsp; **[Belgeler](#belgeler)**
 
 [English](../../README.md) · **Türkçe** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md)
 
@@ -39,7 +39,7 @@ AI kullanımı, güç ve sistem sağlığı — ekranının üst kenarında, bir
 brew install --cask aliozzkkan/tap/macmaxxing
 ```
 
-**DMG** — [son sürümü](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.2) indir, aç ve **MacMaxxing.app** dosyasını **Uygulamalar** klasörüne sürükle. Sürümler Developer ID ile imzalı ve Apple noter onaylıdır; uygulama Sparkle ile kendini günceller.
+**DMG** — [son sürümü](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.3) indir, aç ve **MacMaxxing.app** dosyasını **Uygulamalar** klasörüne sürükle. Sürümler Developer ID ile imzalı ve Apple noter onaylıdır; uygulama Sparkle ile kendini günceller.
 
 <details>
 <summary>Mevcut Homebrew kurulumunu güncelleme</summary>
@@ -119,7 +119,7 @@ brew upgrade --cask --greedy aliozzkkan/tap/macmaxxing
 - **Komut paleti yenilikleri (2.0.2).** Emoji seçici, uygulama başlatıcı, yazım hatalarını tolere eden ve sık kullandıklarını öne alan arama ile “Son kullanılanlar” listesi.
 - **Önemli düzeltmeler.** Çentik Gizleme açık renkli duvar kâğıtlarında da çalışır, “Claude Code’a bağla” artık uygulamayı kilitlemez ve panel dışına tıklayınca kapanır. Uygulama içi güncellemeler 2.0.1’den itibaren yeniden çalışır; 2.0.0 kullanıyorsan 2.0.2’yi bir kez elle kur (`brew upgrade --cask macmaxxing` veya İndir düğmesi).
 
-Tüm notlar: [docs/releases/2.0.2.md](../../docs/releases/2.0.2.md) ve [docs/releases/2.0.0.md](../../docs/releases/2.0.0.md).
+Tüm notlar: [docs/releases/2.0.3.md](../../docs/releases/2.0.3.md) ve [docs/releases/2.0.0.md](../../docs/releases/2.0.0.md).
 
 ## Başlarken
 
@@ -249,7 +249,7 @@ Kullanıcı açısından sorunu anlatan odaklı bir issue veya pull request aç.
 
 ## Belgeler
 
-[Sürüm notları](../../docs/releases/2.0.2.md) · [Gizlilik](../../PRIVACY.md) · [Güvenli Raf](../../docs/SECURE_SHELF.md) · [Widget SDK](../../docs/WIDGET_SDK.md) · [Üretkenlik araçları](../../docs/PRODUCTIVITY_TOOLS.md) · [Yerelleştirme](../../docs/LOCALIZATION.md) · [Yol haritası](../../ROADMAP.md)
+[Sürüm notları](../../docs/releases/2.0.3.md) · [Gizlilik](../../PRIVACY.md) · [Güvenli Raf](../../docs/SECURE_SHELF.md) · [Widget SDK](../../docs/WIDGET_SDK.md) · [Üretkenlik araçları](../../docs/PRODUCTIVITY_TOOLS.md) · [Yerelleştirme](../../docs/LOCALIZATION.md) · [Yol haritası](../../ROADMAP.md)
 
 ## Lisans
 
