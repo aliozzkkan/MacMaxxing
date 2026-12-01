@@ -12,16 +12,22 @@ Bu dosya, yeni özellikleri ve kullanıcıya belirgin fayda sağlayan iyileştir
 
 ## Yeni özellikler ve iyileştirmeler
 
+### 2026-12-01 — Ajan kartı ne yapıldığını anlatıyor; onayda komutun tamamı
+
+- **Kısa tanıtım:** Claude Code veya Codex çalışırken çentikteki kart, ajanın o an ne yaptığını kısa bir cümleyle, görev listesindeki ilerlemeyi ve değişen satırları gösterir. İzin istendiğinde kartta komutun ya da dosya yolunun tamamı görünür; neyi onayladığınızı bilerek karar verirsiniz.
+- **Durum:** 2.0.3 ile yayımlandı (1 Aralık 2026).
+- **Not:** Uzun komutlar en fazla altı satırda gösterilir; metin seçilip kopyalanabilir.
+
 ### 2026-11-24 — Arka planda daha az pil ve işlemci kullanımı
 
 - **Kısa tanıtım:** MacMaxxing panel kapalıyken artık çok daha az iş yapar: widgetlar gizliyken beklemeye geçer, çalan medya yalnızca gerektiğinde sorgulanır ve pil bilgisi ayrı bir program çalıştırmadan okunur. Kamera Stüdyosu'nda kamerayı veya mikrofonu kapatmak artık gerçekten kapatır; gösterge ışığı söner.
-- **Durum:** Geliştirme sürümünde (`fix/audit-2026-11-24` dalı); henüz yayımlanmadı.
+- **Durum:** 2.0.3 ile yayımlandı (1 Aralık 2026).
 - **Not:** Kazanç kod incelemesine ve günlük kayıtlarına dayanır; pil ölçümü yapılmadı. Kayıt sürerken kapatılan kamera veya mikrofon, kayıt bitince kapanır.
 
 ### 2026-11-16 — Parola Üretici widgetı
 
 - **Kısa tanıtım:** Parola Üretici, tek dokunuşla güçlü parola veya akılda kalır parola cümlesi üretip kopyalar. Uzunluk, karakter türleri, karışan karakterleri çıkarma, kelime sayısı ve ayraç seçilebilir; güç göstergesi entropiyi bit olarak gösterir. Kopyalanan parola pano geçmişine girmez ve istenirse 30, 60 veya 90 saniye sonra pano temizlenir.
-- **Durum:** Geliştirme sürümünde; henüz yayımlanmadı (minimum sürüm 2.0.2).
+- **Durum:** 2.0.3 ile yayımlandı (1 Aralık 2026); minimum sürüm 2.0.2.
 - **Not:** Parola cihazda rastgele üretilir, hiçbir yerde saklanmaz ve ağa çıkmaz. Pano temizleme yalnızca pano başka bir şey kopyalanmadıysa çalışır.
 
 ### 2026-11-09 — Düz Widget Kütüphanesi ve yeni ilk kurulum ayarları
