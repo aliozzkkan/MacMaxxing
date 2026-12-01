@@ -1,24 +1,48 @@
 import MacMaxxingCore
 import SwiftUI
 
-/// Genişleyen ajan kartındaki tek adım satırı. Yalnızca araç adı, dosya adı ve sayılar.
+/// Genişleyen ajan kartındaki tek adım satırı: kullanıcının okuyacağı cümle ve sayılar.
 struct AgentCardRow: Equatable, Sendable {
     var tool: String
     var target: String?
     var added: Int
     var removed: Int
     var at: Date?
+    /// Satırda gösterilen cümle ("Cart.swift düzenleniyor", "Testler çalıştırılıyor").
+    var title: String
+    /// Art arda aynı cümleyle birleşen adım sayısı.
+    var count = 1
 
-    init(tool: String, target: String?, added: Int = 0, removed: Int = 0, at: Date? = nil) {
+    init(tool: String, target: String?, added: Int = 0, removed: Int = 0, at: Date? = nil, title: String? = nil, count: Int = 1) {
         self.tool = tool
         self.target = target
         self.added = added
         self.removed = removed
         self.at = at
+        self.title = title ?? [tool, target].compactMap { $0 }.joined(separator: " ")
+        self.count = count
     }
 
-    init(_ step: AgentStep) {
-        self.init(tool: step.tool, target: step.target, added: step.added, removed: step.removed, at: step.at)
+    init(_ step: AgentStep, showNotes: Bool = true) {
+        self.init(tool: step.tool, target: step.target, added: step.added, removed: step.removed, at: step.at,
+                  title: AgentNarration.sentence(step, showNotes: showNotes))
+    }
+
+    /// Art arda aynı cümleyi taşıyan satırları birleştirir (sayılar toplanır, en yeni zaman kalır).
+    static func merged(_ rows: [AgentCardRow]) -> [AgentCardRow] {
+        var result: [AgentCardRow] = []
+        for row in rows {
+            if var last = result.last, last.title == row.title {
+                last.count += row.count
+                last.added += row.added
+                last.removed += row.removed
+                last.at = [last.at, row.at].compactMap { $0 }.max()
+                result[result.count - 1] = last
+            } else {
+                result.append(row)
+            }
+        }
+        return result
     }
 }
 
@@ -33,15 +57,25 @@ struct AgentApprovalPrompt: Equatable, Sendable {
 
 /// Genişleyen kartın verisi; saf değer.
 struct AgentCardDetail: Equatable, Sendable {
-    static let maximumRows = 6
+    static let maximumRows = 4
 
     var providerName: String
     var project: String?
     var startedAt: Date?
     var added = 0
     var removed = 0
+    /// En yeni adımlar dışındaki son adımlar, yeniden eskiye, birleştirilmiş.
     var rows: [AgentCardRow] = []
     var approval: AgentApprovalPrompt?
+    /// Ajanın şu anda ne yaptığını söyleyen cümle.
+    var headline: String?
+    /// Görev listesi varsa ilerleme.
+    var plan: AgentPlan?
+    /// "2 dosya değişti · 4 komut" gibi kısa özet.
+    var summary: String?
+    var provider: AgentProvider?
+    /// Düğmenin geçeceği uygulama.
+    var host: AgentHost?
 }
 
 /// Kart metinlerinin biçimleri; saf.

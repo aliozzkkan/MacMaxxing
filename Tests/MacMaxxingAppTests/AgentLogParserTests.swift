@@ -102,14 +102,16 @@ final class AgentLogParserTests: LocalizedTestCase {
         let sample = AgentSample(provider: .claude, modified: now.addingTimeInterval(-2), steps: parsed.steps, project: parsed.project, sessionKey: "/s")
         let activity = try XCTUnwrap(LiveActivityAgentsSource.activity(for: sample, now: now, total: (1, 2)))
 
-        XCTAssertEqual(activity.trailing, .agentStep(tool: "Bash", target: nil, added: 1, removed: 2))
+        XCTAssertEqual(activity.trailing, .agentStep(tool: "İnternet", target: nil, added: 1, removed: 2))
         let detail = try XCTUnwrap(activity.agentDetail)
         XCTAssertEqual(detail.project, "Demo")
-        XCTAssertEqual(detail.rows.count, 6)
-        XCTAssertEqual(detail.rows.first?.tool, "Bash")
-        XCTAssertEqual(detail.rows[1].target, "Cart.swift")
-        XCTAssertEqual(detail.rows[1].added, 1)
-        XCTAssertEqual(detail.rows[1].removed, 2)
+        XCTAssertEqual(detail.headline, "İnternetten veri alınıyor")
+        XCTAssertEqual(detail.rows.count, AgentCardDetail.maximumRows)
+        XCTAssertEqual(detail.rows.first?.tool, "Edit")
+        XCTAssertEqual(detail.rows.first?.target, "Cart.swift")
+        XCTAssertEqual(detail.rows.first?.title, "Cart.swift düzenleniyor")
+        XCTAssertEqual(detail.rows.first?.added, 1)
+        XCTAssertEqual(detail.rows.first?.removed, 2)
         XCTAssertNotNil(detail.startedAt)
         let everything = String(describing: activity.agentDetail) + activity.detailLines.joined() + String(describing: parsed.steps)
         XCTAssertFalse(everything.contains("SECRET"))
@@ -119,7 +121,7 @@ final class AgentLogParserTests: LocalizedTestCase {
     func testActivityWithoutChangesKeepsTwoLineTrailing() throws {
         let now = Date()
         let sample = AgentSample(provider: .codex, modified: now, steps: [AgentStep(provider: .codex, tool: "Bash", target: nil)])
-        XCTAssertEqual(LiveActivityAgentsSource.activity(for: sample, now: now)?.trailing, .twoLine("Bash", nil))
+        XCTAssertEqual(LiveActivityAgentsSource.activity(for: sample, now: now)?.trailing, .twoLine("Komut", nil))
     }
 
     // MARK: Kart biçimleri
@@ -164,8 +166,15 @@ final class AgentLogParserTests: LocalizedTestCase {
             project: long ? "an-extremely-long-project-folder-name-that-must-truncate" : "Demo",
             startedAt: now.addingTimeInterval(-3_725),
             added: 12_345, removed: 6_789,
-            rows: (0..<rows).map { AgentCardRow(tool: $0 == 0 ? "NotebookEdit" : "Edit", target: target, added: 120 + $0, removed: 33, at: now.addingTimeInterval(Double(-$0 * 40))) },
-            approval: approval ? AgentApprovalPrompt(id: "x", tool: "Bash", target: long ? target : "git", queued: 2) : nil
+            rows: (0..<rows).map {
+                AgentCardRow(tool: $0 == 0 ? "NotebookEdit" : "Edit", target: target, added: 120 + $0, removed: 33,
+                             at: now.addingTimeInterval(Double(-$0 * 40)), title: "\(target) düzenleniyor", count: $0 + 1)
+            },
+            approval: approval ? AgentApprovalPrompt(id: "x", tool: "Bash", target: long ? target : "git", queued: 2) : nil,
+            headline: long ? "Uzun bir açıklama: ajan tüm kart görünümünü yeniden düzenliyor ve testleri çalıştırıyor, ardından derliyor" : "Testler çalıştırılıyor",
+            plan: AgentPlan(done: 3, total: 7, current: "Kart yazılıyor"),
+            summary: long ? "12 dosya değişti · 48 komut · 120 dosya okundu" : "2 dosya değişti · 4 komut",
+            provider: .claude
         )
     }
 

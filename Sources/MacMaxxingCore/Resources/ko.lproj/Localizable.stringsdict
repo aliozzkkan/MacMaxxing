@@ -532,5 +532,61 @@
 			<string>목록에 있는 이벤트 %lld개의 시작 시간이 지났습니다.</string>
 		</dict>
 	</dict>
+	<key>%1$lld arama</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>검색 %lld건</string>
+		</dict>
+	</dict>
+	<key>%1$lld dosya değişti</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>파일 %lld개 변경됨</string>
+		</dict>
+	</dict>
+	<key>%1$lld dosya okundu</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>파일 %lld개 읽음</string>
+		</dict>
+	</dict>
+	<key>%1$lld komut</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>명령 %lld개</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

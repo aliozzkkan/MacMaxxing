@@ -394,7 +394,8 @@ final class WidgetScriptRuntimeTests: XCTestCase {
             if line == "tick" { ticks.mutate { $0 += 1 } }
         })
         await harness.runtime.start()
-        let deadline = Date().addingTimeInterval(3.5)
+        // A 2 s timer may fire up to its 0.2 s leeway late, and later still on a loaded machine.
+        let deadline = Date().addingTimeInterval(6)
         while ticks.value == 0, Date() < deadline {
             try await Task.sleep(nanoseconds: 20_000_000)
         }

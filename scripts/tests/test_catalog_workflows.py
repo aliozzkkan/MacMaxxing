@@ -32,7 +32,7 @@ class CatalogWorkflowTests(unittest.TestCase):
         self.assertEqual(set(triggers), {'pull_request'})
         self.assertEqual(data['permissions'], {'contents': 'read'})
         self.assertNotIn('secrets', text)
-        self.assertEqual(data['jobs']['validate']['runs-on'], 'macos-15')
+        self.assertEqual(data['jobs']['validate']['runs-on'], 'macos-26')
         self.assertIn('mxwidget validate', text)
         self.assertIn('--registry registry/packages.json', text)
 

@@ -606,5 +606,69 @@
 			<string>O horário de início de %lld eventos listados já passou.</string>
 		</dict>
 	</dict>
+	<key>%1$lld arama</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld busca</string>
+			<key>other</key>
+			<string>%lld buscas</string>
+		</dict>
+	</dict>
+	<key>%1$lld dosya değişti</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld arquivo alterado</string>
+			<key>other</key>
+			<string>%lld arquivos alterados</string>
+		</dict>
+	</dict>
+	<key>%1$lld dosya okundu</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld arquivo lido</string>
+			<key>other</key>
+			<string>%lld arquivos lidos</string>
+		</dict>
+	</dict>
+	<key>%1$lld komut</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld comando</string>
+			<key>other</key>
+			<string>%lld comandos</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

@@ -742,5 +742,85 @@
 			<string>Час початку %lld подій зі списку вже минув.</string>
 		</dict>
 	</dict>
+	<key>%1$lld arama</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld пошук</string>
+			<key>few</key>
+			<string>%lld пошуки</string>
+			<key>many</key>
+			<string>%lld пошуків</string>
+			<key>other</key>
+			<string>%lld пошуку</string>
+		</dict>
+	</dict>
+	<key>%1$lld dosya değişti</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld файл змінено</string>
+			<key>few</key>
+			<string>%lld файли змінено</string>
+			<key>many</key>
+			<string>%lld файлів змінено</string>
+			<key>other</key>
+			<string>%lld файлу змінено</string>
+		</dict>
+	</dict>
+	<key>%1$lld dosya okundu</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld файл прочитано</string>
+			<key>few</key>
+			<string>%lld файли прочитано</string>
+			<key>many</key>
+			<string>%lld файлів прочитано</string>
+			<key>other</key>
+			<string>%lld файлу прочитано</string>
+		</dict>
+	</dict>
+	<key>%1$lld komut</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld команда</string>
+			<key>few</key>
+			<string>%lld команди</string>
+			<key>many</key>
+			<string>%lld команд</string>
+			<key>other</key>
+			<string>%lld команди</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

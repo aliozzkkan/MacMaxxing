@@ -15,11 +15,15 @@ enum AgentApprovalDecisionRouter {
     }
 }
 
-/// Hapın altına sabitlenen genişleyen ajan kartı (Liquid Glass).
+/// Hapın altına sabitlenen genişleyen ajan kartı (Liquid Glass). Önce "ne yapıyor" cümlesi,
+/// sonra ilerleme ve özet, en altta son adımlar ve ajanın uygulamasına geçiş düğmesi.
 struct AgentDetailCardView: View {
     static let width: CGFloat = 320
     static let padding: CGFloat = 14
     static let headerHeight: CGFloat = 36
+    static let headlineHeight: CGFloat = 38
+    static let planHeight: CGFloat = 30
+    static let summaryHeight: CGFloat = 16
     static let rowHeight: CGFloat = 22
     static let rowSpacing: CGFloat = 2
     static let sectionSpacing: CGFloat = 10
@@ -35,16 +39,22 @@ struct AgentDetailCardView: View {
     let tint: Color
     var icon: NSImage?
     var now: Date = Date()
-    var onOpen: () -> Void = {}
+    /// Düğmeye basılınca: ajanın uygulaması çalışıyorsa o, yoksa `nil` (ada açılır).
+    var onOpen: (NSRunningApplication?) -> Void = { _ in }
     var onDecision: (String, Bool) -> Void = { _, _ in }
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var appeared = false
 
+    private static let working = Color(red: 0.36, green: 0.86, blue: 0.46)
+
     /// İçeriğe göre kesin yükseklik; saf, test edilir.
     static func height(for detail: AgentCardDetail) -> CGFloat {
         var sections: [CGFloat] = [headerHeight]
         if let approval = detail.approval { sections.append(approvalBlockHeight(for: approval)) }
+        if detail.approval == nil, detail.headline != nil { sections.append(headlineHeight) }
+        if detail.plan != nil { sections.append(planHeight) }
+        if showsSummary(detail) { sections.append(summaryHeight) }
         let rows = CGFloat(detail.rows.count)
         if rows > 0 { sections.append(rows * rowHeight + (rows - 1) * rowSpacing) }
         sections.append(footerHeight)
@@ -60,6 +70,10 @@ struct AgentDetailCardView: View {
         guard let target, !target.isEmpty else { return 0 }
         let lines = (target.count + approvalTargetCharactersPerLine - 1) / approvalTargetCharactersPerLine
         return min(max(lines, 1), approvalTargetMaximumLines)
+    }
+
+    static func showsSummary(_ detail: AgentCardDetail) -> Bool {
+        detail.summary != nil || detail.added + detail.removed > 0
     }
 
     private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: 22, style: .continuous) }
@@ -98,25 +112,29 @@ struct AgentDetailCardView: View {
     func content(now: Date) -> some View {
         VStack(alignment: .leading, spacing: Self.sectionSpacing) {
             header(now: now)
-            if let approval = detail.approval { approvalBlock(approval) }
+            if let approval = detail.approval {
+                approvalBlock(approval)
+            } else if let headline = detail.headline {
+                Text(headline)
+                    .font(.system(size: 14, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.96))
+                    .lineLimit(2)
+                    .truncationMode(.tail)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, maxHeight: Self.headlineHeight, alignment: .topLeading)
+                    .frame(height: Self.headlineHeight, alignment: .topLeading)
+                    .accessibilityAddTraits(.isHeader)
+            }
+            if let plan = detail.plan { planView(plan) }
+            if Self.showsSummary(detail) { summaryView }
             if !detail.rows.isEmpty {
                 VStack(alignment: .leading, spacing: Self.rowSpacing) {
-                    ForEach(Array(detail.rows.enumerated()), id: \.offset) { index, row in
-                        rowView(row, newest: index == 0, now: now)
+                    ForEach(Array(detail.rows.enumerated()), id: \.offset) { _, row in
+                        rowView(row)
                     }
                 }
             }
-            Button(action: onOpen) {
-                Text(L10n.tr("Adayı aç"))
-                    .font(.system(size: 12, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.white.opacity(0.92))
-                    .frame(maxWidth: .infinity)
-                    .frame(height: Self.footerHeight)
-                    .background(Capsule().fill(Color.white.opacity(0.12)))
-                    .overlay(Capsule().strokeBorder(Color.white.opacity(0.16), lineWidth: 0.5))
-            }
-            .buttonStyle(IslandButtonStyle())
-            .accessibilityLabel(L10n.tr("Adayı aç"))
+            footer
         }
     }
 
@@ -145,33 +163,98 @@ struct AgentDetailCardView: View {
                 }
             }
             Spacer(minLength: 8)
-            VStack(alignment: .trailing, spacing: 1) {
+            VStack(alignment: .trailing, spacing: 2) {
+                statusBadge
                 if let elapsed = AgentCardFormat.elapsed(since: detail.startedAt, now: now) {
                     Text(elapsed)
-                        .font(.system(size: 12, weight: .semibold, design: .rounded))
+                        .font(.system(size: 11, weight: .semibold, design: .rounded))
                         .monospacedDigit()
-                        .foregroundStyle(.white.opacity(0.85))
+                        .foregroundStyle(.white.opacity(0.6))
+                        .accessibilityLabel(L10n.tr("Süre: \(elapsed)"))
                 }
-                AgentChangeCountsText(added: detail.added, removed: detail.removed, size: 11)
             }
             .layoutPriority(1)
         }
         .frame(height: Self.headerHeight)
     }
 
+    private var statusBadge: some View {
+        let waiting = detail.approval != nil
+        let color = waiting ? Color.orange : Self.working
+        let title = waiting ? L10n.tr("Onay bekliyor") : L10n.tr("Çalışıyor")
+        return HStack(spacing: 4) {
+            Circle().fill(color).frame(width: 6, height: 6)
+            Text(title)
+                .font(.system(size: 10, weight: .semibold, design: .rounded))
+                .foregroundStyle(color)
+                .lineLimit(1)
+        }
+        .padding(.horizontal, 7)
+        .padding(.vertical, 2)
+        .background(Capsule().fill(color.opacity(0.14)))
+        .fixedSize()
+    }
+
+    private func planView(_ plan: AgentPlan) -> some View {
+        VStack(alignment: .leading, spacing: 5) {
+            HStack(spacing: 6) {
+                Image(systemName: "checklist").font(.system(size: 10, weight: .semibold)).foregroundStyle(tint)
+                Text(L10n.tr("Görev listesi"))
+                    .font(.system(size: 11, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.7))
+                Spacer(minLength: 4)
+                Text(L10n.tr("\(plan.done)/\(plan.total) tamamlandı"))
+                    .font(.system(size: 11, weight: .semibold, design: .rounded))
+                    .monospacedDigit()
+                    .foregroundStyle(.white.opacity(0.85))
+                    .lineLimit(1)
+            }
+            GeometryReader { proxy in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Color.white.opacity(0.12))
+                    Capsule().fill(tint).frame(width: max(4, proxy.size.width * plan.fraction))
+                }
+            }
+            .frame(height: 4)
+        }
+        .frame(height: Self.planHeight, alignment: .top)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(L10n.tr("Görev listesi: \(plan.done)/\(plan.total) tamamlandı"))
+    }
+
+    private var summaryView: some View {
+        HStack(spacing: 6) {
+            Text(detail.summary ?? "")
+                .font(.system(size: 11, weight: .medium, design: .rounded))
+                .foregroundStyle(.white.opacity(0.6))
+                .lineLimit(1)
+                .truncationMode(.tail)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if detail.added + detail.removed > 0 {
+                AgentChangeCountsText(added: detail.added, removed: detail.removed, size: 11).fixedSize()
+            }
+        }
+        .frame(height: Self.summaryHeight)
+    }
+
     private func approvalBlock(_ approval: AgentApprovalPrompt) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
                 Image(systemName: "hand.raised.fill").font(.system(size: 11, weight: .semibold)).foregroundStyle(.orange)
-                Text(approval.queued > 0 ? L10n.tr("Onay bekliyor (+\(approval.queued))") : L10n.tr("Onay bekliyor"))
-                    .font(.system(size: 11, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.orange)
-                    .lineLimit(1)
-                Spacer(minLength: 4)
-                Text(approval.tool)
+                // A short sentence for what is asked; the exact command or path follows in full below.
+                Text(AgentNarration.approvalSentence(tool: approval.tool, target: nil))
                     .font(.system(size: 12, weight: .semibold, design: .rounded))
                     .foregroundStyle(.white.opacity(0.92))
                     .lineLimit(1)
+                    .truncationMode(.tail)
+                Spacer(minLength: 4)
+                if approval.queued > 0 {
+                    Text(L10n.tr("+\(approval.queued) sırada"))
+                        .font(.system(size: 10, weight: .semibold, design: .rounded))
+                        .foregroundStyle(.orange)
+                        .lineLimit(1)
+                        .fixedSize()
+                }
             }
             // The whole command or path, never just its first word: this is what the user approves.
             if let target = approval.target, !target.isEmpty {
@@ -201,43 +284,58 @@ struct AgentDetailCardView: View {
                 .font(.system(size: 12, weight: .semibold, design: .rounded))
                 .foregroundStyle(allow ? Color.black.opacity(0.85) : .white.opacity(0.92))
                 .frame(maxWidth: .infinity).frame(height: 28)
-                .background(Capsule().fill(allow ? Color(red: 0.36, green: 0.86, blue: 0.46) : Color.white.opacity(0.14)))
+                .background(Capsule().fill(allow ? Self.working : Color.white.opacity(0.14)))
         }
         .buttonStyle(IslandButtonStyle())
         .accessibilityLabel(title)
     }
 
-    private func rowView(_ row: AgentCardRow, newest: Bool, now: Date) -> some View {
+    private func rowView(_ row: AgentCardRow) -> some View {
         HStack(spacing: 6) {
             Image(systemName: AgentCardFormat.symbol(forTool: row.tool))
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(newest ? tint : .white.opacity(0.5))
+                .font(.system(size: 10, weight: .semibold))
+                .foregroundStyle(.white.opacity(0.45))
                 .frame(width: 16)
-            Text(row.tool)
-                .font(.system(size: 12, weight: .semibold, design: .rounded))
-                .foregroundStyle(.white.opacity(newest ? 0.95 : 0.7))
-                .lineLimit(1)
-                .fixedSize()
-            Text(row.target ?? "")
+            Text(row.title)
                 .font(.system(size: 12, weight: .medium, design: .rounded))
-                .foregroundStyle(.white.opacity(0.55))
+                .foregroundStyle(.white.opacity(0.68))
                 .lineLimit(1)
                 .truncationMode(.middle)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            if row.added + row.removed > 0 {
-                AgentChangeCountsText(added: row.added, removed: row.removed, size: 10)
+            if row.count > 1 {
+                Text("×\(row.count)")
+                    .font(.system(size: 10, weight: .semibold, design: .rounded))
+                    .monospacedDigit()
+                    .foregroundStyle(.white.opacity(0.45))
                     .fixedSize()
             }
-            if let relative = AgentCardFormat.relative(row.at, now: now) {
-                Text(relative)
-                    .font(.system(size: 10, weight: .medium, design: .rounded))
-                    .monospacedDigit()
-                    .foregroundStyle(.white.opacity(0.4))
-                    .lineLimit(1)
-                    .frame(minWidth: 24, alignment: .trailing)
+            if row.added + row.removed > 0 {
+                AgentChangeCountsText(added: row.added, removed: row.removed, size: 10).fixedSize()
             }
         }
         .frame(height: Self.rowHeight)
+    }
+
+    @ViewBuilder private var footer: some View {
+        let app = AgentHostResolver.runningApp(host: detail.host, provider: detail.provider)
+        let title = app?.localizedName.map { L10n.tr("\($0) uygulamasına geç") } ?? L10n.tr("Adayı aç")
+        Button { onOpen(app) } label: {
+            HStack(spacing: 6) {
+                if let image = app?.icon {
+                    Image(nsImage: image).resizable().frame(width: 16, height: 16)
+                }
+                Text(title)
+                    .font(.system(size: 12, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.92))
+                    .lineLimit(1)
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: Self.footerHeight)
+            .background(Capsule().fill(Color.white.opacity(0.12)))
+            .overlay(Capsule().strokeBorder(Color.white.opacity(0.16), lineWidth: 0.5))
+        }
+        .buttonStyle(IslandButtonStyle())
+        .accessibilityLabel(title)
     }
 }
 
@@ -348,7 +446,15 @@ final class AgentDetailCardController {
         let name = detail.providerName
         let view = AgentDetailCardView(
             detail: detail, tint: activity.tint ?? .white, icon: AIUsageProviderIconAsset.image(for: name),
-            onOpen: { [weak self] in self?.onOpen() },
+            onOpen: { [weak self] app in
+                guard let self else { return }
+                if let app {
+                    self.dismiss()
+                    app.activate()
+                } else {
+                    self.onOpen()
+                }
+            },
             onDecision: { id, allow in AgentApprovalDecisionRouter.dispatch(id: id, allow: allow) }
         )
         if let host = panel.contentView as? AgentDetailHostingView {

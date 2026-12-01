@@ -511,8 +511,8 @@ final class LiveActivityTests: LocalizedTestCase {
         let visible = center.visible
         XCTAssertEqual(visible?.kind, .agents)
         XCTAssertEqual(visible?.priority, 18)
-        XCTAssertEqual(visible?.trailing, .twoLine("Edit", "F5.swift"))
-        XCTAssertEqual(visible?.detailLines, ["Edit F5.swift", "Edit F4.swift", "Edit F3.swift"])
+        XCTAssertEqual(visible?.trailing, .twoLine("Düzenliyor", "F5.swift"))
+        XCTAssertEqual(visible?.detailLines, ["F5.swift düzenleniyor", "F4.swift düzenleniyor", "F3.swift düzenleniyor"])
         XCTAssertEqual(visible?.expiresAt, now.addingTimeInterval(18))
 
         // Boşta: günlük 30 sn önce yazılmış ama hâlâ izleme penceresinde.

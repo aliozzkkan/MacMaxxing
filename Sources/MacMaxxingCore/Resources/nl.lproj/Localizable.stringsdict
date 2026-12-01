@@ -606,5 +606,69 @@
 			<string>De starttijd van %lld afspraken in de lijst is verstreken.</string>
 		</dict>
 	</dict>
+	<key>%1$lld arama</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld zoekopdracht</string>
+			<key>other</key>
+			<string>%lld zoekopdrachten</string>
+		</dict>
+	</dict>
+	<key>%1$lld dosya değişti</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld bestand gewijzigd</string>
+			<key>other</key>
+			<string>%lld bestanden gewijzigd</string>
+		</dict>
+	</dict>
+	<key>%1$lld dosya okundu</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld bestand gelezen</string>
+			<key>other</key>
+			<string>%lld bestanden gelezen</string>
+		</dict>
+	</dict>
+	<key>%1$lld komut</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld opdracht</string>
+			<key>other</key>
+			<string>%lld opdrachten</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

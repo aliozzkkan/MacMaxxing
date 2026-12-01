@@ -47,9 +47,13 @@ extension AgentLogParser {
             return AgentStep(provider: provider, tool: "Write", target: basename(path()), added: added, id: id)
         }
         if shellTools.contains(key) {
-            return AgentStep(provider: provider, tool: "Bash", target: nil, id: id)
+            var step = AgentStep(provider: provider, tool: "Bash", target: nil, id: id)
+            narrate(&step, name: name, input: input)
+            return step
         }
-        return AgentStep(provider: provider, tool: label(name), target: nil, id: id)
+        var step = AgentStep(provider: provider, tool: label(name), target: nil, id: id)
+        narrate(&step, name: name, input: input)
+        return step
     }
 
     private static func dictionary(_ value: Any?) -> [String: Any] {

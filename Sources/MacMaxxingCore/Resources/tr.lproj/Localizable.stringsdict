@@ -82,6 +82,22 @@
 			<string>%lld adet</string>
 		</dict>
 	</dict>
+	<key>%1$lld arama</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld arama</string>
+			<key>other</key>
+			<string>%lld arama</string>
+		</dict>
+	</dict>
 	<key>%1$lld açık port</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -192,6 +208,38 @@
 			<string>%lld dosya</string>
 			<key>other</key>
 			<string>%lld dosya</string>
+		</dict>
+	</dict>
+	<key>%1$lld dosya değişti</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld dosya değişti</string>
+			<key>other</key>
+			<string>%lld dosya değişti</string>
+		</dict>
+	</dict>
+	<key>%1$lld dosya okundu</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld dosya okundu</string>
+			<key>other</key>
+			<string>%lld dosya okundu</string>
 		</dict>
 	</dict>
 	<key>%1$lld geçersiz ayar değeri içe aktarılmadı.</key>
@@ -358,6 +406,22 @@
 			<string>%lld kelime hazır</string>
 			<key>other</key>
 			<string>%lld kelime hazır</string>
+		</dict>
+	</dict>
+	<key>%1$lld komut</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld komut</string>
+			<key>other</key>
+			<string>%lld komut</string>
 		</dict>
 	</dict>
 	<key>%1$lld kontrol başarısız</key>

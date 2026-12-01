@@ -14,12 +14,11 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
   CATALOG_BASE_URL: https://aliozzkkan.github.io/macmaxxing-widgets/
 
 jobs:
   publish:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - name: Check out main
         uses: actions/checkout@v7
@@ -43,6 +42,14 @@ jobs:
         with:
           path: validator/.build
           key: mxwidget-${{ runner.os }}-${{ steps.pin.outputs.sha }}
+
+      # Use the newest Xcode 27 on the runner, otherwise the newest Xcode 26 (same rule as the app CI).
+      - name: Select Xcode
+        run: |
+          xcode="$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)"
+          [ -n "$xcode" ] || xcode="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)"
+          if [ -z "$xcode" ]; then echo "No Xcode 26 or 27 on this runner" >&2; ls -d /Applications/Xcode*.app >&2; exit 1; fi
+          echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
 
       - name: Build mxwidget
         working-directory: validator

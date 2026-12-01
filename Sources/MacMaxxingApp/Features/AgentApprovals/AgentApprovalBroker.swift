@@ -96,7 +96,8 @@ final class AgentApprovalBroker {
             },
             agentDetail: AgentCardDetail(
                 providerName: name,
-                approval: AgentApprovalPrompt(id: first.id, tool: first.request.tool, target: first.request.target, queued: pending.count - 1)
+                approval: AgentApprovalPrompt(id: first.id, tool: first.request.tool, target: first.request.target, queued: pending.count - 1),
+                provider: .claude
             )
         )
     }

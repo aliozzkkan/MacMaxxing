@@ -56,6 +56,8 @@
 "%1$@ W" = "%1$@ W";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
 "%1$@ anlık olarak yükseldi. Süreklilik gösterirse etkin uygulamaları kontrol edin." = "%1$@ anlık olarak yükseldi. Süreklilik gösterirse etkin uygulamaları kontrol edin.";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"%1$@ aracı kullanılıyor" = "%1$@ aracı kullanılıyor";
 /* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift */
 "%1$@ artır" = "%1$@ artır";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
@@ -92,8 +94,14 @@
 "%1$@ dosya" = "%1$@ dosya";
 /* Sources/MacMaxxingApp/Features/LocalNetworkSend/LocalSendReceiveController.swift */
 "%1$@ dosya rafa alındı" = "%1$@ dosya rafa alındı";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"%1$@ dosyasını değiştirmek istiyor" = "%1$@ dosyasını değiştirmek istiyor";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"%1$@ dosyasını okumak istiyor" = "%1$@ dosyasını okumak istiyor";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NowPlayingDetailView.swift */
 "%1$@ duraklatıldı" = "%1$@ duraklatıldı";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"%1$@ düzenleniyor" = "%1$@ düzenleniyor";
 /* Sources/MacMaxxingApp/ScreenshotShelfController.swift */
 "%1$@ görüntü" = "%1$@ görüntü";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
@@ -136,6 +144,10 @@
 "%1$@ kullanımını göster" = "%1$@ kullanımını göster";
 /* Sources/MacMaxxingApp/WidgetPlatform/WidgetFileInstaller.swift, Sources/MacMaxxingApp/WidgetPlatform/WidgetLibraryCatalogActions.swift */
 "%1$@ kuruldu." = "%1$@ kuruldu.";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"%1$@ okunuyor" = "%1$@ okunuyor";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"%1$@ oluşturuluyor" = "%1$@ oluşturuluyor";
 /* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
 "%1$@ pili düşük" = "%1$@ pili düşük";
 /* Sources/MacMaxxingApp/LiveActivities/LiveActivityDevicesSource.swift */
@@ -162,6 +174,8 @@
 "%1$@ saat önce" = "%1$@ saat önce";
 /* Sources/MacMaxxingApp/LiveActivities/AgentCardDetail.swift */
 "%1$@ satır eklendi, %2$@ satır silindi" = "%1$@ satır eklendi, %2$@ satır silindi";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"%1$@ siliniyor" = "%1$@ siliniyor";
 /* Sources/MacMaxxingApp/Features/ElementCapture/ElementCaptureFeature.swift, Sources/MacMaxxingApp/Features/MenuBarOrganizer/MenuBarOrganizerFeature.swift, Sources/MacMaxxingApp/LiveActivities/AgentCardDetail.swift, Sources/MacMaxxingApp/SettingsWindowController.swift */
 "%1$@ sn" = "%1$@ sn";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/CalendarDetailView.swift */
@@ -182,6 +196,8 @@
 "%1$@ toplantısı. Katılmak için dokunun." = "%1$@ toplantısı. Katılmak için dokunun.";
 /* Sources/MacMaxxingApp/Island/IslandCalendarView.swift */
 "%1$@ toplantısına katıl" = "%1$@ toplantısına katıl";
+/* Sources/MacMaxxingApp/LiveActivities/AgentDetailCard.swift */
+"%1$@ uygulamasına geç" = "%1$@ uygulamasına geç";
 /* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
 "%1$@ uygulamasının bağlantı bekleyen yerel TCP servisi. Kesin işlevi çalıştırma komutu ve proje klasöründen anlaşılabilir." = "%1$@ uygulamasının bağlantı bekleyen yerel TCP servisi. Kesin işlevi çalıştırma komutu ve proje klasöründen anlaşılabilir.";
 /* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift, Sources/MacMaxxingApp/WidgetPlatform/PackageWidgetTile.swift */
@@ -238,6 +254,8 @@
 "%1$@, ekran görüntüsü" = "%1$@, ekran görüntüsü";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/PowerCenterDetailView.swift */
 "%1$@, giren %2$@, çıkan %3$@" = "%1$@, giren %2$@, çıkan %3$@";
+/* Sources/MacMaxxingApp/LiveActivities/AgentDetailCard.swift */
+"%1$@/%2$@ tamamlandı" = "%1$@/%2$@ tamamlandı";
 /* Sources/MacMaxxingApp/SystemHealthDataReader.swift */
 "%1$@/sn" = "%1$@/sn";
 /* Sources/MacMaxxingApp/Features/ElementCapture/ElementCaptureFeature.swift */
@@ -270,6 +288,8 @@
 "+%1$@ dk" = "+%1$@ dk";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "+%1$@ px" = "+%1$@ px";
+/* Sources/MacMaxxingApp/LiveActivities/AgentDetailCard.swift */
+"+%1$@ sırada" = "+%1$@ sırada";
 /* Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
 "-%1$@ W" = "-%1$@ W";
 /* Sources/MacMaxxingApp/ScreenshotAnnotationService.swift */
@@ -396,6 +416,10 @@
 "AirDrop ile alındı: %1$@" = "AirDrop ile alındı: %1$@";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/FileShelfDetailView.swift */
 "AirDrop ile gönder" = "AirDrop ile gönder";
+/* Sources/MacMaxxingApp/LiveActivities/AgentProviderSettings.swift */
+"Ajanın açıklamalarını göster" = "Ajanın açıklamalarını göster";
+/* Sources/MacMaxxingApp/LiveActivities/AgentProviderSettings.swift */
+"Ajanın kendi yazdığı kısa notlar (ör. “Testleri çalıştırıyor”). Komutların ve dosyaların içeriği hiçbir zaman gösterilmez." = "Ajanın kendi yazdığı kısa notlar (ör. “Testleri çalıştırıyor”). Komutların ve dosyaların içeriği hiçbir zaman gösterilmez.";
 /* Sources/MacMaxxingApp/Features/LocalNetworkSend/LocalSendProtocol.swift */
 "Aktarım iptal edildi." = "Aktarım iptal edildi.";
 /* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SonyHeadphonesDetailView.swift */
@@ -428,6 +452,8 @@
 "Alma PIN’i" = "Alma PIN’i";
 /* Sources/MacMaxxingApp/Features/LocalNetworkSend/LocalSendReceiveController.swift */
 "Alma başlatılamadı: %1$@" = "Alma başlatılamadı: %1$@";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Alt ajan" = "Alt ajan";
 /* Sources/MacMaxxingApp/WidgetPlatform/Capabilities/WindowLayoutCapability.swift */
 "Alt yarım" = "Alt yarım";
 /* Sources/MacMaxxingApp/AppIconPersonalization.swift */
@@ -516,6 +542,8 @@
 "Apple uygulaması; kaldırılamaz." = "Apple uygulaması; kaldırılamaz.";
 /* Sources/MacMaxxingApp/Features/SelectionBar/SelectionBarLogic.swift */
 "Ara" = "Ara";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Arama" = "Arama";
 /* Sources/MacMaxxingApp/Features/SelectionBar/SelectionBarFeature.swift */
 "Arama adresi" = "Arama adresi";
 /* Sources/MacMaxxingApp/Features/AppUninstaller/AppUninstallerView.swift */
@@ -852,12 +880,18 @@
 "Bir arayüz öğesini, pencereyi, alanı veya ekranı seçip yakala; ardından ok, kutu, metin, bulanıklaştırma ve numaralarla işaretle." = "Bir arayüz öğesini, pencereyi, alanı veya ekranı seçip yakala; ardından ok, kutu, metin, bulanıklaştırma ve numaralarla işaretle.";
 /* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift */
 "Bir boyut seçtiğinde anında uygulanır." = "Bir boyut seçtiğinde anında uygulanır.";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Bir dosyayı değiştirmek istiyor" = "Bir dosyayı değiştirmek istiyor";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Bir dosyayı okumak istiyor" = "Bir dosyayı okumak istiyor";
 /* Sources/MacMaxxingWidgetRuntime/WidgetScriptDryRun.swift */
 "Bir geri çağrı süre sınırını aştı" = "Bir geri çağrı süre sınırını aştı";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Bir görseli Codex, Finder, Mail veya başka bir uygulamaya sürükleyebilirsin." = "Bir görseli Codex, Finder, Mail veya başka bir uygulamaya sürükleyebilirsin.";
 /* Sources/MacMaxxingApp/Features/QuickTerminal/TerminalModels.swift */
 "Bir komut yazın." = "Bir komut yazın.";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Bir komut çalıştırmak istiyor" = "Bir komut çalıştırmak istiyor";
 /* Sources/MacMaxxingApp/SnippetController.swift */
 "Bir kısa metin seçin" = "Bir kısa metin seçin";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/LocalServersDetailView.swift */
@@ -1254,6 +1288,8 @@
 "Derin Cam" = "Derin Cam";
 /* Sources/MacMaxxingApp/Features/XcodeBuilds/XcodeBuildsFeature.swift */
 "DerivedData konumu" = "DerivedData konumu";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Derleme" = "Derleme";
 /* Sources/MacMaxxingApp/Features/XcodeBuilds/XcodeBuildTracker.swift */
 "Derlendi" = "Derlendi";
 /* Sources/MacMaxxingApp/Features/XcodeBuilds/XcodeBuildTracker.swift */
@@ -1336,7 +1372,7 @@
 "Donan yağmur" = "Donan yağmur";
 /* Sources/MacMaxxingApp/WidgetPlatform/Capabilities/WeatherCapability.swift */
 "Donan çiseleme" = "Donan çiseleme";
-/* Sources/MacMaxxingApp/ClipboardTagging.swift, Sources/MacMaxxingApp/Features/LocalNetworkSend/LocalSendReceiver.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/ClipboardHistoryDetailView.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/VideoDownloaderDetailView.swift */
+/* Sources/MacMaxxingApp/ClipboardTagging.swift, Sources/MacMaxxingApp/Features/LocalNetworkSend/LocalSendReceiver.swift, Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/ClipboardHistoryDetailView.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/VideoDownloaderDetailView.swift */
 "Dosya" = "Dosya";
 /* Sources/MacMaxxingApp/FileShelfStore.swift */
 "Dosya Rafı" = "Dosya Rafı";
@@ -1356,12 +1392,18 @@
 "Dosya bulunamadı" = "Dosya bulunamadı";
 /* Sources/MacMaxxingApp/Features/FloatingShelf/FileShelfRenameService.swift */
 "Dosya bulunamadı." = "Dosya bulunamadı.";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Dosya düzenleniyor" = "Dosya düzenleniyor";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SecureShelfDetailView.swift */
 "Dosya ekle" = "Dosya ekle";
 /* Sources/MacMaxxingApp/ScratchpadController.swift, Sources/MacMaxxingApp/ScreenshotAnnotationService.swift, Sources/MacMaxxingApp/TeleprompterWindowController.swift */
 "Dosya kaydedilemedi" = "Dosya kaydedilemedi";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Dosya okunuyor" = "Dosya okunuyor";
 /* Sources/MacMaxxingApp/MacMaxxingNotchPanelView.swift */
 "Dosya rafına eklemek için bırak" = "Dosya rafına eklemek için bırak";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Dosya siliniyor" = "Dosya siliniyor";
 /* Sources/MacMaxxingApp/Features/FloatingShelf/FloatingShelfFeature.swift */
 "Dosya sürüklerken fareyi sallayınca imlecin altında küçük bir raf açılır." = "Dosya sürüklerken fareyi sallayınca imlecin altında küçük bir raf açılır.";
 /* Sources/MacMaxxingApp/Features/AppFeature.swift */
@@ -1374,6 +1416,8 @@
 "Dosyalar" = "Dosyalar";
 /* Sources/MacMaxxingApp/Features/LocalNetworkSend/LocalSendViews.swift */
 "Dosyalar hazırlanıyor…" = "Dosyalar hazırlanıyor…";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Dosyalar inceleniyor" = "Dosyalar inceleniyor";
 /* Sources/MacMaxxingApp/Features/LocalNetworkSend/LocalNetworkSendFeature.swift */
 "Dosyalar yalnızca yerel ağınızdaki seçtiğiniz cihaza gönderilir." = "Dosyalar yalnızca yerel ağınızdaki seçtiğiniz cihaza gönderilir.";
 /* Sources/MacMaxxingApp/MacMaxxingNotchPanelView.swift */
@@ -1432,6 +1476,8 @@
 "Düzenle" = "Düzenle";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Düzenlenen sayfa" = "Düzenlenen sayfa";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Düzenliyor" = "Düzenliyor";
 /* Sources/MacMaxxingApp/Features/ElementCapture/ElementCaptureViews.swift */
 "Düğme" = "Düğme";
 /* Sources/MacMaxxingApp/Features/FloatingShelf/DragShakeDetector.swift, Sources/MacMaxxingApp/WidgetPlatform/Capabilities/RemindersCapability.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemControlsDetailView.swift, Sources/SonyHeadphonesKit/SonyAdvancedProtocol.swift */
@@ -1786,6 +1832,8 @@
 "Giren" = "Giren";
 /* Sources/MacMaxxingApp/WidgetPlatform/Capabilities/AIUsageCapability.swift, Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
 "Giriş gerekli" = "Giriş gerekli";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Git işlemi yapılıyor" = "Git işlemi yapılıyor";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/OfficialDetailModels.swift */
 "GitHub CLI bulunamadı" = "GitHub CLI bulunamadı";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/GitHubCenterDetailView.swift */
@@ -1856,6 +1904,10 @@
 "Gönderilemedi" = "Gönderilemedi";
 /* Sources/MacMaxxingApp/Features/LocalNetworkSend/LocalSendViews.swift */
 "Gönderim iptal edildi" = "Gönderim iptal edildi";
+/* Sources/MacMaxxingApp/LiveActivities/AgentDetailCard.swift */
+"Görev listesi" = "Görev listesi";
+/* Sources/MacMaxxingApp/LiveActivities/AgentDetailCard.swift */
+"Görev listesi: %1$@/%2$@ tamamlandı" = "Görev listesi: %1$@/%2$@ tamamlandı";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/RemindersDetailView.swift */
 "Görev sayısı; widget listesindeki görevlerle sınırlıdır" = "Görev sayısı; widget listesindeki görevlerle sınırlıdır";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/RemindersDetailView.swift */
@@ -2448,7 +2500,7 @@
 "Klavye aydınlatması göstergesi" = "Klavye aydınlatması göstergesi";
 /* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift, Sources/MacMaxxingApp/Features/MenuBarCenter/MenuBarCenterLayout.swift, Sources/MacMaxxingCore/AppSettings.swift, Sources/MacMaxxingCore/WidgetPreferences.swift */
 "Kompakt" = "Kompakt";
-/* Sources/MacMaxxingApp/Features/QuickTerminal/QuickTerminalFeature.swift, Sources/MacMaxxingApp/Features/QuickTerminal/QuickTerminalView.swift */
+/* Sources/MacMaxxingApp/Features/QuickTerminal/QuickTerminalFeature.swift, Sources/MacMaxxingApp/Features/QuickTerminal/QuickTerminalView.swift, Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
 "Komut" = "Komut";
 /* Sources/MacMaxxingApp/Features/ActionRing/ActionRingSlots.swift, Sources/MacMaxxingApp/Features/CommandPalette/CommandPaletteHotkey.swift, Sources/MacMaxxingApp/Features/MenuBarCenter/MenuBarCenterView.swift */
 "Komut Paleti" = "Komut Paleti";
@@ -2470,6 +2522,8 @@
 "Komut paletinde uygulama adını yazıp başlatın." = "Komut paletinde uygulama adını yazıp başlatın.";
 /* Sources/MacMaxxingApp/Features/QuickTerminal/TerminalModels.swift */
 "Komut tek satır olmalı." = "Komut tek satır olmalı.";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Komut çalıştırılıyor" = "Komut çalıştırılıyor";
 /* Sources/MacMaxxingApp/Features/QuickTerminal/QuickTerminalView.swift */
 "Komut çalışıyor…" = "Komut çalışıyor…";
 /* Sources/MacMaxxingApp/Features/QuickTerminal/TerminalModels.swift */
@@ -2582,6 +2636,8 @@
 "Kur ve ekle" = "Kur ve ekle";
 /* Sources/MacMaxxingApp/PreferenceCollectionStore.swift */
 "Kurtarma kopyası oluşturulamadı. Özgün kayıt korunuyor; bu oturumdaki değişiklikler henüz kaydedilmedi." = "Kurtarma kopyası oluşturulamadı. Özgün kayıt korunuyor; bu oturumdaki değişiklikler henüz kaydedilmedi.";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Kurulum" = "Kurulum";
 /* Sources/MacMaxxingApp/LiveActivities/HeadphoneConnection.swift */
 "Kutu" = "Kutu";
 /* Sources/MacMaxxingApp/LiveActivities/HeadphoneConnection.swift, Sources/MacMaxxingApp/LiveActivities/LiveActivityDevicesSource.swift */
@@ -2958,7 +3014,7 @@
 "Odak: %1$@" = "Odak: %1$@";
 /* Sources/MacMaxxingApp/ScreenshotAnnotationEditor.swift */
 "Ok" = "Ok";
-/* Sources/MacMaxxingApp/FocusStatusReader.swift */
+/* Sources/MacMaxxingApp/FocusStatusReader.swift, Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
 "Okuma" = "Okuma";
 /* Sources/MacMaxxingApp/Features/MenuBarOrganizer/MenuBarOrganizerFeature.swift */
 "Okun üzerine gelince göster" = "Okun üzerine gelince göster";
@@ -2978,10 +3034,12 @@
 "Okuyacağın metni yaz veya buraya yapıştır." = "Okuyacağın metni yaz veya buraya yapıştır.";
 /* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
 "Okuyacağın metni yaz veya buraya yapıştır…" = "Okuyacağın metni yaz veya buraya yapıştır…";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Okuyor" = "Okuyor";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Oluşturuyor" = "Oluşturuyor";
 /* Sources/MacMaxxingApp/LiveActivities/AgentDetailCard.swift */
 "Onay bekliyor" = "Onay bekliyor";
-/* Sources/MacMaxxingApp/LiveActivities/AgentDetailCard.swift */
-"Onay bekliyor (+%1$@)" = "Onay bekliyor (+%1$@)";
 /* Sources/MacMaxxingApp/Features/ElementCapture/ElementCaptureViews.swift */
 "Onay kutusu" = "Onay kutusu";
 /* Sources/MacMaxxingApp/WidgetPlatform/PackageConsentView.swift */
@@ -3076,6 +3134,8 @@
 "Paket klasöründe paket bulunamadı." = "Paket klasöründe paket bulunamadı.";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift, Sources/MacMaxxingApp/WidgetPlatform/PackageWidgetHost.swift */
 "Paket widget'ı" = "Paket widget'ı";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Paketler kuruluyor" = "Paketler kuruluyor";
 /* Sources/MacMaxxingApp/Features/CommandPalette/CommandPaletteHotkey.swift */
 "Palet yoğunluğu" = "Palet yoğunluğu";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
@@ -3268,14 +3328,20 @@
 "Ping" = "Ping";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/InternetHealthDetailView.swift */
 "Ping, paket kaybı ve bağlantı kalitesini gösterir." = "Ping, paket kaybı ve bağlantı kalitesini gösterir.";
-/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
 "Plan" = "Plan";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Plan güncelleniyor" = "Plan güncelleniyor";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/LocalServersDetailView.swift */
 "Port %1$@ · %2$@" = "Port %1$@ · %2$@";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/PowerStatusLiveDetails.swift */
 "Port kapanmış, işlem değişmiş veya bu işlem için iznin olmayabilir." = "Port kapanmış, işlem değişmiş veya bu işlem için iznin olmayabilir.";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SonyHeadphonesDetailView.swift */
 "Profil" = "Profil";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Proje derleniyor" = "Proje derleniyor";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Projede arama yapılıyor" = "Projede arama yapılıyor";
 /* Sources/MacMaxxingApp/ScreenReadingService.swift */
 "QR içeriği bulundu. Bağlantılar otomatik açılmaz." = "QR içeriği bulundu. Bağlantılar otomatik açılmaz.";
 /* Sources/MacMaxxingApp/ScreenReadingService.swift */
@@ -3570,6 +3636,8 @@
 "Seç…" = "Seç…";
 /* Sources/MacMaxxingApp/Features/ScreenRecorder/RecordingResultCard.swift, Sources/MacMaxxingApp/Features/SelectionBar/SelectionBarFeature.swift, Sources/MacMaxxingApp/ScreenshotShelfController.swift, Sources/MacMaxxingApp/SnippetController.swift, Sources/MacMaxxingApp/TeleprompterWindowController.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SecureShelfDetailView.swift */
 "Sil" = "Sil";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Siliyor" = "Siliyor";
 /* Sources/MacMaxxingApp/Features/SelectionBar/SelectionBarFeature.swift */
 "Simge" = "Simge";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
@@ -3758,6 +3826,8 @@
 "Süre bilinmiyor" = "Süre bilinmiyor";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
 "Süre sınırı olmadan uyanık tutun." = "Süre sınırı olmadan uyanık tutun.";
+/* Sources/MacMaxxingApp/LiveActivities/AgentDetailCard.swift */
+"Süre: %1$@" = "Süre: %1$@";
 /* Sources/MacMaxxingApp/Island/IslandShelfActionMenu.swift */
 "Süre: %1$@. Saniye veya dakika:saniye yazabilirsin." = "Süre: %1$@. Saniye veya dakika:saniye yazabilirsin.";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NextMeetingDetailView.swift */
@@ -3934,6 +4004,10 @@
 "Terminalde claude ile giriş yapın" = "Terminalde claude ile giriş yapın";
 /* Sources/MacMaxxingApp/WidgetPlatform/Capabilities/NetworkHealthCapability.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/PowerStatusLiveDetails.swift */
 "Test adresine ulaşılamadı" = "Test adresine ulaşılamadı";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Testler" = "Testler";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Testler çalıştırılıyor" = "Testler çalıştırılıyor";
 /* Sources/MacMaxxingApp/Features/PaletteFiles/PaletteFilesFeature.swift */
 "Tetikleyici: 3 veya daha fazla karakter yazın ya da ' veya f ile başlayın (örnek 'fatura). ↩ açar, ⌘↩ Finder'da gösterir." = "Tetikleyici: 3 veya daha fazla karakter yazın ya da ' veya f ile başlayın (örnek 'fatura). ↩ açar, ⌘↩ Finder'da gösterir.";
 /* Sources/MacMaxxingApp/Features/PaletteEmoji/PaletteEmojiFeature.swift */
@@ -4218,10 +4292,14 @@
 "Watt değerleri tahminidir" = "Watt değerleri tahminidir";
 /* Sources/MacMaxxingApp/Features/ElementCapture/ElementCaptureViews.swift */
 "Web alanı" = "Web alanı";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Web sayfası okunuyor" = "Web sayfası okunuyor";
 /* Sources/MacMaxxingApp/Features/AppUninstaller/AppUninstallerModels.swift */
 "Web verileri" = "Web verileri";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/FileShelfDetailView.swift */
 "WebP'ye dönüştür" = "WebP'ye dönüştür";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Webde arama yapılıyor" = "Webde arama yapılıyor";
 /* Sources/MacMaxxingApp/QuickSettings/QuickSettingsService.swift */
 "Wi-Fi" = "Wi-Fi";
 /* Sources/MacMaxxingApp/QuickSettings/QuickSettingsService.swift */
@@ -4490,6 +4568,8 @@
 "Yandan Kayma" = "Yandan Kayma";
 /* Sources/MacMaxxingApp/Features/SelectionBar/SelectionBarController.swift */
 "Yapıştırılamadı; sonuç panoya kopyalandı." = "Yapıştırılamadı; sonuç panoya kopyalandı.";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Yardımcı ajan çalışıyor" = "Yardımcı ajan çalışıyor";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Yarı saydam yüzey ve ince ışık kenarı; ağır kontur yok" = "Yarı saydam yüzey ve ince ışık kenarı; ağır kontur yok";
 /* Sources/MacMaxxingApp/SecureShelfStore.swift */
@@ -4550,6 +4630,8 @@
 "Yeni bir hız testi başlatabilirsiniz." = "Yeni bir hız testi başlatabilirsiniz.";
 /* Sources/MacMaxxingApp/FocusTimer/FocusTimerService.swift */
 "Yeni bir odak seansına hazır mısın?" = "Yeni bir odak seansına hazır mısın?";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"Yeni dosya oluşturuluyor" = "Yeni dosya oluşturuluyor";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Yeni ekran görüntülerini rafta göster" = "Yeni ekran görüntülerini rafta göster";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/ClipboardHistoryDetailView.swift */
@@ -4866,7 +4948,7 @@
 "Çalışmaya devam edebilirsin. Sıradaki limit:" = "Çalışmaya devam edebilirsin. Sıradaki limit:";
 /* Sources/MacMaxxingCore/WidgetPackage.swift */
 "Çalıştırılabilir indirmeler" = "Çalıştırılabilir indirmeler";
-/* Sources/MacMaxxingApp/Features/PaletteApps/PaletteAppsFeature.swift, Sources/MacMaxxingApp/Features/QuickTerminal/QuickTerminalView.swift, Sources/MacMaxxingApp/Island/IslandFocusTimerTile.swift, Sources/MacMaxxingApp/LiveActivities/LiveActivityAgentsSource.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/TeleprompterDetailView.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/TimeMachineDetailView.swift */
+/* Sources/MacMaxxingApp/Features/PaletteApps/PaletteAppsFeature.swift, Sources/MacMaxxingApp/Features/QuickTerminal/QuickTerminalView.swift, Sources/MacMaxxingApp/Island/IslandFocusTimerTile.swift, Sources/MacMaxxingApp/LiveActivities/AgentDetailCard.swift, Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift, Sources/MacMaxxingApp/LiveActivities/LiveActivityAgentsSource.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/TeleprompterDetailView.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/TimeMachineDetailView.swift */
 "Çalışıyor" = "Çalışıyor";
 /* Sources/MacMaxxingApp/Features/MCPServer/MCPServerFeature.swift */
 "Çalışıyor · 127.0.0.1:%1$@" = "Çalışıyor · 127.0.0.1:%1$@";
@@ -5106,7 +5188,7 @@
 "İmlecin yanında aç" = "İmlecin yanında aç";
 /* Sources/MacMaxxingApp/SystemHUD/SystemHUDLogic.swift */
 "İnce" = "İnce";
-/* Sources/MacMaxxingApp/WidgetPlatform/Capabilities/GitHubNotificationsCapability.swift */
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift, Sources/MacMaxxingApp/WidgetPlatform/Capabilities/GitHubNotificationsCapability.swift */
 "İnceleme" = "İnceleme";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/GitHubCenterDetailView.swift */
 "İncelemeler, bildirimler ve CI kontrolleri" = "İncelemeler, bildirimler ve CI kontrolleri";
@@ -5158,6 +5240,8 @@
 "İndirme tamamlandı ancak son dosya doğrulanamadı. İndirilenler klasörünü kontrol edin." = "İndirme tamamlandı ancak son dosya doğrulanamadı. İndirilenler klasörünü kontrol edin.";
 /* Sources/MacMaxxingCore/AppSettings.swift */
 "İndirmeler" = "İndirmeler";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"İnternet" = "İnternet";
 /* Sources/MacMaxxingApp/UpdateChecker.swift */
 "İnternet bağlantısı olmadığı için güncellemeler denetlenemedi" = "İnternet bağlantısı olmadığı için güncellemeler denetlenemedi";
 /* Sources/MacMaxxingApp/LiveActivities/ConnectivityActivities.swift */
@@ -5168,8 +5252,12 @@
 "İnternet yok" = "İnternet yok";
 /* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift */
 "İnternete bağlanınca widget kataloğu yeniden okunur." = "İnternete bağlanınca widget kataloğu yeniden okunur.";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"İnternete erişmek istiyor" = "İnternete erişmek istiyor";
 /* Sources/MacMaxxingCore/WidgetPackage.swift */
 "İnternetten dosya indirmek için yardımcı araçları çalıştırabilir." = "İnternetten dosya indirmek için yardımcı araçları çalıştırabilir.";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"İnternetten veri alınıyor" = "İnternetten veri alınıyor";
 /* Sources/MacMaxxingApp/Dashboard/Editor/WidgetDirectResizeControls.swift, Sources/MacMaxxingApp/Features/Dictation/DictationCapsuleView.swift, Sources/MacMaxxingApp/Features/LocalNetworkSend/LocalSendViews.swift, Sources/MacMaxxingApp/InlineUpdateDriver.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/FileShelfDetailView.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SecureShelfDetailView.swift */
 "İptal" = "İptal";
 /* Sources/MacMaxxingApp/Features/Dictation/DictationCapsuleView.swift, Sources/MacMaxxingApp/WidgetPlatform/Capabilities/FilesShelfCapability.swift */
@@ -5320,6 +5408,8 @@
 "“%1$@” adlı bir öğe zaten var." = "“%1$@” adlı bir öğe zaten var.";
 /* Sources/MacMaxxingApp/Features/Dictation/DictationModels.swift */
 "“%1$@” için bu Mac'te cihaz içi tanıma modeli yok. Konuşma sunucuya gönderilmediği için dikte başlatılmadı; başka bir dil seçebilirsiniz." = "“%1$@” için bu Mac'te cihaz içi tanıma modeli yok. Konuşma sunucuya gönderilmediği için dikte başlatılmadı; başka bir dil seçebilirsiniz.";
+/* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
+"“%1$@” komutunu çalıştırmak istiyor" = "“%1$@” komutunu çalıştırmak istiyor";
 /* Sources/MacMaxxingApp/Features/LocalNetworkSend/LocalSendProtocol.swift */
 "“%1$@” okunamadı." = "“%1$@” okunamadı.";
 /* Sources/MacMaxxingApp/Features/ScreenRecorder/ScreenRecorderAlerts.swift */

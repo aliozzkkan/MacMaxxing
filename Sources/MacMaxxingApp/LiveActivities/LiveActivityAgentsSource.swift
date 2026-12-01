@@ -58,8 +58,9 @@ struct AgentProviderPreferences: @unchecked Sendable {
     var enabledProviders: Set<AgentProvider> { Set(AgentProvider.allCases.filter(isEnabled)) }
 }
 
-/// Günlükten çıkarılan tek adım. Yalnızca araç adı, dosya adı ve değişen satır SAYILARI taşır;
-/// mesaj, komut, dosya içeriği veya tam yol asla alınmaz.
+/// Günlükten çıkarılan tek adım. Araç adı, dosya adı, değişen satır SAYILARI, komutun yalnızca
+/// TÜRÜ ve modelin araç çağrısına yazdığı kısa açıklama taşır; mesaj, komut metni, dosya içeriği
+/// veya tam yol asla alınmaz.
 struct AgentStep: Equatable, Sendable {
     var provider: AgentProvider
     var tool: String
@@ -70,6 +71,12 @@ struct AgentStep: Equatable, Sendable {
     /// Aynı adımın sonraki yoklamalarda yeniden sayılmaması için günlükteki çağrı kimliği.
     var id: String?
     var at: Date?
+    /// Modelin araca yazdığı tek satırlık açıklama (`description`, `explanation`); kısaltılmış.
+    var note: String?
+    /// Kabuk adımlarında komutun türü (test, derleme…); komut metni değil.
+    var command: AgentCommandKind?
+    /// Görev listesi adımlarında planın özeti.
+    var plan: AgentPlan?
 
     var text: String { target.map { "\(tool) \($0)" } ?? tool }
     var hasLineChanges: Bool { added + removed > 0 }
@@ -80,6 +87,8 @@ struct AgentTail: Equatable, Sendable {
     var steps: [AgentStep] = []
     /// Oturumun çalışma klasörünün yalnızca son bileşeni.
     var project: String?
+    /// Ajanın çalıştığı uygulama (günlük söylüyorsa).
+    var host: AgentHost?
 }
 
 /// Günlük satırlarını adımlara çeviren saf ayrıştırıcı.
@@ -106,11 +115,14 @@ enum AgentLogParser {
             switch provider {
             case .claude:
                 if let cwd = object["cwd"] as? String, let name = basename(cwd) { tail.project = name }
+                if let host = AgentHost.claude(entrypoint: object["entrypoint"] as? String) { tail.host = host }
                 tail.steps.append(contentsOf: claudeSteps(object).map { var step = $0; step.at = at; return step })
             case .codex:
                 if let payload = object["payload"] as? [String: Any], let cwd = payload["cwd"] as? String, let name = basename(cwd) {
                     tail.project = name
                 }
+                if let payload = object["payload"] as? [String: Any],
+                   let host = AgentHost.codex(originator: payload["originator"] as? String) { tail.host = host }
                 tail.steps.append(contentsOf: codexSteps(object).map { var step = $0; step.at = at; return step })
             case .cursor:
                 tail.steps.append(contentsOf: cursorSteps(object).map { var step = $0; step.at = at; return step })
@@ -172,8 +184,10 @@ enum AgentLogParser {
                 target = basename(input["file_path"] as? String ?? input["notebook_path"] as? String ?? input["path"] as? String)
             }
             let counts = claudeCounts(tool: name, input: input)
-            return AgentStep(provider: .claude, tool: label(name), target: target,
-                             added: counts.added, removed: counts.removed, id: item["id"] as? String)
+            var step = AgentStep(provider: .claude, tool: label(name), target: target,
+                                 added: counts.added, removed: counts.removed, id: item["id"] as? String)
+            narrate(&step, name: name, input: input)
+            return step
         }
     }
 
@@ -184,7 +198,10 @@ enum AgentLogParser {
         let callID = payload["call_id"] as? String
         switch kind {
         case "local_shell_call":
-            return [AgentStep(provider: .codex, tool: "Bash", target: nil, id: callID)]
+            let action = payload["action"] as? [String: Any]
+            var step = AgentStep(provider: .codex, tool: "Bash", target: nil, id: callID)
+            step.command = AgentCommandClassifier.kind(arguments: action?["command"] as? [String] ?? [])
+            return [step]
         case "function_call", "custom_tool_call":
             guard let name = payload["name"] as? String else { return [] }
             if name == "apply_patch" {
@@ -196,13 +213,48 @@ enum AgentLogParser {
                 step.id = callID
                 return [step]
             }
+            let arguments = jsonObject(payload["arguments"] ?? payload["input"])
             if ["shell", "exec_command", "shell_command", "container.exec"].contains(name) {
-                return [AgentStep(provider: .codex, tool: "Bash", target: nil, id: callID)]
+                var step = AgentStep(provider: .codex, tool: "Bash", target: nil, id: callID)
+                step.command = commandKind(arguments)
+                step.note = AgentNarration.clean(arguments["description"] as? String)
+                return [step]
             }
-            return [AgentStep(provider: .codex, tool: label(name), target: nil, id: callID)]
+            var step = AgentStep(provider: .codex, tool: label(name), target: nil, id: callID)
+            narrate(&step, name: name, input: arguments)
+            return [step]
         default:
             return []
         }
+    }
+
+    /// Araç girdisinden kısa açıklama, komut türü ve plan; içerik dışarı taşınmaz.
+    static func narrate(_ step: inout AgentStep, name: String, input: [String: Any]) {
+        for key in ["description", "explanation"] {
+            if let value = input[key] as? String, let note = AgentNarration.clean(value) { step.note = note; break }
+        }
+        if step.tool == "Bash" || ["bash", "shell", "run_shell_command", "run_terminal_cmd", "run_terminal_command",
+                                   "powershell", "terminal", "execute", "write_bash"].contains(name.lowercased()) {
+            step.command = commandKind(input)
+        }
+        if AgentPlan.toolNames.contains(name.lowercased()) { step.plan = AgentPlan.parse(input) }
+    }
+
+    /// `command` / `cmd` (metin ya da dizi) → tür. Metin saklanmaz.
+    static func commandKind(_ input: [String: Any]) -> AgentCommandKind? {
+        for key in ["command", "cmd", "commandLine", "script"] {
+            if let text = input[key] as? String { return AgentCommandClassifier.kind(text) }
+            if let parts = input[key] as? [String] { return AgentCommandClassifier.kind(arguments: parts) }
+        }
+        return nil
+    }
+
+    /// Sözlük ya da JSON metni → sözlük.
+    static func jsonObject(_ value: Any?) -> [String: Any] {
+        if let dict = value as? [String: Any] { return dict }
+        if let string = value as? String, let data = string.data(using: .utf8),
+           let dict = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] { return dict }
+        return [:]
     }
 
     /// `*** Update File: a/b.swift` satırından ilk dosyayı alır.
@@ -268,6 +320,8 @@ struct AgentSample: Equatable, Sendable {
     var project: String?
     /// Oturum dosyasının yolu; toplam sayımı oturum değişince sıfırlamak için.
     var sessionKey: String?
+    /// Ajanın çalıştığı uygulama; düğme buna geçer.
+    var host: AgentHost?
 }
 
 /// Oturum dosyası başına çalışan toplam (+/− satır). Kuyruk pencereleri üst üste bindiği için
@@ -415,7 +469,8 @@ enum AgentLogLocator {
             modified: candidate.modified,
             steps: steps,
             project: parsed.project ?? candidate.projectHint,
-            sessionKey: candidate.url.path
+            sessionKey: candidate.url.path,
+            host: parsed.host ?? AgentHost.fallback(for: candidate.provider)
         )
     }
 }
@@ -480,15 +535,22 @@ final class LiveActivityAgentsSource: LiveActivitySource {
         return AgentActivityPolicy.pollInterval(hasCandidate: AgentActivityPolicy.isCandidate(modified: sample.modified, now: now))
     }
 
-    static func activity(for sample: AgentSample, now: Date, total: (added: Int, removed: Int)? = nil) -> LiveActivity? {
+    static func activity(
+        for sample: AgentSample, now: Date, total: (added: Int, removed: Int)? = nil,
+        showNotes: Bool = AgentNarrationPreferences.shared.showsDescriptions
+    ) -> LiveActivity? {
         guard AgentActivityPolicy.isActive(modified: sample.modified, now: now), let last = sample.steps.last else { return nil }
         let name = sample.provider.displayName
-        let recent = sample.steps.suffix(AgentActivityPolicy.maximumCardLines).reversed()
         let icon = AIUsageProviderIconAsset.image(for: name)
         let counts = total ?? sample.steps.reduce((0, 0)) { ($0.0 + $1.added, $0.1 + $1.removed) }
+        let headline = AgentNarration.sentence(last, showNotes: showNotes)
+        let verb = AgentNarration.verb(last)
         let trailing: LiveActivityTrailing = counts.0 + counts.1 > 0
-            ? .agentStep(tool: last.tool, target: last.target, added: counts.0, removed: counts.1)
-            : .twoLine(last.tool, last.target)
+            ? .agentStep(tool: verb, target: last.target, added: counts.0, removed: counts.1)
+            : .twoLine(verb, last.target)
+        let allRows = AgentCardRow.merged(sample.steps.reversed().map { AgentCardRow($0, showNotes: showNotes) })
+        var plan = sample.steps.last(where: { $0.plan != nil })?.plan
+        if !showNotes { plan?.current = nil }
         return LiveActivity(
             id: activityID,
             kind: .agents,
@@ -496,16 +558,21 @@ final class LiveActivityAgentsSource: LiveActivitySource {
             leading: icon.map { .image($0) } ?? .symbol("sparkles"),
             trailing: trailing,
             tint: sample.provider.tint,
-            accessibilityLabel: L10n.tr("\(name) çalışıyor: \(last.text)"),
+            accessibilityLabel: L10n.tr("\(name) çalışıyor: \(headline)"),
             expiresAt: sample.modified.addingTimeInterval(AgentActivityPolicy.idleLimit),
-            detailLines: recent.map(\.text),
+            detailLines: allRows.prefix(AgentActivityPolicy.maximumCardLines).map(\.title),
             agentDetail: AgentCardDetail(
                 providerName: name,
                 project: sample.project,
                 startedAt: sample.steps.first?.at,
                 added: counts.0,
                 removed: counts.1,
-                rows: sample.steps.suffix(AgentCardDetail.maximumRows).reversed().map(AgentCardRow.init)
+                rows: Array(allRows.dropFirst().prefix(AgentCardDetail.maximumRows)),
+                headline: headline,
+                plan: plan,
+                summary: AgentNarration.summary(sample.steps),
+                provider: sample.provider,
+                host: sample.host
             )
         )
     }

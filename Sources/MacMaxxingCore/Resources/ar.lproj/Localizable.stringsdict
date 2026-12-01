@@ -542,5 +542,101 @@
 			<string>انقضى وقت بدء %lld من الأحداث المدرجة.</string>
 		</dict>
 	</dict>
+	<key>%1$lld arama</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld عمليات بحث</string>
+			<key>one</key>
+			<string>عملية بحث واحدة</string>
+			<key>two</key>
+			<string>عمليتا بحث</string>
+			<key>few</key>
+			<string>%lld عمليات بحث</string>
+			<key>many</key>
+			<string>%lld عملية بحث</string>
+			<key>other</key>
+			<string>%lld عملية بحث</string>
+		</dict>
+	</dict>
+	<key>%1$lld dosya değişti</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld ملف تم تغييره</string>
+			<key>one</key>
+			<string>ملف واحد تم تغييره</string>
+			<key>two</key>
+			<string>ملفان تم تغييرهما</string>
+			<key>few</key>
+			<string>%lld ملفات تم تغييرها</string>
+			<key>many</key>
+			<string>%lld ملفًا تم تغييره</string>
+			<key>other</key>
+			<string>%lld ملف تم تغييره</string>
+		</dict>
+	</dict>
+	<key>%1$lld dosya okundu</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld ملف تمت قراءته</string>
+			<key>one</key>
+			<string>ملف واحد تمت قراءته</string>
+			<key>two</key>
+			<string>ملفان تمت قراءتهما</string>
+			<key>few</key>
+			<string>%lld ملفات تمت قراءتها</string>
+			<key>many</key>
+			<string>%lld ملفًا تمت قراءته</string>
+			<key>other</key>
+			<string>%lld ملف تمت قراءته</string>
+		</dict>
+	</dict>
+	<key>%1$lld komut</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count1@</string>
+		<key>count1</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>zero</key>
+			<string>%lld أوامر</string>
+			<key>one</key>
+			<string>أمر واحد</string>
+			<key>two</key>
+			<string>أمران</string>
+			<key>few</key>
+			<string>%lld أوامر</string>
+			<key>many</key>
+			<string>%lld أمرًا</string>
+			<key>other</key>
+			<string>%lld أمر</string>
+		</dict>
+	</dict>
 </dict>
 </plist>
