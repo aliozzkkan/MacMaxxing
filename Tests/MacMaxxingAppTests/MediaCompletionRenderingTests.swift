@@ -20,12 +20,12 @@ final class MediaCompletionRenderingTests: LocalizedTestCase {
     }
 
     private func queue(_ count: Int) -> [NowPlayingQueueItem] {
-        (1...count).map {
-            NowPlayingQueueItem(
-                id: "\(1000 + $0)",
-                title: $0 == 3 ? "Çok uzun bir parça adı taşmamalı ve tek satırda kesilmeli" : "Parça \($0)",
-                artist: "Sanatçı \($0)", duration: TimeInterval(170 + $0 * 7)
-            )
+        // Split into typed steps: older Swift compilers time out type-checking the one-expression form.
+        (1...count).map { (index: Int) -> NowPlayingQueueItem in
+            let id: String = String(1000 + index)
+            let title: String = index == 3 ? "Çok uzun bir parça adı taşmamalı ve tek satırda kesilmeli" : "Parça \(index)"
+            let seconds: Int = 170 + index * 7
+            return NowPlayingQueueItem(id: id, title: title, artist: "Sanatçı \(index)", duration: TimeInterval(seconds))
         }
     }
 
