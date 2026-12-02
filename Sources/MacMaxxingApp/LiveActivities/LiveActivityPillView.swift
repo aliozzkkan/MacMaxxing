@@ -474,7 +474,7 @@ struct LiveActivityTrailingView: View {
         case .countdown(let date):
             GatedTimelineView(interval: 1, until: date) { now in
                 Text(LiveActivityFormat.countdown(date.timeIntervalSince(now)))
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .islandFont(IslandTheme.Typography.headlineRounded)
                     .monospacedDigit()
                     .foregroundStyle(tint)
                     .lineLimit(1)
@@ -483,7 +483,7 @@ struct LiveActivityTrailingView: View {
         case .elapsed(let start):
             GatedTimelineView(interval: 1) { now in
                 Text(LiveActivityFormat.elapsed(now.timeIntervalSince(start)))
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .islandFont(IslandTheme.Typography.headlineRounded)
                     .monospacedDigit()
                     .foregroundStyle(tint)
                     .lineLimit(1)
