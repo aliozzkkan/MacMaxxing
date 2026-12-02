@@ -547,13 +547,16 @@ private final class CameraStudioModel: ObservableObject {
         recordingDuration = 0
         statusMessage = L10n.tr("Kaydediliyor")
         recordingTimer?.invalidate()
+        // Süre sayaç artışıyla değil başlangıç tarihinden hesaplanır (gecikme/kayma birikmez).
+        let startedAt = Date()
         recordingTimer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
             Task { @MainActor in
                 guard let self else { return }
-                self.recordingDuration += 0.25
+                self.recordingDuration = Date().timeIntervalSince(startedAt)
                 self.refreshAudioLevel()
             }
         }
+        recordingTimer?.tolerance = 0.05
     }
 
     func finishRecording(_ result: Result<URL, Error>) {

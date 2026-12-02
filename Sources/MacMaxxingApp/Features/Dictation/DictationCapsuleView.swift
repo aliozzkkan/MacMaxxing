@@ -273,6 +273,7 @@ final class DictationPanelController: DictationPresenting {
         tickTimer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak session] _ in
             MainActor.assumeIsolated { session?.tick() }
         }
+        tickTimer?.tolerance = 0.03
     }
 
     func showToast(_ message: String, isWarning: Bool) {

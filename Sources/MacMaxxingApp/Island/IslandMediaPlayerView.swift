@@ -124,15 +124,15 @@ struct IslandMediaPlayerView: View {
     /// oynatıcı sütununun sınırında kırpılır ve cam katmanına dokunmaz.
     @ViewBuilder
     private var ambientGlow: some View {
-        if let artwork = model.artwork {
+        if let artwork = model.artwork, let glow = ArtworkAmbientImage.image(for: artwork) {
             GeometryReader { proxy in
                 let side = artworkSize * 1.9
-                Image(nsImage: artwork)
+                // Bulanıklık ve doygunluk kapak değişince bir kez önceden hesaplanır (CoreImage, önbellekli).
+                Image(nsImage: glow)
                     .resizable()
+                    .interpolation(.high)
                     .aspectRatio(contentMode: .fill)
                     .frame(width: side, height: side)
-                    .saturation(1.35)
-                    .blur(radius: 34)
                     .opacity(isPlaying ? 0.34 : 0.2)
                     .mask(
                         RadialGradient(

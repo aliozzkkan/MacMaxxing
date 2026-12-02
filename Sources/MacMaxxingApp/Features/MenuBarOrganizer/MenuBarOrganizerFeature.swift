@@ -174,6 +174,7 @@ final class MenuBarOrganizerFeature: AppFeature {
                 self?.syncTicker()
             }
         }
+        ticker?.tolerance = 0.2
     }
 
     private func applyHotkey() {

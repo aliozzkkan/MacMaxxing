@@ -30,7 +30,7 @@ private struct MenuBarCenterHost: View {
 /// Owns the panel that drops from the status item. Nothing runs while it is closed.
 @MainActor
 final class MenuBarCenterController {
-    static let refreshInterval: TimeInterval = 1.5
+    static let refreshInterval: TimeInterval = 5
 
     private let context: FeatureContext
     private let tilesProvider: () -> [MenuBarTile]
@@ -161,11 +161,11 @@ final class MenuBarCenterController {
                 guard let self else { return }
                 if IslandModel.shared.isPanelVisible { self.hide(); return }
                 await IslandModel.shared.refresh()
-                let muted = await Task.detached { SystemControlService.read().isMuted }.value
+                let muted = await Task.detached { SystemControlService.readMuted() }.value
                 guard !Task.isCancelled else { return }
                 self.isMuted = muted
                 self.viewModel.snapshot = self.collect()
-                try? await Task.sleep(nanoseconds: UInt64(Self.refreshInterval * 1_000_000_000))
+                try? await Task.sleepWhileActive(for: .seconds(Self.refreshInterval), tolerance: .milliseconds(500))
             }
         }
     }

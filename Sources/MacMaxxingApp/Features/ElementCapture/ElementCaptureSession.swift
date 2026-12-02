@@ -69,6 +69,7 @@ final class ElementCaptureSession {
         accessibilityTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.refreshAccessibility() }
         }
+        accessibilityTimer?.tolerance = 0.3
         updateCards()
         pointerMoved(to: CaptureSystem.pointerLocation())
     }

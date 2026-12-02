@@ -120,6 +120,7 @@ final class SecureShelfStore: ObservableObject {
             timer = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in
                 MainActor.assumeIsolated { self?.checkAutoLock() }
             }
+            timer?.tolerance = 1
             if !unreadableRecords.isEmpty { showUnreadableRecords() }
         } catch {
             guard ticket == sessionID else { return }

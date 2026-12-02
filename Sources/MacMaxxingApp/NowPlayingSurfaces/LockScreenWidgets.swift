@@ -367,6 +367,7 @@ final class LockScreenWidgetProvider {
         let ticker = Foundation.Timer(timeInterval: Self.refreshInterval, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.scheduleRefresh() }
         }
+        ticker.tolerance = Self.refreshInterval * 0.1
         RunLoop.main.add(ticker, forMode: .common)
         self.ticker = ticker
     }

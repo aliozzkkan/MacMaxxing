@@ -1,3 +1,4 @@
+import CoreAudio
 import Foundation
 import MacMaxxingCore
 
@@ -32,7 +33,7 @@ enum SystemControlService {
 
     static func read() -> SystemControlSnapshot {
         let volume = readOutputVolume()
-        let muted = readOutputMuted() ?? false
+        let muted = readMuted()
         return SystemControlSnapshot(volumePercent: volume, isMuted: muted)
     }
 
@@ -79,6 +80,39 @@ enum SystemControlService {
             return nil
         }
         return Int(output.trimmingCharacters(in: .whitespacesAndNewlines))
+    }
+
+    /// Sessiz durumu önce CoreAudio'dan (süreç başlatmadan), olmazsa AppleScript'ten okur.
+    static func readMuted() -> Bool {
+        coreAudioOutputMuted() ?? readOutputMuted() ?? false
+    }
+
+    static func coreAudioOutputMuted() -> Bool? {
+        var device = AudioObjectID(kAudioObjectUnknown)
+        var size = UInt32(MemoryLayout<AudioObjectID>.size)
+        var defaultOutput = AudioObjectPropertyAddress(
+            mSelector: kAudioHardwarePropertyDefaultOutputDevice,
+            mScope: kAudioObjectPropertyScopeGlobal,
+            mElement: kAudioObjectPropertyElementMain
+        )
+        guard AudioObjectGetPropertyData(AudioObjectID(kAudioObjectSystemObject), &defaultOutput, 0, nil, &size, &device) == noErr,
+              device != kAudioObjectUnknown else { return nil }
+        var values: [Bool] = []
+        for element in [kAudioObjectPropertyElementMain, 1, 2] {
+            var address = AudioObjectPropertyAddress(
+                mSelector: kAudioDevicePropertyMute,
+                mScope: kAudioDevicePropertyScopeOutput,
+                mElement: element
+            )
+            guard AudioObjectHasProperty(device, &address) else { continue }
+            var muted: UInt32 = 0
+            var valueSize = UInt32(MemoryLayout<UInt32>.size)
+            if AudioObjectGetPropertyData(device, &address, 0, nil, &valueSize, &muted) == noErr {
+                values.append(muted != 0)
+                if element == kAudioObjectPropertyElementMain { break }
+            }
+        }
+        return values.isEmpty ? nil : values.allSatisfy { $0 }
     }
 
     private static func readOutputMuted() -> Bool? {

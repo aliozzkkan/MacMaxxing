@@ -864,6 +864,7 @@ final class TeleprompterSpeechRecognizer: ObservableObject {
                 self.restartTask()
             }
         }
+        preemptiveRestartTimer?.tolerance = 5
     }
 
     private func stopPreemptiveTimer() {

@@ -97,8 +97,20 @@ final class SelectionBarController {
             forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.dispatch(.appSwitch) }
         }
-        tickTimer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
-            MainActor.assumeIsolated { self?.dispatch(.tick) }
+    }
+
+    /// Boşta kapanma sayacı yalnızca seçim çubuğu görünürken çalışır; görünmüyorsa zamanlayıcı yoktur.
+    private func syncTickTimer() {
+        if state.isVisible {
+            guard tickTimer == nil else { return }
+            let timer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
+                MainActor.assumeIsolated { self?.dispatch(.tick) }
+            }
+            timer.tolerance = 0.25
+            tickTimer = timer
+        } else {
+            tickTimer?.invalidate()
+            tickTimer = nil
         }
     }
 
@@ -148,6 +160,7 @@ final class SelectionBarController {
 
     private func dispatch(_ event: SelectionBarDismissalState.Event) {
         if state.handle(event, now: now) { hideAll(animated: true) }
+        syncTickTimer()
     }
 
     private func handleMouseUp(flags: NSEvent.ModifierFlags, clickCount: Int) {
@@ -206,11 +219,13 @@ final class SelectionBarController {
         panel.setFrame(placement.frame, display: false)
         panel.alphaValue = 1
         state.show(now: now)
+        syncTickTimer()
         panel.orderFrontRegardless()
     }
 
     private func hideAll(animated: Bool) {
         state.hide()
+        syncTickTimer()
         translateModel = nil
         for target in [panel, popoverPanel] {
             guard let target, target.isVisible else { continue }
