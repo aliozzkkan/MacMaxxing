@@ -237,19 +237,51 @@ final class ComponentKitRenderingTests: LocalizedTestCase {
 
     @MainActor
     func testToggleReadsMirroredSettingAndEmitsSettingAction() throws {
-        var received: [(String, JSONValue)] = []
+        for isOn in [true, false] {
+            var received: [(String, JSONValue)] = []
+            let window = hostWindow(WidgetRecipeView(
+                node: .toggle(title: "Ağı göster", key: "showNetwork"),
+                state: .object(["settings": .object(["showNetwork": .bool(isOn)])]),
+                locale: [:], accent: .action, fontScale: 1,
+                onAction: { received.append(($0, $1)) }
+            ))
+            // Only the switch is clickable; find it on the row.
+            for x in stride(from: 4.0, to: 200, by: 8) where received.isEmpty {
+                try click(window, at: NSPoint(x: x, y: window.contentLayoutRect.height - 10))
+            }
+            XCTAssertEqual(received.map(\.0), ["setting:showNetwork"])
+            XCTAssertEqual(received.map(\.1), [.bool(!isOn)], "toggle must read state.settings.<key>")
+        }
+    }
+
+    /// Hosted AppKit switches made the tiles with several toggles the most expensive ones to open and animate.
+    @MainActor
+    func testToggleHostsNoAppKitControl() throws {
         let window = hostWindow(WidgetRecipeView(
             node: .toggle(title: "Ağı göster", key: "showNetwork"),
-            state: .object(["settings": .object(["showNetwork": .bool(true)])]),
-            locale: [:], accent: .action, fontScale: 1,
-            onAction: { received.append(($0, $1)) }
+            state: .object([:]), locale: [:], accent: .action, fontScale: 1, onAction: { _, _ in }
         ))
-        let control = try XCTUnwrap(allSubviews(of: try XCTUnwrap(window.contentView)).compactMap { $0 as? NSSwitch }.first)
-        XCTAssertEqual(control.state, .on, "toggle must read state.settings.<key>")
-        control.performClick(nil)
-        RunLoop.current.run(until: Date().addingTimeInterval(0.05))
-        XCTAssertEqual(received.map(\.0), ["setting:showNetwork"])
-        XCTAssertEqual(received.map(\.1), [.bool(false)])
+        let controls = allSubviews(of: try XCTUnwrap(window.contentView)).filter { $0 is NSControl }
+        XCTAssertTrue(controls.isEmpty, "\(controls)")
+    }
+
+    /// A stepped system slider draws one tick layer per step (61 for the password length).
+    @MainActor
+    func testSliderLayersDoNotGrowWithItsSteps() throws {
+        func layerCount(_ layer: CALayer?) -> Int {
+            guard let layer else { return 0 }
+            return 1 + (layer.sublayers ?? []).reduce(0) { $0 + layerCount($1) }
+        }
+        func layers(max: Double) throws -> Int {
+            let window = hostWindow(WidgetRecipeView(
+                node: .slider(key: "length", range: 4...max, step: 1, action: nil),
+                state: .object(["settings": .object(["length": .number(6)])]),
+                locale: [:], accent: .action, fontScale: 1, onAction: { _, _ in }
+            ))
+            window.contentView?.layoutSubtreeIfNeeded()
+            return layerCount(try XCTUnwrap(window.contentView).layer)
+        }
+        XCTAssertEqual(try layers(max: 64), try layers(max: 8))
     }
 
     func testToneMapsToHostAccentRoles() {
@@ -284,6 +316,18 @@ final class ComponentKitRenderingTests: LocalizedTestCase {
     }
 
     // MARK: - Helpers
+
+    @MainActor
+    private func click(_ window: NSWindow, at point: NSPoint) throws {
+        for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
+            window.sendEvent(try XCTUnwrap(NSEvent.mouseEvent(
+                with: type, location: point, modifierFlags: [],
+                timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window.windowNumber,
+                context: nil, eventNumber: 0, clickCount: 1, pressure: 1
+            )))
+            RunLoop.current.run(until: Date().addingTimeInterval(0.05))
+        }
+    }
 
     private func loadFixture() throws -> RecipeFixture {
         let url = try XCTUnwrap(

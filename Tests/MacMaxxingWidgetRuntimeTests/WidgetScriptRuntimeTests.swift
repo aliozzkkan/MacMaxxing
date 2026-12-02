@@ -610,8 +610,8 @@ final class WidgetScriptRuntimeTests: XCTestCase {
             watchdog: watchdog
         )
         await harness.runtime.start()
-        // The sampler jumps 200 MiB between the beginning and the end of the call.
-        sampler.advanceOnEachRead(by: 200 * 1_048_576)
+        // The sampler jumps 600 MiB (past the hard limit) between the beginning and the end of the call.
+        sampler.advanceOnEachRead(by: 600 * 1_048_576)
         await harness.runtime.send(action: "grow", payload: .null)
 
         let suspended = await harness.recorder.waitFor {

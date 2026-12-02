@@ -15,7 +15,8 @@
     "Sources/MacMaxxingApp/QuickEntry/QuickEntryParser.swift": 840,
     "Sources/MacMaxxingApp/WidgetPlatform/PackageWidgetTile.swift": 837,
     "Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift": 921,
-    "Sources/MacMaxxingWidgetFoundation/ComponentKit/ComponentKitInputParts.swift": 847,
+    "Sources/MacMaxxingWidgetFoundation/ComponentKit/ComponentKitInputParts.swift": 850,
+    "Sources/MacMaxxingWidgetFoundation/ComponentKit/ComponentKitParts.swift": 851,
     "Sources/MacMaxxingWidgetRuntime/WidgetScriptRuntime.swift": 1295
   }
 }

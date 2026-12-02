@@ -695,9 +695,65 @@ struct ComponentKitToggle: View {
                 .truncationMode(.tail)
                 .foregroundStyle(WidgetInk.fg(0.78))
         }
-        .toggleStyle(.switch)
-        .controlSize(.mini)
-        .tint(accent.color(actionColor: actionColor))
+        .toggleStyle(ComponentKitSwitchStyle(tint: accent.color(actionColor: actionColor)))
+    }
+}
+
+/// The mini switch drawn in SwiftUI. The system style hosts one AppKit `NSSwitch` per toggle, which is
+/// laid out again on every frame of the panel animation; tiles with several toggles visibly stuttered.
+struct ComponentKitSwitchStyle: ToggleStyle {
+    static let trackSize = CGSize(width: 26, height: 15)
+    private static let knobInset: CGFloat = 1.5
+
+    let tint: Color
+
+    func makeBody(configuration: Configuration) -> some View {
+        Switch(configuration: configuration, tint: tint)
+    }
+
+    private struct Switch: View {
+        let configuration: Configuration
+        let tint: Color
+        @Environment(\.widgetCardSurfaceStyle) private var surfaceStyle
+        @Environment(\.accessibilityReduceMotion) private var reduceMotion
+        @Environment(\.isEnabled) private var isEnabled
+
+        var body: some View {
+            let isOn = configuration.isOn
+            HStack(spacing: 8) {
+                configuration.label
+                Button { configuration.isOn.toggle() } label: {
+                    Capsule()
+                        .fill(track(isOn: isOn))
+                        .overlay { Capsule().strokeBorder(WidgetInk.fg(0.14), lineWidth: 1) }
+                        .overlay(alignment: isOn ? .trailing : .leading) {
+                            Circle()
+                                .fill(knob(isOn: isOn))
+                                .padding(ComponentKitSwitchStyle.knobInset)
+                                .aspectRatio(1, contentMode: .fit)
+                        }
+                        .frame(width: ComponentKitSwitchStyle.trackSize.width, height: ComponentKitSwitchStyle.trackSize.height)
+                        .contentShape(Capsule())
+                        .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: isOn)
+                }
+                .buttonStyle(.plain)
+            }
+            .opacity(isEnabled ? 1 : 0.5)
+            .accessibilityRepresentation {
+                Toggle(isOn: configuration.$isOn) { configuration.label }
+            }
+        }
+
+        private func track(isOn: Bool) -> AnyShapeStyle {
+            guard isOn else { return AnyShapeStyle(WidgetInk.fg(0.10)) }
+            return surfaceStyle == .glass ? AnyShapeStyle(WidgetInk.fg(0.38)) : AnyShapeStyle(tint)
+        }
+
+        private func knob(isOn: Bool) -> AnyShapeStyle {
+            // On an accent track the knob is white in both panel themes.
+            if isOn, surfaceStyle != .glass { return AnyShapeStyle(Color.white) }
+            return AnyShapeStyle(WidgetInk.fg(isOn ? 0.95 : 0.55))
+        }
     }
 }
 

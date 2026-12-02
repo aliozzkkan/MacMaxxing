@@ -27,18 +27,30 @@ public struct TaskInfoFootprintSampler: WidgetFootprintSampling {
 ///
 /// All widget scripts share the process, so growth cannot be attributed exactly: while calls are running
 /// the watchdog samples the footprint every `interval` (and once more when a call ends, so short calls are
-/// caught too) and blames only the instances whose call was already executing when the growth happened —
-/// each instance is measured from the footprint at the moment its own call began. With no call in
-/// progress no timer runs and nothing is sampled.
+/// caught too). Each instance is measured from the footprint at the moment its own call began, and only
+/// calls already executing when the growth happened are considered. With no call in progress no timer
+/// runs and nothing is sampled.
+///
+/// The footprint is the whole app's (the panel, images, other features), so growth during one call is not
+/// proof against it. Growth that several running calls span blames nobody. Growth during a single call is
+/// a strike; the instance is blamed on its `strikesToBlame`-th strike within `strikeWindow`, or at once
+/// when the growth passes `hardLimitBytes`.
 public final class WidgetMemoryWatchdog: @unchecked Sendable {
     private struct ActiveCall {
         var depth: Int
         var baseline: UInt64
     }
 
+    public static let defaultStrikeWindow: TimeInterval = 600
+
     private let sampler: WidgetFootprintSampling
     private let growthLimitBytes: UInt64
+    private let hardLimitBytes: UInt64
+    private let strikesToBlame: Int
+    private let strikeWindow: TimeInterval
+    private let clock: @Sendable () -> Date
     private let interval: Duration
+    private var strikes: [WidgetInstanceID: [Date]] = [:]
     private let lock = NSLock()
     private var active: [WidgetInstanceID: ActiveCall] = [:]
     private var timer: DispatchSourceTimer?
@@ -49,11 +61,19 @@ public final class WidgetMemoryWatchdog: @unchecked Sendable {
     public init(
         sampler: WidgetFootprintSampling,
         growthLimitBytes: UInt64 = 128 * 1_048_576,
-        interval: Duration = .milliseconds(100)
+        hardLimitBytes: UInt64 = 512 * 1_048_576,
+        strikesToBlame: Int = 2,
+        strikeWindow: TimeInterval = WidgetMemoryWatchdog.defaultStrikeWindow,
+        interval: Duration = .milliseconds(100),
+        clock: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.sampler = sampler
         self.growthLimitBytes = growthLimitBytes
+        self.hardLimitBytes = max(hardLimitBytes, growthLimitBytes)
+        self.strikesToBlame = max(1, strikesToBlame)
+        self.strikeWindow = strikeWindow
         self.interval = interval
+        self.clock = clock
     }
 
     deinit {
@@ -94,19 +114,21 @@ public final class WidgetMemoryWatchdog: @unchecked Sendable {
         guard lock.withLock({ active[instance] != nil }) else { return }
         let sample = sampler.footprintBytes()
         let blamed: [WidgetInstanceID] = lock.withLock {
-            guard var call = active[instance] else { return [] }
-            let exceeded = evaluateLocked(instance, call: &call, sample: sample)
-            call.depth -= 1
-            if call.depth <= 0 {
-                active.removeValue(forKey: instance)
-            } else {
-                active[instance] = call
+            guard active[instance] != nil else { return [] }
+            let blamed = evaluateLocked(sample: sample)
+            if var call = active[instance] {
+                call.depth -= 1
+                if call.depth <= 0 {
+                    active.removeValue(forKey: instance)
+                } else {
+                    active[instance] = call
+                }
             }
             if active.isEmpty {
                 timer?.cancel()
                 timer = nil
             }
-            return exceeded ? [instance] : []
+            return blamed
         }
         notify(blamed)
     }
@@ -126,25 +148,36 @@ public final class WidgetMemoryWatchdog: @unchecked Sendable {
     private func tick() {
         guard lock.withLock({ !active.isEmpty }) else { return }
         let sample = sampler.footprintBytes()
-        let blamed: [WidgetInstanceID] = lock.withLock {
-            var exceeded: [WidgetInstanceID] = []
-            for (instance, var call) in active {
-                if evaluateLocked(instance, call: &call, sample: sample) { exceeded.append(instance) }
-                active[instance] = call
-            }
-            return exceeded
-        }
+        let blamed: [WidgetInstanceID] = lock.withLock { evaluateLocked(sample: sample) }
         notify(blamed)
     }
 
-    /// Updates the peak and reports whether `call` grew past the limit. Once blamed, an instance is measured
-    /// from the current footprint again so one spike is not reported on every tick.
-    private func evaluateLocked(_ instance: WidgetInstanceID, call: inout ActiveCall, sample: UInt64) -> Bool {
-        let growth = sample > call.baseline ? sample - call.baseline : 0
-        peak = max(peak, growth)
-        guard growth > growthLimitBytes else { return false }
-        call.baseline = sample
-        return true
+    /// Updates the peak and returns the instances to blame for growth up to `sample`. Every call that spans
+    /// growth past the limit is measured from `sample` again afterwards, so one spike counts once.
+    private func evaluateLocked(sample: UInt64) -> [WidgetInstanceID] {
+        var spanning: [(WidgetInstanceID, UInt64)] = []
+        for (instance, call) in active {
+            let growth = sample > call.baseline ? sample - call.baseline : 0
+            peak = max(peak, growth)
+            if growth > growthLimitBytes { spanning.append((instance, growth)) }
+        }
+        guard !spanning.isEmpty else { return [] }
+        for (instance, _) in spanning { active[instance]?.baseline = sample }
+        // Several calls span the same growth: it cannot be one script's doing.
+        guard spanning.count == 1, let (instance, growth) = spanning.first else { return [] }
+        if growth > hardLimitBytes {
+            strikes[instance] = nil
+            return [instance]
+        }
+        let now = clock()
+        var recent = (strikes[instance] ?? []).filter { now.timeIntervalSince($0) < strikeWindow }
+        recent.append(now)
+        guard recent.count >= strikesToBlame else {
+            strikes[instance] = recent
+            return []
+        }
+        strikes[instance] = nil
+        return [instance]
     }
 
     private func notify(_ blamed: [WidgetInstanceID]) {

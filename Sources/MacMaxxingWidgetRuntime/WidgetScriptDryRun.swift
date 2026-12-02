@@ -81,7 +81,8 @@ public enum WidgetScriptDryRun {
         )
         let phase = Phase()
         let findings = Findings()
-        let watchdog = WidgetMemoryWatchdog(sampler: sampler)
+        // Only this script runs here, so the footprint growth is its own: report it on the first strike.
+        let watchdog = WidgetMemoryWatchdog(sampler: sampler, strikesToBlame: 1)
         let runtime = WidgetScriptRuntime(
             envelope: envelope,
             instance: WidgetInstanceID(pageID: UUID(), widget: .package(envelope.manifest.id)),

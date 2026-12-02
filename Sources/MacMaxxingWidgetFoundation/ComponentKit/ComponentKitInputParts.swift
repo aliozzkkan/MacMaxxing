@@ -388,6 +388,8 @@ struct ComponentKitStepper: View {
     }
 }
 
+/// Snaps to `step` itself: a stepped system slider draws one tick layer per step, which made wide
+/// ranges (the 61-step password length) expensive to lay out on every frame.
 struct ComponentKitSlider: View {
     let value: Double
     let range: ClosedRange<Double>
@@ -398,21 +400,22 @@ struct ComponentKitSlider: View {
     @Environment(\.widgetActionColor) private var actionColor
 
     var body: some View {
-        Slider(
-            value: Binding(
-                get: { dragging ?? ComponentKitInput.clamped(value, range: range, step: step) },
-                set: { dragging = $0 }
-            ),
-            in: range,
-            step: step
-        ) { editing in
+        let current = dragging ?? snapped(value)
+        Slider(value: Binding(get: { current }, set: { dragging = snapped($0) }), in: range) { editing in
             if !editing, let final = dragging {
-                onCommit(ComponentKitInput.clamped(final, range: range, step: step))
+                onCommit(final)
                 dragging = nil
             }
         }
         .controlSize(.mini)
         .tint(accent.color(actionColor: actionColor))
+        .accessibilityRepresentation {
+            Slider(value: Binding(get: { current }, set: { onCommit(snapped($0)) }), in: range, step: max(step, .ulpOfOne))
+        }
+    }
+
+    private func snapped(_ value: Double) -> Double {
+        ComponentKitInput.clamped(value, range: range, step: step)
     }
 }
 
