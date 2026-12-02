@@ -382,3 +382,11 @@ final class SharedPasteboardTickerTests: XCTestCase {
         subscription.cancel()
     }
 }
+
+final class LocalServersScanTests: XCTestCase {
+    func testListeningPIDsAreUniqueAndOrdered() {
+        let output = "p101\ncnode\nn*:3000\np202\ncpython\nn127.0.0.1:8000\np101\nn[::1]:3001\n"
+        XCTAssertEqual(LocalServersCapability.listeningPIDs(lsofOutput: output), [101, 202])
+        XCTAssertEqual(LocalServersCapability.listeningPIDs(lsofOutput: ""), [])
+    }
+}

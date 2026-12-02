@@ -62,7 +62,7 @@ struct NetworkAppTraffic: Equatable, Sendable {
 /// each process's cumulative bytes; later samples hold the bytes of the interval between two
 /// sample headers. Fed line by line with the time each header arrived.
 struct NetworkTrafficAggregator {
-    static let defaultInterval: TimeInterval = 2
+    static let defaultInterval: TimeInterval = 3
     /// Processes missing from this many samples in a row are forgotten.
     static let missingSamplesBeforeDrop = 30
 
@@ -180,7 +180,7 @@ protocol NetworkTrafficSampling: Sendable {
 /// once the child exits.
 final class NettopTrafficSampler: NetworkTrafficSampling, @unchecked Sendable {
     static let executable = "/usr/bin/nettop"
-    static let arguments = ["-P", "-x", "-d", "-t", "external", "-J", "bytes_in,bytes_out", "-L", "0", "-s", "2"]
+    static let arguments = ["-P", "-x", "-d", "-t", "external", "-J", "bytes_in,bytes_out", "-L", "0", "-s", "3"]
 
     private let lock = NSLock()
     private var aggregator: NetworkTrafficAggregator
@@ -192,9 +192,31 @@ final class NettopTrafficSampler: NetworkTrafficSampling, @unchecked Sendable {
     private var backoff: TimeInterval = 1
     private var restartWork: DispatchWorkItem?
     private let queue = DispatchQueue(label: "com.local.MacMaxxing.nettop", qos: .utility)
+    private var suspended = false
+    private var gateObservation: SystemActivityGate.Observation?
 
-    init(aggregator: NetworkTrafficAggregator = NetworkTrafficAggregator()) {
+    init(aggregator: NetworkTrafficAggregator = NetworkTrafficAggregator(), gate: SystemActivityGate = .shared) {
         self.aggregator = aggregator
+        suspended = !gate.isActive
+        gateObservation = gate.addObserver { [weak self] active in self?.activityChanged(active: active) }
+    }
+
+    /// Ekran/oturum uykudayken `nettop` durur; uyanınca (başlatılmışsa) yeniden başlar.
+    private func activityChanged(active: Bool) {
+        lock.withLock {
+            suspended = !active
+            guard started else { return }
+            if active {
+                backoff = 1
+                launchLocked()
+            } else {
+                generation += 1
+                restartWork?.cancel()
+                restartWork = nil
+                terminateLocked()
+                aggregator.reset()
+            }
+        }
     }
 
     /// Our `nettop` left behind by a crash or forced quit: parent gone (ppid 1), same arguments.
@@ -234,7 +256,7 @@ final class NettopTrafficSampler: NetworkTrafficSampling, @unchecked Sendable {
             guard !started else { return }
             started = true
             backoff = 1
-            launchLocked()
+            if !suspended { launchLocked() }
         }
     }
 
