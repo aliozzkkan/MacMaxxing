@@ -3,7 +3,11 @@ import AppKit
 /// Çalan uygulamanın (Müzik, Spotify, tarayıcı…) simgesi; adından çözülür ve önbelleğe alınır.
 @MainActor
 enum MediaSourceIcon {
-    private static var cache: [String: NSImage] = [:]
+    private static let cache: NSCache<NSString, NSImage> = {
+        let cache = NSCache<NSString, NSImage>()
+        cache.countLimit = 32
+        return cache
+    }()
     private static var misses: Set<String> = []
 
     static func bundleIdentifier(forAppName name: String) -> String? {
@@ -18,7 +22,7 @@ enum MediaSourceIcon {
 
     static func icon(forAppName name: String?) -> NSImage? {
         guard let name, !name.isEmpty else { return nil }
-        if let cached = cache[name] { return cached }
+        if let cached = cache.object(forKey: name as NSString) { return cached }
         guard !misses.contains(name) else { return nil }
         let workspace = NSWorkspace.shared
         var url: URL?
@@ -30,7 +34,7 @@ enum MediaSourceIcon {
         }
         guard let url else { misses.insert(name); return nil }
         let image = workspace.icon(forFile: url.path)
-        cache[name] = image
+        cache.setObject(image, forKey: name as NSString)
         return image
     }
 }

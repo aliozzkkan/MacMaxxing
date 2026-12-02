@@ -390,3 +390,36 @@ final class LocalServersScanTests: XCTestCase {
         XCTAssertEqual(LocalServersCapability.listeningPIDs(lsofOutput: ""), [])
     }
 }
+
+final class PausablePeriodicScheduleTests: XCTestCase {
+    func testPausedScheduleYieldsOnlyStart() {
+        let start = Date(timeIntervalSince1970: 100)
+        let schedule = PausablePeriodicSchedule(interval: 1, isPaused: true)
+        let dates = Array(schedule.entries(from: start, mode: .normal).prefix(5))
+        XCTAssertEqual(dates, [start])
+    }
+
+    func testRunningScheduleTicksAndEndsAfterDeadline() {
+        let start = Date(timeIntervalSince1970: 100)
+        let running = Array(PausablePeriodicSchedule(interval: 1).entries(from: start, mode: .normal).prefix(3))
+        XCTAssertEqual(running, [start, start.addingTimeInterval(1), start.addingTimeInterval(2)])
+        let bounded = Array(PausablePeriodicSchedule(interval: 1, end: start.addingTimeInterval(3))
+            .entries(from: start, mode: .normal))
+        XCTAssertEqual(bounded.count, 5, "Bitişten sonra bir tik daha (0 gösterimi için), sonra durur")
+        XCTAssertLessThanOrEqual(bounded.last!, start.addingTimeInterval(4))
+    }
+}
+
+@MainActor
+final class ArtworkAmbientImageTests: XCTestCase {
+    func testRendersDownsampledBlurAndCachesPerArtwork() throws {
+        let artwork = NSImage(size: NSSize(width: 600, height: 400), flipped: false) { rect in
+            NSColor.systemPink.setFill(); rect.fill()
+            NSColor.systemBlue.setFill(); NSRect(x: 0, y: 0, width: 300, height: 400).fill()
+            return true
+        }
+        let first = try XCTUnwrap(ArtworkAmbientImage.image(for: artwork))
+        XCTAssertLessThanOrEqual(max(first.size.width, first.size.height), ArtworkAmbientImage.sourceEdge)
+        XCTAssertTrue(first === ArtworkAmbientImage.image(for: artwork), "Aynı kapak için önbellekten döner")
+    }
+}

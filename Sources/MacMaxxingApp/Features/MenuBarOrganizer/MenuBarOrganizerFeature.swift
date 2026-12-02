@@ -169,6 +169,7 @@ final class MenuBarOrganizerFeature: AppFeature {
         }
         guard ticker == nil else { return }
         ticker = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+            guard SystemActivityGate.shared.isActive else { return }
             MainActor.assumeIsolated {
                 self?.coordinator?.tick()
                 self?.syncTicker()

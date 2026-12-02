@@ -12,7 +12,11 @@ final class PaletteAppsFeature: AppFeature, PaletteQueryProvider {
     let defaultEnabled = true
 
     private static let runningBonus = 50
-    private var iconCache: [String: NSImage] = [:]
+    private let iconCache: NSCache<NSString, NSImage> = {
+        let cache = NSCache<NSString, NSImage>()
+        cache.countLimit = 64
+        return cache
+    }()
 
     init() {}
 
@@ -22,7 +26,7 @@ final class PaletteAppsFeature: AppFeature, PaletteQueryProvider {
         Task { _ = await AppCatalog.shared.apps() }
     }
 
-    func stop() { iconCache.removeAll() }
+    func stop() { iconCache.removeAllObjects() }
 
     func results(for query: String) async -> [PaletteCommand] {
         let trimmed = query.trimmingCharacters(in: .whitespaces)
@@ -36,10 +40,10 @@ final class PaletteAppsFeature: AppFeature, PaletteQueryProvider {
     }
 
     private func icon(for app: InstalledApp) -> NSImage {
-        if let cached = iconCache[app.url.path] { return cached }
+        if let cached = iconCache.object(forKey: app.url.path as NSString) { return cached }
         let image = NSWorkspace.shared.icon(forFile: app.url.path)
         image.size = NSSize(width: 64, height: 64)
-        iconCache[app.url.path] = image
+        iconCache.setObject(image, forKey: app.url.path as NSString)
         return image
     }
 

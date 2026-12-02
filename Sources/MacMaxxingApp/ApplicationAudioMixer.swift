@@ -193,7 +193,10 @@ final class ApplicationAudioMixer: ObservableObject {
 
     private func ensureMonitoring() {
         if timer == nil {
-            timer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in Task { @MainActor in self?.refresh() } }
+            timer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
+                guard SystemActivityGate.shared.isActive else { return }
+                Task { @MainActor in self?.refresh() }
+            }
             timer?.tolerance = 0.4
         }
     }
@@ -350,6 +353,7 @@ final class AudioOutputSafety {
         timer = nil
         guard isEnabled else { return }
         timer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
+            guard SystemActivityGate.shared.isActive else { return }
             Task { @MainActor in self?.poll() }
         }
         timer?.tolerance = 0.3

@@ -214,13 +214,17 @@ private struct IslandMixerRow: View {
 /// Uygulama simgeleri; her çizimde disk aramasını önlemek için önbelleğe alınır.
 @MainActor
 enum IslandMixerIcons {
-    private static var cache: [String: NSImage] = [:]
+    private static let cache: NSCache<NSString, NSImage> = {
+        let cache = NSCache<NSString, NSImage>()
+        cache.countLimit = 64
+        return cache
+    }()
 
     static func icon(forBundleIdentifier identifier: String) -> NSImage? {
-        if let cached = cache[identifier] { return cached }
+        if let cached = cache.object(forKey: identifier as NSString) { return cached }
         guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: identifier) else { return nil }
         let image = NSWorkspace.shared.icon(forFile: url.path)
-        cache[identifier] = image
+        cache.setObject(image, forKey: identifier as NSString)
         return image
     }
 }
