@@ -1,5 +1,6 @@
 import Darwin
 import Foundation
+import MacMaxxingCore
 
 /// One bounded queue owns all file operations. An append failure never falls
 /// back to replacing the existing log; failed lines remain available to retry.
@@ -170,12 +171,8 @@ final class AppLogWriter: @unchecked Sendable {
 
     private func replaceWithTail(_ tail: Data) throws {
         let temporary = fileURL.deletingLastPathComponent().appendingPathComponent(".log-" + UUID().uuidString)
-        let descriptor = temporary.path.withCString { Darwin.open($0, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0o600) }
-        guard descriptor >= 0 else { throw POSIXError(.EIO) }
-        let handle = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
-        defer { try? handle.close(); try? FileManager.default.removeItem(at: temporary) }
-        try handle.write(contentsOf: tail)
-        try handle.synchronize()
+        defer { try? FileManager.default.removeItem(at: temporary) }
+        try AtomicFileWriter.writeNewFile(tail, to: temporary)
         try SecureShelfStorage.atomicMove(temporary, to: fileURL)
     }
 

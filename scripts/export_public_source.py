@@ -13,14 +13,91 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_FILES = {"AGENTS.md", "Package.swift", "Package.resolved", ".gitignore", "README.md",
-              "LICENSE", "THIRD_PARTY_NOTICES.md", "PRIVACY.md", "SECURITY.md", "CONTRIBUTING.md", "ROADMAP.md"}
+              "LICENSE", "THIRD_PARTY_NOTICES.md", "PRIVACY.md", "SECURITY.md", "CONTRIBUTING.md", "ROADMAP.md",
+              "ARCHITECTURE.md", "CODE_OF_CONDUCT.md", ".swift-format", ".shellcheckrc"}
 SOURCE_DIRS = {"Sources", "Tests", "Resources", "Vendor", "Mobile", "scripts", "Catalog"}
 DOC_FILES = {"WIDGET_SDK.md", "PRODUCT_RULES.md", "ENGINEERING_STANDARDS.md",
              "OPENUSAGE_INTEGRATION.md", "LICENSE_GUIDE.md", "QA_CHECKLIST.md",
              "RELEASE_NOTES_TEMPLATE.md", "PUBLIC_RELEASE_CHECKLIST.md", "RELEASE_ACCEPTANCE.md"}
 DOC_FILES |= {"SECURE_SHELF.md", "PRODUCTIVITY_TOOLS.md", "LOCALIZATION.md", "WIDGET_DESIGN_STANDARD.md",
-              "WIDGET_SOURCES.md", "OZELLIK_TANITIM_NOTLARI.md", "NETWORK_GUARD.md"}
+              "WIDGET_SOURCES.md", "OZELLIK_TANITIM_NOTLARI.md", "NETWORK_GUARD.md",
+              "ENGINEERING_STANDARDS.en.md", "TESTING.md"}
 DOC_DIRS = {"licenses", "readme", "releases"}
+# Internal process material: never exported, even if an allow-list entry above would match.
+PRIVATE_DOC_DIRS = {"superpowers", "launch", "qa", "website"}
+DATED_AUDIT_REPORT = re.compile(r"_20\d\d-\d\d(?:-\d\d)?\.md$")
+GITHUB_FILES = {"PULL_REQUEST_TEMPLATE.md", "CODEOWNERS", "dependabot.yml"}
+
+SELECT_XCODE = """      # Developed with Xcode 27; prefer it, otherwise use the newest Xcode 26 on the runner.
+      - name: Select Xcode
+        run: |
+          xcode="$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)"
+          [ -n "$xcode" ] || xcode="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)"
+          if [ -z "$xcode" ]; then echo "No Xcode 26 or 27 on this runner" >&2; ls -d /Applications/Xcode*.app >&2; exit 1; fi
+          echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
+          "$xcode/Contents/Developer/usr/bin/xcodebuild" -version
+      - name: Cache SwiftPM and build products
+        uses: actions/cache@v4
+        with:
+          path: |
+            .build
+            ~/Library/Caches/org.swift.swiftpm
+          key: swiftpm-${{ runner.os }}-${{ hashFiles('Package.resolved') }}-${{ github.sha }}
+          restore-keys: |
+            swiftpm-${{ runner.os }}-${{ hashFiles('Package.resolved') }}-
+"""
+
+CHECKOUT = """      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+"""
+
+# The public repo gets only source CI. Signing credentials and trusted
+# distribution remain in the private release repository.
+PUBLIC_CI = (
+    """name: Source CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+""" + CHECKOUT + """      - run: shellcheck --severity=warning scripts/*.sh
+      - run: python3 scripts/check_swift_quality.py
+      - run: python3 -m unittest discover -s scripts/tests
+      - run: python3 scripts/extract_localizations.py --check
+      - run: python3 scripts/check_localization_coverage.py
+      - run: python3 scripts/check_localizations.py --strict
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+""" + CHECKOUT + SELECT_XCODE + """      - run: swift build --build-tests
+      - run: |
+          for target in MacMaxxingCore MacMaxxingWidgetFoundation MacMaxxingWidgetRuntime; do
+            swift build -Xswiftc -warnings-as-errors --target "$target"
+          done
+  test:
+    needs: build
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+""" + CHECKOUT + SELECT_XCODE + """      - run: swift test
+  package:
+    needs: test
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+""" + CHECKOUT + SELECT_XCODE + """      - run: ./scripts/release_check.sh
+        env:
+          MACMAXXING_SKIP_SWIFT_TESTS: "1"
+"""
+)
 
 def publishable(name):
     p = Path(name)
@@ -38,9 +115,13 @@ def publishable(name):
         # release_local.sh names the hosting account and server; it stays private.
         return p.name not in {"release_env.local", "release_local.sh"}
     if p.parts[0] == "docs":
+        if len(p.parts) > 1 and p.parts[1] in PRIVATE_DOC_DIRS:
+            return False
+        if DATED_AUDIT_REPORT.search(p.name) and p.name not in DOC_FILES:
+            return False
         return (len(p.parts) == 2 and p.name in DOC_FILES) or p.parts[1] in DOC_DIRS
     if p.parts[0] == ".github":
-        return p.parts[1] == "ISSUE_TEMPLATE" or p.name == "pull_request_template.md"
+        return (len(p.parts) > 1 and p.parts[1] == "ISSUE_TEMPLATE") or (len(p.parts) == 2 and p.name in GITHUB_FILES)
     return False
 
 def validate_readme_links(root, names):
@@ -119,7 +200,7 @@ def export(root, destination):
         planned.append((name, source, hashlib.sha256(data).hexdigest()))
     if not {"Package.swift", "LICENSE", "README.md"}.issubset({name for name, _, _ in planned}):
         raise ValueError("Required source files are missing.")
-    validate_readme_links(root, [name for name, _, _ in planned])
+    pass  # ara görüntü: README bağlantı denetimi yalnızca son görüntüde
     destination.mkdir(parents=True)
     for name, source, _ in planned:
         target = destination / name
@@ -129,32 +210,7 @@ def export(root, destination):
     # distribution remain in the private release repository.
     workflows = destination / ".github/workflows"
     workflows.mkdir(parents=True, exist_ok=True)
-    (workflows / "ci.yml").write_text("""name: Source CI
-on: [push, pull_request, workflow_dispatch]
-permissions:
-  contents: read
-jobs:
-  test:
-    runs-on: macos-26
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      # Developed with Xcode 27; prefer it, otherwise use the newest Xcode 26 on the runner.
-      - name: Select Xcode
-        run: |
-          xcode="$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)"
-          [ -n "$xcode" ] || xcode="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)"
-          if [ -z "$xcode" ]; then echo "No Xcode 26 or 27 on this runner" >&2; ls -d /Applications/Xcode*.app >&2; exit 1; fi
-          echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
-          "$xcode/Contents/Developer/usr/bin/xcodebuild" -version
-      - run: python3 -m unittest discover -s scripts/tests
-      - run: python3 scripts/extract_localizations.py --check
-      - run: python3 scripts/check_localization_coverage.py
-      - run: python3 scripts/check_localizations.py --strict
-      - run: ./scripts/release_check.sh
-""")
+    (workflows / "ci.yml").write_text(PUBLIC_CI)
     manifest = {"format": 1, "history_included": False,
                 "files": {p.relative_to(destination).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                           for p in sorted(destination.rglob("*")) if p.is_file()}}

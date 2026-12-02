@@ -212,18 +212,8 @@ enum PreferenceRecoveryFile {
         try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true,
                                                 attributes: [.posixPermissions: 0o700])
         try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: parent.path)
-        let fd = url.path.withCString { Darwin.open($0, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0o600) }
-        guard fd >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
-        let handle = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
-        var complete = false
-        defer { try? handle.close(); if !complete { try? FileManager.default.removeItem(at: url) } }
-        try handle.write(contentsOf: data)
-        try handle.synchronize()
-        let directoryFD = parent.path.withCString { Darwin.open($0, O_RDONLY | O_DIRECTORY) }
-        guard directoryFD >= 0 else { throw POSIXError(.EIO) }
-        defer { Darwin.close(directoryFD) }
-        guard fsync(directoryFD) == 0 else { throw POSIXError(.EIO) }
-        complete = true
+        try AtomicFileWriter.writeNewFile(data, to: url, syncParentDirectory: true,
+                                          followParentSymlinks: true, removeOnFailure: true)
     }
 }
 

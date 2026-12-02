@@ -19,9 +19,9 @@ enum PermissionPromptWaiter {
         timeoutSeconds: TimeInterval = defaultTimeoutSeconds,
         request: (@escaping @Sendable () -> Void) -> Void
     ) -> Bool {
-        let semaphore = DispatchSemaphore(value: 0)
-        request { semaphore.signal() }
-        return semaphore.wait(timeout: .now() + timeoutSeconds) == .success
+        let latch = BlockingLatch()
+        request { latch.signal() }
+        return latch.wait(timeout: timeoutSeconds)
     }
 
     /// Debug guard for the permission-request paths: blocking the main thread
@@ -149,13 +149,13 @@ enum SystemReminderReader {
         timeoutSeconds: TimeInterval = 10,
         start: (@escaping ([ReminderItem]?) -> Void) -> (() -> Void)
     ) -> ReminderSnapshot {
-        let semaphore = DispatchSemaphore(value: 0)
+        let latch = BlockingLatch()
         let result = ReminderFetchResult()
         let cancel = start { items in
             result.complete(items)
-            semaphore.signal()
+            latch.signal()
         }
-        guard semaphore.wait(timeout: .now() + timeoutSeconds) == .success else {
+        guard latch.wait(timeout: timeoutSeconds) else {
             _ = result.close()
             cancel()
             return .init(status: .unavailable, items: [])

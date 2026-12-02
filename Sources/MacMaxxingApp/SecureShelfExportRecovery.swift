@@ -1,5 +1,6 @@
 import Darwin
 import Foundation
+import MacMaxxingCore
 
 /// A durable receipt is written before any plaintext. Its open, exclusively
 /// locked descriptor also prevents another recovery pass from touching a live export.
@@ -55,19 +56,14 @@ final class SecureShelfExportRecovery: @unchecked Sendable {
         let data = try JSONEncoder().encode(receipt)
         guard data.count <= 1_024 * 1_024 else { throw CocoaError(.fileWriteOutOfSpace) }
         let url = directory.appendingPathComponent(id.uuidString).appendingPathExtension("json")
-        let descriptor = url.path.withCString { Darwin.open($0, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0o600) }
-        guard descriptor >= 0 else { throw Self.posixError() }
-        let handle = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
+        let handle = try AtomicFileWriter.openExclusive(at: url)
         do {
-            guard flock(descriptor, LOCK_EX) == 0 else { throw Self.posixError() }
+            guard flock(handle.fileDescriptor, LOCK_EX) == 0 else { throw Self.posixError() }
             try handle.write(contentsOf: data)
             try handle.synchronize()
             // Persist the directory entry as well as the receipt contents before
             // allowing the plaintext file to be created on another volume.
-            let rootDescriptor = directory.path.withCString { Darwin.open($0, O_RDONLY | O_DIRECTORY | O_NOFOLLOW) }
-            guard rootDescriptor >= 0 else { throw Self.posixError() }
-            defer { Darwin.close(rootDescriptor) }
-            guard fsync(rootDescriptor) == 0 else { throw Self.posixError() }
+            try AtomicFileWriter.syncDirectory(directory)
             return Lease(temporary: folder.appendingPathComponent(Self.temporaryName(id)), receiptURL: url, handle: handle)
         } catch {
             try? FileManager.default.removeItem(at: url)

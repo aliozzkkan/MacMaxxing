@@ -82,12 +82,15 @@ public enum WidgetBindingResolver {
     }
 
     /// One formatter per locale: building a `NumberFormatter` for every placeholder is slow.
-    private static let formatterLock = NSLock()
-    nonisolated(unsafe) private static var formatters: [String: NumberFormatter] = [:]
+    private static let formatters = LockedValue<[String: NumberFormatter]>([:])
 
     private static func cachedFormatter(for locale: Locale) -> NumberFormatter {
-        formatterLock.lock()
-        defer { formatterLock.unlock() }
+        formatters.withLock { formatters in
+            cachedFormatter(for: locale, in: &formatters)
+        }
+    }
+
+    private static func cachedFormatter(for locale: Locale, in formatters: inout [String: NumberFormatter]) -> NumberFormatter {
         if let cached = formatters[locale.identifier] { return cached }
         let formatter = NumberFormatter()
         formatter.locale = locale

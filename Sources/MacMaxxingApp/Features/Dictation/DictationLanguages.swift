@@ -59,21 +59,16 @@ enum DictationLanguageCatalog {
 
     // MARK: Live data
 
-    private static let cacheLock = NSLock()
-    nonisolated(unsafe) private static var cached: [DictationLanguageOption]?
+    private static let cached = LockedValue<[DictationLanguageOption]?>(nil)
 
     /// Queries the system recognizer. Slow (one recognizer per locale), so callers run it off the main thread.
     static func loadLive() -> [DictationLanguageOption] {
-        cacheLock.lock()
-        if let cached { cacheLock.unlock(); return cached }
-        cacheLock.unlock()
+        if let cached = cached.value { return cached }
         let supported = SFSpeechRecognizer.supportedLocales().map(\.identifier)
         let result = options(supported: supported, hasOnDeviceModel: { identifier in
             SFSpeechRecognizer(locale: Locale(identifier: identifier))?.supportsOnDeviceRecognition == true
         })
-        cacheLock.lock()
-        cached = result
-        cacheLock.unlock()
+        cached.value = result
         return result
     }
 }

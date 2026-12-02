@@ -1,0 +1,4 @@
+# Only real defects fail CI; style nits are disabled.
+# SC1091: sourced files are resolved at runtime, not by the linter.
+# SC2312: "consider invoking separately" noise for command substitutions in pipelines.
+disable=SC1091,SC2312

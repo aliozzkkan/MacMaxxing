@@ -2,8 +2,24 @@ name: Source CI
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  test:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: shellcheck --severity=warning scripts/*.sh
+      - run: python3 scripts/check_swift_quality.py
+      - run: python3 -m unittest discover -s scripts/tests
+      - run: python3 scripts/extract_localizations.py --check
+      - run: python3 scripts/check_localization_coverage.py
+      - run: python3 scripts/check_localizations.py --strict
+  build:
     runs-on: macos-26
     timeout-minutes: 60
     steps:
@@ -18,8 +34,71 @@ jobs:
           if [ -z "$xcode" ]; then echo "No Xcode 26 or 27 on this runner" >&2; ls -d /Applications/Xcode*.app >&2; exit 1; fi
           echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
           "$xcode/Contents/Developer/usr/bin/xcodebuild" -version
-      - run: python3 -m unittest discover -s scripts/tests
-      - run: python3 scripts/extract_localizations.py --check
-      - run: python3 scripts/check_localization_coverage.py
-      - run: python3 scripts/check_localizations.py --strict
+      - name: Cache SwiftPM and build products
+        uses: actions/cache@v4
+        with:
+          path: |
+            .build
+            ~/Library/Caches/org.swift.swiftpm
+          key: swiftpm-${{ runner.os }}-${{ hashFiles('Package.resolved') }}-${{ github.sha }}
+          restore-keys: |
+            swiftpm-${{ runner.os }}-${{ hashFiles('Package.resolved') }}-
+      - run: swift build --build-tests
+      - run: |
+          for target in MacMaxxingCore MacMaxxingWidgetFoundation MacMaxxingWidgetRuntime; do
+            swift build -Xswiftc -warnings-as-errors --target "$target"
+          done
+  test:
+    needs: build
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Developed with Xcode 27; prefer it, otherwise use the newest Xcode 26 on the runner.
+      - name: Select Xcode
+        run: |
+          xcode="$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)"
+          [ -n "$xcode" ] || xcode="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)"
+          if [ -z "$xcode" ]; then echo "No Xcode 26 or 27 on this runner" >&2; ls -d /Applications/Xcode*.app >&2; exit 1; fi
+          echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
+          "$xcode/Contents/Developer/usr/bin/xcodebuild" -version
+      - name: Cache SwiftPM and build products
+        uses: actions/cache@v4
+        with:
+          path: |
+            .build
+            ~/Library/Caches/org.swift.swiftpm
+          key: swiftpm-${{ runner.os }}-${{ hashFiles('Package.resolved') }}-${{ github.sha }}
+          restore-keys: |
+            swiftpm-${{ runner.os }}-${{ hashFiles('Package.resolved') }}-
+      - run: swift test
+  package:
+    needs: test
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Developed with Xcode 27; prefer it, otherwise use the newest Xcode 26 on the runner.
+      - name: Select Xcode
+        run: |
+          xcode="$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)"
+          [ -n "$xcode" ] || xcode="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)"
+          if [ -z "$xcode" ]; then echo "No Xcode 26 or 27 on this runner" >&2; ls -d /Applications/Xcode*.app >&2; exit 1; fi
+          echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
+          "$xcode/Contents/Developer/usr/bin/xcodebuild" -version
+      - name: Cache SwiftPM and build products
+        uses: actions/cache@v4
+        with:
+          path: |
+            .build
+            ~/Library/Caches/org.swift.swiftpm
+          key: swiftpm-${{ runner.os }}-${{ hashFiles('Package.resolved') }}-${{ github.sha }}
+          restore-keys: |
+            swiftpm-${{ runner.os }}-${{ hashFiles('Package.resolved') }}-
       - run: ./scripts/release_check.sh
+        env:
+          MACMAXXING_SKIP_SWIFT_TESTS: "1"

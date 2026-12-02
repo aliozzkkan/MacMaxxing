@@ -1,4 +1,5 @@
 import Foundation
+import MacMaxxingCore
 
 /// Small responses are bounded before appending each chunk. Speed probes only
 /// count a bounded prefix, so even a server ignoring Range cannot fill memory.
@@ -57,7 +58,9 @@ enum BoundedHTTPReader {
         }
     }
 
-    /// The synchronous system readers already run outside the main thread.
+    /// The synchronous system readers already run outside the main thread
+    /// (detached refresh tasks), so blocking on a `BlockingLatch` is safe here;
+    /// async callers use `read(_:...)` instead.
     /// Check their parent task while waiting, and stop the actual network task.
     static func readSynchronously(
         _ request: URLRequest, maximumBytes: Int, timeout: TimeInterval,
@@ -69,9 +72,9 @@ enum BoundedHTTPReader {
                                   mode: .data, requireSuccess: requireSuccess, mimePrefix: mimePrefix,
                                   redirectPolicy: .anyHTTPS, configuration: configuration, metrics: metrics)
         let box = ResultBox()
-        let ready = DispatchSemaphore(value: 0)
+        let ready = BlockingLatch()
         operation.start { result in box.store(result); ready.signal() }
-        while ready.wait(timeout: .now() + 0.05) != .success {
+        while !ready.wait(timeout: 0.05) {
             if Task.isCancelled { operation.cancel() }
         }
         try Task.checkCancellation()

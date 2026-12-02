@@ -1,5 +1,6 @@
 import Foundation
 import MacMaxxingNetworkGuardShared
+import os
 import Security
 
 /// The object exported over XPC to the MacMaxxing app.
@@ -59,18 +60,20 @@ final class GuardXPCListenerDelegate: NSObject, NSXPCListenerDelegate, @unchecke
 }
 
 enum GuardXPCServer {
-    nonisolated(unsafe) private static var listener: NSXPCListener?
-    nonisolated(unsafe) private static var delegate: GuardXPCListenerDelegate?
+    /// The listener and its delegate live for the whole process; the lock makes `start()` idempotent from any thread.
+    private static let started = OSAllocatedUnfairLock<(listener: NSXPCListener, delegate: GuardXPCListenerDelegate)?>(
+        uncheckedState: nil)
 
     /// Starts the Mach service once; does nothing when the Info.plist names none.
     static func start() {
-        guard listener == nil,
-              let name = NetworkGuardIdentifiers.machServiceName(in: Bundle.main.infoDictionary) else { return }
-        let delegate = GuardXPCListenerDelegate()
-        let listener = NSXPCListener(machServiceName: name)
-        listener.delegate = delegate
-        listener.resume()
-        self.delegate = delegate
-        self.listener = listener
+        guard let name = NetworkGuardIdentifiers.machServiceName(in: Bundle.main.infoDictionary) else { return }
+        started.withLockUnchecked { state in
+            guard state == nil else { return }
+            let delegate = GuardXPCListenerDelegate()
+            let listener = NSXPCListener(machServiceName: name)
+            listener.delegate = delegate
+            listener.resume()
+            state = (listener, delegate)
+        }
     }
 }

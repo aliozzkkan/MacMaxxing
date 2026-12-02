@@ -1,5 +1,6 @@
 import Darwin
 import Foundation
+import MacMaxxingCore
 
 enum AgentApprovalSocketError: Error, Equatable {
     case pathTooLong
@@ -95,13 +96,15 @@ final class AgentApprovalSocketServer: @unchecked Sendable {
         guard let line = Self.readLine(client, maximumBytes: AgentApprovalProtocol.maximumLineBytes, timeout: 3),
               let request = AgentApprovalProtocol.decode(line) else { return }
 
-        let semaphore = DispatchSemaphore(value: 0)
+        // Runs on a dedicated GCD worker per connection (never the main actor or
+        // the cooperative pool), so blocking until the user decides is fine.
+        let latch = BlockingLatch()
         let box = ReplyBox()
         handler(request) { decision in
             box.set(decision)
-            semaphore.signal()
+            latch.signal()
         }
-        _ = semaphore.wait(timeout: .now() + replyTimeout)
+        _ = latch.wait(timeout: replyTimeout)
         let reply = AgentApprovalProtocol.encode(reply: box.value)
         _ = reply.withCString { write(client, $0, strlen($0)) }
     }

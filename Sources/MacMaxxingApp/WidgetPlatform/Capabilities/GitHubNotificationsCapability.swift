@@ -55,8 +55,8 @@ final class GitHubNotificationsCapability: WidgetCapability, @unchecked Sendable
         return line
     }
 
-    private static let loginShellCache = NSLock()
-    nonisolated(unsafe) private static var loginShellResult: String??
+    /// `nil` = not asked yet; `.some(nil)` = asked, no `gh` found.
+    private static let loginShellResult = LockedValue<String??>(nil)
 
     /// Process-wide: the login shell is asked at most once, and only when no fixed location has `gh`.
     static func systemExecutable() -> String? {
@@ -64,12 +64,12 @@ final class GitHubNotificationsCapability: WidgetCapability, @unchecked Sendable
             home: NSHomeDirectory(),
             isExecutable: { FileManager.default.isExecutableFile(atPath: $0) },
             loginShellLookup: {
-                loginShellCache.withLock {
-                    if let cached = loginShellResult { return cached }
+                loginShellResult.withLock { result in
+                    if let cached = result { return cached }
                     let output = ProcessCommandRunner.run(
                         executablePath: "/bin/zsh", arguments: ["-l", "-c", "command -v gh"], timeoutSeconds: 3
                     )
-                    loginShellResult = .some(output)
+                    result = .some(output)
                     return output
                 }
             }

@@ -660,12 +660,7 @@ final class VideoDownloadService {
             let hash = try sha256Hex(ofFileAt: tool)
             let manifest = manifestURL(for: tool)
             try? fileManager.removeItem(at: manifest)
-            let descriptor = manifest.path.withCString { Darwin.open($0, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0o600) }
-            guard descriptor >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
-            let handle = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
-            defer { try? handle.close() }
-            try handle.write(contentsOf: Data(hash.utf8))
-            try handle.synchronize()
+            try AtomicFileWriter.writeNewFile(Data(hash.utf8), to: manifest)
         } catch {
             removeInstalledTool(at: tool, fileManager: fileManager)
             throw ServiceError.engineInstallationFailed

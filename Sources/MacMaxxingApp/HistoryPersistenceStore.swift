@@ -241,18 +241,11 @@ final class HistoryPersistenceStore: @unchecked Sendable {
             if case .damaged(let original, _) = source {
                 let backup = fileURL.deletingLastPathComponent()
                     .appendingPathComponent("history-recovery-" + UUID().uuidString).appendingPathExtension("json")
-                try writePrivateFile(original, to: backup)
-                let descriptor = backup.deletingLastPathComponent().path.withCString { Darwin.open($0, O_RDONLY | O_DIRECTORY) }
-                guard descriptor >= 0 else { throw POSIXError(.EIO) }
-                defer { Darwin.close(descriptor) }
-                guard fsync(descriptor) == 0 else { throw POSIXError(.EIO) }
+                try AtomicFileWriter.writeNewFile(original, to: backup, syncParentDirectory: true,
+                                                  followParentSymlinks: true)
                 issue = .recovered(backup)
             }
-            let pending = fileURL.deletingLastPathComponent().appendingPathComponent(".history-pending-" + UUID().uuidString)
-            defer { try? fileManager.removeItem(at: pending) }
-            try writePrivateFile(encoded, to: pending)
-            let status = pending.path.withCString { source in fileURL.path.withCString { destination in Darwin.rename(source, destination) } }
-            guard status == 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
+            try AtomicFileWriter.replaceFile(at: fileURL, with: encoded, temporaryPrefix: ".history-pending-")
             lastKnownGood = data
             succeeded = true
             if issue == nil { reportedIssue = nil }
@@ -269,15 +262,6 @@ final class HistoryPersistenceStore: @unchecked Sendable {
         case missing
         case valid(PersistedHistoryData)
         case damaged(Data, PersistedHistoryData)
-    }
-
-    private func writePrivateFile(_ data: Data, to url: URL) throws {
-        let descriptor = url.path.withCString { Darwin.open($0, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0o600) }
-        guard descriptor >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
-        let handle = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
-        defer { try? handle.close() }
-        try handle.write(contentsOf: data)
-        try handle.synchronize()
     }
 
     private func readSource() throws -> Source {

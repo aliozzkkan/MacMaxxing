@@ -1,4 +1,5 @@
 import Foundation
+import MacMaxxingCore
 
 /// Offline natural-language parser for the calendar quick-add field (Turkish and English).
 /// Pure: everything it needs (clock, calendar, locale) is passed in.
@@ -124,18 +125,15 @@ struct QuickEntryParseEngine {
         return folded.trimmingCharacters(in: CharacterSet(charactersIn: ",;!?:()\"“”"))
     }
 
-    private static let regexLock = NSLock()
-    nonisolated(unsafe) private static var regexCache: [String: NSRegularExpression] = [:]
+    private static let regexCache = LockedValue<[String: NSRegularExpression]>([:])
 
     /// Whole-string match; returns the capture groups (nil for groups that did not participate).
     private static func match(_ pattern: String, _ text: String) -> [String?]? {
-        regexLock.lock()
-        let cached = regexCache[pattern]
-        regexLock.unlock()
+        let cached = regexCache.withLock { $0[pattern] }
         // Anchored so alternations backtrack until the whole token is matched.
         guard let expression = cached ?? (try? NSRegularExpression(pattern: "\\A(?:\(pattern))\\z")) else { return nil }
         if cached == nil {
-            regexLock.lock(); regexCache[pattern] = expression; regexLock.unlock()
+            regexCache.withLock { $0[pattern] = expression }
         }
         let ns = text as NSString
         guard let found = expression.firstMatch(in: text, range: NSRange(location: 0, length: ns.length)),

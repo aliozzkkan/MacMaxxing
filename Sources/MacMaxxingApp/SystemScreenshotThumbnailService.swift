@@ -27,7 +27,8 @@ final class SystemScreenshotThumbnailService {
         } else {
             restoreOriginalPreferenceIfNeeded()
         }
-        systemDefaults.synchronize()
+        // No explicit synchronize(): cfprefsd propagates `set` to other processes
+        // (SystemUIServer reads this domain) without it.
     }
 
     /// The shelf cannot replace the system preview after the app has exited.

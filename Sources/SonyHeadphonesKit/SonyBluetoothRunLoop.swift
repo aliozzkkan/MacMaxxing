@@ -1,4 +1,5 @@
 import Foundation
+import MacMaxxingCore
 
 /// Keeps IOBluetooth objects and their callbacks on one long-lived run loop.
 /// Tahoe's RFCOMM implementation is unreliable when synchronous opens are made
@@ -25,7 +26,7 @@ final class SonyBluetoothRunLoop: @unchecked Sendable {
     private let thread: Thread
 
     private init() {
-        let ready = DispatchSemaphore(value: 0)
+        let ready = BlockingLatch()
         let markerKey = markerKey
         thread = Thread {
             Thread.current.threadDictionary[markerKey] = true

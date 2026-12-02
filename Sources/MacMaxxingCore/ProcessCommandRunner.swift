@@ -106,7 +106,9 @@ public enum ProcessCommandRunner {
             try? outputPipe.fileHandleForWriting.close()
         }
 
-        let finished = DispatchSemaphore(value: 0)
+        // `run` is synchronous by contract: callers invoke it from detached tasks or
+        // background queues, never from the main actor.
+        let finished = BlockingLatch()
         process.terminationHandler = { _ in finished.signal() }
         do { try process.run() }
         catch { return nil }
@@ -130,7 +132,7 @@ public enum ProcessCommandRunner {
 
         var completed = false
         while !Task.isCancelled, !outputBuffer.hasFailed, DispatchTime.now() < deadline {
-            if finished.wait(timeout: min(deadline, .now() + 0.05)) == .success {
+            if finished.wait(timeout: 0.05) {
                 completed = true
                 break
             }
@@ -139,9 +141,9 @@ public enum ProcessCommandRunner {
             outputBuffer.cancel()
             if process.isRunning {
                 process.terminate()
-                if finished.wait(timeout: .now() + 0.5) != .success, process.isRunning {
+                if !finished.wait(timeout: 0.5), process.isRunning {
                     _ = kill(process.processIdentifier, SIGKILL)
-                    _ = finished.wait(timeout: .now() + 0.5)
+                    _ = finished.wait(timeout: 0.5)
                 }
             }
             return nil

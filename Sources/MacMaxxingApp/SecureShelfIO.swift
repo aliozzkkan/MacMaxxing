@@ -1,6 +1,7 @@
 import CryptoKit
 import Darwin
 import Foundation
+import MacMaxxingCore
 
 /// Serialize heavy vault work away from the UI. Only the small atomic commit is
 /// performed after the main actor has verified the unlocked session again.
@@ -101,14 +102,13 @@ final class SecureShelfExportStage: @unchecked Sendable {
         defer { lock.unlock() }
         guard active else { recovery.discardUnstarted(pending); throw SecureShelfError.locked }
         lease = pending
-        let descriptor = pending.temporary.path.withCString { Darwin.open($0, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0o600) }
-        guard descriptor >= 0 else {
-            let error = POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)
+        do {
+            return try AtomicFileWriter.openExclusive(at: pending.temporary)
+        } catch {
             recovery.discardUnstarted(pending)
             lease = nil
             throw error
         }
-        return FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
     }
 
     func commit() throws {
