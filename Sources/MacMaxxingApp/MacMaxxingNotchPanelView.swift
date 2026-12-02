@@ -23,6 +23,7 @@ struct MacMaxxingNotchPanelView: View {
     @ObservedObject var reveal: NotchRevealModel
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.islandDisplayGlassMaterial) private var displayGlassMaterial
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     /// Çentikten büyüme ilerlemesi (0 çentik, 1 tam panel); içerik şekilden biraz geç gelir.
     @State private var morphProgress: CGFloat = 1
@@ -84,7 +85,8 @@ struct MacMaxxingNotchPanelView: View {
     }
 
     private var liquidGlass: LiquidGlassAppearance {
-        settings.dashboardAppearance.liquidGlass
+        let global = settings.dashboardAppearance.liquidGlass
+        return displayGlassMaterial.map(global.withMaterial) ?? global
     }
 
     /// Açık panel yalnızca gerçek cam çizilirken geçerlidir (düz siyah yüzeyde değil).

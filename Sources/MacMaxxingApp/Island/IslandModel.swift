@@ -648,6 +648,7 @@ final class IslandModel: ObservableObject {
     func noteDroppedShelfFiles(_ urls: [URL]) {
         let paths = urls.filter(\.isFileURL).map(\.path)
         guard !paths.isEmpty else { return }
+        IslandFeedback.play(.shelfDrop)
         if shelf != nil { reloadShelf() }
         recentShelfPaths = paths
         recentShelfTask?.cancel()
@@ -719,32 +720,4 @@ final class IslandModel: ObservableObject {
             }
         }
     }
-}
-
-/// Ada hareket jetonları. Hareketi azalt ayarını kendileri okur (çağıran unutamaz) ve
-/// genel hız çarpanını (`speed`, varsayılan 1) uygular. Dekoratif hareket (hover, kayma) kapalıyken
-/// `nil` döner; yer değiştirme animasyonları çok kısa bir yumuşak geçişe iner.
-enum IslandMotion {
-    /// 1 = varsayılan; ileride ayarlardan değişecek genel hız çarpanı (büyük = daha hızlı).
-    nonisolated(unsafe) static var speed: Double = 1
-
-    static var reduceMotion: Bool { NSWorkspace.shared.accessibilityDisplayShouldReduceMotion }
-
-    private static func resolve(_ animation: Animation, decorative: Bool = false) -> Animation? {
-        if reduceMotion { return decorative ? nil : .easeOut(duration: 0.08) }
-        return speed == 1 ? animation : animation.speed(max(speed, 0.1))
-    }
-
-    static var tabSpring: Animation? { resolve(.spring(response: 0.42, dampingFraction: 0.82)) }
-    /// Izgara düzeni / düzenleme kipi / seçici değişimleri.
-    static var layout: Animation? { resolve(.spring(response: 0.34, dampingFraction: 0.86)) }
-    /// Açılışta öğelerin yerine oturması.
-    static var reveal: Animation? { resolve(.spring(response: 0.38, dampingFraction: 0.86)) }
-    static var press: Animation? { resolve(.spring(response: 0.25, dampingFraction: 0.62), decorative: true) }
-    static var dropTarget: Animation? { resolve(.spring(response: 0.28, dampingFraction: 0.8), decorative: true) }
-    static var trackChange: Animation? { resolve(.easeInOut(duration: 0.3), decorative: true) }
-    static var hover: Animation? { resolve(.easeOut(duration: 0.12), decorative: true) }
-    static var quick: Animation? { resolve(.easeOut(duration: 0.15), decorative: true) }
-    static var fade: Animation? { resolve(.easeOut(duration: 0.2), decorative: true) }
-    static var toggle: Animation? { resolve(.easeOut(duration: 0.14), decorative: true) }
 }

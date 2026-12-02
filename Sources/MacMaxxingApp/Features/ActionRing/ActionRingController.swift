@@ -175,7 +175,7 @@ final class ActionRingController {
         if interaction.pointerMoved(to: offset) {
             model.highlighted = interaction.highlighted
             if interaction.highlighted != nil {
-                NSHapticFeedbackManager.defaultPerformer.perform(.alignment, performanceTime: .now)
+                IslandFeedback.haptic()
             }
         }
     }

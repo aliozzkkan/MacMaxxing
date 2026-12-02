@@ -191,9 +191,9 @@ struct IslandHomeLayout: Equatable, Sendable {
 
     // MARK: Yerleşim
 
-    static let gap: CGFloat = IslandLayoutMetrics.gridGap
+    static var gap: CGFloat { IslandLayoutMetrics.gridGap }
     /// Çıplak (yüzeysiz) iki öğe arasında ayırıcı çizgili 24 pt'lik boşluk.
-    static let nakedGap: CGFloat = IslandLayoutMetrics.columnGap
+    static var nakedGap: CGFloat { IslandLayoutMetrics.columnGap }
 
     /// Öğenin ayırıcıyla ayrılıp ayrılmadığı: yalnızca yüzeysiz iki komşu arasında.
     func hasDivider(after index: Int) -> Bool {

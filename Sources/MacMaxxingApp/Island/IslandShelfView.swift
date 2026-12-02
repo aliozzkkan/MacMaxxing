@@ -8,6 +8,7 @@ struct IslandShelfView: View {
     @ObservedObject var model: IslandModel
     @Environment(\.islandFileDropTargeted) private var dropTargeted
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.islandAccent) private var accent
 
     private let columns = Array(
         repeating: GridItem(.flexible(), spacing: IslandLayoutMetrics.shelfColumnGap, alignment: .top), count: IslandLayoutMetrics.shelfColumns
@@ -32,8 +33,8 @@ struct IslandShelfView: View {
         .overlay {
             if dropTargeted, !model.shelfItems.isEmpty {
                 RoundedRectangle(cornerRadius: IslandTheme.Radius.card, style: .continuous)
-                    .strokeBorder(Color.accentColor, style: StrokeStyle(lineWidth: 2, dash: [7, 5]))
-                    .background(RoundedRectangle(cornerRadius: IslandTheme.Radius.card, style: .continuous).fill(Color.accentColor.opacity(0.1)))
+                    .strokeBorder(accent, style: StrokeStyle(lineWidth: 2, dash: [7, 5]))
+                    .background(RoundedRectangle(cornerRadius: IslandTheme.Radius.card, style: .continuous).fill(accent.opacity(0.1)))
                     .padding(4)
                     .allowsHitTesting(false)
                     .transition(.opacity)
@@ -91,10 +92,10 @@ struct IslandShelfView: View {
             highlighted: dropTargeted
         )
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(shape.fill(Color.accentColor.opacity(dropTargeted ? 0.14 : 0.03)))
+        .background(shape.fill(accent.opacity(dropTargeted ? 0.14 : 0.03)))
         .overlay(
             shape.strokeBorder(
-                dropTargeted ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(WidgetInk.fg(0.2)),
+                dropTargeted ? AnyShapeStyle(accent) : AnyShapeStyle(WidgetInk.fg(0.2)),
                 style: StrokeStyle(lineWidth: dropTargeted ? 2 : 1.2, dash: [7, 5])
             )
         )

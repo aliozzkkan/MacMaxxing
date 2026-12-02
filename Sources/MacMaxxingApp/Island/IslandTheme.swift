@@ -76,12 +76,12 @@ enum IslandTheme {
     // MARK: Boşluklar
 
     enum Spacing {
-        static let outer: CGFloat = IslandLayoutMetrics.outerPadding
-        static let columnGap: CGFloat = IslandLayoutMetrics.columnGap
+        static var outer: CGFloat { IslandLayoutMetrics.outerPadding }
+        static var columnGap: CGFloat { IslandLayoutMetrics.columnGap }
         static let xs: CGFloat = 2
-        static let s: CGFloat = 8
-        static let m: CGFloat = 12
-        static let l: CGFloat = 16
+        static var s: CGFloat { IslandLayoutMetrics.dense(8) }
+        static var m: CGFloat { IslandLayoutMetrics.dense(12) }
+        static var l: CGFloat { IslandLayoutMetrics.dense(16) }
     }
 
     // MARK: Yazı ölçeği (SF Pro; `islandFont` kullanıcının metin boyutu ayarıyla ölçekler)
@@ -206,7 +206,9 @@ private struct IslandThemed: ViewModifier {
     @AppStorage(IslandTextSize.defaultsKey) private var rawSize = IslandTextSize.normal.rawValue
 
     func body(content: Content) -> some View {
-        content.environment(\.islandTextScale, (IslandTextSize(rawValue: rawSize) ?? .normal).scale)
+        content
+            .environment(\.islandTextScale, (IslandTextSize(rawValue: rawSize) ?? .normal).scale)
+            .modifier(IslandAccentProvider())
     }
 }
 
@@ -264,13 +266,14 @@ struct IslandButtonStyle: ButtonStyle {
         let configuration: ButtonStyle.Configuration
         @State private var hovering = false
         @Environment(\.isFocused) private var focused
+        @Environment(\.islandAccent) private var accent
 
         var body: some View {
             configuration.label
                 .overlay {
                     if focused {
                         RoundedRectangle(cornerRadius: IslandTheme.Radius.control, style: .continuous)
-                            .strokeBorder(IslandTheme.Focus.color, lineWidth: IslandTheme.Focus.lineWidth)
+                            .strokeBorder(accent, lineWidth: IslandTheme.Focus.lineWidth)
                             .padding(-2)
                             .allowsHitTesting(false)
                             .accessibilityHidden(true)

@@ -167,7 +167,7 @@ final class IslandGestureMonitor {
         case .nextTrack, .previousTrack:
             guard preferences.skipsTracks, hooks.hasMedia() else { return false }
             hooks.skipTrack(action == .nextTrack)
-            NSHapticFeedbackManager.defaultPerformer.perform(.alignment, performanceTime: .now)
+            IslandFeedback.haptic()
             return true
         }
     }

@@ -185,12 +185,10 @@ final class PersistentMediaPlayerController {
     ) {
         self.offsetX = offsetX
         self.offsetY = offsetY
-        self.sizePercentage = sizePercentage
+        if let screen { self.screen = screen }
+        self.sizePercentage = IslandScreenPreferences.shared.effectiveCapsuleSize(global: sizePercentage, on: self.screen)
         self.widthAdjustment = widthAdjustment
         self.mediaPlayerOpacity = mediaPlayerOpacity
-        if let screen {
-            self.screen = screen
-        }
         updateContent()
         updateWindowFrame(animated: window.isVisible)
     }
@@ -303,9 +301,9 @@ struct PersistentMediaPlayerView: View {
     }
 
     private var accentColor: Color {
-        snapshot?.appName?.localizedCaseInsensitiveCompare("Spotify") == .orderedSame
+        IslandAccent.override() ?? (snapshot?.appName?.localizedCaseInsensitiveCompare("Spotify") == .orderedSame
             ? Color(red: 0.12, green: 0.84, blue: 0.32)
-            : Color(red: 0.98, green: 0.18, blue: 0.34)
+            : Color(red: 0.98, green: 0.18, blue: 0.34))
     }
 
     private var timelineProgress: CGFloat {

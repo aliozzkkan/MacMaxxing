@@ -82,14 +82,18 @@ enum IslandLayoutMetrics {
 
     /// Ana / Medya / Raf sekmelerinin genişliği.
     static let compactWidth: CGFloat = 660
-    /// Ortak dış boşluk (dört kenar) ve sütunlar arası boşluk.
-    static let outerPadding: CGFloat = 20
-    static let columnGap: CGFloat = 24
+    /// Ortak dış boşluk (dört kenar) ve sütunlar arası boşluk; "Yoğunluk" ayarıyla ölçeklenir (Normal = 20 / 24 pt).
+    static var outerPadding: CGFloat { dense(20) }
+    static var columnGap: CGFloat { dense(24) }
+    /// Boşluğu geçerli yoğunluğa göre ölçekler; yarım noktaya yuvarlar.
+    static func dense(_ points: CGFloat, density: IslandDensity = IslandCustomizationRuntime.current.density) -> CGFloat {
+        (points * density.scale * 2).rounded() / 2
+    }
     static let calendarWidth: CGFloat = 232
     static let queueWidth: CGFloat = 200
     /// Özelleştirilmiş Ana satırında karolar arası boşluk ve paket widgetı karosunun yüksekliği
     /// (en yüksek yerleşik öğe olan 3 satırlı takvimi, 130 pt, karşılar).
-    static let gridGap: CGFloat = 12
+    static var gridGap: CGFloat { dense(12) }
     static let homePackageHeight: CGFloat = 146
 
     // MARK: Oynatıcı
@@ -143,7 +147,7 @@ enum IslandLayoutMetrics {
 
     // MARK: Şekil ve pencere payları
 
-    static let cornerRadius: CGFloat = IslandShapeMetrics.expandedBottomRadius
+    static var cornerRadius: CGFloat { IslandShapeMetrics.expandedBottomRadius }
     /// Sekme çubuğunun adadan uzaklığı ve boyutu.
     static let tabBarGap: CGFloat = 8
     static let tabBarHeight: CGFloat = 36

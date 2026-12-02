@@ -27,22 +27,23 @@ final class NotchRevealModel: ObservableObject {
 }
 
 enum NotchMorphMotion {
-    /// Hareketi azalt açıkken yaylar çok kısa bir yumuşak geçişe iner (çağıran unutamaz).
-    private static var reduced: Bool { NSWorkspace.shared.accessibilityDisplayShouldReduceMotion }
-    static var openSpring: Animation { reduced ? .easeOut(duration: 0.1) : .spring(response: 0.38, dampingFraction: 0.76) }
-    static var closeSpring: Animation { reduced ? .easeOut(duration: 0.1) : .spring(response: 0.27, dampingFraction: 0.96) }
-    static let contentOpenDelay = 0.05
-    static let contentCloseDuration = 0.16
+    /// Hareketi azalt açıkken yaylar çok kısa bir yumuşak geçişe iner (çağıran unutamaz); animasyon hızı ve
+    /// stili kullanıcının tercihinden gelir (`IslandMotion.morph`).
+    static var openSpring: Animation { IslandMotion.morph(response: 0.38, damping: 0.76) }
+    static var closeSpring: Animation { IslandMotion.morph(response: 0.27, damping: 0.96) }
+    static var contentOpenDelay: Double { IslandMotion.scaled(0.05) }
+    static var contentCloseDuration: Double { IslandMotion.scaled(0.16) }
     /// Kapanış yayının oturması için pencerenin gizlenmeden önce beklediği süre.
-    static let collapseDuration = 0.34
-    static let expandedCornerRadius: CGFloat = 34
+    static var collapseDuration: Double { IslandMotion.scaled(0.34) }
+    /// Klasik düzende açık panelin köşe yarıçapı; "Köşe yuvarlaklığı" ayarıyla ölçeklenir.
+    static var expandedCornerRadius: CGFloat { IslandShapeMetrics.scaled(34) }
     /// Ada düzeni: sekme çubuğu içerikten sonra gelir, kapanışta önce gider.
-    static var tabBarOpenSpring: Animation { reduced ? .easeOut(duration: 0.1) : .spring(response: 0.32, dampingFraction: 0.8) }
-    static let tabBarOpenDelay = 0.12
-    static let tabBarCloseDuration = 0.12
+    static var tabBarOpenSpring: Animation { IslandMotion.morph(response: 0.32, damping: 0.8) }
+    static var tabBarOpenDelay: Double { IslandMotion.scaled(0.12) }
+    static var tabBarCloseDuration: Double { IslandMotion.scaled(0.12) }
     /// Ada kapanırken yayın sekme çubuğundan sonra başlama gecikmesi.
-    static let islandCloseDelay = 0.06
-    static let islandCollapseDuration = 0.34
+    static var islandCloseDelay: Double { IslandMotion.scaled(0.06) }
+    static var islandCollapseDuration: Double { IslandMotion.scaled(0.34) }
 
     static func collapsedSize(notchWidth: CGFloat?, panelWidth: CGFloat, connectorHeight: CGFloat) -> CGSize {
         CGSize(
@@ -187,6 +188,10 @@ struct LiquidGlassPanelBackground: View {
     }
 
     @Environment(\.widgetPanelIsLight) private var isLight
+    /// "Bulanıklık yoğunluğu", "Renk tonu yoğunluğu" ve "Kırılma efekti" (cam ince ayarı).
+    @ObservedObject private var customization = IslandCustomizationModel.shared
+
+    private var fine: IslandCustomization { customization.value }
 
     private var level: Double { min(max(opacity, 0), 1) }
 
@@ -198,9 +203,12 @@ struct LiquidGlassPanelBackground: View {
                 (isLight ? Color.white : Color.black).opacity((1 - level) * 0.6)
             }
 
-            if material.isGlass { glassLayer }
+            if material.isGlass {
+                glassLayer.opacity(min(fine.glassBlurIntensity, 1))
+                if fine.glassBlurIntensity > 1 { extraFrost }
+            }
 
-            Self.tint(material, isLight: isLight)
+            Self.tint(material, isLight: isLight, intensity: fine.glassTintIntensity)
 
             if let wash = washColor {
                 wash.opacity(washOpacity).allowsHitTesting(false)
@@ -222,7 +230,7 @@ struct LiquidGlassPanelBackground: View {
     }
 
     /// Tonun en güçlü hâli; Şeffaf Cam'da arkasını gösterme işi bozulmasın diye daha hafiftir.
-    private var requestedWash: Double { material == .clear ? 0.18 : 0.3 }
+    private var requestedWash: Double { (material == .clear ? 0.18 : 0.3) * fine.glassTintIntensity }
 
     private var washColor: Color? { material.isGlass ? glassTint.map(\.swiftUIColor) : nil }
 
@@ -234,14 +242,24 @@ struct LiquidGlassPanelBackground: View {
 
     /// Camın üstündeki ton. Derin Cam içeriği her zeminde okutur, Şeffaf Cam arkasını gösterir.
     /// Ayarlardaki önizlemeler de buradan çizilir.
-    static func tint(_ material: LiquidGlassMaterial, isLight: Bool) -> Color {
+    static func tint(_ material: LiquidGlassMaterial, isLight: Bool, intensity: Double = 1) -> Color {
+        func scaled(_ opacity: Double) -> Double { min(max(opacity * intensity, 0), 1) }
         switch (material, isLight) {
-        case (.deep, false): return Color.black.opacity(0.7)
-        case (.clear, false): return Color.black.opacity(0.3)
-        case (.deep, true): return Color.white.opacity(0.72)
-        case (.clear, true): return Color.white.opacity(0.24)
+        case (.deep, false): return Color.black.opacity(scaled(0.7))
+        case (.clear, false): return Color.black.opacity(scaled(0.3))
+        case (.deep, true): return Color.white.opacity(scaled(0.72))
+        case (.clear, true): return Color.white.opacity(scaled(0.24))
         case (.solid, _): return Color.black
         }
+    }
+
+    /// Bulanıklık yoğunluğu 1'i aşınca camın üstüne eklenen ince buzlanma katmanı (en çok 0,5 → yarı opak).
+    private var extraFrost: some View {
+        Rectangle()
+            .fill(.ultraThinMaterial)
+            .opacity(min((fine.glassBlurIntensity - 1) / 0.5, 1))
+            .clipShape(shape)
+            .allowsHitTesting(false)
     }
 
     /// Şeffaf camın kenarı daha parlaktır: cam gövdeyi ince ışık çizgisi taşır.
@@ -306,7 +324,8 @@ struct LiquidGlassPanelBackground: View {
             Color.clear
                 .glassEffect(glassVariant, in: restingShape ?? shape)
                 .environment(\.colorScheme, isLight ? .light : .dark)
-                .background { if material == .clear { LiquidGlassRefractionTuner() } }
+                .background { if material == .clear && fine.glassRefractionEnabled { LiquidGlassRefractionTuner() } }
+                .id(fine.glassRefractionEnabled)
                 .mask { if restingShape == nil { Rectangle() } else { shape } }
         } else {
             GlassBackdropView(role: .panel(isLight: isLight))

@@ -486,7 +486,7 @@ struct IslandWidgetCanvas: View {
     private func beginResize(_ widget: DashboardWidgetID, size: AppWidgetSize) {
         resetDragState()
         interaction.begin(.resizing)
-        NSHapticFeedbackManager.defaultPerformer.perform(.alignment, performanceTime: .now)
+        IslandFeedback.haptic()
         withAnimation(.easeOut(duration: 0.16)) {
             resizeSession = DashboardWidgetResizeSession(
                 widget: widget,
@@ -522,7 +522,7 @@ struct IslandWidgetCanvas: View {
         session.previewSize = candidate
         // One spring moves the card, its overlay and the reflowed neighbours together.
         withAnimation(.interactiveSpring(response: 0.26, dampingFraction: 0.86)) { resizeSession = session }
-        NSHapticFeedbackManager.defaultPerformer.perform(.alignment, performanceTime: .now)
+        IslandFeedback.haptic()
     }
 
     private func finishResize(_ widget: DashboardWidgetID) {

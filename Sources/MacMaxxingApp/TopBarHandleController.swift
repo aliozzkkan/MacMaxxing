@@ -152,7 +152,9 @@ final class TopBarHandleController: NSObject {
     ) {
         self.offsetX = offsetX
         self.offsetY = offsetY
-        self.sizePercentage = sizePercentage
+        self.sizePercentage = IslandScreenPreferences.shared.effectiveCapsuleSize(
+            global: sizePercentage, on: screen ?? window.screen
+        )
         self.widthAdjustment = widthAdjustment
         applyButtonGeometry()
         if let screen = screen ?? window.screen ?? NSScreen.main {

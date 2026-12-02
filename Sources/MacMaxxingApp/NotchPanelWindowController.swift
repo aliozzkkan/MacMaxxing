@@ -173,6 +173,15 @@ final class NotchPanelWindowController {
         panel.hidesOnDeactivate = false
         panel.isReleasedWhenClosed = false
         panel.contentViewController = makeHostingController()
+        // Yoğunluk, şekil ve ekran başına cam tercihleri pencere boyutunu ve çizimi değiştirir.
+        for name in [IslandCustomizationRuntime.didChange, IslandScreenPreferences.didChange] {
+            NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    self?.render()
+                    self?.reposition(on: self?.panel.screen ?? NSScreen.main)
+                }
+            }
+        }
     }
 
     /// Ada düzeni yalnızca panel görünürken ve düzen açıkken veri yoklar.
@@ -237,6 +246,7 @@ final class NotchPanelWindowController {
         }
 
         onWillShow?()
+        if contentMode == .dashboard { IslandFeedback.play(.islandOpen) }
         updateIslandVisibility(true)
         move(to: screen)
         render()
@@ -556,7 +566,10 @@ final class NotchPanelWindowController {
             usesNotchConnector: usesNotchConnector,
             menuBarHeight: menuBarHeight,
             packageHost: packageHost,
-            revealModel: revealModel
+            revealModel: revealModel,
+            displayGlassMaterial: panel.screen.flatMap {
+                IslandScreenPreferences.shared.settings(for: IslandScreenResolver.displayID(of: $0)).glassMaterial
+            }
         )
     }
 
@@ -706,6 +719,8 @@ private struct NotchPanelRootView: View {
     var menuBarHeight = 0.0
     let packageHost: PackageWidgetHost?
     let revealModel: NotchRevealModel
+    /// Bu ekran için seçilmiş cam türü; `nil` = genel ayar.
+    var displayGlassMaterial: LiquidGlassMaterial?
 
     var body: some View {
         Group {
@@ -750,6 +765,7 @@ private struct NotchPanelRootView: View {
         .transition(.opacity.combined(with: .scale(scale: 0.985)))
         .animation(.easeOut(duration: 0.16), value: mode)
         .environment(\.packageWidgetHost, packageHost)
+        .environment(\.islandDisplayGlassMaterial, displayGlassMaterial)
     }
 }
 

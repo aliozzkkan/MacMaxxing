@@ -38,7 +38,7 @@ enum SettingsTransferService {
     private static let safeTextKeys = PackageMigrationTable.exportableTextPreferenceKeys
 
     private static func transferable(_ key: String) -> Bool {
-        keys.contains(key) || key.hasPrefix("widget.preference.")
+        keys.contains(key) || IslandCustomization.transferRules[key] != nil || key.hasPrefix("widget.preference.")
             && (key.hasSuffix(".size") || key.hasSuffix(".placement") || key.hasSuffix(".content"))
     }
 
@@ -153,6 +153,14 @@ enum SettingsTransferService {
         packagePreferencesKey: .data, packageSettingsKey: .data
     ]
 
+    private static func rule(for rule: IslandCustomization.TransferRule) -> ValueRule {
+        switch rule {
+        case .bool: return .bool
+        case .string: return .string
+        case .double(let range): return .double(range)
+        }
+    }
+
     private static func isBoolean(_ number: NSNumber) -> Bool {
         CFGetTypeID(number) == CFBooleanGetTypeID()
     }
@@ -236,6 +244,8 @@ enum SettingsTransferService {
                 guard let text = raw as? String, text.utf8.count <= 256 else { result.skippedCount += 1; continue }
                 result.accepted[key] = text
             } else if let rule = rules[key], let value = validated(raw, rule: rule) {
+                result.accepted[key] = value
+            } else if let rule = IslandCustomization.transferRules[key].map(Self.rule(for:)), let value = validated(raw, rule: rule) {
                 result.accepted[key] = value
             } else {
                 result.skippedCount += 1

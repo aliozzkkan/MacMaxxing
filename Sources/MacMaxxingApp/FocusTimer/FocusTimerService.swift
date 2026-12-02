@@ -346,6 +346,7 @@ final class FocusTimerService {
     }
 
     private func advance(completed: Bool) {
+        if completed { IslandFeedback.play(.timerEnd) }
         switch phase {
         case .focus:
             if completed {

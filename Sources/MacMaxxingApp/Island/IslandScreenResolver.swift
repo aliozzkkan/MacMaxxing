@@ -64,6 +64,39 @@ enum IslandNotchlessStyle: String, Codable, CaseIterable, Sendable {
 struct IslandDisplaySettings: Codable, Equatable, Sendable {
     var hidden = false
     var style: IslandNotchlessStyle = .island
+    /// Bu ekranda kapsül boyutu (yüzde); `nil` = genel ayar.
+    var capsuleSizePercentage: Int?
+    /// Bu ekranda cam türü; `nil` = genel ayar.
+    var glassMaterial: LiquidGlassMaterial?
+
+    private enum CodingKeys: String, CodingKey { case hidden, style, capsuleSizePercentage, glassMaterial }
+
+    init() {}
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        hidden = try container.decodeIfPresent(Bool.self, forKey: .hidden) ?? false
+        style = try container.decodeIfPresent(IslandNotchlessStyle.self, forKey: .style) ?? .island
+        capsuleSizePercentage = try container.decodeIfPresent(Int.self, forKey: .capsuleSizePercentage)
+        glassMaterial = (try container.decodeIfPresent(String.self, forKey: .glassMaterial)).flatMap(LiquidGlassMaterial.init(rawValue:))
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(hidden, forKey: .hidden)
+        try container.encode(style, forKey: .style)
+        try container.encodeIfPresent(capsuleSizePercentage, forKey: .capsuleSizePercentage)
+        try container.encodeIfPresent(glassMaterial?.rawValue, forKey: .glassMaterial)
+    }
+
+    /// Kapsül boyutu yüzdesinin izin verilen aralığı (genel ayarla aynı).
+    static let capsuleSizeRange = AppSettings.topCapsuleSizePercentageRange
+
+    /// Ekrana özel değer varsa o, yoksa genel değer; aralığa çekilir.
+    func effectiveCapsuleSize(global: Int) -> Int {
+        let value = capsuleSizePercentage ?? global
+        return min(max(value, Self.capsuleSizeRange.lowerBound), Self.capsuleSizeRange.upperBound)
+    }
 }
 
 /// Yüzeylerin (hap, HUD, ada paneli) tutunduğu çentiğin ölçüleri; gerçek ya da sanal.
@@ -205,6 +238,29 @@ struct IslandScreenPreferences: @unchecked Sendable {
         value.hidden = hidden
         all[id] = value
         displaySettings = all
+    }
+
+    func setCapsuleSize(_ percentage: Int?, for id: String) {
+        var all = displaySettings
+        var value = all[id] ?? IslandDisplaySettings()
+        value.capsuleSizePercentage = percentage
+        all[id] = value
+        displaySettings = all
+    }
+
+    func setGlassMaterial(_ material: LiquidGlassMaterial?, for id: String) {
+        var all = displaySettings
+        var value = all[id] ?? IslandDisplaySettings()
+        value.glassMaterial = material
+        all[id] = value
+        displaySettings = all
+    }
+
+    /// Ekrana özel kapsül boyutu ya da genel değer (üst tutamaç ve kayan oynatıcı).
+    @MainActor
+    func effectiveCapsuleSize(global: Int, on screen: NSScreen?) -> Int {
+        guard let screen else { return global }
+        return settings(for: IslandScreenResolver.displayID(of: screen)).effectiveCapsuleSize(global: global)
     }
 
     func setStyle(_ style: IslandNotchlessStyle, for id: String) {

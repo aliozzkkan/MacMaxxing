@@ -91,6 +91,8 @@ final class GlobalHotkeyCenter {
 
     private let registrar: HotkeyRegistrar
     private var entries: [String: Entry] = [:]
+    /// Kısayol sayfasında temizlenen ama sahibi çalışmaya devam eden kayıtların eylemleri; yeniden atanınca geri gelir.
+    private var parked: [String: Entry] = [:]
     private var nextNumericID: UInt32 = 100
 
     init(registrar: HotkeyRegistrar = CarbonHotkeyRegistrar()) {
@@ -114,8 +116,37 @@ final class GlobalHotkeyCenter {
     }
 
     func unregister(id: String) {
+        parked.removeValue(forKey: id)
         guard let entry = entries.removeValue(forKey: id) else { return }
         registrar.unregister(numericID: entry.numericID)
+    }
+
+    /// Şu an kayıtlı (sistemde etkin) kısayol kimlikleri.
+    var registeredIDs: [String] { Array(entries.keys) }
+
+    enum RebindResult: Equatable {
+        /// Yeni kısayol etkin.
+        case applied
+        /// Kısayol kaldırıldı; sahibi çalışıyor ve eylemi saklandı.
+        case cleared
+        /// Sahibi şu an çalışmıyor (özellik kapalı); yalnızca kayıt değişir, bir sonraki açılışta uygulanır.
+        case savedOnly
+        /// Sistem yeni kombinasyonu reddetti (başka bir uygulama kullanıyor); eski kısayol geri yüklendi.
+        case refused
+    }
+
+    /// Çalışan bir kısayolun tuş kombinasyonunu eylemini koruyarak değiştirir ya da (`nil`) kaldırır.
+    func rebind(id: String, to hotkey: Hotkey?) -> RebindResult {
+        guard let entry = entries[id] ?? parked[id] else { return .savedOnly }
+        let previous = entries[id]
+        unregister(id: id)
+        guard let hotkey else {
+            parked[id] = entry
+            return .cleared
+        }
+        if register(id: id, hotkey: hotkey, onPress: entry.onPress, onRelease: entry.onRelease) { return .applied }
+        if let previous { register(id: id, hotkey: previous.hotkey, onPress: previous.onPress, onRelease: previous.onRelease) }
+        return .refused
     }
 
     func unregisterAll() {

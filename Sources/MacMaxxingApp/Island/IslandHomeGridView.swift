@@ -10,6 +10,7 @@ struct IslandHomeGridView: View {
     @ObservedObject var model: IslandModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.widgetPanelIsLight) private var panelIsLight
+    @Environment(\.islandAccent) private var accent
 
     @State private var draggingID: String?
     @State private var dragOffset: CGFloat = 0
@@ -200,7 +201,7 @@ struct IslandHomeGridView: View {
 
     private var addBadge: some View {
         ZStack {
-            Circle().fill(Color.accentColor)
+            Circle().fill(accent)
             Image(systemName: "plus")
                 .font(.system(size: 14, weight: .bold))
                 .foregroundStyle(IslandTheme.Accent.onControl)

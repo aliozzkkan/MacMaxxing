@@ -85,14 +85,20 @@ struct IslandHangingShape: Shape {
     }
 }
 
-/// Ada düzeninin ölçüleri ve şekil sabitleri.
+/// Ada düzeninin ölçüleri ve şekil sabitleri. Köşe yuvarlaklığı ve ters yay yarıçapı kullanıcı
+/// tercihinden (`IslandCustomization`) türetilir; varsayılanlar bugünkü değerlerdir.
 enum IslandShapeMetrics {
     /// Üst dış köşelerdeki ters yayın yarıçapı.
-    static let flareRadius: CGFloat = 11
-    static let collapsedBottomRadius: CGFloat = 10
-    static let expandedBottomRadius: CGFloat = 32
+    static var flareRadius: CGFloat { CGFloat(IslandCustomizationRuntime.current.flareRadius) }
+    static var collapsedBottomRadius: CGFloat { 10 }
+    static var expandedBottomRadius: CGFloat { scaled(32) }
     /// Çentiksiz ekranda üst köşelerin yarıçapı.
-    static let floatingTopRadius: CGFloat = 22
+    static var floatingTopRadius: CGFloat { 22 }
     /// Yay aşımının izin verilen en büyük ilerlemesi.
     static let maximumProgress: CGFloat = 1.3
+
+    /// Köşe yuvarlaklığı çarpanını (0,5–1,5) uygular.
+    static func scaled(_ radius: CGFloat) -> CGFloat {
+        radius * CGFloat(IslandCustomizationRuntime.current.cornerScale)
+    }
 }

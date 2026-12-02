@@ -325,7 +325,7 @@ struct LiveActivityCondensedEar: View {
     let side: LiveActivitySide
     var highlighted = false
 
-    private var tint: Color { activity.tint ?? .accentColor }
+    private var tint: Color { activity.tint ?? IslandAccent.override() ?? .accentColor }
 
     var body: some View {
         HStack(spacing: 6) {
@@ -399,7 +399,7 @@ struct LiveActivityEars: View {
     let activity: LiveActivity
     let metrics: LiveActivityMetrics
 
-    private var tint: Color { activity.tint ?? .accentColor }
+    private var tint: Color { activity.tint ?? IslandAccent.override() ?? .accentColor }
 
     var body: some View {
         HStack(spacing: 0) {

@@ -122,16 +122,21 @@ final class SettingsStore {
         }
     }
 
-    // MARK: Profiller ve setler
-    /// Eski `hasMigrated*` bayrakları yerine tek `settingsSchemaVersion` sürümü (`SettingsSchemaMigration`).
-    /// Profil, set ve gizleme anahtarları kendi mağazalarında tutulur (`AppearancePresetStore`,
-    /// `ContextProfileStore`, `IslandHidePreferences`); hepsi `SettingsTransferService` izin listesindedir.
-    func migrateSchemaIfNeeded() {
-        SettingsSchemaMigration.migrate(defaults)
+    // MARK: Hareket, renk ve şekil
+
+    /// Animasyon, vurgu rengi, şekil/yoğunluk, geri bildirim ve cam ince ayarı tercihleri
+    /// (`IslandCustomization.Key`); her yükleme çalışma zamanı kopyasını da günceller.
+    func loadCustomization() -> IslandCustomization {
+        IslandCustomization.load(from: defaults)
+    }
+
+    func saveCustomization(_ value: IslandCustomization) {
+        value.save(to: defaults)
+        IslandCustomizationRuntime.reload(from: defaults)
     }
 
     func load() -> AppSettings {
-        migrateSchemaIfNeeded()
+        IslandCustomizationRuntime.reload(from: defaults)
         GlassBackdrop.solidInLowPower = defaults.object(forKey: Key.liquidGlassSolidInLowPower) as? Bool ?? true
         let interval = defaults.object(forKey: Key.refreshIntervalSeconds) as? Int ?? AppSettings.default.refreshIntervalSeconds
         let showsHandle = defaults.object(forKey: Key.showsTopBarHandle) as? Bool ?? AppSettings.default.showsTopBarHandle

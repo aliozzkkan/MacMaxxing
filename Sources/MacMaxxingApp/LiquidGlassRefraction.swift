@@ -24,10 +24,10 @@ enum LiquidGlassRefraction {
     private static let aberration = 5.0
 
     /// Yüzeye göre değerler. Kırılma bandı kısa kenarı aşarsa görüntü dalgalanır; küçük yüzeyde daralır.
-    static func values(for size: CGSize) -> [String: Double] {
+    static func values(for size: CGSize, blurIntensity: Double = 1) -> [String: Double] {
         let band = min(maximumBand, max(8, min(size.width, size.height) * 0.28))
         return [
-            "inputBlurRadius": blurRadius,
+            "inputBlurRadius": blurRadius * blurIntensity,
             "inputInnerRefractionHeight": band,
             "inputInnerRefractionAmount": band * refractionPerBandPoint,
             "inputAberrationAmount": aberration * band / maximumBand,
@@ -62,7 +62,7 @@ enum LiquidGlassRefraction {
     @discardableResult
     static func apply(to layer: CALayer) -> Bool {
         guard supports(layer), let filter = filter(of: layer) else { return false }
-        let wanted = values(for: layer.bounds.size)
+        let wanted = values(for: layer.bounds.size, blurIntensity: IslandCustomizationRuntime.current.glassBlurIntensity)
         let stale = wanted.filter { key, value in
             guard let current = filter.value(forKey: key) as? NSNumber else { return true }
             return abs(current.doubleValue - value) > 0.01

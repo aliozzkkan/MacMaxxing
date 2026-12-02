@@ -549,7 +549,7 @@ struct LockScreenWidgetChipView: View {
         case .good: return Color(red: 0.19, green: 0.82, blue: 0.45)
         case .warning: return Color(red: 1.0, green: 0.74, blue: 0.2)
         case .critical: return Color(red: 1.0, green: 0.31, blue: 0.29)
-        case .accent: return Color(red: 0.25, green: 0.62, blue: 1.0)
+        case .accent: return IslandAccent.override() ?? Color(red: 0.25, green: 0.62, blue: 1.0)
         }
     }
 }
