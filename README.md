@@ -245,7 +245,7 @@ Never post passwords, session tokens, private clipboard history or sensitive fil
 
 Open a focused issue or pull request that describes the user-facing problem. Contributions to the app are accepted under the project license, GPLv3; widget packages in `Catalog/` are MIT licensed ([Catalog/LICENSE](Catalog/LICENSE)). Keep changes small, add regression coverage for behavior changes, and render every supported widget size (including 2×3 and 2×4) when you touch widget visuals. Run the relevant tests and localization checks before opening a PR.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), the [engineering standards](docs/ENGINEERING_STANDARDS.md), the [QA checklist](docs/QA_CHECKLIST.md) and the [PR template](.github/pull_request_template.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md), the [engineering standards](docs/ENGINEERING_STANDARDS.md), the [QA checklist](docs/QA_CHECKLIST.md) and the [PR template](.github/PULL_REQUEST_TEMPLATE.md).
 
 ## Documentation
 

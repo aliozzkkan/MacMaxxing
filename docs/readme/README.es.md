@@ -245,7 +245,7 @@ Nunca publiques contraseñas, tokens de sesión, historial privado del portapape
 
 Abre una issue o pull request concreta que describa el problema desde el punto de vista del usuario. Las contribuciones a la app se aceptan bajo la licencia del proyecto, GPLv3; los paquetes de widgets de `Catalog/` ([Catalog/LICENSE](../../Catalog/LICENSE)) tienen licencia MIT. Mantén los cambios pequeños, añade pruebas de regresión para cambios de comportamiento y renderiza todos los tamaños de widget compatibles (incluidos 2×3 y 2×4) cuando cambies su aspecto. Ejecuta las pruebas y comprobaciones de localización pertinentes antes de abrir una PR.
 
-Consulta [CONTRIBUTING.md](../../CONTRIBUTING.md), los [estándares de ingeniería](../../docs/ENGINEERING_STANDARDS.md), la [lista de QA](../../docs/QA_CHECKLIST.md) y la [plantilla de PR](../../.github/pull_request_template.md).
+Consulta [CONTRIBUTING.md](../../CONTRIBUTING.md), los [estándares de ingeniería](../../docs/ENGINEERING_STANDARDS.md), la [lista de QA](../../docs/QA_CHECKLIST.md) y la [plantilla de PR](../../.github/PULL_REQUEST_TEMPLATE.md).
 
 ## Documentación
 

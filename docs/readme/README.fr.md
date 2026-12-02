@@ -245,7 +245,7 @@ Ne publiez jamais de mots de passe, jetons de session, historique privé du pres
 
 Ouvrez une issue ou une pull request ciblée qui décrit le problème du point de vue de l’utilisateur. Les contributions à l’app sont acceptées sous la licence du projet, la GPLv3 ; les paquets de widgets de `Catalog/` ([Catalog/LICENSE](../../Catalog/LICENSE)) sont sous licence MIT. Gardez les changements petits, ajoutez des tests de régression pour tout changement de comportement et rendez toutes les tailles de widget prises en charge (y compris 2×3 et 2×4) lorsque vous modifiez leur apparence. Lancez les tests et vérifications de localisation pertinents avant d’ouvrir une PR.
 
-Voir [CONTRIBUTING.md](../../CONTRIBUTING.md), les [standards d’ingénierie](../../docs/ENGINEERING_STANDARDS.md), la [liste QA](../../docs/QA_CHECKLIST.md) et le [modèle de PR](../../.github/pull_request_template.md).
+Voir [CONTRIBUTING.md](../../CONTRIBUTING.md), les [standards d’ingénierie](../../docs/ENGINEERING_STANDARDS.md), la [liste QA](../../docs/QA_CHECKLIST.md) et le [modèle de PR](../../.github/PULL_REQUEST_TEMPLATE.md).
 
 ## Documentation
 

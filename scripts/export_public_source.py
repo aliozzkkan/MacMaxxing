@@ -200,7 +200,7 @@ def export(root, destination):
         planned.append((name, source, hashlib.sha256(data).hexdigest()))
     if not {"Package.swift", "LICENSE", "README.md"}.issubset({name for name, _, _ in planned}):
         raise ValueError("Required source files are missing.")
-    pass  # ara görüntü: README bağlantı denetimi yalnızca son görüntüde
+    validate_readme_links(root, [name for name, _, _ in planned])
     destination.mkdir(parents=True)
     for name, source, _ in planned:
         target = destination / name

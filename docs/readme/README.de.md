@@ -245,7 +245,7 @@ Poste niemals Passwörter, Sitzungstoken, private Zwischenablageinhalte oder sen
 
 Eröffne ein fokussiertes Issue oder einen Pull Request, der das Problem aus Sicht der Nutzer beschreibt. Beiträge zur App werden unter der Projektlizenz GPLv3 angenommen; Widget-Pakete in `Catalog/` stehen unter der MIT-Lizenz ([Catalog/LICENSE](../../Catalog/LICENSE)). Halte Änderungen klein, ergänze Regressionstests für Verhaltensänderungen und rendere bei Widget-Änderungen alle unterstützten Größen (einschließlich 2×3 und 2×4). Führe vor dem PR die relevanten Tests und Lokalisierungsprüfungen aus.
 
-Siehe [CONTRIBUTING.md](../../CONTRIBUTING.md), [Engineering-Standards](../../docs/ENGINEERING_STANDARDS.md), [QA-Checkliste](../../docs/QA_CHECKLIST.md) und [PR-Vorlage](../../.github/pull_request_template.md).
+Siehe [CONTRIBUTING.md](../../CONTRIBUTING.md), [Engineering-Standards](../../docs/ENGINEERING_STANDARDS.md), [QA-Checkliste](../../docs/QA_CHECKLIST.md) und [PR-Vorlage](../../.github/PULL_REQUEST_TEMPLATE.md).
 
 ## Dokumentation
 

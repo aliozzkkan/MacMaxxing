@@ -245,7 +245,7 @@ Issue içinde asla parola, oturum anahtarı, özel pano geçmişi veya hassas do
 
 Kullanıcı açısından sorunu anlatan odaklı bir issue veya pull request aç. Uygulamaya yapılan katkılar projenin lisansı olan GPLv3 altında kabul edilir; `Catalog/` altındaki widget paketleri MIT lisanslıdır ([Catalog/LICENSE](../../Catalog/LICENSE)). Değişiklikleri küçük tut, davranış değişikliklerine regresyon testi ekle ve widget görünümüne dokunduğunda desteklenen tüm boyutları (2×3 ve 2×4 dahil) render et. PR açmadan önce ilgili testleri ve çeviri kontrollerini çalıştır.
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md), [mühendislik kuralları](../../docs/ENGINEERING_STANDARDS.md), [QA listesi](../../docs/QA_CHECKLIST.md) ve [PR şablonu](../../.github/pull_request_template.md) belgelerine bak.
+[CONTRIBUTING.md](../../CONTRIBUTING.md), [mühendislik kuralları](../../docs/ENGINEERING_STANDARDS.md), [QA listesi](../../docs/QA_CHECKLIST.md) ve [PR şablonu](../../.github/PULL_REQUEST_TEMPLATE.md) belgelerine bak.
 
 ## Belgeler
 
