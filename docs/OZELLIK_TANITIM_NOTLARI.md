@@ -12,6 +12,12 @@ Bu dosya, yeni özellikleri ve kullanıcıya belirgin fayda sağlayan iyileştir
 
 ## Yeni özellikler ve iyileştirmeler
 
+### 2026-12-01 — Daha okunabilir ada: kontrast, metin boyutu ve klavye ile gezinme
+
+- **Kısa tanıtım:** macOS'ta "Kontrastı artır" açıkken ada ve çentik yüzeylerindeki çizgiler, ince yazılar ve ayırıcılar belirgin hâle gelir; seçili sekme ve açık/kapalı düğmeler "Renk olmadan ayırt et" açıkken bir çerçeveyle de gösterilir. Ayarlar > Görünüm > Okunabilirlik'ten "Arayüz metin boyutu" Küçük, Normal veya Büyük seçilebilir (Normal mevcut boyutlardır; widget başlıkları değişmez). Raf öğeleri, sekmeler, ses karıştırıcı satırları, takvim günleri ve oynatıcı denetimleri klavyeyle gezilebilir: odaktaki öğe belirgin bir halkayla gösterilir, Return veya Boşluk çalıştırır; ses ve ilerleme çubukları ok tuşlarıyla ve VoiceOver ile ayarlanır. Boş ve yükleniyor durumları (sözler, ses karıştırıcı, raf) aynı sade görünümü kullanır; "Hareketi azalt" açıkken yükleniyor parıltısı durağan kalır.
+- **Durum:** Geliştirme sürümünde, henüz yayımlanmadı.
+- **Not:** Cam yüzeyler "Saydamlığı azalt", Düşük Güç Modu ve Artırılmış Kontrast ayarlarına tek yerden uyar; varsayılan Liquid Glass görünümü değişmez. Metin boyutu şimdilik ada ve dashboard panelinde geçerlidir; sabit boyutlu yüzen oynatıcı, kilit ekranı ve canlı aktivite hapı varsayılan boyutta kalır.
+
 ### 2026-12-01 — Ajan kartı ne yapıldığını anlatıyor; onayda komutun tamamı
 
 - **Kısa tanıtım:** Claude Code veya Codex çalışırken çentikteki kart, ajanın o an ne yaptığını kısa bir cümleyle, görev listesindeki ilerlemeyi ve değişen satırları gösterir. İzin istendiğinde kartta komutun ya da dosya yolunun tamamı görünür; neyi onayladığınızı bilerek karar verirsiniz.

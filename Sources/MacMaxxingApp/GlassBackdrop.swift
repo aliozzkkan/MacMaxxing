@@ -98,22 +98,35 @@ private struct GlassBackdropMaterial: NSViewRepresentable {
     }
 }
 
+private struct GlassReduceTransparencyOverrideKey: EnvironmentKey {
+    static let defaultValue: Bool? = nil
+}
+
+extension EnvironmentValues {
+    /// Saydamlığı azalt ayarını geçersiz kılar (`nil` = sistem); render testleri için.
+    var glassReduceTransparencyOverride: Bool? {
+        get { self[GlassReduceTransparencyOverrideKey.self] }
+        set { self[GlassReduceTransparencyOverrideKey.self] = newValue }
+    }
+}
+
 /// Tek cam yüzeyi. Saydamlığı azalt veya Düşük Güç açıkken düz yüzey, Artırılmış Kontrastta
 /// camın üstüne ek bir perde çizer. Dekoratiftir; erişilebilirlik ağacından gizlenir.
 struct GlassBackdropView: View {
     let role: GlassBackdropRole
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
-    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.widgetIncreasedContrast) private var increasedContrast
+    @Environment(\.glassReduceTransparencyOverride) private var reduceTransparencyOverride
     @State private var lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
 
     var body: some View {
         Group {
-            if reduceTransparency || (lowPower && GlassBackdrop.solidInLowPower) {
+            if (reduceTransparencyOverride ?? reduceTransparency) || (lowPower && GlassBackdrop.solidInLowPower) {
                 solid
             } else {
                 ZStack {
                     glass
-                    if contrast == .increased {
+                    if increasedContrast {
                         (role.isLight ? Color.white : Color.black).opacity(0.3)
                     }
                 }

@@ -146,11 +146,11 @@ private struct IslandStateCue: ViewModifier {
     let active: Bool
     let cornerRadius: CGFloat
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiate
-    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.widgetIncreasedContrast) private var increasedContrast
 
     func body(content: Content) -> some View {
         content.overlay {
-            if active, differentiate || contrast == .increased {
+            if active, differentiate || increasedContrast {
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                     .strokeBorder(IslandTheme.Surface.outline, lineWidth: 1)
                     .allowsHitTesting(false)

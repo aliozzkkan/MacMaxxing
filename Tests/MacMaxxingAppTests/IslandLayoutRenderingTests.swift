@@ -390,6 +390,47 @@ final class IslandLayoutRenderingTests: LocalizedTestCase {
         }
     }
 
+    /// Artırılmış kontrast, saydamlığı azalt ve metin boyutu varyantları da taşmadan çizilir.
+    @MainActor
+    func testIslandTabsRenderInsideIslandUnderAccessibilityVariants() throws {
+        struct Variant {
+            let name: String
+            let contrast: ColorSchemeContrast
+            let reduceTransparency: Bool
+            let textScale: CGFloat
+        }
+        let variants = [
+            Variant(name: "kontrast-artirilmis", contrast: .increased, reduceTransparency: false, textScale: 1),
+            Variant(name: "saydamlik-azaltilmis", contrast: .standard, reduceTransparency: true, textScale: 1),
+            Variant(name: "kucuk-metin", contrast: .standard, reduceTransparency: false, textScale: IslandTextSize.small.scale),
+            Variant(name: "buyuk-metin-kontrast", contrast: .increased, reduceTransparency: true, textScale: IslandTextSize.large.scale)
+        ]
+        let connector: CGFloat = 36
+        let grid = CGSize(width: 1_090, height: 330)
+        let wanted: Set<String> = ["ana-calisiyor", "medya-sirali", "medya-sozler-yok", "raf-dolu", "raf-bos"]
+        for scenario in try scenarios() where wanted.contains(scenario.name) {
+            for variant in variants {
+                let model = makeModel(media: scenario.media, calendar: scenario.calendar, shelf: scenario.shelf, tab: scenario.tab)
+                model.setPlaybackModesForPreview(scenario.modes)
+                if let lyrics = scenario.lyrics { model.setLyricsForPreview(lyrics) }
+                let body = model.bodySize(gridSize: grid)
+                let size = NSSize(width: body.width, height: body.height + connector)
+                let view = IslandLayoutView(model: model, gridSize: grid, connectorHeight: connector) { Color.clear }
+                    .environment(\.widgetContrastOverride, variant.contrast)
+                    .environment(\.glassReduceTransparencyOverride, variant.reduceTransparency)
+                    .environment(\.islandTextScale, variant.textScale)
+                let bitmap = try renderTestBitmap(AnyView(view), size: size, scale: 2)
+                let label = "\(scenario.name)/\(variant.name)"
+                let bounds = try XCTUnwrap(alphaBounds(bitmap, scale: 2, threshold: 0.5), "\(label) boş")
+                let pad = IslandLayoutMetrics.outerPadding
+                XCTAssertGreaterThanOrEqual(bounds.minX, pad - 2, "\(label) soldan taşıyor")
+                XCTAssertLessThanOrEqual(bounds.maxX, size.width - pad + 2, "\(label) sağdan taşıyor")
+                XCTAssertGreaterThanOrEqual(bounds.minY, connector + pad - 2, "\(label) üstten taşıyor")
+                XCTAssertLessThanOrEqual(bounds.maxY, size.height - pad + 2, "\(label) alttan taşıyor")
+            }
+        }
+    }
+
     @MainActor
     func testIdleHomeIsShorterThanPlayingHome() throws {
         let now = noonToday

@@ -13,6 +13,24 @@ public extension EnvironmentValues {
     }
 }
 
+private struct WidgetContrastOverrideKey: EnvironmentKey {
+    static let defaultValue: ColorSchemeContrast? = nil
+}
+
+public extension EnvironmentValues {
+    /// Sistem kontrast ayarını geçersiz kılar (`nil` = sistem). Sistem ortam değeri salt okunur olduğundan
+    /// render testleri ve ileride uygulama içi kontrast anahtarı bunu kullanır.
+    var widgetContrastOverride: ColorSchemeContrast? {
+        get { self[WidgetContrastOverrideKey.self] }
+        set { self[WidgetContrastOverrideKey.self] = newValue }
+    }
+
+    /// Sistem ayarı ile geçersiz kılma birleşimi: Artırılmış Kontrast etkin mi.
+    var widgetIncreasedContrast: Bool {
+        (widgetContrastOverride ?? colorSchemeContrast) == .increased
+    }
+}
+
 /// Panel temasına göre değişen anlamsal ön plan stili.
 ///
 /// Koyu panelde (`widgetPanelIsLight == false`) tam olarak `Color.white.opacity(x)` çözülür, yani
@@ -25,7 +43,7 @@ public struct WidgetInkStyle: ShapeStyle {
     }
 
     public func resolve(in environment: EnvironmentValues) -> Color {
-        let alpha = environment.colorSchemeContrast == .increased ? WidgetInk.increasedContrastAlpha(darkAlpha) : darkAlpha
+        let alpha = environment.widgetIncreasedContrast ? WidgetInk.increasedContrastAlpha(darkAlpha) : darkAlpha
         return WidgetInk.color(alpha, isLight: environment.widgetPanelIsLight)
     }
 }
