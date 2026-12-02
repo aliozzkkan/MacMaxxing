@@ -1447,8 +1447,8 @@ private extension View {
             RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                 .fill(Color(red: 0.028, green: 0.043, blue: 0.058).opacity(0.84))
                 .background(
-                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                        .fill(.ultraThinMaterial)
+                    GlassBackdropView(role: .thin)
+                        .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)

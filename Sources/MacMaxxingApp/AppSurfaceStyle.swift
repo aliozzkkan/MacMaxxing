@@ -2,23 +2,6 @@ import AppKit
 import MacMaxxingCore
 import SwiftUI
 
-struct AppGlassMaterialView: NSViewRepresentable {
-    func makeNSView(context: Context) -> NSVisualEffectView {
-        let view = NSVisualEffectView()
-        view.material = .hudWindow
-        view.blendingMode = .behindWindow
-        view.state = .active
-        view.isEmphasized = true
-        view.appearance = NSAppearance(named: .darkAqua)
-        return view
-    }
-
-    func updateNSView(_ nsView: NSVisualEffectView, context: Context) {
-        nsView.state = .active
-        nsView.appearance = NSAppearance(named: .darkAqua)
-    }
-}
-
 private struct DetailSurfaceOpacityKey: EnvironmentKey {
     static let defaultValue = 0.82
 }
@@ -149,8 +132,7 @@ struct AppSettingsSurfaceBackground: View {
 
     private var darkSurface: some View {
         ZStack {
-            Rectangle()
-                .fill(.ultraThinMaterial)
+            GlassBackdropView(role: .thin)
                 .opacity(min(max(materialOpacity, 0), 1))
 
             Color.black.opacity(0.38)

@@ -20,7 +20,7 @@ struct DetailGlassBackground: View {
             if reduceTransparency {
                 (isLight ? Color(red: 0.95, green: 0.96, blue: 0.97) : Color(red: 0.07, green: 0.08, blue: 0.09))
             } else {
-                DetailGlassMaterialView(isLight: isLight)
+                GlassBackdropView(role: .panel(isLight: isLight))
                 // Ada panelindeki derin tonun daha yumuşak karşılığı; metin kontrastını korur.
                 (isLight ? Color.white.opacity(0.34) : Color.black.opacity(0.38))
             }
@@ -35,27 +35,6 @@ struct DetailGlassBackground: View {
         .opacity(max(surfaceOpacity, 0.6))
         .accessibilityHidden(true)
         .allowsHitTesting(false)
-    }
-}
-
-private struct DetailGlassMaterialView: NSViewRepresentable {
-    let isLight: Bool
-
-    func makeNSView(context: Context) -> NSVisualEffectView {
-        let view = NSVisualEffectView()
-        view.blendingMode = .behindWindow
-        view.state = .active
-        apply(to: view)
-        return view
-    }
-
-    func updateNSView(_ nsView: NSVisualEffectView, context: Context) {
-        apply(to: nsView)
-    }
-
-    private func apply(to view: NSVisualEffectView) {
-        view.material = isLight ? .popover : .hudWindow
-        view.appearance = NSAppearance(named: isLight ? .aqua : .darkAqua)
     }
 }
 

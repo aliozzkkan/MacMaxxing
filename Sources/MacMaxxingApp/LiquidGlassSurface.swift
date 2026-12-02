@@ -306,31 +306,7 @@ struct LiquidGlassPanelBackground: View {
                 .background { if material == .clear { LiquidGlassRefractionTuner() } }
                 .mask { if restingShape == nil { Rectangle() } else { shape } }
         } else {
-            LiquidGlassFallbackMaterialView(isLight: isLight)
+            GlassBackdropView(role: .panel(isLight: isLight))
         }
-    }
-}
-
-/// Pencerenin arkasını bulanıklaştıran `NSVisualEffectView` tabanlı cam.
-/// Koyu temada `hudWindow` + darkAqua (eskisi gibi), açık temada `popover` + aqua.
-private struct LiquidGlassFallbackMaterialView: NSViewRepresentable {
-    var isLight = false
-
-    func makeNSView(context: Context) -> NSVisualEffectView {
-        let view = NSVisualEffectView()
-        view.blendingMode = .behindWindow
-        view.state = .active
-        apply(to: view)
-        return view
-    }
-
-    func updateNSView(_ nsView: NSVisualEffectView, context: Context) {
-        apply(to: nsView)
-    }
-
-    private func apply(to view: NSVisualEffectView) {
-        view.state = .active
-        view.material = isLight ? .popover : .hudWindow
-        view.appearance = NSAppearance(named: isLight ? .aqua : .darkAqua)
     }
 }

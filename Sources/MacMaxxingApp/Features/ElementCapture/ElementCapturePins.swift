@@ -69,11 +69,7 @@ private final class CapturePinContentView: NSView {
         layer?.borderColor = NSColor.white.withAlphaComponent(0.22).cgColor
 
         // Glass frame (the behind-window material works on every supported macOS version).
-        let glass = NSVisualEffectView(frame: bounds)
-        glass.material = .hudWindow
-        glass.blendingMode = .behindWindow
-        glass.state = .active
-        glass.appearance = NSAppearance(named: .darkAqua)
+        let glass = GlassBackdrop.makeView(role: .hud, frame: bounds)
         glass.autoresizingMask = [.width, .height]
         addSubview(glass)
 

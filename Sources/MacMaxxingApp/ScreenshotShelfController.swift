@@ -419,7 +419,7 @@ struct ScreenshotShelfView: View {
                     .foregroundStyle(.white.opacity(0.82))
                     .padding(.horizontal, 9)
                     .padding(.vertical, 6)
-                    .background(.ultraThinMaterial, in: Capsule())
+                    .background(GlassBackdropView(role: .thin).clipShape(Capsule()))
                     .overlay(Capsule().stroke(Color.white.opacity(0.13), lineWidth: 0.5))
                     .offset(x: ScreenshotShelfLayout.cardSize.width - 74)
                     .zIndex(Double(visibleItems.count + 1))
@@ -474,7 +474,7 @@ struct ScreenshotShelfView: View {
                     }
                 }
                 .frame(height: 42)
-                .background(.ultraThinMaterial)
+                .background(GlassBackdropView(role: .thin))
             }
         }
         .frame(width: ScreenshotShelfLayout.cardSize.width, height: ScreenshotShelfLayout.cardSize.height)

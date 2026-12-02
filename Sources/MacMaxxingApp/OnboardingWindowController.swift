@@ -491,14 +491,14 @@ struct OnboardingNotchPanelMock: View {
                 .overlay(shape.strokeBorder(.white.opacity(0.08)))
         case .glass(.deep):
             shape.fill(LinearGradient(colors: [.black, .black.opacity(0.35)], startPoint: .top, endPoint: .bottom))
-                .background(shape.fill(.ultraThinMaterial))
+                .background(GlassBackdropView(role: .thin).clipShape(shape))
                 .overlay(shape.strokeBorder(LinearGradient(colors: [.clear, .white.opacity(0.28)], startPoint: .top, endPoint: .bottom)))
         case .glass(.solid):
             shape.fill(Color.black)
                 .overlay(shape.strokeBorder(.white.opacity(0.1)))
         case .glass(.clear):
             shape.fill(Color.white.opacity(0.06))
-                .background(shape.fill(.ultraThinMaterial))
+                .background(GlassBackdropView(role: .thin).clipShape(shape))
                 .overlay(shape.strokeBorder(.white.opacity(0.3)))
         }
     }

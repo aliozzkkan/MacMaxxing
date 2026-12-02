@@ -77,33 +77,8 @@ final class NowPlayingSurfaceModel: ObservableObject {
 }
 
 /// Pencerenin arkasını bulanıklaştıran gerçek cam. Üst katmanlarda opaklık/bulanıklık/grup olmamalı.
-struct NowPlayingGlassBackground: NSViewRepresentable {
+struct NowPlayingGlassBackground: View {
     let cornerRadius: CGFloat
 
-    func makeNSView(context: Context) -> NSVisualEffectView {
-        let view = NSVisualEffectView()
-        view.material = .hudWindow
-        view.blendingMode = .behindWindow
-        view.state = .active
-        view.appearance = NSAppearance(named: .darkAqua)
-        view.maskImage = Self.maskImage(cornerRadius: cornerRadius)
-        return view
-    }
-
-    func updateNSView(_ nsView: NSVisualEffectView, context: Context) {
-        nsView.state = .active
-        nsView.maskImage = Self.maskImage(cornerRadius: cornerRadius)
-    }
-
-    static func maskImage(cornerRadius: CGFloat) -> NSImage {
-        let edge = cornerRadius * 2 + 1
-        let image = NSImage(size: NSSize(width: edge, height: edge), flipped: false) { rect in
-            NSColor.black.setFill()
-            NSBezierPath(roundedRect: rect, xRadius: cornerRadius, yRadius: cornerRadius).fill()
-            return true
-        }
-        image.capInsets = NSEdgeInsets(top: cornerRadius, left: cornerRadius, bottom: cornerRadius, right: cornerRadius)
-        image.resizingMode = .stretch
-        return image
-    }
+    var body: some View { GlassBackdropView(role: .rounded(cornerRadius: cornerRadius)) }
 }
