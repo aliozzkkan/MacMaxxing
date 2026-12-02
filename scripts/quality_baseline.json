@@ -1,7 +1,7 @@
 {
   "line_limit": 800,
   "counts": {
-    "unchecked_sendable": 159,
+    "unchecked_sendable": 161,
     "nonisolated_unsafe": 8,
     "dispatch_semaphore": 0
   },

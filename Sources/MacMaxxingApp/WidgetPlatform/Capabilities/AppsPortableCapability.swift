@@ -65,6 +65,7 @@ final class AppsPortableCapability: WidgetCapability {
     nonisolated static let maximumSourcesPerCall = 10
     nonisolated static let maximumKeptJobs = 20
 
+    // @unchecked Sendable: sink yalnızca kendi NSLock'u altında okunup yazılıyor.
     private final class EventBox: @unchecked Sendable {
         private let lock = NSLock()
         private var sink: (any WidgetCapabilityEventSink)?

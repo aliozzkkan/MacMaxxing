@@ -15,7 +15,7 @@ enum LiveActivityTapTarget {
         case .media: return .media
         case .meetings, .agents, .ambient: return .home
         case .charging, .devices, .aiUsage, .timers, .downloads, .recording, .builds, .calls, .notifications,
-             .clipboard, .privacy, .systemAlerts: return nil
+             .clipboard, .privacy, .systemAlerts, .resourceHogs: return nil
         }
     }
 }
@@ -169,7 +169,7 @@ final class LiveActivityWindowController {
             action()
             return
         }
-        if let tapped = model.activity(on: side), tapped.kind == .agents, tapped.agentDetail != nil {
+        if let tapped = model.activity(on: side), tapped.agentDetail != nil {
             hideCard()
             detail.toggle(side: side)
             return

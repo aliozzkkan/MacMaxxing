@@ -232,6 +232,12 @@ final class LocalSendReceiveController {
     // MARK: Approval
 
     private func presentApproval(_ transfer: LocalSendIncomingTransfer, answer: @escaping @Sendable (Bool) -> Void) {
+        // Onay hapı görünemiyorsa (canlı aktiviteler ya da İndirmeler kapalı) gönderen 30 sn boşuna
+        // beklemesin: istek hemen reddedilir.
+        guard context.liveActivities.isActive(Self.approvalKind) else {
+            answer(false)
+            return
+        }
         pending[transfer.id] = (answer, transfer)
         context.liveActivities.post(Self.approvalActivity(for: transfer, expires: Date().addingTimeInterval(30)))
     }
@@ -245,13 +251,16 @@ final class LocalSendReceiveController {
         item.answer(allow)
     }
 
+    /// Gelen dosya onayı, alım ilerlemesi gibi "İndirmeler" türündedir; AI ajanları anahtarına bağlı değildir.
+    static let approvalKind: LiveActivityKind = .downloads
+
     static func approvalActivity(for transfer: LocalSendIncomingTransfer, expires: Date) -> LiveActivity {
         let alias = transfer.sender.alias
         let count = transfer.files.count
         let message = L10n.tr("\(alias) \(count) dosya göndermek istiyor")
         return LiveActivity(
             id: approvalActivityID,
-            kind: .agents,
+            kind: approvalKind,
             priority: approvalPriority,
             leading: .symbol("arrow.down.circle.fill"),
             trailing: .twoLine(alias, L10n.tr("\(count) dosya")),

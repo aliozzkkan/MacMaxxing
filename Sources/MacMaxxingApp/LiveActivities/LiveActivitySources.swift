@@ -48,7 +48,8 @@ final class LiveActivitySources {
             .ambient: { _ in LiveActivityAmbientSource(center: center) },
             .clipboard: { _ in LiveActivityClipboardSource(center: center, ticker: .shared) },
             .privacy: { _ in LiveActivityPrivacySource(center: center) },
-            .systemAlerts: { _ in LiveActivitySystemAlertsSource(center: center) }
+            .systemAlerts: { _ in LiveActivitySystemAlertsSource(center: center) },
+            .resourceHogs: { _ in LiveActivityResourceSource(center: center) }
         ]
     }
 

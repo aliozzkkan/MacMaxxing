@@ -169,7 +169,7 @@ final class OnboardingTests: LocalizedTestCase {
         let old = LiveActivityKind.enabledKinds(storedDisabled: nil, legacyStoredEnabled: ["media", "agents"])
         // `ambient` (Yan bilgiler) de sonradan eklendi; tür açık sayılır ama kendi anahtarı varsayılan kapalıdır.
         XCTAssertEqual(old, [.media, .agents, .downloads, .recording, .builds, .calls, .notifications, .ambient,
-                             .clipboard, .privacy, .systemAlerts])
+                             .clipboard, .privacy, .systemAlerts, .resourceHogs])
 
         let current = LiveActivityKind.enabledKinds(storedDisabled: ["downloads"], legacyStoredEnabled: ["media"])
         XCTAssertEqual(current, Set(LiveActivityKind.allCases).subtracting([.downloads]))

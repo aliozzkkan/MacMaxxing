@@ -94,14 +94,14 @@ struct PortableAppBuilder: Sendable {
         process.standardOutput = handle
         process.standardError = FileHandle.nullDevice
         process.standardInput = FileHandle.nullDevice
-        let finished = DispatchSemaphore(value: 0)
+        let finished = BlockingLatch()
         process.terminationHandler = { _ in finished.signal() }
         do { try process.run() } catch { throw PortableAppError.failed }
         let deadline = Date().addingTimeInterval(timeout)
-        while finished.wait(timeout: .now() + 0.1) == .timedOut {
+        while !finished.wait(timeout: 0.1) {
             if Task.isCancelled || Date() > deadline {
                 process.terminate()
-                finished.wait()
+                _ = finished.wait(timeout: 10)
                 if Task.isCancelled { throw CancellationError() }
                 throw PortableAppError.failed
             }

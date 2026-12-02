@@ -81,6 +81,8 @@ public enum LiveActivityKind: String, CaseIterable, Equatable, Sendable {
     case privacy
     /// Kritik pil, dolan disk ve aşırı ısınma uyarıları.
     case systemAlerts
+    /// Uzun süre çok işlemci ya da bellek kullanan uygulama uyarısı.
+    case resourceHogs
 
     /// 2.0 betasında `enabledLiveActivities` anahtarıyla saklanan ilk türler. Sonradan eklenen
     /// türler bu eski kayıtta bulunmadığı için kapalı sayılmaz.
@@ -117,6 +119,7 @@ public enum LiveActivityKind: String, CaseIterable, Equatable, Sendable {
         case .clipboard: return L10n.tr("Pano ve AirDrop")
         case .privacy: return L10n.tr("Mikrofon ve kamera")
         case .systemAlerts: return L10n.tr("Sistem uyarıları")
+        case .resourceHogs: return L10n.tr("Yoğun kaynak kullanımı")
         }
     }
 }

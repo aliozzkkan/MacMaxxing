@@ -25,14 +25,25 @@ final class AgentApprovalsFeature: AppFeature {
     func start(context: FeatureContext) {
         let folder = Self.supportFolder()
         guard (try? AgentApprovalHelper.write(in: folder)) != nil else { return }
-        let broker = AgentApprovalBroker(center: context.liveActivities)
+        let center = context.liveActivities
+        let broker = AgentApprovalBroker(center: center)
         let server = AgentApprovalSocketServer(socketURL: folder.appendingPathComponent(AgentApprovalHelper.socketName)) { request, reply in
-            Task { @MainActor in broker.receive(request, reply: reply) }
+            Task { @MainActor in
+                // "AI ajanları" hapı kapalıyken istek görünmez; beklemeden yanıtsız dönülür ve
+                // Claude Code kendi istemini hemen gösterir.
+                guard Self.acceptsRequests(center: center) else { reply(nil); return }
+                broker.receive(request, reply: reply)
+            }
         }
         do { try server.start() } catch { return }
         self.broker = broker
         self.server = server
         AgentApprovalDecisionRouter.handler = { [weak broker] id, allow in broker?.answer(id: id, allow: allow) }
+    }
+
+    /// Onay kartı yalnızca ajan hapı görünebiliyorsa sunulur.
+    static func acceptsRequests(center: LiveActivityCenter) -> Bool {
+        center.isActive(.agents)
     }
 
     func stop() {

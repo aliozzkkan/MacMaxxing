@@ -233,6 +233,7 @@ extension AppDelegate {
         await widgetCapabilityRegistry.register(NotesScratchpadCapability(content: packageWidgetHost.content))
         await widgetCapabilityRegistry.register(DevToolsCapability(content: packageWidgetHost.content))
         await widgetCapabilityRegistry.register(FilesArchiveCapability(content: packageWidgetHost.content))
+        await widgetCapabilityRegistry.register(AppsPortableCapability(content: packageWidgetHost.content))
         // The status capsule shows power, so it needs the power samples whatever widgets exist.
         try? await widgetCapabilityRegistry.acquire(PowerMetricsCapability.name, forHostFeature: "capsule")
         await systemAwakeCapability?.restoreRuleHold()

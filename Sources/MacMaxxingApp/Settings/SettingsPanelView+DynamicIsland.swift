@@ -216,33 +216,12 @@ extension SettingsPanelView {
     /// Canlı aktiviteler, sistem göstergesi ve karşılama turu.
     @ViewBuilder
     var notchExtrasSettings: some View {
-        settingRow(
-            title: L10n.tr("Canlı aktiviteler"),
-            subtitle: L10n.tr("Panel kapalıyken çalan medya, şarj, cihazlar, toplantılar, AI limitleri ve zamanlayıcılar çentiğin yanında görünür.")
-        ) {
-            Toggle(L10n.tr("Canlı aktiviteler"), isOn: notchExtrasLiveBinding)
-                .labelsHidden()
-                .toggleStyle(.switch)
-                .appInteractiveHover(scale: 1.012)
-        }
-
-        if notchExtras.liveActivitiesEnabled {
-            VStack(alignment: .leading, spacing: 8) {
-                ForEach(LiveActivityKind.allCases.filter { $0 != .ambient }, id: \.self) { kind in
-                    Toggle(kind.title, isOn: notchExtrasKindBinding(kind))
-                        .toggleStyle(.switch)
-                        .font(.system(size: 12, weight: .medium, design: .rounded))
-                        .foregroundStyle(primaryTextColor)
-                        .appInteractiveHover(scale: 1.006)
-                }
-                LiveActivitySideBySideToggle(textColor: primaryTextColor)
-                if notchExtras.enabledLiveActivities.contains(.agents) {
-                    AgentProviderToggles(textColor: primaryTextColor)
-                }
-            }
-            .padding(.leading, 18)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
+        LiveActivityKindSettings(
+            preferences: $notchExtras,
+            textColor: primaryTextColor,
+            accent: dashboardButtonColor,
+            onShowFeatures: { selectedSection = .features }
+        )
 
         settingRow(
             title: L10n.tr("Ses ve parlaklık göstergesi"),
@@ -309,14 +288,6 @@ extension SettingsPanelView {
         }
     }
 
-    var notchExtrasLiveBinding: Binding<Bool> {
-        Binding(
-            get: { notchExtras.liveActivitiesEnabled },
-            set: {
-                notchExtras = notchExtras.updating(liveActivitiesEnabled: $0)
-            }
-        )
-    }
 
     var notchExtrasHUDBinding: Binding<Bool> {
         Binding(
@@ -442,16 +413,6 @@ extension SettingsPanelView {
         notchExtras = notchExtras.updating(lockScreenWidgets: kinds)
     }
 
-    func notchExtrasKindBinding(_ kind: LiveActivityKind) -> Binding<Bool> {
-        Binding(
-            get: { notchExtras.enabledLiveActivities.contains(kind) },
-            set: { isOn in
-                var kinds = notchExtras.enabledLiveActivities
-                if isOn { kinds.insert(kind) } else { kinds.remove(kind) }
-                notchExtras = notchExtras.updating(enabledLiveActivities: kinds)
-            }
-        )
-    }
 
     var topCapsuleSizeControl: some View {
         HStack(spacing: 8) {
