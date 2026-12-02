@@ -5,6 +5,7 @@ import Foundation
 /// durması için tek merkez. Yoklayıcı döngüleri `await gate.waitUntilActive()` ile bekler; uyanınca
 /// aynı çağrı döner ve döngü hemen bir yenileme yapar. Zamanlayıcı tabanlı yoklayıcılar `isActive`
 /// değerine bakar ya da `addObserver` ile uyanışta bildirim alır.
+// @unchecked Sendable: değişken durum yalnızca sınıfın kendi kilidi/seri kuyruğu altında okunup yazılıyor.
 final class SystemActivityGate: @unchecked Sendable {
     enum Reason: Hashable, Sendable {
         case displaySleep
@@ -109,6 +110,7 @@ final class SystemActivityGate: @unchecked Sendable {
         }
     }
 
+    // @unchecked Sendable: değişken durum yalnızca sınıfın kendi kilidi/seri kuyruğu altında okunup yazılıyor.
     final class Observation: @unchecked Sendable {
         private var cancelAction: (() -> Void)?
         init(cancel: @escaping () -> Void) { cancelAction = cancel }

@@ -4,6 +4,7 @@ import Foundation
 /// (Raf) ve `screenshots.history` yeteneği aynı izleyiciyi kullanır; klasör değişince `signal`
 /// tetiklenir. Klasör açılamazsa (izin yok vb.) 5 sn'lik yedek yoklama süresi geçerlidir; izleme
 /// çalışıyorsa yedek süre 30 sn'dir.
+// @unchecked Sendable: değişken durum yalnızca sınıfın kendi kilidi/seri kuyruğu altında okunup yazılıyor.
 final class ScreenshotFolderWatcher: @unchecked Sendable {
     static let shared = ScreenshotFolderWatcher()
     static let fallbackInterval: Duration = .seconds(5)
@@ -30,6 +31,7 @@ final class ScreenshotFolderWatcher: @unchecked Sendable {
     /// Bu süre kadar bir bekleme (değişiklik, uyanış ya da yedek süre ile erken biter).
     var fallbackInterval: Duration { isWatching ? Self.watchedFallbackInterval : Self.fallbackInterval }
 
+    // @unchecked Sendable: değişken durum yalnızca sınıfın kendi kilidi/seri kuyruğu altında okunup yazılıyor.
     final class Lease: @unchecked Sendable {
         private var release: (() -> Void)?
         init(release: @escaping () -> Void) { self.release = release }

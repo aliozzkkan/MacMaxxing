@@ -2,6 +2,7 @@ import Foundation
 
 /// Basit "değişti" sinyali: `fire()` bekleyenleri uyandırır; `wait(after:)` verilen nesilden sonra
 /// bir değişiklik olduysa hemen döner. İptal edilen beklemeler de döner.
+// @unchecked Sendable: değişken durum yalnızca sınıfın kendi kilidi/seri kuyruğu altında okunup yazılıyor.
 final class ChangeSignal: @unchecked Sendable {
     private let lock = NSLock()
     private var generation = 0

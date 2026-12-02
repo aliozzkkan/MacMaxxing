@@ -7,6 +7,7 @@ protocol NowPlayingStreamHandle: AnyObject, Sendable {
     func stop()
 }
 
+// @unchecked Sendable: değişken durum yalnızca sınıfın kendi kilidi/seri kuyruğu altında okunup yazılıyor.
 final class MediaRemoteStreamProcess: NowPlayingStreamHandle, @unchecked Sendable {
     private let process = Process()
     private let lock = NSLock()
@@ -78,9 +79,11 @@ final class MediaRemoteStreamProcess: NowPlayingStreamHandle, @unchecked Sendabl
 /// akış yoksa/çalışmıyorsa kısa süreli önbellekli, tek uçuşlu yoklamaya düşer.
 /// AppleScript zenginleştirmesi (Müzik/Spotify/tarayıcı) yalnızca ada paneli görünürken ve kaynak
 /// uygulama ya da parça değiştiğinde çalışır.
+// @unchecked Sendable: değişken durum yalnızca sınıfın kendi kilidi/seri kuyruğu altında okunup yazılıyor.
 final class SharedNowPlayingProvider: @unchecked Sendable {
     static let shared = SharedNowPlayingProvider()
 
+    // @unchecked Sendable: değişken durum yalnızca sınıfın kendi kilidi/seri kuyruğu altında okunup yazılıyor.
     struct Dependencies: @unchecked Sendable {
         var launchStream: @Sendable (
             _ onLine: @escaping @Sendable (Data) -> Void,
