@@ -144,7 +144,7 @@ final class NowPlayingSurfaceModelTests: LocalizedTestCase {
 
         store.origin = CGPoint(x: 12, y: 34)
         XCTAssertEqual(store.origin, CGPoint(x: 12, y: 34))
-        store.origin = CGPoint(x: .infinity, y: 1)
+        store.origin = CGPoint(x: Double.infinity, y: 1)
         XCTAssertNil(store.origin, "geçersiz atama kaydı siler")
         XCTAssertNil(defaults.object(forKey: FloatingPlayerStateStore.originXKey))
         store.origin = CGPoint(x: 5, y: 6)

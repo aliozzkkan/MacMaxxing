@@ -21,7 +21,7 @@ final class FocusTimerBoundaryTests: LocalizedTestCase {
         func save(_ records: [FocusSessionRecord]) { lock.withLock { self.records = records } }
     }
 
-    private struct Rig {
+    @MainActor private struct Rig {
         let clock = Clock()
         let store = Store()
         let defaults: UserDefaults

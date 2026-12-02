@@ -129,7 +129,7 @@ enum AudioLevelState: Equatable, Sendable {
 @MainActor
 final class AudioLevelStatusModel: ObservableObject {
     static let shared = AudioLevelStatusModel()
-    @Published fileprivate(set) var state: AudioLevelState = .off
+    @Published var state: AudioLevelState = .off
 
     var summary: String {
         switch state {
