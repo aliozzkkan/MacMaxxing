@@ -3076,6 +3076,8 @@
 "Mini" = "Mini";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Mini island içinde hangi veri görünsün" = "Mini island içinde hangi veri görünsün";
+/* Sources/MacMaxxingApp/AppearancePreset.swift */
+"Minimal" = "Minimal";
 /* Sources/MacMaxxingApp/Customization/ShortcutRegistry.swift */
 "Mission Control" = "Mission Control";
 /* Sources/MacMaxxingApp/FocusTimer/FocusTimerService.swift, Sources/MacMaxxingApp/LiveActivities/LiveActivityTimersSource.swift */
@@ -3558,6 +3560,8 @@
 "Reminders" = "Reminders";
 /* Sources/MacMaxxingApp/Customization/IslandCustomizationSettingsCards.swift */
 "Renk tonu yoğunluğu" = "Renk tonu yoğunluğu";
+/* Sources/MacMaxxingApp/AppearancePresetsSettingsView.swift */
+"Renkler, cam ve yazı boyutu gibi görünüm ayarları bir sete kaydedilir" = "Renkler, cam ve yazı boyutu gibi görünüm ayarları bir sete kaydedilir";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Renkleri, cam ayarlarını, cam tonunu ve simgeleri uygulamanın ilk görünümüne döndürür" = "Renkleri, cam ayarlarını, cam tonunu ve simgeleri uygulamanın ilk görünümüne döndürür";
 /* Sources/MacMaxxingApp/WidgetPlatform/PackageConsentView.swift, Sources/MacMaxxingApp/WidgetPlatform/PackageUpdateAllView.swift */
@@ -4376,6 +4380,8 @@
 "Uygulamaya geç" = "Uygulamaya geç";
 /* Sources/MacMaxxingApp/Customization/ShortcutRegistry.swift */
 "Uygulamayı gizle" = "Uygulamayı gizle";
+/* Sources/MacMaxxingApp/ProfileSettingsComponents.swift */
+"Uygulamayı listeden çıkar" = "Uygulamayı listeden çıkar";
 /* Sources/MacMaxxingApp/Features/AppUninstaller/AppUninstallerFeature.swift */
 "Uygulamayı ve artıklarını Çöp Sepeti'ne taşı" = "Uygulamayı ve artıklarını Çöp Sepeti'ne taşı";
 /* Sources/MacMaxxingApp/Features/CallControls/CallControlCard.swift */

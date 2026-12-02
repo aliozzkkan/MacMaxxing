@@ -2,7 +2,7 @@
   "line_limit": 800,
   "counts": {
     "unchecked_sendable": 159,
-    "nonisolated_unsafe": 9,
+    "nonisolated_unsafe": 8,
     "dispatch_semaphore": 0
   },
   "oversized_files": {
@@ -13,13 +13,13 @@
     "Sources/MacMaxxingApp/Features/LocalNetworkSend/LocalSendReceiver.swift": 847,
     "Sources/MacMaxxingApp/MirrorWindowController.swift": 1317,
     "Sources/MacMaxxingApp/NativeAIUsageDataReader.swift": 1073,
-    "Sources/MacMaxxingApp/PersistentMediaPlayerController.swift": 820,
+    "Sources/MacMaxxingApp/PersistentMediaPlayerController.swift": 818,
     "Sources/MacMaxxingApp/QuickEntry/QuickEntryParser.swift": 840,
-    "Sources/MacMaxxingApp/SettingsWindowController.swift": 3170,
+    "Sources/MacMaxxingApp/SettingsWindowController.swift": 3145,
     "Sources/MacMaxxingApp/TeleprompterSpeechRecognizer.swift": 1195,
     "Sources/MacMaxxingApp/TeleprompterWindowController.swift": 2234,
     "Sources/MacMaxxingApp/WidgetPlatform/PackageWidgetTile.swift": 837,
-    "Sources/MacMaxxingApp/main.swift": 3284,
+    "Sources/MacMaxxingApp/main.swift": 3282,
     "Sources/MacMaxxingCore/AppSettings.swift": 1550,
     "Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift": 921,
     "Sources/MacMaxxingWidgetFoundation/ComponentKit/ComponentKitInputParts.swift": 847,
