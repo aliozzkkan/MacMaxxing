@@ -1598,8 +1598,8 @@ private struct TeleprompterOverlayView: View {
                     .layoutPriority(2)
                     .accessibilityLabel(speechRecognizer.isListening ? L10n.tr("Mikrofon dinliyor") : L10n.tr("Mikrofon kapalı"))
                 }
-                TimelineView(.periodic(from: .now, by: 1)) { context in
-                    Text(readingStatus(at: context.date))
+                GatedTimelineView(interval: 1) { date in
+                    Text(readingStatus(at: date))
                         .foregroundStyle(.white.opacity(0.68))
                         .lineLimit(1)
                         .minimumScaleFactor(0.72)
@@ -1791,7 +1791,7 @@ private struct TeleprompterScrollingTextView: NSViewRepresentable {
     final class Coordinator {
         private weak var scrollView: TeleprompterLayoutScrollView?
         private weak var textView: TeleprompterClickableTextView?
-        private var timer: Timer?
+        private let displayDriver = DisplayLinkDriver()
         private var speed = TeleprompterConfiguration.defaultSpeed
         private var previousText = ""
         private var previousFontSize: Double = 0
@@ -2029,21 +2029,16 @@ private struct TeleprompterScrollingTextView: NSViewRepresentable {
         }
 
         private func startTimer() {
-            guard timer == nil else { return }
+            guard !displayDriver.isRunning else { return }
             didSignalEnd = false
             lastTickTime = ProcessInfo.processInfo.systemUptime
-            let timer = Timer(timeInterval: 1.0 / 60.0, repeats: true) { [weak self] _ in
-                MainActor.assumeIsolated {
-                    self?.tick()
-                }
+            displayDriver.start(attachedTo: scrollView) { [weak self] in
+                self?.tick()
             }
-            self.timer = timer
-            RunLoop.main.add(timer, forMode: .common)
         }
 
         private func stopTimer() {
-            timer?.invalidate()
-            timer = nil
+            displayDriver.stop()
             lastTickTime = nil
         }
 

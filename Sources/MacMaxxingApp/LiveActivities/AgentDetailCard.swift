@@ -79,8 +79,8 @@ struct AgentDetailCardView: View {
     private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: IslandTheme.Radius.sheet, style: .continuous) }
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 1)) { timeline in
-            content(now: timeline.date)
+        GatedTimelineView(interval: 1) { now in
+            content(now: now)
         }
         .padding(Self.padding)
         .frame(width: Self.width, height: Self.height(for: detail), alignment: .topLeading)

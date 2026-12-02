@@ -18,7 +18,7 @@ final class ActionRingController {
     private var slots: [ActionRingResolvedSlot] = []
     private var center = CGPoint.zero
     private var panel: NSPanel?
-    private var pollTimer: Timer?
+    private let pollDriver = DisplayLinkDriver()
     private var escapeWasDown = false
     private var mouseWasDown = false
     private var hideToken = 0
@@ -148,16 +148,11 @@ final class ActionRingController {
 
     private func startPolling() {
         stopPolling()
-        let timer = Timer(timeInterval: 1.0 / 60.0, repeats: true) { [weak self] _ in
-            MainActor.assumeIsolated { self?.poll() }
-        }
-        RunLoop.main.add(timer, forMode: .common)
-        pollTimer = timer
+        pollDriver.start(attachedTo: panel?.contentView) { [weak self] in self?.poll() }
     }
 
     private func stopPolling() {
-        pollTimer?.invalidate()
-        pollTimer = nil
+        pollDriver.stop()
     }
 
     private func poll() {

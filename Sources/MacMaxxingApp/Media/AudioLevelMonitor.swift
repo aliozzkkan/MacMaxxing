@@ -148,7 +148,7 @@ final class AudioLevelStatusModel: ObservableObject {
 /// Yalnızca bir görünüm düzeyleri çektiği sürece çalışır: `levels()` çağrısı başlatır, 1,5 sn çağrı gelmezse durur.
 final class AudioLevelMonitor: @unchecked Sendable {
     static let shared = AudioLevelMonitor()
-    static let analysisInterval: Double = 1.0 / 25
+    static let analysisInterval: Double = 1.0 / 15
 
     private let queue = DispatchQueue(label: "MacMaxxing.AudioLevelMonitor", qos: .utility)
     private let lock = NSLock()
@@ -220,7 +220,7 @@ final class AudioLevelMonitor: @unchecked Sendable {
             lock.lock(); running = true; lastPull = now; silentSince = now; levelsStore = [Float](repeating: 0, count: AudioBandAnalyzer.bandCount); lock.unlock()
             lastTick = now
             let timer = DispatchSource.makeTimerSource(queue: queue)
-            timer.schedule(deadline: .now(), repeating: Self.analysisInterval, leeway: .milliseconds(5))
+            timer.schedule(deadline: .now(), repeating: Self.analysisInterval, leeway: .milliseconds(15))
             timer.setEventHandler { [weak self] in self?.tick() }
             self.timer = timer
             timer.resume()

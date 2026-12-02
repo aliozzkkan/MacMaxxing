@@ -130,7 +130,7 @@ struct IslandFocusTimerTile: View {
                 .foregroundStyle(model.snapshot.phase.tint)
                 .lineLimit(1)
             if model.snapshot.runState == .running {
-                TimelineView(.periodic(from: .now, by: 1)) { _ in
+                GatedTimelineView(interval: 1) { _ in
                     timeLabel(model.currentRemaining())
                 }
             } else {

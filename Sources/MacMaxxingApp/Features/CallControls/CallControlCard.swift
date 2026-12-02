@@ -263,10 +263,10 @@ private struct CallControlCardContainer: View {
     let grantAccess: () -> Void
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 1)) { timeline in
+        GatedTimelineView(interval: 1) { now in
             if let session = service.session {
                 CallControlCardView(
-                    appName: service.displayName, startedAt: session.startedAt, now: timeline.date,
+                    appName: service.displayName, startedAt: session.startedAt, now: now,
                     isMuted: mic.isMuted, canMute: mic.canMute, accessibilityGranted: accessibilityGranted(),
                     shortcuts: service.shortcuts,
                     onToggleMute: { service.toggleMute() },

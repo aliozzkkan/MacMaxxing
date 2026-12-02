@@ -187,8 +187,8 @@ struct QuickTerminalView: View {
         HStack(spacing: 8) {
             if session.isRunning, let started = session.runStartedAt {
                 ProgressView().controlSize(.small).scaleEffect(0.7).frame(width: 14, height: 14)
-                TimelineView(.periodic(from: started, by: 1)) { context in
-                    Text(verbatim: L10n.tr("Çalışıyor") + " · " + XcodeBuildFormat.clock(context.date.timeIntervalSince(started)))
+                GatedTimelineView(interval: 1) { now in
+                    Text(verbatim: L10n.tr("Çalışıyor") + " · " + XcodeBuildFormat.clock(now.timeIntervalSince(started)))
                         .font(.system(size: 11, weight: .medium, design: .rounded))
                         .foregroundStyle(IslandTheme.Text.secondary)
                 }
@@ -299,8 +299,8 @@ struct QuickTerminalBadgeView: View {
             HStack(spacing: 6) {
                 if session.isRunning, let started = session.runStartedAt {
                     ProgressView().controlSize(.small).scaleEffect(0.6).frame(width: 12, height: 12)
-                    TimelineView(.periodic(from: started, by: 1)) { context in
-                        Text(verbatim: XcodeBuildFormat.clock(context.date.timeIntervalSince(started)))
+                    GatedTimelineView(interval: 1) { now in
+                        Text(verbatim: XcodeBuildFormat.clock(now.timeIntervalSince(started)))
                     }
                 } else if let run = session.lastRun {
                     Image(systemName: run.status.succeeded ? "checkmark.circle.fill" : "xmark.octagon.fill")

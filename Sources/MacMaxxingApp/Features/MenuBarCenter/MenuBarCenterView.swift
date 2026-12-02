@@ -43,12 +43,12 @@ struct MenuBarCenterView: View {
     var body: some View {
         let style = style
         let rows = rows
-        TimelineView(.periodic(from: .now, by: 1)) { context in
+        GatedTimelineView(interval: 1) { date in
             VStack(spacing: Self.spacing) {
                 ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
                     HStack(spacing: Self.spacing) {
                         ForEach(row, id: \.tile) { placed in
-                            tile(placed, date: context.date)
+                            tile(placed, date: date)
                                 .frame(width: Self.tileWidth(span: placed.span), height: Self.rowHeight)
                         }
                     }

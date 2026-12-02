@@ -48,8 +48,8 @@ struct IslandLyricsView: View {
     }
 
     private func syncedList(_ lines: [LyricLine]) -> some View {
-        TimelineView(.periodic(from: .now, by: 0.4)) { timeline in
-            let elapsed = model.elapsed(at: timeline.date, of: model.nowPlaying ?? model.lastPlayed) ?? 0
+        GatedTimelineView(interval: 0.4, paused: (model.nowPlaying ?? model.lastPlayed)?.state != .playing) { now in
+            let elapsed = model.elapsed(at: now, of: model.nowPlaying ?? model.lastPlayed) ?? 0
             SyncedLyricsList(lines: lines, currentIndex: LyricsParser.currentIndex(in: lines, at: elapsed), reduceMotion: reduceMotion)
         }
     }

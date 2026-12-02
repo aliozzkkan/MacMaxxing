@@ -185,7 +185,7 @@ struct ComponentKitWaveform: View {
 
     var body: some View {
         let animated = isPlaying && !reduceMotion
-        TimelineView(.animation(minimumInterval: 1.0 / 20, paused: !animated)) { timeline in
+        TimelineView(.animation(minimumInterval: 1.0 / 12, paused: !animated)) { timeline in
             let heights = Self.heights(phase: timeline.date.timeIntervalSinceReferenceDate, animated: animated, live: animated ? audioLevels?() : nil)
             HStack(alignment: .center, spacing: 2) {
                 ForEach(0..<Self.barCount, id: \.self) { index in

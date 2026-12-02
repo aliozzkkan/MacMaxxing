@@ -223,8 +223,8 @@ struct NowPlayingGlassPlayerView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
         case .content(.synced(let lines)):
-            TimelineView(.periodic(from: .now, by: 0.4)) { timeline in
-                let elapsed = model.elapsed(at: timeline.date) ?? 0
+            GatedTimelineView(interval: 0.4, paused: model.snapshot?.state != .playing) { now in
+                let elapsed = model.elapsed(at: now) ?? 0
                 SyncedLyricsList(
                     lines: lines,
                     currentIndex: LyricsParser.currentIndex(in: lines, at: elapsed),

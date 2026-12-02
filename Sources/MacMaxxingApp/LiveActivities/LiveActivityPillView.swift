@@ -358,8 +358,8 @@ struct LiveActivityCondensedTrailingView: View {
         case .ring(let progress, _):
             LiveActivityRing(progress: progress, tint: tint, diameter: 18)
         case .countdown(let date):
-            TimelineView(.periodic(from: .now, by: 1)) { timeline in
-                compact(LiveActivityFormat.countdown(date.timeIntervalSince(timeline.date)), monospaced: true)
+            GatedTimelineView(interval: 1, until: date) { now in
+                compact(LiveActivityFormat.countdown(date.timeIntervalSince(now)), monospaced: true)
             }
         case .waveform(let isPlaying):
             LiveActivityWaveform(isPlaying: isPlaying, color: tint)
@@ -372,8 +372,8 @@ struct LiveActivityCondensedTrailingView: View {
         case .agentStep(let tool, let target, _, _):
             compact(target ?? tool)
         case .elapsed(let start):
-            TimelineView(.periodic(from: .now, by: 1)) { timeline in
-                compact(LiveActivityFormat.elapsed(timeline.date.timeIntervalSince(start)), monospaced: true)
+            GatedTimelineView(interval: 1) { now in
+                compact(LiveActivityFormat.elapsed(now.timeIntervalSince(start)), monospaced: true)
             }
         }
     }
@@ -472,18 +472,18 @@ struct LiveActivityTrailingView: View {
                 LiveActivityRing(progress: progress, tint: tint)
             }
         case .countdown(let date):
-            TimelineView(.periodic(from: .now, by: 1)) { timeline in
-                Text(LiveActivityFormat.countdown(date.timeIntervalSince(timeline.date)))
-                    .islandFont(IslandTheme.Typography.headlineRounded)
+            GatedTimelineView(interval: 1, until: date) { now in
+                Text(LiveActivityFormat.countdown(date.timeIntervalSince(now)))
+                    .font(.system(size: 13, weight: .semibold, design: .rounded))
                     .monospacedDigit()
                     .foregroundStyle(tint)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
             }
         case .elapsed(let start):
-            TimelineView(.periodic(from: .now, by: 1)) { timeline in
-                Text(LiveActivityFormat.elapsed(timeline.date.timeIntervalSince(start)))
-                    .islandFont(IslandTheme.Typography.headlineRounded)
+            GatedTimelineView(interval: 1) { now in
+                Text(LiveActivityFormat.elapsed(now.timeIntervalSince(start)))
+                    .font(.system(size: 13, weight: .semibold, design: .rounded))
                     .monospacedDigit()
                     .foregroundStyle(tint)
                     .lineLimit(1)
@@ -560,7 +560,7 @@ struct LiveActivityWaveform: View {
 
     var body: some View {
         let animated = isPlaying && !reduceMotion
-        TimelineView(.animation(minimumInterval: 1.0 / 20, paused: !animated)) { timeline in
+        TimelineView(.animation(minimumInterval: 1.0 / 12, paused: !animated)) { timeline in
             let heights = Self.heights(phase: timeline.date.timeIntervalSinceReferenceDate, animated: animated,
                                        live: animated ? AudioLevelMonitor.shared.levels() : nil)
             HStack(alignment: .center, spacing: 2) {

@@ -13,7 +13,7 @@ struct IslandWaveform: View {
 
     var body: some View {
         let animated = isPlaying && !reduceMotion
-        TimelineView(.animation(minimumInterval: 1.0 / 20, paused: !animated)) { timeline in
+        TimelineView(.animation(minimumInterval: 1.0 / 12, paused: !animated)) { timeline in
             let phase = timeline.date.timeIntervalSinceReferenceDate
             let live = animated ? AudioLevelMonitor.shared.levels() : nil
             HStack(alignment: .center, spacing: 2.5) {
@@ -269,8 +269,8 @@ struct IslandMediaPlayerView: View {
 
     private func scrubber(_ snapshot: NowPlayingSnapshot) -> some View {
         let duration = snapshot.duration ?? 0
-        return TimelineView(.periodic(from: .now, by: 1)) { timeline in
-            let elapsed = model.elapsed(at: timeline.date, of: model.nowPlaying ?? snapshot) ?? 0
+        return GatedTimelineView(interval: 1, paused: (model.nowPlaying ?? snapshot).state != .playing) { now in
+            let elapsed = model.elapsed(at: now, of: model.nowPlaying ?? snapshot) ?? 0
             let fraction = duration > 0 ? min(max(elapsed / duration, 0), 1) : 0
             let shown = scrubFraction ?? fraction
             HStack(spacing: IslandTheme.Spacing.s) {
