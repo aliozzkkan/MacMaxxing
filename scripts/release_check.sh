@@ -53,7 +53,10 @@ export MACMAXXING_TELEPROMPTER_QA_PATH="${MACMAXXING_TELEPROMPTER_QA_PATH:-$VERI
 python3 "$ROOT_DIR/scripts/extract_localizations.py" --check
 python3 "$ROOT_DIR/scripts/check_localization_coverage.py"
 python3 "$ROOT_DIR/scripts/check_localizations.py" --strict
-swift test --package-path "$ROOT_DIR"
+# CI runs the Swift tests in a separate job and sets MACMAXXING_SKIP_SWIFT_TESTS=1.
+if [[ "${MACMAXXING_SKIP_SWIFT_TESTS:-0}" != "1" ]]; then
+    swift test --package-path "$ROOT_DIR"
+fi
 "$ROOT_DIR/scripts/build_app.sh"
 verify_app_signature
 plutil -lint "$APP_DIR/Contents/Info.plist"

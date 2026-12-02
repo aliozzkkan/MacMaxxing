@@ -1,0 +1,28 @@
+{
+  "line_limit": 800,
+  "counts": {
+    "unchecked_sendable": 143,
+    "nonisolated_unsafe": 12,
+    "dispatch_semaphore": 6
+  },
+  "oversized_files": {
+    "Sources/MacMaxxingApp/ClipboardHistoryStore.swift": 984,
+    "Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift": 1000,
+    "Sources/MacMaxxingApp/DashboardWidgetCanvas.swift": 838,
+    "Sources/MacMaxxingApp/DynamicIslandDashboardView.swift": 1140,
+    "Sources/MacMaxxingApp/Features/LocalNetworkSend/LocalSendReceiver.swift": 847,
+    "Sources/MacMaxxingApp/MirrorWindowController.swift": 1314,
+    "Sources/MacMaxxingApp/NativeAIUsageDataReader.swift": 1073,
+    "Sources/MacMaxxingApp/PersistentMediaPlayerController.swift": 820,
+    "Sources/MacMaxxingApp/QuickEntry/QuickEntryParser.swift": 842,
+    "Sources/MacMaxxingApp/SettingsWindowController.swift": 3153,
+    "Sources/MacMaxxingApp/TeleprompterSpeechRecognizer.swift": 1194,
+    "Sources/MacMaxxingApp/TeleprompterWindowController.swift": 2239,
+    "Sources/MacMaxxingApp/WidgetPlatform/PackageWidgetTile.swift": 837,
+    "Sources/MacMaxxingApp/main.swift": 3282,
+    "Sources/MacMaxxingCore/AppSettings.swift": 1550,
+    "Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift": 921,
+    "Sources/MacMaxxingWidgetFoundation/ComponentKit/ComponentKitInputParts.swift": 847,
+    "Sources/MacMaxxingWidgetRuntime/WidgetScriptRuntime.swift": 1295
+  }
+}

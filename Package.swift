@@ -71,7 +71,9 @@ let package = Package(
         ),
         .testTarget(
             name: "MacMaxxingCoreTests",
-            dependencies: ["MacMaxxingCore"]
+            dependencies: ["MacMaxxingCore"],
+            // Catalog fixtures are read from the repository by path.
+            exclude: ["Fixtures"]
         ),
         .testTarget(
             name: "MacMaxxingWidgetsTests",
