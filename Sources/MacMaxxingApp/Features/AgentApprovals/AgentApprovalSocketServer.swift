@@ -9,7 +9,7 @@ enum AgentApprovalSocketError: Error, Equatable {
 
 /// Yalnızca kullanıcının kendisine açık (0600) bir Unix alan soketi. Yalnızca özellik açıkken çalışır.
 /// Her bağlantı tek satırlık bir istek getirir ve yanıt (ya da zaman aşımı) sonrası kapanır.
-final class AgentApprovalSocketServer: @unchecked Sendable {
+final class AgentApprovalSocketServer: @unchecked Sendable { // Mutable state is guarded by a lock; connections run on GCD workers.
     typealias Reply = @Sendable (AgentApprovalDecision?) -> Void
     typealias Handler = @Sendable (AgentApprovalRequest, @escaping Reply) -> Void
 
@@ -99,21 +99,14 @@ final class AgentApprovalSocketServer: @unchecked Sendable {
         // Runs on a dedicated GCD worker per connection (never the main actor or
         // the cooperative pool), so blocking until the user decides is fine.
         let latch = BlockingLatch()
-        let box = ReplyBox()
+        let box = LockedValue<AgentApprovalDecision?>(nil)
         handler(request) { decision in
-            box.set(decision)
+            box.value = decision
             latch.signal()
         }
         _ = latch.wait(timeout: replyTimeout)
         let reply = AgentApprovalProtocol.encode(reply: box.value)
         _ = reply.withCString { write(client, $0, strlen($0)) }
-    }
-
-    private final class ReplyBox: @unchecked Sendable {
-        private let lock = NSLock()
-        private var decision: AgentApprovalDecision?
-        func set(_ value: AgentApprovalDecision?) { lock.withLock { decision = value } }
-        var value: AgentApprovalDecision? { lock.withLock { decision } }
     }
 
     /// Satır sonuna ya da bayt sınırına kadar okur.

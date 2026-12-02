@@ -4,7 +4,7 @@ import os
 import Security
 
 /// The object exported over XPC to the MacMaxxing app.
-final class GuardXPCService: NSObject, NetworkGuardXPC, @unchecked Sendable {
+final class GuardXPCService: NSObject, NetworkGuardXPC, @unchecked Sendable { // Stateless; delegates to the thread-safe rule store.
     func updateRules(_ data: Data, reply: @escaping @Sendable (Bool) -> Void) {
         guard let rules = try? NetworkGuardRules.decode(data) else { reply(false); return }
         GuardRuleStore.shared.replace(with: rules)
@@ -21,7 +21,7 @@ final class GuardXPCService: NSObject, NetworkGuardXPC, @unchecked Sendable {
 }
 
 /// Accepts only the MacMaxxing app signed by the same team as this extension.
-final class GuardXPCListenerDelegate: NSObject, NSXPCListenerDelegate, @unchecked Sendable {
+final class GuardXPCListenerDelegate: NSObject, NSXPCListenerDelegate, @unchecked Sendable { // Immutable after init; XPC objects are not Sendable-annotated.
     private let service = GuardXPCService()
 
     func listener(_ listener: NSXPCListener, shouldAcceptNewConnection newConnection: NSXPCConnection) -> Bool {

@@ -130,7 +130,7 @@ struct ScreenshotHistoryPersistenceTracker {
     }
 }
 
-final class HistoryPersistenceStore: @unchecked Sendable {
+final class HistoryPersistenceStore: @unchecked Sendable { // Every access to mutable state holds `lock`.
     enum Issue: Equatable, Sendable {
         case damaged(URL)
         case recovered(URL)

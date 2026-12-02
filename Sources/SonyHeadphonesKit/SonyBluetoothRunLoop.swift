@@ -4,7 +4,7 @@ import MacMaxxingCore
 /// Keeps IOBluetooth objects and their callbacks on one long-lived run loop.
 /// Tahoe's RFCOMM implementation is unreliable when synchronous opens are made
 /// from a short-lived GCD worker without a run loop.
-final class SonyBluetoothRunLoop: @unchecked Sendable {
+final class SonyBluetoothRunLoop: @unchecked Sendable { // Immutable after init; work is forwarded to one dedicated run-loop thread.
     static let shared = SonyBluetoothRunLoop()
 
     private final class WorkItem: NSObject {

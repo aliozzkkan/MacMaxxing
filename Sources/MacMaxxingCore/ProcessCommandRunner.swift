@@ -1,7 +1,7 @@
 import Darwin
 import Foundation
 
-private final class ProcessOutputBuffer: @unchecked Sendable {
+private final class ProcessOutputBuffer: @unchecked Sendable { // Guarded by `lock`.
     private let lock = NSLock()
     private let statusLock = NSLock()
     private let handle: FileHandle

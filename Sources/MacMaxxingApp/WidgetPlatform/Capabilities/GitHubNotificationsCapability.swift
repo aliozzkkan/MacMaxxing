@@ -16,7 +16,7 @@ import MacMaxxingWidgetRuntime
 ///   `gh auth token --hostname github.com` finds no login, `failed` when the notifications call
 ///   or its JSON failed otherwise. Results are cached for `cacheTTL` seconds.
 /// - `open({id})` → `{opened}`: opens the notification's github.com page (`userActionMethods`).
-final class GitHubNotificationsCapability: WidgetCapability, @unchecked Sendable {
+final class GitHubNotificationsCapability: WidgetCapability, @unchecked Sendable { // Mutable `links` is guarded by `lock`.
     static let name = "github.notifications"
     static let version = 1
     static let permission: WidgetPackageCapability? = .accountCredentials

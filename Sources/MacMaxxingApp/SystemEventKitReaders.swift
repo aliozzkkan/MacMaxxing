@@ -196,7 +196,7 @@ enum SystemReminderReader {
     }
 }
 
-private final class ReminderFetchResult: @unchecked Sendable {
+private final class ReminderFetchResult: @unchecked Sendable { // Guarded by `lock`.
     private let lock = NSLock()
     private var active = true
     private var items: [ReminderItem]?

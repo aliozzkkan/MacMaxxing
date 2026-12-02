@@ -4,7 +4,7 @@ import MacMaxxingCore
 
 /// A durable receipt is written before any plaintext. Its open, exclusively
 /// locked descriptor also prevents another recovery pass from touching a live export.
-final class SecureShelfExportRecovery: @unchecked Sendable {
+final class SecureShelfExportRecovery: @unchecked Sendable { // Immutable after init; receipt files are serialized with flock.
     static let shared = SecureShelfExportRecovery(directory: FileManager.default
         .urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         .appendingPathComponent("MacMaxxing/SecureShelf/ExportRecovery", isDirectory: true))

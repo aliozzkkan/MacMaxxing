@@ -2,8 +2,8 @@
   "line_limit": 800,
   "counts": {
     "unchecked_sendable": 143,
-    "nonisolated_unsafe": 12,
-    "dispatch_semaphore": 6
+    "nonisolated_unsafe": 7,
+    "dispatch_semaphore": 0
   },
   "oversized_files": {
     "Sources/MacMaxxingApp/ClipboardHistoryStore.swift": 984,
@@ -14,7 +14,7 @@
     "Sources/MacMaxxingApp/MirrorWindowController.swift": 1314,
     "Sources/MacMaxxingApp/NativeAIUsageDataReader.swift": 1073,
     "Sources/MacMaxxingApp/PersistentMediaPlayerController.swift": 820,
-    "Sources/MacMaxxingApp/QuickEntry/QuickEntryParser.swift": 842,
+    "Sources/MacMaxxingApp/QuickEntry/QuickEntryParser.swift": 840,
     "Sources/MacMaxxingApp/SettingsWindowController.swift": 3153,
     "Sources/MacMaxxingApp/TeleprompterSpeechRecognizer.swift": 1194,
     "Sources/MacMaxxingApp/TeleprompterWindowController.swift": 2239,

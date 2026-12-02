@@ -4,7 +4,7 @@ import MacMaxxingCore
 
 /// One bounded queue owns all file operations. An append failure never falls
 /// back to replacing the existing log; failed lines remain available to retry.
-final class AppLogWriter: @unchecked Sendable {
+final class AppLogWriter: @unchecked Sendable { // Mutable state is guarded by `lock`; file I/O runs on one serial queue.
     struct Limits: Sendable {
         var maximumFileBytes = 2 * 1_024 * 1_024
         var archiveCount = 3

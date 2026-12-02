@@ -32,7 +32,7 @@ enum BoundedHTTPReader {
 
     /// Counts application-owned buffering, separately from transport buffers
     /// or bytes a server may already have sent when cancellation reaches it.
-    final class Metrics: @unchecked Sendable {
+    final class Metrics: @unchecked Sendable { // Counters are guarded by an internal lock.
         private let lock = NSLock()
         private var peak = 0
         var peakBufferedBytes: Int { lock.lock(); defer { lock.unlock() }; return peak }
@@ -71,27 +71,17 @@ enum BoundedHTTPReader {
         let operation = Operation(request: request, maximumBytes: maximumBytes, timeout: timeout,
                                   mode: .data, requireSuccess: requireSuccess, mimePrefix: mimePrefix,
                                   redirectPolicy: .anyHTTPS, configuration: configuration, metrics: metrics)
-        let box = ResultBox()
+        let box = LockedValue<Result<Response, Error>?>(nil)
         let ready = BlockingLatch()
-        operation.start { result in box.store(result); ready.signal() }
+        operation.start { result in box.value = result; ready.signal() }
         while !ready.wait(timeout: 0.05) {
             if Task.isCancelled { operation.cancel() }
         }
         try Task.checkCancellation()
-        return try box.load().get()
+        return try (box.value ?? .failure(URLError(.unknown))).get()
     }
 
-    private final class ResultBox: @unchecked Sendable {
-        private let lock = NSLock()
-        private var result: Result<Response, Error>?
-        func store(_ result: Result<Response, Error>) { lock.lock(); self.result = result; lock.unlock() }
-        func load() -> Result<Response, Error> {
-            lock.lock(); defer { lock.unlock() }
-            return result ?? .failure(URLError(.unknown))
-        }
-    }
-
-    private final class Operation: NSObject, URLSessionDataDelegate, @unchecked Sendable {
+    private final class Operation: NSObject, URLSessionDataDelegate, @unchecked Sendable { // All mutable state is guarded by `lock`.
         private let lock = NSLock()
         private let request: URLRequest
         private let maximumBytes: Int

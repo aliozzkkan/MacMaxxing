@@ -59,7 +59,7 @@ actor SecureShelfIO {
 /// The user's destination is replaced only after a live unlocked-session check.
 /// Locking unlinks any pending plaintext immediately, including an open file
 /// that a background write is still finishing.
-final class SecureShelfExportStage: @unchecked Sendable {
+final class SecureShelfExportStage: @unchecked Sendable { // State transitions are guarded by `lock`.
     private let lock = NSLock()
     private var active = true
     private var isPreparing = false
