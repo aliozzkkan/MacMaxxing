@@ -3687,3 +3687,9 @@
 "Yeni dosya oluşturuluyor" = "Створення нового файлу";
 "İnternete erişmek istiyor" = "Хоче отримати доступ до інтернету";
 "İnternetten veri alınıyor" = "Завантаження даних з інтернету";
+
+"Okunabilirlik" = "Читабельність";
+"Arayüz metin boyutu" = "Розмір тексту інтерфейсу";
+"Ada ve çentik yüzeylerindeki yazıları büyütür veya küçültür; widget başlıkları sabit kalır" = "Збільшує або зменшує текст на острові та вирізі; заголовки віджетів не змінюються";
+"Küçük" = "Малий";
+"Büyük" = "Великий";

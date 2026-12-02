@@ -3687,3 +3687,9 @@
 "Yeni dosya oluşturuluyor" = "새 파일 생성 중";
 "İnternete erişmek istiyor" = "인터넷 접속을 요청합니다";
 "İnternetten veri alınıyor" = "인터넷에서 데이터 가져오는 중";
+
+"Okunabilirlik" = "가독성";
+"Arayüz metin boyutu" = "인터페이스 글자 크기";
+"Ada ve çentik yüzeylerindeki yazıları büyütür veya küçültür; widget başlıkları sabit kalır" = "아일랜드와 노치 표면의 글자를 키우거나 줄입니다. 위젯 제목은 고정됩니다";
+"Küçük" = "작게";
+"Büyük" = "크게";

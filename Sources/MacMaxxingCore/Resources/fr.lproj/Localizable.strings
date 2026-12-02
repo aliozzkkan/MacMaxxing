@@ -3682,3 +3682,9 @@
 "Yeni dosya oluşturuluyor" = "Création d’un nouveau fichier";
 "İnternete erişmek istiyor" = "Souhaite accéder à Internet";
 "İnternetten veri alınıyor" = "Récupération de données sur Internet";
+
+"Okunabilirlik" = "Lisibilité";
+"Arayüz metin boyutu" = "Taille du texte de l’interface";
+"Ada ve çentik yüzeylerindeki yazıları büyütür veya küçültür; widget başlıkları sabit kalır" = "Agrandit ou réduit le texte de l’île et de l’encoche ; les titres des widgets restent fixes";
+"Küçük" = "Petite";
+"Büyük" = "Grande";

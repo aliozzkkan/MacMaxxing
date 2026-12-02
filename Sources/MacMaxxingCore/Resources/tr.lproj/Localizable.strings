@@ -384,6 +384,8 @@
 "Ada göre (Z–A)" = "Ada göre (Z–A)";
 /* Sources/MacMaxxingApp/Island/IslandScreenSettingsCards.swift */
 "Ada hangi ekranda açılsın" = "Ada hangi ekranda açılsın";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Ada ve çentik yüzeylerindeki yazıları büyütür veya küçültür; widget başlıkları sabit kalır" = "Ada ve çentik yüzeylerindeki yazıları büyütür veya küçültür; widget başlıkları sabit kalır";
 /* Sources/MacMaxxingApp/Island/IslandScreenSettingsCards.swift */
 "Ada, kapsül ve göstergeler bu ekranı izler; bir ekranın kendi tutamacına tıklamak o ekranda açar" = "Ada, kapsül ve göstergeler bu ekranı izler; bir ekranın kendi tutamacına tıklamak o ekranda açar";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/PowerCenterDetailView.swift */
@@ -550,6 +552,8 @@
 "Aramanızla eşleşen uygulama yok." = "Aramanızla eşleşen uygulama yok.";
 /* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/ClipboardHistoryDetailView.swift */
 "Aramayı temizle" = "Aramayı temizle";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Arayüz metin boyutu" = "Arayüz metin boyutu";
 /* Sources/MacMaxxingApp/Features/MCPServer/MCPServerFeature.swift */
 "Araç izinleri" = "Araç izinleri";
 /* Sources/MacMaxxingApp/Features/ElementCapture/ElementCaptureViews.swift */
@@ -1088,6 +1092,8 @@
 "Butonlar, aktif ikonlar ve seçim vurguları" = "Butonlar, aktif ikonlar ve seçim vurguları";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Bütün widget kartlarının yüzey opaklığını birlikte ayarlar" = "Bütün widget kartlarının yüzey opaklığını birlikte ayarlar";
+/* Sources/MacMaxxingApp/Island/IslandTheme.swift */
+"Büyük" = "Büyük";
 /* Sources/MacMaxxingCore/DashboardLayoutTemplate.swift */
 "Büyük Kartlar" = "Büyük Kartlar";
 /* Sources/MacMaxxingApp/Features/SelectionBar/SelectionBarLogic.swift */
@@ -2644,6 +2650,8 @@
 "Kutu %%%1$@" = "Kutu %%%1$@";
 /* Sources/MacMaxxingApp/Dashboard/Editor/WidgetDirectResizeControls.swift */
 "Köşeden veya kenarlardan sürükleyerek widget boyutunu değiştir" = "Köşeden veya kenarlardan sürükleyerek widget boyutunu değiştir";
+/* Sources/MacMaxxingApp/Island/IslandTheme.swift */
+"Küçük" = "Küçük";
 /* Sources/MacMaxxingApp/Features/SelectionBar/SelectionBarLogic.swift */
 "Küçük harf" = "Küçük harf";
 /* Sources/MacMaxxingApp/Island/IslandHomeGridView.swift, Sources/MacMaxxingApp/Island/IslandShelfActions.swift, Sources/MacMaxxingApp/PersistentMediaPlayerController.swift */
@@ -2970,7 +2978,7 @@
 "Next Meeting" = "Next Meeting";
 /* Sources/MacMaxxingApp/AppIconPersonalization.swift */
 "Nokta ızgara" = "Nokta ızgara";
-/* Sources/MacMaxxingApp/SystemHealthDataReader.swift, Sources/MacMaxxingCore/Teleprompter.swift */
+/* Sources/MacMaxxingApp/Island/IslandTheme.swift, Sources/MacMaxxingApp/SystemHealthDataReader.swift, Sources/MacMaxxingCore/Teleprompter.swift */
 "Normal" = "Normal";
 /* Sources/MacMaxxingApp/ScratchpadController.swift */
 "Not başlığı" = "Not başlığı";
@@ -3024,6 +3032,8 @@
 "Okunabilen kayıtlar korunuyor. Özgün geçmiş dosyası silinmedi; yeni kayıt yazılırken kurtarma kopyası oluşturulacak." = "Okunabilen kayıtlar korunuyor. Özgün geçmiş dosyası silinmedi; yeni kayıt yazılırken kurtarma kopyası oluşturulacak.";
 /* Sources/MacMaxxingApp/PreferenceCollectionStore.swift */
 "Okunabilen öğeler yüklendi. Özgün kayıt korunuyor; kurtarma kopyası oluşturulmadan üzerine yazılmaz." = "Okunabilen öğeler yüklendi. Özgün kayıt korunuyor; kurtarma kopyası oluşturulmadan üzerine yazılmaz.";
+/* Sources/MacMaxxingApp/SettingsWindowController.swift */
+"Okunabilirlik" = "Okunabilirlik";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Okunabiliyor" = "Okunabiliyor";
 /* Sources/MacMaxxingApp/SecureShelfStore.swift */
@@ -4760,7 +4770,7 @@
 "Yük yakından izlenmeli" = "Yük yakından izlenmeli";
 /* Sources/MacMaxxingApp/InlineUpdateDriver.swift */
 "Yükle ve yeniden başlat" = "Yükle ve yeniden başlat";
-/* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/OfficialDetailModels.swift, Sources/MacMaxxingCore/WidgetSnapshots.swift */
+/* Sources/MacMaxxingApp/Island/IslandStates.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/OfficialDetailModels.swift, Sources/MacMaxxingCore/WidgetSnapshots.swift */
 "Yükleniyor" = "Yükleniyor";
 /* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift */
 "Yüklü" = "Yüklü";

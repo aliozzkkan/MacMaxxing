@@ -3687,3 +3687,9 @@
 "Yeni dosya oluşturuluyor" = "新しいファイルを作成中";
 "İnternete erişmek istiyor" = "インターネットへのアクセスを求めています";
 "İnternetten veri alınıyor" = "インターネットからデータを取得中";
+
+"Okunabilirlik" = "読みやすさ";
+"Arayüz metin boyutu" = "インターフェイスの文字サイズ";
+"Ada ve çentik yüzeylerindeki yazıları büyütür veya küçültür; widget başlıkları sabit kalır" = "アイランドとノッチ上の文字を拡大・縮小します。ウィジェットのタイトルは固定です";
+"Küçük" = "小";
+"Büyük" = "大";

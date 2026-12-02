@@ -3687,3 +3687,9 @@
 "Yeni dosya oluşturuluyor" = "Tworzenie nowego pliku";
 "İnternete erişmek istiyor" = "Chce uzyskać dostęp do internetu";
 "İnternetten veri alınıyor" = "Pobieranie danych z internetu";
+
+"Okunabilirlik" = "Czytelność";
+"Arayüz metin boyutu" = "Rozmiar tekstu interfejsu";
+"Ada ve çentik yüzeylerindeki yazıları büyütür veya küçültür; widget başlıkları sabit kalır" = "Powiększa lub zmniejsza tekst na wyspie i wcięciu; tytuły widżetów pozostają bez zmian";
+"Küçük" = "Mały";
+"Büyük" = "Duży";

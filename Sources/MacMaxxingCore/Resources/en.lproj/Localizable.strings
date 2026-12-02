@@ -3694,3 +3694,9 @@
 "Yeni dosya oluşturuluyor" = "Creating a new file";
 "İnternete erişmek istiyor" = "Wants to access the internet";
 "İnternetten veri alınıyor" = "Fetching data from the internet";
+
+"Okunabilirlik" = "Readability";
+"Arayüz metin boyutu" = "Interface text size";
+"Ada ve çentik yüzeylerindeki yazıları büyütür veya küçültür; widget başlıkları sabit kalır" = "Makes text on the island and notch surfaces larger or smaller; widget titles stay fixed";
+"Küçük" = "Small";
+"Büyük" = "Large";

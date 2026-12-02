@@ -3687,3 +3687,9 @@
 "Yeni dosya oluşturuluyor" = "正在创建新文件";
 "İnternete erişmek istiyor" = "想要访问互联网";
 "İnternetten veri alınıyor" = "正在从互联网获取数据";
+
+"Okunabilirlik" = "可读性";
+"Arayüz metin boyutu" = "界面文字大小";
+"Ada ve çentik yüzeylerindeki yazıları büyütür veya küçültür; widget başlıkları sabit kalır" = "放大或缩小灵动岛和刘海区域的文字；小组件标题保持不变";
+"Küçük" = "小";
+"Büyük" = "大";

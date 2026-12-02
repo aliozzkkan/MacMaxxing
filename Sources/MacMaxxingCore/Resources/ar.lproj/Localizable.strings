@@ -3687,3 +3687,9 @@
 "Yeni dosya oluşturuluyor" = "جارٍ إنشاء ملف جديد";
 "İnternete erişmek istiyor" = "يريد الوصول إلى الإنترنت";
 "İnternetten veri alınıyor" = "جارٍ جلب البيانات من الإنترنت";
+
+"Okunabilirlik" = "سهولة القراءة";
+"Arayüz metin boyutu" = "حجم نص الواجهة";
+"Ada ve çentik yüzeylerindeki yazıları büyütür veya küçültür; widget başlıkları sabit kalır" = "يكبّر أو يصغّر النص على الجزيرة والنوتش؛ تبقى عناوين الأدوات ثابتة";
+"Küçük" = "صغير";
+"Büyük" = "كبير";
