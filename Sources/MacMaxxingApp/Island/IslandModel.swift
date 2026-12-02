@@ -200,6 +200,7 @@ final class IslandModel: ObservableObject {
     func setPanelVisible(_ visible: Bool) {
         guard visible != isPanelVisible else { return }
         isPanelVisible = visible
+        SharedNowPlayingProvider.shared.setPanelVisible(visible)
         if visible {
             openCount += 1
             lastMediaRead = .distantPast
@@ -262,7 +263,7 @@ final class IslandModel: ObservableObject {
             while !Task.isCancelled {
                 guard let self else { return }
                 await self.refresh()
-                try? await Task.sleep(for: .seconds(1))
+                try? await Task.sleepWhileActive(for: .seconds(1), tolerance: .milliseconds(200))
             }
         }
     }

@@ -273,7 +273,7 @@ final class SystemHealthCapability: WidgetCapability {
             loop = Task { [weak self] in
                 while !Task.isCancelled {
                     await self?.sample()
-                    try? await Task.sleep(for: interval)
+                    try? await Task.sleepWhileActive(for: interval)
                 }
             }
         }

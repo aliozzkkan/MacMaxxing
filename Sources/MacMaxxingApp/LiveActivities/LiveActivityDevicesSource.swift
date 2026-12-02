@@ -187,7 +187,7 @@ final class LiveActivityDevicesSource: LiveActivitySource {
                 let devices = await self.read()
                 guard !Task.isCancelled else { return }
                 if let devices { self.ingest(devices, now: Date()) }
-                try? await Task.sleep(for: interval)
+                try? await Task.sleepWhileActive(for: interval)
             }
         }
     }

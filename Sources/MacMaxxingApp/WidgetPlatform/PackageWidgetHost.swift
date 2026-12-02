@@ -624,7 +624,7 @@ final class PackageWidgetHost: ObservableObject {
                         instance.status = .failed(L10n.tr("Widget verisi alınamadı"))
                     }
                     self.publishTile(id)
-                    try? await Task.sleep(nanoseconds: interval * 1_000_000_000)
+                    try? await Task.sleepWhileActive(for: .seconds(interval))
                 }
             })
         case .hostCapability?, .commandJSON?:

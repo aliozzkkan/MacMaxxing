@@ -108,7 +108,7 @@ final class BrowserDownloadsFeature: AppFeature {
             guard ticker == nil else { return }
             ticker = Task { @MainActor [weak self] in
                 while !Task.isCancelled {
-                    try? await Task.sleep(for: .seconds(1))
+                    try? await Task.sleepWhileActive(for: .seconds(1))
                     guard !Task.isCancelled else { return }
                     self?.scan(baseline: false)
                 }

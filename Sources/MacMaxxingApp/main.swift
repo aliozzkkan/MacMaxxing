@@ -2437,7 +2437,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 return
             }
             var confirmedSnapshot = await Task.detached(priority: .utility) {
-                SystemNowPlayingReader.read()
+                SharedNowPlayingProvider.shared.read(forceFresh: true)
             }.value
             if let expectedState,
                confirmedSnapshot?.state != expectedState {
@@ -2446,7 +2446,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     return
                 }
                 confirmedSnapshot = await Task.detached(priority: .utility) {
-                    SystemNowPlayingReader.read()
+                    SharedNowPlayingProvider.shared.read(forceFresh: true)
                 }.value
             }
             guard !Task.isCancelled else {
@@ -2520,7 +2520,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             try? await Task.sleep(for: .milliseconds(450))
             guard !Task.isCancelled else { return }
             if let confirmedSnapshot = await Task.detached(priority: .utility, operation: {
-                SystemNowPlayingReader.read()
+                SharedNowPlayingProvider.shared.read(forceFresh: true)
             }).value {
                 self.nowPlaying = confirmedSnapshot
             }

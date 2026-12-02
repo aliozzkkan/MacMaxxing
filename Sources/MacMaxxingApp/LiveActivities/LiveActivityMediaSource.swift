@@ -23,7 +23,7 @@ final class LiveActivityMediaSource: LiveActivitySource {
     init(
         center: LiveActivityCenter,
         pollInterval: Duration = .seconds(4),
-        idlePollInterval: Duration = .seconds(15),
+        idlePollInterval: Duration = .seconds(45),
         read: @escaping @Sendable () -> NowPlayingSnapshot? = { SystemNowPlayingReader.read() }
     ) {
         self.center = center
@@ -42,7 +42,10 @@ final class LiveActivityMediaSource: LiveActivitySource {
                 guard !Task.isCancelled else { return }
                 let now = Date()
                 self.ingest(snapshot, now: now)
-                try? await Task.sleep(for: self.nextInterval(after: snapshot, now: now), tolerance: .seconds(1))
+                try? await SharedNowPlayingProvider.shared.sleepUntilChange(
+                    for: self.nextInterval(after: snapshot, now: now),
+                    tolerance: .seconds(1)
+                )
             }
         }
     }

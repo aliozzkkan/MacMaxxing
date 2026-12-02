@@ -102,7 +102,7 @@ final class NetworkHealthCapability: WidgetCapability, @unchecked Sendable {
                 while !Task.isCancelled {
                     await self?.startAutomaticTestIfNeeded()
                     guard let interval = self?.automaticInterval else { return }
-                    try? await Task.sleep(for: interval)
+                    try? await Task.sleepWhileActive(for: interval)
                 }
             }
         }

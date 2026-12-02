@@ -135,7 +135,7 @@ final class NotchHiderService {
         if monitorsChanges {
             monitorTask = Task { @MainActor [weak self] in
                 while !Task.isCancelled {
-                    do { try await Task.sleep(for: Self.monitorInterval, tolerance: .milliseconds(500)) } catch { return }
+                    do { try await Task.sleepWhileActive(for: Self.monitorInterval, tolerance: .milliseconds(500)) } catch { return }
                     guard let self else { return }
                     await self.reconcileWallpaper()
                 }

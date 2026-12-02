@@ -65,7 +65,7 @@ final class LiveActivityAIUsageSource: LiveActivitySource {
                 let readings = await Task.detached(priority: .utility) { reader() }.value
                 guard !Task.isCancelled else { return }
                 self.ingest(readings, now: Date())
-                try? await Task.sleep(for: self.pollInterval)
+                try? await Task.sleepWhileActive(for: self.pollInterval)
             }
         }
     }

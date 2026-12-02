@@ -213,7 +213,7 @@ final class LiveActivityMeetingsSource: LiveActivitySource {
                 self.ingest(snapshot, now: Date())
                 // Pencere yakınken sayacın "Başladı"ya dönmesi için daha sık bak.
                 let interval: Duration = self.postedID == nil ? .seconds(60) : .seconds(15)
-                try? await Task.sleep(for: interval)
+                try? await Task.sleepWhileActive(for: interval)
             }
         }
     }

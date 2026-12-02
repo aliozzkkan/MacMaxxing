@@ -179,7 +179,7 @@ final class LiveActivityConnectivitySource: LiveActivitySource {
         center.post(ConnectivityActivityBuilder.vpnStatus(since: since, now: now()))
         vpnRefreshTask = Task { @MainActor [weak self] in
             while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(60))
+                try? await Task.sleepWhileActive(for: .seconds(60))
                 guard !Task.isCancelled, let self, let since = self.vpn.connectedSince else { return }
                 self.center.post(ConnectivityActivityBuilder.vpnStatus(since: since, now: self.now()))
             }

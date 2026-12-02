@@ -262,7 +262,7 @@ final class SystemHUDService {
         guard focusDetector.isPollable else { return }   // Unreadable: never poll.
         focusPollTask = Task { [weak self] in
             while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(5))
+                try? await Task.sleepWhileActive(for: .seconds(5))
                 guard !Task.isCancelled else { return }
                 await self?.checkFocus()
             }

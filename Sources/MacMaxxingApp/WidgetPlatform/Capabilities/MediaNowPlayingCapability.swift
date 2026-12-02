@@ -83,7 +83,7 @@ final class MediaNowPlayingCapability: WidgetCapability {
         service: any MediaNowPlayingServing,
         content: WidgetContentStore,
         pollInterval: Duration = .seconds(5),
-        idlePollInterval: Duration = .seconds(15),
+        idlePollInterval: Duration = .seconds(45),
         clock: @escaping @Sendable () -> Date = Date.init
     ) {
         self.service = service
@@ -112,7 +112,10 @@ final class MediaNowPlayingCapability: WidgetCapability {
                 guard !Task.isCancelled else { return }
                 self.onReading?(reading)
                 self.ingest(reading)
-                try? await Task.sleep(for: self.nextPollInterval(after: reading), tolerance: .seconds(1))
+                try? await SharedNowPlayingProvider.shared.sleepUntilChange(
+                    for: self.nextPollInterval(after: reading),
+                    tolerance: .seconds(1)
+                )
             }
         }
     }

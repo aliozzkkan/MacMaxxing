@@ -202,11 +202,11 @@ enum MediaRemoteAdapterClient {
         )
     }
 
-    private static func adapterArguments(paths: RuntimePaths, command: [String]) -> [String] {
+    static func adapterArguments(paths: RuntimePaths, command: [String]) -> [String] {
         [paths.script.path, paths.framework.path, paths.testClient.path] + command
     }
 
-    private static func applicationName(bundleIdentifier: String) -> String? {
+    static func applicationName(bundleIdentifier: String) -> String? {
         if let runningName = NSRunningApplication.runningApplications(
             withBundleIdentifier: bundleIdentifier
         ).first?.localizedName {
@@ -226,25 +226,25 @@ enum MediaRemoteAdapterClient {
             ?? Bundle(url: appURL)?.object(forInfoDictionaryKey: "CFBundleName") as? String
     }
 
-    private static func artworkData(from encoded: String?) -> Data? {
+    static func artworkData(from encoded: String?) -> Data? {
         guard let encoded, encoded.count <= 8_000_000 else {
             return nil
         }
         return Data(base64Encoded: encoded, options: .ignoreUnknownCharacters)
     }
 
-    private static func cleaned(_ value: String?) -> String? {
+    static func cleaned(_ value: String?) -> String? {
         guard let value else { return nil }
         let result = value.trimmingCharacters(in: .whitespacesAndNewlines)
         return result.isEmpty ? nil : result
     }
 
-    private static func nonnegative(_ value: TimeInterval?) -> TimeInterval? {
+    static func nonnegative(_ value: TimeInterval?) -> TimeInterval? {
         guard let value, value.isFinite, value >= 0 else { return nil }
         return value
     }
 
-    private static func positive(_ value: TimeInterval?) -> TimeInterval? {
+    static func positive(_ value: TimeInterval?) -> TimeInterval? {
         guard let value, value.isFinite, value > 0 else { return nil }
         return value
     }

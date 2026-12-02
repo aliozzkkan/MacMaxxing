@@ -507,7 +507,7 @@ final class LiveActivityAgentsSource: LiveActivitySource {
                 let value = await Task.detached(priority: .utility) { reader(now) }.value
                 guard !Task.isCancelled else { return }
                 let interval = self.ingest(value, now: Date())
-                try? await Task.sleep(for: interval)
+                try? await Task.sleepWhileActive(for: interval)
             }
         }
     }

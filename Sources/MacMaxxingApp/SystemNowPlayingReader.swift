@@ -3,7 +3,13 @@ import Foundation
 import MacMaxxingCore
 
 enum SystemNowPlayingReader {
+    /// Tüm tüketiciler için ortak giriş: `SharedNowPlayingProvider` akışı/önbelleği kullanır.
     static func read() -> NowPlayingSnapshot? {
+        SharedNowPlayingProvider.shared.read()
+    }
+
+    /// Önbelleksiz, doğrudan okuma (yoklama yedeği).
+    static func readDirect() -> NowPlayingSnapshot? {
         // macOS 15.4 ve sonrasında doğrudan MediaRemote çağrıları eksik metadata
         // döndürebiliyor. Entitled sistem süreci üzerinden çalışan adaptörü önce dene.
         let systemMedia = MediaRemoteAdapterClient.read() ?? MediaRemoteNowPlayingReader.read()
@@ -14,6 +20,27 @@ enum SystemNowPlayingReader {
             readBrowser: { appName, state in
                 readBrowserMedia(preferredAppName: appName, preferredState: state)
             }
+        )
+    }
+
+    /// Sistem oturumunun uygulaması tarayıcı/Müzik/Spotify ise zenginleştirme (sıra, beğeni, kaynak URL)
+    /// için ilgili AppleScript okumasını yapar; diğer uygulamalar için `nil`.
+    static func enrichment(for systemMedia: NowPlayingSnapshot) -> NowPlayingSnapshot? {
+        if isBrowserApp(systemMedia.appName) {
+            return readBrowserMedia(preferredAppName: systemMedia.appName, preferredState: systemMedia.state)
+        }
+        if isMusicApp(systemMedia.appName) { return readMusic() }
+        if isSpotifyApp(systemMedia.appName) { return readSpotify() }
+        return nil
+    }
+
+    /// Sistem oturumu yokken yalnızca AppleScript ile bulunabilen oynatıcıları arar.
+    static func readAppleScriptFallback() -> NowPlayingSnapshot? {
+        resolve(
+            systemMedia: nil,
+            readMusic: readMusic,
+            readSpotify: readSpotify,
+            readBrowser: { appName, state in readBrowserMedia(preferredAppName: appName, preferredState: state) }
         )
     }
 
@@ -45,7 +72,7 @@ enum SystemNowPlayingReader {
             ?? candidates.first
     }
 
-    private static func merged(
+    static func merged(
         systemMedia: NowPlayingSnapshot,
         enrichment: NowPlayingSnapshot
     ) -> NowPlayingSnapshot {
