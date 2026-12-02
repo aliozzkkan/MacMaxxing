@@ -754,6 +754,8 @@ struct SettingsPanelView: View {
 
     private var behaviorSection: some View {
         VStack(spacing: 14) {
+            ContextProfilesSettingsView(colorScheme: resolvedColorScheme)
+            IslandHideSettingsView(colorScheme: resolvedColorScheme)
             settingsCard(title: L10n.tr("Ekran Görüntüsü Rafı"), systemImage: "rectangle.stack") {
                 settingRow(
                     title: L10n.tr("Yeni ekran görüntülerini rafta göster"),
@@ -967,6 +969,7 @@ struct SettingsPanelView: View {
         VStack(spacing: 14) {
             // Yeni görünüm ve çentik özellikleri, bulunması kolay olsun diye sayfanın en üstünde.
             liquidGlassPreview
+            AppearancePresetsSettingsView(colorScheme: resolvedColorScheme)
 
             primarySettingsCard(title: L10n.tr("Liquid Glass"), systemImage: "sparkles") {
                 liquidGlassSettings

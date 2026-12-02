@@ -19,6 +19,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var liveActivityWindowController: LiveActivityWindowController?
     private let liveActivitySources = LiveActivitySources()
     private let virtualNotch = VirtualNotchController()
+    private lazy var profiles = ProfilesRuntime(hooks: .init(
+        flushPendingSettingsEdits: { [weak self] in self?.settingsWindowController.flushPendingEdits() },
+        reloadAndApplySettings: { [weak self] in if let self { self.apply(settings: self.settingsStore.load()) } },
+        islandHiddenChanged: { [weak self] in self?.islandHideRulesChanged() }
+    ))
     private var isLiveActivityShowing = false
     private var isSystemHUDShowing = false
     private var isDashboardOpen = false
@@ -287,6 +292,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         configurePersistentMediaPlayer()
         configureNowPlayingSurfaces()
         configureLiveActivities()
+        profiles.start()
         DispatchQueue.global(qos: .utility).async { NettopTrafficSampler.terminateOrphans() }
         #if DEBUG
         configureDebugPanelToggle()
@@ -503,7 +509,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func togglePanelFromStatusItem() {
-        togglePanel(on: statusItem.button?.window?.screen)
+        togglePanel(on: statusItem.button?.window?.screen, explicit: true)
     }
 
     private func togglePanel(relativeTo anchorView: NSView) {
@@ -513,18 +519,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func openPanel(relativeTo anchorView: NSView) {
         hoverOpenTask?.cancel()
         hoverCloseTask?.cancel()
+        guard !profiles.isIslandHidden(on: IslandScreenResolver.screenForOpening(preferred: anchorView.window?.screen)) else { return }
         if !panelState.isPresented {
             panelState.toggle()
         }
         showPanel(on: anchorView.window?.screen)
     }
 
-    private func togglePanel(on screen: NSScreen?) {
+    /// `explicit`: menü çubuğu simgesi gibi açık kullanıcı eylemi; "adayı gizle" kuralları yalnızca otomatik açılışları engeller.
+    private func togglePanel(on screen: NSScreen?, explicit: Bool = false) {
         hoverOpenTask?.cancel()
         hoverCloseTask?.cancel()
         if notchPanelController.isVisible {
             closePanel()
         } else {
+            guard explicit || !profiles.isIslandHidden(on: IslandScreenResolver.screenForOpening(preferred: screen)) else { return }
             if !panelState.isPresented {
                 panelState.toggle()
             }
@@ -1239,12 +1248,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func applyTopSurfaceSuppression(animated: Bool) {
         // Canlı aktivite görünürken çentikteki hap/kapsül onun yerine geçer.
-        let hidesCapsule = isDashboardOpen || isLiveActivityShowing || isSystemHUDShowing
+        let hiddenByRule = profiles.isIslandHidden(on: IslandScreenResolver.currentTarget())
+        let hidesCapsule = isDashboardOpen || isLiveActivityShowing || isSystemHUDShowing || hiddenByRule
         persistentMediaPlayerController?.setSuppressed(hidesCapsule, animated: animated)
         topBarHandleController?.setSuppressed(hidesCapsule, animated: animated)
         // Ses/parlaklık göstergesi çentiği kullanırken canlı aktivite kenarından taşmasın.
-        liveActivityWindowController?.setSuppressed(isDashboardOpen || isSystemHUDShowing, animated: animated)
+        liveActivityWindowController?.setSuppressed(isDashboardOpen || isSystemHUDShowing || hiddenByRule, animated: animated)
         virtualNotch.setIslandOpen(on: isDashboardOpen ? notchPanelController.windowForChildPanels.screen : nil)
+    }
+
+    /// "Adayı gizle" kuralları (tam ekran, uygulama listesi) değişti: açık panel kapanır, yüzeyler gizlenir/geri gelir.
+    private func islandHideRulesChanged() {
+        if notchPanelController.isVisible, profiles.isIslandHidden(on: IslandScreenResolver.currentTarget()) { closePanel() }
+        applyTopSurfaceSuppression(animated: true)
     }
 
     #if DEBUG

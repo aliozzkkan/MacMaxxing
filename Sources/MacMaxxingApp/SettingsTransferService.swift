@@ -28,6 +28,9 @@ enum SettingsTransferService {
         "liveActivitiesEnabled", "enabledLiveActivities", "disabledLiveActivities",
         "systemHUDEnabled", "floatingPlayerEnabled", "lockScreenPlayerEnabled", "lockScreenWidgets",
         "audioReactiveWaveform", "interfaceTextSize",
+        // MARK: Profiller ve setler
+        "appearanceUserPresets", "contextProfilesEnabled", "contextProfileRules",
+        "islandHideInFullscreen", "islandHideApps",
         packagePreferencesKey, packageSettingsKey
     ]
     private static let packagePreferencesKey = "packageWidgetPreferences"
@@ -145,6 +148,8 @@ enum SettingsTransferService {
         "floatingPlayerEnabled": .bool, "lockScreenPlayerEnabled": .bool,
         "lockScreenWidgets": .stringArray, "audioReactiveWaveform": .bool,
         "interfaceTextSize": .string,
+        "appearanceUserPresets": .data, "contextProfilesEnabled": .bool, "contextProfileRules": .data,
+        "islandHideInFullscreen": .bool, "islandHideApps": .stringArray,
         packagePreferencesKey: .data, packageSettingsKey: .data
     ]
 
@@ -183,6 +188,24 @@ enum SettingsTransferService {
         case .data:
             guard let data = raw as? Data, data.count <= 1_000_000 else { return nil }
             return data
+        }
+    }
+
+    /// Görünüm seti değeri: izin listesindeki bir anahtar için uygulamanın sakladığı tam türde değer.
+    /// Yedek içe aktarmanın aksine sayılar reddedilmez, aralığa sıkıştırılır; türü yanlış olan nil döner.
+    static func validatedPresetValue(_ raw: Any, forKey key: String) -> Any? {
+        guard transferable(key), let rule = rules[key] else { return nil }
+        guard let number = raw as? NSNumber, !isBoolean(number), number.doubleValue.isFinite else {
+            return validated(raw, rule: rule)
+        }
+        switch rule {
+        case .int(let range):
+            let clamped = min(max(number.doubleValue.rounded(), Double(range.lowerBound)), Double(range.upperBound))
+            return Int(clamped)
+        case .double(let range):
+            return min(max(number.doubleValue, range.lowerBound), range.upperBound)
+        default:
+            return validated(raw, rule: rule)
         }
     }
 

@@ -78,9 +78,6 @@ final class SettingsStore {
             "hasMigratedHistoryWidgets", "hasMigratedAwakeControlWidget", "hasMigratedTeleprompterWidget",
             "hasMigratedCompactDashboardLayout", "hasMigratedFittedWidgetCards"
         ]
-        static let hasMigratedDashboardOffsetYToTwo = "hasMigratedDashboardOffsetYToTwo"
-        static let hasMigratedDetailPanelOpacityToFull = "hasMigratedDetailPanelOpacityToFull"
-        static let hasMigratedUnifiedWidgetSurfaceColor = "hasMigratedUnifiedWidgetSurfaceColor"
         /// Phase 1's System Health flag; it counts as that built-in's migration in `migratedLegacyWidgets`.
         static let didMigrateSystemHealthPackage = "didMigrateSystemHealthPackage"
         /// Legacy raw values whose package migration (or retirement) already ran. From then on
@@ -125,7 +122,16 @@ final class SettingsStore {
         }
     }
 
+    // MARK: Profiller ve setler
+    /// Eski `hasMigrated*` bayrakları yerine tek `settingsSchemaVersion` sürümü (`SettingsSchemaMigration`).
+    /// Profil, set ve gizleme anahtarları kendi mağazalarında tutulur (`AppearancePresetStore`,
+    /// `ContextProfileStore`, `IslandHidePreferences`); hepsi `SettingsTransferService` izin listesindedir.
+    func migrateSchemaIfNeeded() {
+        SettingsSchemaMigration.migrate(defaults)
+    }
+
     func load() -> AppSettings {
+        migrateSchemaIfNeeded()
         GlassBackdrop.solidInLowPower = defaults.object(forKey: Key.liquidGlassSolidInLowPower) as? Bool ?? true
         let interval = defaults.object(forKey: Key.refreshIntervalSeconds) as? Int ?? AppSettings.default.refreshIntervalSeconds
         let showsHandle = defaults.object(forKey: Key.showsTopBarHandle) as? Bool ?? AppSettings.default.showsTopBarHandle
@@ -143,23 +149,9 @@ final class SettingsStore {
             ?? AppSettings.default.mediaPlayerOpacity
         let theme = AppTheme(rawValue: defaults.string(forKey: Key.theme) ?? "") ?? AppSettings.default.theme
         let dashboardOpacity = defaults.object(forKey: Key.dashboardOpacity) as? Double ?? AppSettings.default.dashboardOpacity
-        var detailPanelOpacity = defaults.object(forKey: Key.detailPanelOpacity) as? Double ?? AppSettings.default.detailPanelOpacity
+        let detailPanelOpacity = defaults.object(forKey: Key.detailPanelOpacity) as? Double ?? AppSettings.default.detailPanelOpacity
         let dashboardOffsetX = defaults.object(forKey: Key.dashboardOffsetX) as? Int ?? AppSettings.default.dashboardOffsetX
-        var dashboardOffsetY = defaults.object(forKey: Key.dashboardOffsetY) as? Int ?? AppSettings.default.dashboardOffsetY
-        if !defaults.bool(forKey: Key.hasMigratedDashboardOffsetYToTwo) {
-            if dashboardOffsetY == 0 {
-                dashboardOffsetY = AppSettings.defaultDashboardOffsetY
-                defaults.set(dashboardOffsetY, forKey: Key.dashboardOffsetY)
-            }
-            defaults.set(true, forKey: Key.hasMigratedDashboardOffsetYToTwo)
-        }
-        if !defaults.bool(forKey: Key.hasMigratedDetailPanelOpacityToFull) {
-            if abs(detailPanelOpacity - 0.82) < 0.000_001 {
-                detailPanelOpacity = AppSettings.defaultDetailPanelOpacity
-                defaults.set(detailPanelOpacity, forKey: Key.detailPanelOpacity)
-            }
-            defaults.set(true, forKey: Key.hasMigratedDetailPanelOpacityToFull)
-        }
+        let dashboardOffsetY = defaults.object(forKey: Key.dashboardOffsetY) as? Int ?? AppSettings.default.dashboardOffsetY
         let dashboardOpeningAnimation = DashboardOpeningAnimation(
             rawValue: defaults.string(forKey: Key.dashboardOpeningAnimation) ?? ""
         ) ?? AppSettings.defaultDashboardOpeningAnimation
@@ -176,21 +168,8 @@ final class SettingsStore {
         } else {
             backgroundColor = AppColorValue(rawValue: storedBackgroundColor ?? "") ?? defaultAppearance.backgroundColor
         }
-        let storedWidgetColor = defaults.string(forKey: Key.dashboardWidgetColor)
-        let widgetColor: AppColorValue
-        if !defaults.bool(forKey: Key.hasMigratedUnifiedWidgetSurfaceColor) {
-            // Önceki varsayılan renk kullanıcı tercihi sayılmaz. Yeni ortak yüzey,
-            // Anlık Güç kartının mevcut görünümündeki koyu tonu temel alır.
-            if storedWidgetColor == nil || storedWidgetColor?.uppercased() == "1E2021" {
-                widgetColor = defaultAppearance.widgetColor
-                defaults.set(widgetColor.rawValue, forKey: Key.dashboardWidgetColor)
-            } else {
-                widgetColor = AppColorValue(rawValue: storedWidgetColor ?? "") ?? defaultAppearance.widgetColor
-            }
-            defaults.set(true, forKey: Key.hasMigratedUnifiedWidgetSurfaceColor)
-        } else {
-            widgetColor = AppColorValue(rawValue: storedWidgetColor ?? "") ?? defaultAppearance.widgetColor
-        }
+        let widgetColor = AppColorValue(rawValue: defaults.string(forKey: Key.dashboardWidgetColor) ?? "")
+            ?? defaultAppearance.widgetColor
         let dashboardAppearance = DashboardAppearance(
             backgroundColor: backgroundColor,
             widgetColor: widgetColor,
