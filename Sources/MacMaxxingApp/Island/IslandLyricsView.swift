@@ -66,7 +66,7 @@ struct SyncedLyricsList: View {
     /// Gösterilecek satır aralığı; ilk satırdan önce baştan başlar.
     static func window(count: Int, current: Int?, before: Int = SyncedLyricsList.before, after: Int = SyncedLyricsList.after) -> Range<Int> {
         guard count > 0 else { return 0..<0 }
-        let center = current ?? -1
+        let center = min(current ?? -1, count - 1)
         let lower = max(0, center - before)
         return lower..<min(count, max(lower, center) + after + 1)
     }
