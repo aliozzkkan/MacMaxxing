@@ -366,6 +366,31 @@ final class IslandLayoutRenderingTests: LocalizedTestCase {
 
     @MainActor
     func testEveryTabRendersInsideItsIslandWithoutOverflow() throws {
+        try assertEveryTabFits(label: "normal")
+    }
+
+    /// Kompakt / Normal / Geniş yoğunluk ve uç şekil değerleri gerçek ada ölçülerinde taşma üretmez.
+    @MainActor
+    func testEveryTabRendersWithoutOverflowForEveryDensityAndShape() throws {
+        addTeardownBlock { IslandCustomizationRuntime.install(.default) }
+        var seen: [IslandDensity: CGFloat] = [:]
+        for density in IslandDensity.allCases {
+            for (corner, flare) in [(1.0, 11.0), (1.5, 20.0), (0.5, 0.0)] {
+                var customization = IslandCustomization.default
+                customization.density = density
+                customization.cornerScale = corner
+                customization.flareRadius = flare
+                IslandCustomizationRuntime.install(customization)
+                try assertEveryTabFits(label: "\(density.rawValue)/\(corner)/\(flare)")
+            }
+            seen[density] = IslandLayoutMetrics.outerPadding
+        }
+        XCTAssertLessThan(try XCTUnwrap(seen[.compact]), try XCTUnwrap(seen[.normal]))
+        XCTAssertLessThan(try XCTUnwrap(seen[.normal]), try XCTUnwrap(seen[.wide]))
+    }
+
+    @MainActor
+    private func assertEveryTabFits(label: String) throws {
         let connector: CGFloat = 36
         let grid = CGSize(width: 1_090, height: 330)
         for scenario in try scenarios() {
@@ -377,15 +402,15 @@ final class IslandLayoutRenderingTests: LocalizedTestCase {
             let view = IslandLayoutView(model: model, gridSize: grid, connectorHeight: connector) { Color.clear }
             let bitmap = try renderTestBitmap(AnyView(view), size: size, scale: 2)
             // Yüksek eşik: kapak gölgesi ve ambiyans ışığı (düşük alfa) dış boşluğa taşabilir.
-            let bounds = try XCTUnwrap(alphaBounds(bitmap, scale: 2, threshold: 0.5), "\(scenario.name) boş")
+            let bounds = try XCTUnwrap(alphaBounds(bitmap, scale: 2, threshold: 0.5), "\(label)/\(scenario.name) boş")
             let pad = IslandLayoutMetrics.outerPadding
-            XCTAssertGreaterThanOrEqual(bounds.minX, pad - 2, "\(scenario.name) soldan taşıyor")
-            XCTAssertLessThanOrEqual(bounds.maxX, size.width - pad + 2, "\(scenario.name) sağdan taşıyor")
-            XCTAssertGreaterThanOrEqual(bounds.minY, connector + pad - 2, "\(scenario.name) üstten taşıyor")
-            XCTAssertLessThanOrEqual(bounds.maxY, size.height - pad + 2, "\(scenario.name) alttan taşıyor")
+            XCTAssertGreaterThanOrEqual(bounds.minX, pad - 2, "\(label)/\(scenario.name) soldan taşıyor")
+            XCTAssertLessThanOrEqual(bounds.maxX, size.width - pad + 2, "\(label)/\(scenario.name) sağdan taşıyor")
+            XCTAssertGreaterThanOrEqual(bounds.minY, connector + pad - 2, "\(label)/\(scenario.name) üstten taşıyor")
+            XCTAssertLessThanOrEqual(bounds.maxY, size.height - pad + 2, "\(label)/\(scenario.name) alttan taşıyor")
             // Büyük ölü alan yok: içerik, kullanılabilir yüksekliğin en az %55'ini kaplar.
             XCTAssertGreaterThanOrEqual(
-                bounds.height, (body.height - 2 * pad) * 0.55, "\(scenario.name) içerik çok küçük kaldı"
+                bounds.height, (body.height - 2 * pad) * 0.55, "\(label)/\(scenario.name) içerik çok küçük kaldı"
             )
         }
     }

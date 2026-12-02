@@ -124,7 +124,7 @@ struct IslandCustomizationSettingsCards: View {
     private var glassRows: some View {
         row(
             title: L10n.tr("Bulanıklık yoğunluğu"),
-            subtitle: L10n.tr("Camın arkasını ne kadar bulanıklaştırdığı; 100% bugünkü görünümdür"),
+            subtitle: L10n.tr("Camın arkasını ne kadar bulanıklaştırdığı; varsayılan değer bugünkü görünümdür"),
             value: "%\(Int((value.glassBlurIntensity * 100).rounded()))"
         ) {
             slider(value.glassBlurIntensity, IslandCustomization.glassIntensityRange, step: 0.05) { v in update { $0.glassBlurIntensity = v } }

@@ -116,6 +116,62 @@ struct IslandScreenSettingsCards: View {
                 .foregroundStyle(textColor)
                 .disabled(!hidden && !canHide)
                 .appInteractiveHover(scale: 1.006)
+                if !hidden { appearanceOverrides(for: display) }
+            }
+        }
+    }
+
+    // MARK: Ekrana özel görünüm
+
+    /// Kapsül boyutu ve cam türü; ayarlanmadıkça genel değerler geçerlidir.
+    private func appearanceOverrides(for display: IslandDisplayInfo) -> some View {
+        let current = settings[display.id] ?? IslandDisplaySettings()
+        let range = IslandDisplaySettings.capsuleSizeRange
+        return VStack(alignment: .trailing, spacing: 6) {
+            HStack(spacing: 8) {
+                Text(L10n.tr("Kapsül boyutu"))
+                    .islandFont(IslandTheme.Typography.detail)
+                    .foregroundStyle(textColor.opacity(0.7))
+                Slider(value: Binding(
+                    get: { Double(current.capsuleSizePercentage ?? AppSettings.defaultTopCapsuleSizePercentage) },
+                    set: { value in
+                        screenPreferences.setCapsuleSize(Int(value.rounded()), for: display.id)
+                        settings = screenPreferences.displaySettings
+                    }
+                ), in: Double(range.lowerBound)...Double(range.upperBound), step: 5)
+                .frame(width: 110)
+                Text(current.capsuleSizePercentage.map { "%\($0)" } ?? L10n.tr("Genel"))
+                    .islandFont(IslandTheme.Typography.label)
+                    .foregroundStyle(textColor.opacity(0.8))
+                    .frame(width: 44, alignment: .trailing)
+            }
+            HStack(spacing: 8) {
+                Text(L10n.tr("Cam"))
+                    .islandFont(IslandTheme.Typography.detail)
+                    .foregroundStyle(textColor.opacity(0.7))
+                Picker(L10n.tr("Cam"), selection: Binding<LiquidGlassMaterial?>(
+                    get: { current.glassMaterial },
+                    set: { material in
+                        screenPreferences.setGlassMaterial(material, for: display.id)
+                        settings = screenPreferences.displaySettings
+                    }
+                )) {
+                    Text(L10n.tr("Genel")).tag(LiquidGlassMaterial?.none)
+                    ForEach(LiquidGlassMaterial.allCases, id: \.self) { material in
+                        Text(material.title).tag(LiquidGlassMaterial?.some(material))
+                    }
+                }
+                .labelsHidden()
+                .frame(width: 150)
+                if current.capsuleSizePercentage != nil || current.glassMaterial != nil {
+                    Button(L10n.tr("Genele dön")) {
+                        screenPreferences.setCapsuleSize(nil, for: display.id)
+                        screenPreferences.setGlassMaterial(nil, for: display.id)
+                        settings = screenPreferences.displaySettings
+                    }
+                    .controlSize(.small)
+                    .appInteractiveHover()
+                }
             }
         }
     }

@@ -42,12 +42,16 @@ final class IslandAccessibilityTests: LocalizedTestCase {
         XCTAssertEqual(SettingsTransferService.safeExportValues(from: defaults)[IslandTextSize.defaultsKey] as? String, "small")
     }
 
+    @MainActor
     func testMotionTokensHonourSpeedMultiplierHook() {
-        let original = IslandMotion.speed
-        defer { IslandMotion.speed = original }
-        IslandMotion.speed = 1
+        defer { IslandCustomizationRuntime.install(.default) }
+        IslandCustomizationRuntime.install(.default)
+        XCTAssertEqual(IslandMotion.speed, 1)
         XCTAssertNotNil(IslandMotion.layout)
-        IslandMotion.speed = 2
+        var fast = IslandCustomization.default
+        fast.animationSpeed = 1.5
+        IslandCustomizationRuntime.install(fast)
+        XCTAssertEqual(IslandMotion.speed, 1.5)
         XCTAssertNotNil(IslandMotion.layout)
     }
 

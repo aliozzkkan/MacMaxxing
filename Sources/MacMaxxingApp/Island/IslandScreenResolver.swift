@@ -71,7 +71,15 @@ struct IslandDisplaySettings: Codable, Equatable, Sendable {
 
     private enum CodingKeys: String, CodingKey { case hidden, style, capsuleSizePercentage, glassMaterial }
 
-    init() {}
+    init(
+        hidden: Bool = false, style: IslandNotchlessStyle = .island,
+        capsuleSizePercentage: Int? = nil, glassMaterial: LiquidGlassMaterial? = nil
+    ) {
+        self.hidden = hidden
+        self.style = style
+        self.capsuleSizePercentage = capsuleSizePercentage
+        self.glassMaterial = glassMaterial
+    }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
