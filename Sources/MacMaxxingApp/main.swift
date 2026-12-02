@@ -128,7 +128,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var onboardingWindowController: OnboardingWindowController?
     private var timer: Timer?
     private var clipboardTimer: Timer?
-    private let screenshotHistoryPoller = ScreenshotHistoryPoller()
+    private let screenshotHistoryPoller = ScreenshotHistoryPoller(watcher: .shared)
     private var pendingClipboardPromotionTasks: [String: Task<Void, Never>] = [:]
     private var currentMetrics: PowerMetrics?
     private var nowPlaying: NowPlayingSnapshot? {
@@ -1805,7 +1805,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 copyLatestItem: { [weak self] in self?.copyLatestClipboardItem() }
             ),
             content: content,
-            configStore: capabilityConfigStore
+            configStore: capabilityConfigStore,
+            ticker: .shared
         )
         clipboard.onChange = { [weak self] in self?.render() }
         let screenshots = ScreenshotsHistoryCapability(
@@ -1817,7 +1818,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 trash: { [weak self] path in await self?.deleteScreenshot(path: path) ?? false },
                 openShelfSettings: { [weak self] in self?.showSettings(section: .behavior) }
             )),
-            content: content
+            content: content,
+            watcher: .shared
         )
         let media = MediaNowPlayingCapability(
             service: LiveMediaNowPlayingService(hooks: .init(

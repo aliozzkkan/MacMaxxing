@@ -299,3 +299,86 @@ final class SharedNowPlayingProviderTests: XCTestCase {
         XCTAssertLessThan(Date().timeIntervalSince(started), 5)
     }
 }
+
+final class ScreenshotFolderWatcherTests: XCTestCase {
+    func testFolderChangeFiresSignalAndLeaseControlsWatching() async throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("mm-watch-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let watcher = ScreenshotFolderWatcher(resolveDirectory: { directory })
+        XCTAssertFalse(watcher.isWatching)
+        XCTAssertEqual(watcher.fallbackInterval, ScreenshotFolderWatcher.fallbackInterval)
+
+        let lease = watcher.retain()
+        XCTAssertTrue(watcher.isWatching)
+        XCTAssertEqual(watcher.fallbackInterval, ScreenshotFolderWatcher.watchedFallbackInterval)
+
+        let generation = watcher.signal.currentGeneration
+        let waiter = Task { await watcher.signal.wait(after: generation) }
+        try await Task.sleep(for: .milliseconds(100))
+        try Data("x".utf8).write(to: directory.appendingPathComponent("Screenshot 1.png"))
+        let started = Date()
+        await waiter.value
+        XCTAssertLessThan(Date().timeIntervalSince(started), 3, "Klasör değişikliği yoklamasız algılanmalı")
+
+        lease.end()
+        XCTAssertFalse(watcher.isWatching)
+    }
+
+    func testMissingFolderFallsBackToShortPolling() {
+        let missing = URL(fileURLWithPath: "/nonexistent-\(UUID().uuidString)", isDirectory: true)
+        let watcher = ScreenshotFolderWatcher(resolveDirectory: { missing })
+        let lease = watcher.retain()
+        XCTAssertFalse(watcher.isWatching)
+        XCTAssertEqual(watcher.fallbackInterval, .seconds(5))
+        lease.end()
+    }
+
+    func testChangeSignalSleepEndsOnFire() async throws {
+        let signal = ChangeSignal()
+        let gate = SystemActivityGate(observesWorkspace: false)
+        let started = Date()
+        let sleeper = Task { try await signal.sleep(for: .seconds(30), gate: gate) }
+        try await Task.sleep(for: .milliseconds(80))
+        signal.fire()
+        try await sleeper.value
+        XCTAssertLessThan(Date().timeIntervalSince(started), 5)
+    }
+}
+
+@MainActor
+final class SharedPasteboardTickerTests: XCTestCase {
+    func testSingleTimerSharedAndStoppedWithLastSubscriber() {
+        let pasteboard = NSPasteboard(name: NSPasteboard.Name("mm-test-\(UUID().uuidString)"))
+        let gate = SystemActivityGate(observesWorkspace: false)
+        let ticker = SharedPasteboardTicker(pasteboard: pasteboard, gate: gate)
+        var first = 0, second = 0
+        let a = ticker.subscribe { first += 1 }
+        let b = ticker.subscribe { second += 1 }
+        XCTAssertTrue(ticker.isRunning)
+        XCTAssertEqual(ticker.subscriberCount, 2)
+        ticker.tick()
+        XCTAssertEqual([first, second], [1, 1])
+        a.cancel()
+        XCTAssertTrue(ticker.isRunning)
+        b.cancel()
+        XCTAssertFalse(ticker.isRunning)
+    }
+
+    func testTimerPausesWhileInactiveAndTicksOnWake() async throws {
+        let pasteboard = NSPasteboard(name: NSPasteboard.Name("mm-test-\(UUID().uuidString)"))
+        let gate = SystemActivityGate(observesWorkspace: false)
+        let ticker = SharedPasteboardTicker(pasteboard: pasteboard, gate: gate)
+        var ticks = 0
+        let subscription = ticker.subscribe { ticks += 1 }
+        gate.set(.displaySleep, inactive: true)
+        try await Task.sleep(for: .milliseconds(100))
+        XCTAssertFalse(ticker.isRunning)
+        gate.set(.displaySleep, inactive: false)
+        try await Task.sleep(for: .milliseconds(100))
+        XCTAssertTrue(ticker.isRunning)
+        XCTAssertGreaterThanOrEqual(ticks, 1, "Uyanışta hemen bir tur")
+        subscription.cancel()
+    }
+}

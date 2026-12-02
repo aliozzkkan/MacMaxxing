@@ -46,7 +46,7 @@ final class LiveActivitySources {
             ) },
             .downloads: { owner in LiveActivityDownloadsSource(center: center, state: { owner.downloadState }) },
             .ambient: { _ in LiveActivityAmbientSource(center: center) },
-            .clipboard: { _ in LiveActivityClipboardSource(center: center) },
+            .clipboard: { _ in LiveActivityClipboardSource(center: center, ticker: .shared) },
             .privacy: { _ in LiveActivityPrivacySource(center: center) },
             .systemAlerts: { _ in LiveActivitySystemAlertsSource(center: center) }
         ]

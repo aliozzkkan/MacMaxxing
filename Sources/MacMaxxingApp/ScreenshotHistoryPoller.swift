@@ -7,12 +7,21 @@ import MacMaxxingCore
 final class ScreenshotHistoryPoller {
     private let read: @Sendable () -> ScreenshotHistorySnapshot
     private var timer: Timer?
+    private let watcher: ScreenshotFolderWatcher?
+    private var lease: ScreenshotFolderWatcher.Lease?
+    private var watchTask: Task<Void, Never>?
     private var generation = UUID()
     private var isReading = false
     private var isInitial = true
     private var onSnapshot: ((ScreenshotHistorySnapshot, Bool) -> Void)?
 
-    init(read: @escaping @Sendable () -> ScreenshotHistorySnapshot = { ScreenshotHistoryReader.read() }) {
+    /// `watcher` verilirse klasör olay güdümlü izlenir (yedek yoklama izleyicinin süresiyle); verilmezse
+    /// (testler) 2 sn'lik zamanlayıcı kullanılır.
+    init(
+        watcher: ScreenshotFolderWatcher? = nil,
+        read: @escaping @Sendable () -> ScreenshotHistorySnapshot = { ScreenshotHistoryReader.read() }
+    ) {
+        self.watcher = watcher
         self.read = read
     }
 
@@ -21,16 +30,31 @@ final class ScreenshotHistoryPoller {
         self.onSnapshot = onSnapshot
         isInitial = true
         poll()
-        timer = Timer.scheduledTimer(withTimeInterval: 0.75, repeats: true) { [weak self] _ in
-            MainActor.assumeIsolated { self?.poll() }
+        if let watcher {
+            lease = watcher.retain()
+            watchTask = Task { @MainActor [weak self] in
+                while !Task.isCancelled {
+                    try? await watcher.sleepUntilChange()
+                    guard !Task.isCancelled else { return }
+                    self?.poll()
+                }
+            }
+        } else {
+            timer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
+                MainActor.assumeIsolated { self?.poll() }
+            }
+            timer?.tolerance = 0.5
         }
-        timer?.tolerance = 0.15
     }
 
     func stop() {
         generation = UUID()
         timer?.invalidate()
         timer = nil
+        watchTask?.cancel()
+        watchTask = nil
+        lease?.end()
+        lease = nil
         onSnapshot = nil
     }
 

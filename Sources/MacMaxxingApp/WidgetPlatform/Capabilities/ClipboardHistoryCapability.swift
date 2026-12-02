@@ -164,6 +164,8 @@ final class ClipboardHistoryCapability: WidgetCapability {
     private let content: WidgetContentStore
     private let configStore: CapabilityConfigStore
     private let pollInterval: Duration
+    private let ticker: SharedPasteboardTicker?
+    private var tickerSubscription: SharedPasteboardTicker.Subscription?
     private let events = EventBox()
     private var config = ClipboardCaptureConfig()
     private var pollTask: Task<Void, Never>?
@@ -175,15 +177,17 @@ final class ClipboardHistoryCapability: WidgetCapability {
         service: any ClipboardHistoryServing,
         content: WidgetContentStore,
         configStore: CapabilityConfigStore,
-        pollInterval: Duration = .seconds(1)
+        pollInterval: Duration = .seconds(1),
+        ticker: SharedPasteboardTicker? = nil
     ) {
         self.service = service
         self.content = content
         self.configStore = configStore
         self.pollInterval = pollInterval
+        self.ticker = ticker
     }
 
-    var isPolling: Bool { pollTask != nil }
+    var isPolling: Bool { pollTask != nil || tickerSubscription != nil }
     var currentConfig: ClipboardCaptureConfig { config }
 
     nonisolated func attach(events sink: any WidgetCapabilityEventSink) {
@@ -191,12 +195,19 @@ final class ClipboardHistoryCapability: WidgetCapability {
     }
 
     func start() async {
-        guard pollTask == nil else { return }
+        guard pollTask == nil, tickerSubscription == nil else { return }
         loadStoredConfig()
         service.configure(config)
+        if let ticker {
+            tickerSubscription = ticker.subscribe { [weak self] in
+                guard let self else { return }
+                if self.service.poll() { self.historyChanged() }
+            }
+            return
+        }
         pollTask = Task { @MainActor [weak self] in
             while !Task.isCancelled {
-                try? await Task.sleep(for: self?.pollInterval ?? .seconds(1))
+                try? await Task.sleepWhileActive(for: self?.pollInterval ?? .seconds(1), tolerance: .milliseconds(500))
                 guard let self, !Task.isCancelled else { return }
                 if self.service.poll() { self.historyChanged() }
             }
@@ -206,6 +217,8 @@ final class ClipboardHistoryCapability: WidgetCapability {
     func stop() async {
         pollTask?.cancel()
         pollTask = nil
+        tickerSubscription?.cancel()
+        tickerSubscription = nil
     }
 
     /// Host-side typed accessor for the native detail view. It is not a bridge method, so a package

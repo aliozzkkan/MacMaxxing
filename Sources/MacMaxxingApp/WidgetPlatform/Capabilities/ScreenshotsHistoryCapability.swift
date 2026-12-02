@@ -116,6 +116,8 @@ final class ScreenshotsHistoryCapability: WidgetCapability {
     private let service: any ScreenshotHistoryServing
     private let content: WidgetContentStore
     private let scanInterval: Duration
+    private let watcher: ScreenshotFolderWatcher?
+    private var watchLease: ScreenshotFolderWatcher.Lease?
     private let events = EventBox()
     private var scanTask: Task<Void, Never>?
     private var tokens: [String: String] = [:]      // path → opaque id
@@ -125,10 +127,18 @@ final class ScreenshotsHistoryCapability: WidgetCapability {
     private var loadingThumbnails: Set<String> = []
     private var lastSignature = ""
 
-    init(service: any ScreenshotHistoryServing, content: WidgetContentStore, scanInterval: Duration = .seconds(2)) {
+    /// `watcher` verilirse klasör olay güdümlü izlenir (yedek yoklama izleyicinin süresiyle);
+    /// verilmezse `scanInterval` ile yoklanır.
+    init(
+        service: any ScreenshotHistoryServing,
+        content: WidgetContentStore,
+        scanInterval: Duration = .seconds(2),
+        watcher: ScreenshotFolderWatcher? = nil
+    ) {
         self.service = service
         self.content = content
         self.scanInterval = scanInterval
+        self.watcher = watcher
     }
 
     var isScanning: Bool { scanTask != nil }
@@ -139,12 +149,17 @@ final class ScreenshotsHistoryCapability: WidgetCapability {
 
     func start() async {
         guard scanTask == nil else { return }
+        watchLease = watcher?.retain()
         scanTask = Task { @MainActor [weak self] in
             while !Task.isCancelled {
                 guard let self else { return }
                 await self.service.refresh()
                 self.publishIfChanged()
-                try? await Task.sleep(for: self.scanInterval)
+                if let watcher = self.watcher {
+                    try? await watcher.sleepUntilChange()
+                } else {
+                    try? await Task.sleepWhileActive(for: self.scanInterval)
+                }
             }
         }
     }
@@ -152,6 +167,8 @@ final class ScreenshotsHistoryCapability: WidgetCapability {
     func stop() async {
         scanTask?.cancel()
         scanTask = nil
+        watchLease?.end()
+        watchLease = nil
     }
 
     /// Host-side typed accessor for the native detail view. It is not a bridge method, so a

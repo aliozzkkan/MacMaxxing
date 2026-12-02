@@ -135,6 +135,8 @@ final class LiveActivityClipboardSource: LiveActivitySource {
     private let pasteboard: NSPasteboard
     private let downloadsDirectory: URL?
     private var timer: Timer?
+    private let ticker: SharedPasteboardTicker?
+    private var tickerSubscription: SharedPasteboardTicker.Subscription?
     private var lastChangeCount = 0
     private var watcher: ClipboardDownloadsWatcher?
     private var knownNames: Set<String> = []
@@ -143,16 +145,23 @@ final class LiveActivityClipboardSource: LiveActivitySource {
     init(
         center: LiveActivityCenter,
         pasteboard: NSPasteboard = .general,
-        downloadsDirectory: URL? = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first
+        downloadsDirectory: URL? = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first,
+        ticker: SharedPasteboardTicker? = nil
     ) {
+        self.ticker = ticker
         self.center = center
         self.pasteboard = pasteboard
         self.downloadsDirectory = downloadsDirectory
     }
 
     func start() {
-        guard timer == nil else { return }
+        guard timer == nil, tickerSubscription == nil else { return }
         lastChangeCount = pasteboard.changeCount
+        if let ticker {
+            tickerSubscription = ticker.subscribe { [weak self] in self?.pollPasteboard() }
+            startDownloadsWatch()
+            return
+        }
         let interval = Self.pollInterval
         let timer = Timer(timeInterval: interval, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.pollPasteboard() }
@@ -166,6 +175,8 @@ final class LiveActivityClipboardSource: LiveActivitySource {
     func stop() {
         timer?.invalidate()
         timer = nil
+        tickerSubscription?.cancel()
+        tickerSubscription = nil
         watcher?.stop()
         watcher = nil
         knownNames = []
