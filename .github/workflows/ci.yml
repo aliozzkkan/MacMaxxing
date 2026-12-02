@@ -35,7 +35,7 @@ jobs:
           echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
           "$xcode/Contents/Developer/usr/bin/xcodebuild" -version
       - name: Cache SwiftPM and build products
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             .build
@@ -65,7 +65,7 @@ jobs:
           echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
           "$xcode/Contents/Developer/usr/bin/xcodebuild" -version
       - name: Cache SwiftPM and build products
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             .build
@@ -91,7 +91,7 @@ jobs:
           echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
           "$xcode/Contents/Developer/usr/bin/xcodebuild" -version
       - name: Cache SwiftPM and build products
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             .build
