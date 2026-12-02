@@ -35,6 +35,7 @@ struct IslandTabBar: View {
         .overlay(IslandCapsuleOutline(color: IslandTheme.Surface.hairline))
         .shadow(color: .black.opacity(0.32), radius: 9, x: 0, y: 4)
         .accessibilityElement(children: .contain)
+        .accessibilitySortPriority(3)
     }
 
     @ViewBuilder
@@ -60,7 +61,7 @@ struct IslandTabBar: View {
             model.select(tab, reduceMotion: reduceMotion)
         } label: {
             Image(systemName: tab.symbol)
-                .font(.system(size: 14, weight: .semibold))
+                .islandFont(IslandTheme.Typography.symbolMedium)
                 .frame(width: Self.itemSize.width, height: Self.itemSize.height)
                 .foregroundStyle(WidgetInk.fg(selected ? 0.98 : 0.55))
                 .background {
@@ -70,6 +71,7 @@ struct IslandTabBar: View {
                             .matchedGeometryEffect(id: "island-tab-highlight", in: highlight)
                     }
                 }
+                .islandStateCue(selected, cornerRadius: Self.itemSize.height / 2)
                 .contentShape(Capsule())
         }
         .buttonStyle(IslandButtonStyle())

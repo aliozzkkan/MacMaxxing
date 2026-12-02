@@ -76,7 +76,7 @@ struct AgentDetailCardView: View {
         detail.summary != nil || detail.added + detail.removed > 0
     }
 
-    private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: 22, style: .continuous) }
+    private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: IslandTheme.Radius.sheet, style: .continuous) }
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { timeline in
@@ -143,7 +143,7 @@ struct AgentDetailCardView: View {
             Group {
                 if let icon {
                     Image(nsImage: icon).resizable().scaledToFill()
-                        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                        .clipShape(RoundedRectangle(cornerRadius: IslandTheme.Radius.chip, style: .continuous))
                 } else {
                     Image(systemName: "sparkles").font(.system(size: 15, weight: .semibold)).foregroundStyle(tint)
                 }
@@ -274,8 +274,8 @@ struct AgentDetailCardView: View {
         }
         .padding(10)
         .frame(height: Self.approvalBlockHeight(for: approval), alignment: .top)
-        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.orange.opacity(0.10)))
-        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Color.orange.opacity(0.32), lineWidth: 0.75))
+        .background(RoundedRectangle(cornerRadius: IslandTheme.Radius.artwork, style: .continuous).fill(Color.orange.opacity(0.10)))
+        .overlay(RoundedRectangle(cornerRadius: IslandTheme.Radius.artwork, style: .continuous).strokeBorder(Color.orange.opacity(0.32), lineWidth: 0.75))
     }
 
     private func decisionButton(_ title: String, allow: Bool, id: String) -> some View {

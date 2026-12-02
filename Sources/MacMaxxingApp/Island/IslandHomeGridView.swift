@@ -88,7 +88,7 @@ struct IslandHomeGridView: View {
             if editing {
                 // Denetimler öne çıksın diye içerik hafifçe geri çekilir; temaya uyar, içerik görünür kalır.
                 RoundedRectangle(cornerRadius: Self.tileRadius, style: .continuous)
-                    .fill(panelIsLight ? Color.white.opacity(0.5) : Color.black.opacity(0.42))
+                    .fill(IslandTheme.Accent.scrim(panelIsLight: panelIsLight))
                     .frame(width: frame.width, height: height)
                     .allowsHitTesting(false)
                 RoundedRectangle(cornerRadius: Self.tileRadius, style: .continuous)
@@ -158,7 +158,7 @@ struct IslandHomeGridView: View {
                 .islandFont(IslandTheme.Typography.badge)
                 .foregroundStyle(enabled ? IslandTheme.Text.primary : IslandTheme.Text.tertiary)
                 .frame(width: 22, height: 22)
-                .background(Circle().fill(panelIsLight ? Color.white.opacity(0.92) : Color.black.opacity(0.55)))
+                .background(Circle().fill(IslandTheme.Accent.chipFill(panelIsLight: panelIsLight)))
                 .overlay(Circle().strokeBorder(IslandTheme.Surface.outline, lineWidth: 0.75))
                 .contentShape(Circle())
         }
@@ -203,7 +203,7 @@ struct IslandHomeGridView: View {
             Circle().fill(Color.accentColor)
             Image(systemName: "plus")
                 .font(.system(size: 14, weight: .bold))
-                .foregroundStyle(.white)
+                .foregroundStyle(IslandTheme.Accent.onControl)
         }
         .frame(width: 32, height: 32)
         .accessibilityHidden(true)
@@ -362,7 +362,7 @@ struct IslandHomeCompactPlayer: View {
     }
 
     private var artwork: some View {
-        let shape = RoundedRectangle(cornerRadius: 10, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: IslandTheme.Radius.control, style: .continuous)
         return ZStack {
             if let artwork = model.artwork {
                 Image(nsImage: artwork).resizable().aspectRatio(contentMode: .fill)
@@ -389,7 +389,7 @@ struct IslandHomeCompactPlayer: View {
                     Circle().fill(WidgetInk.fg(0.94))
                     Image(systemName: isPlaying ? "pause.fill" : "play.fill")
                         .islandFont(IslandTheme.Typography.bodyBold)
-                        .foregroundStyle(panelIsLight ? Color.white.opacity(0.96) : Color.black.opacity(0.88))
+                        .foregroundStyle(IslandTheme.Accent.onControlFill(panelIsLight: panelIsLight))
                         .offset(x: isPlaying ? 0 : 1)
                 }
                 .frame(width: 32, height: 32)

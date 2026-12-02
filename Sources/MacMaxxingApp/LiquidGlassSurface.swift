@@ -218,6 +218,7 @@ struct LiquidGlassPanelBackground: View {
 
             edgeHighlight
         }
+        .accessibilityHidden(true)
     }
 
     /// Tonun en güçlü hâli; Şeffaf Cam'da arkasını gösterme işi bozulmasın diye daha hafiftir.

@@ -5,7 +5,7 @@ import SwiftUI
 /// Yerleşik karoların ortak yüzeyi: paket karoları gibi yuvarlak, ince çerçeveli cam dolgu.
 struct IslandTileSurface: ViewModifier {
     func body(content: Content) -> some View {
-        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: IslandTheme.Radius.card, style: .continuous)
         content
             .background(shape.fill(IslandTheme.Surface.fill))
             .overlay(shape.strokeBorder(IslandTheme.Surface.hairline, lineWidth: 0.75))
@@ -80,6 +80,7 @@ struct IslandQuickSettingsTile: View {
                         .foregroundStyle(symbolColor(on: on))
                 }
                 .frame(width: diameter, height: diameter)
+                .islandStateCue(on, cornerRadius: diameter / 2)
                 Text(verbatim: QuickSettingsLabels.title(kind))
                     .islandFont(IslandTheme.Typography.caption)
                     .foregroundStyle(IslandTheme.Text.primary)
@@ -87,7 +88,7 @@ struct IslandQuickSettingsTile: View {
                     .minimumScaleFactor(0.7)
                 if let sub = QuickSettingsLabels.subtitle(kind, state: model.state) {
                     Text(verbatim: sub)
-                        .font(.system(size: 9.5))
+                        .islandFont(IslandTheme.Typography.badgeRegular)
                         .foregroundStyle(IslandTheme.Text.tertiary)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)

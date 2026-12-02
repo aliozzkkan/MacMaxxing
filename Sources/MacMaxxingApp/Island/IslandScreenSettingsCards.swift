@@ -192,7 +192,7 @@ struct IslandScreenSettingsCards: View {
                 .font(.system(size: 15, weight: .semibold, design: .rounded))
                 .foregroundStyle(textColor)
             VStack(spacing: 0) { content() }
-                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: IslandTheme.Radius.card, style: .continuous))
         }
     }
 

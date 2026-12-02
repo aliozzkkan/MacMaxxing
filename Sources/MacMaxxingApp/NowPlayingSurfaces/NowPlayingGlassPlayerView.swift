@@ -205,17 +205,10 @@ struct NowPlayingGlassPlayerView: View {
     private var lyricsBody: some View {
         switch model.lyrics.state {
         case .idle, .loading:
-            HStack(spacing: 8) {
-                ProgressView().controlSize(.small)
-                Text(L10n.tr("Sözler yükleniyor"))
-                    .islandFont(IslandTheme.Typography.body)
-                    .foregroundStyle(IslandTheme.Text.secondary)
-            }
-            .frame(maxWidth: .infinity, minHeight: 56, alignment: .center)
+            IslandLoadingPlaceholder(title: L10n.tr("Sözler yükleniyor"), lines: 2)
+                .frame(maxWidth: .infinity, minHeight: 56, alignment: .center)
         case .content(.notFound):
-            Text(L10n.tr("Söz bulunamadı"))
-                .islandFont(IslandTheme.Typography.body)
-                .foregroundStyle(IslandTheme.Text.secondary)
+            IslandEmptyState(symbol: "text.quote", title: L10n.tr("Söz bulunamadı"))
                 .frame(maxWidth: .infinity, minHeight: 56, alignment: .center)
         case .content(.plain(let lines)):
             ScrollView(.vertical, showsIndicators: false) {
@@ -257,14 +250,14 @@ struct NowPlayingGlassPlayerView: View {
             } else {
                 ForEach(items) { item in
                     HStack(spacing: 8) {
-                        RoundedRectangle(cornerRadius: 6, style: .continuous)
+                        RoundedRectangle(cornerRadius: IslandTheme.Radius.chip, style: .continuous)
                             .fill(IslandTheme.Surface.fill)
                             .frame(width: 28, height: 28)
                             .overlay {
                                 if let image = item.artworkData.flatMap(NSImage.init(data:)) {
                                     Image(nsImage: image).resizable().scaledToFill()
                                         .frame(width: 28, height: 28)
-                                        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                                        .clipShape(RoundedRectangle(cornerRadius: IslandTheme.Radius.chip, style: .continuous))
                                 }
                             }
                         VStack(alignment: .leading, spacing: 0) {

@@ -54,7 +54,7 @@ struct IslandQuickAddChip: View {
     /// Çipin kaplayabileceği yükseklik (altındaki içerik alanı).
     var available: CGFloat
 
-    private static let eventTint = Color(red: 1.0, green: 0.27, blue: 0.23)
+    private static let eventTint = IslandTheme.Accent.destructive
     private static let reminderTint = Color(red: 1.0, green: 0.62, blue: 0.04)
     private static let okTint = Color(red: 0.19, green: 0.62, blue: 0.36)
     private static let errorTint = Color(red: 1.0, green: 0.42, blue: 0.38)
@@ -66,9 +66,9 @@ struct IslandQuickAddChip: View {
             .padding(.horizontal, 8)
             .frame(maxWidth: .infinity, alignment: .leading)
             .frame(height: min(available, twoLines ? 38 : IslandLayoutMetrics.calendarQuietHeight))
-            .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(WidgetInk.fg(0.12)))
+            .background(RoundedRectangle(cornerRadius: IslandTheme.Radius.control, style: .continuous).fill(WidgetInk.fg(0.12)))
             .overlay(
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                RoundedRectangle(cornerRadius: IslandTheme.Radius.control, style: .continuous)
                     .strokeBorder(IslandTheme.Surface.hairline, lineWidth: 0.75)
             )
             .accessibilityElement(children: .combine)

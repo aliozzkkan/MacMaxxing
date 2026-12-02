@@ -126,6 +126,7 @@ final class SettingsStore {
     }
 
     func load() -> AppSettings {
+        GlassBackdrop.solidInLowPower = defaults.object(forKey: Key.liquidGlassSolidInLowPower) as? Bool ?? true
         let interval = defaults.object(forKey: Key.refreshIntervalSeconds) as? Int ?? AppSettings.default.refreshIntervalSeconds
         let showsHandle = defaults.object(forKey: Key.showsTopBarHandle) as? Bool ?? AppSettings.default.showsTopBarHandle
         let keepsMediaPlayerVisible = defaults.object(forKey: Key.keepsMediaPlayerVisible) as? Bool
@@ -400,6 +401,7 @@ final class SettingsStore {
         setIfChanged(liquidGlass.usesMinimalCards, forKey: Key.liquidGlassMinimalCards)
         setIfChanged(liquidGlass.usesMediaArtworkTint, forKey: Key.liquidGlassMediaArtworkTint)
         setIfChanged(liquidGlass.usesSolidInLowPowerMode, forKey: Key.liquidGlassSolidInLowPower)
+        GlassBackdrop.solidInLowPower = liquidGlass.usesSolidInLowPowerMode
         setIfChanged(liquidGlass.usesIslandLayout, forKey: Key.liquidGlassIslandLayout)
         setIfChanged(liquidGlass.panelTheme.rawValue, forKey: Key.liquidGlassPanelTheme)
         setIfChanged(liquidGlass.glassTint.storageValue, forKey: Key.liquidGlassTint)

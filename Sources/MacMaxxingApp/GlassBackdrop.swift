@@ -34,10 +34,14 @@ enum GlassBackdrop {
         isLight ? Color(red: 0.95, green: 0.96, blue: 0.97) : Color(red: 0.07, green: 0.08, blue: 0.09)
     }
 
+    /// Ayarlardaki "Düşük Güç Modunda düz yüzey" tercihi (`LiquidGlassAppearance.usesSolidInLowPowerMode`);
+    /// ayar yüklenirken/kaydedilirken `SettingsStore` günceller.
+    nonisolated(unsafe) static var solidInLowPower = true
+
     /// Cam yerine düz yüzey çizilmeli mi (AppKit tarafı için senkron okuma).
     static var prefersSolid: Bool {
         NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
-            || ProcessInfo.processInfo.isLowPowerModeEnabled
+            || (solidInLowPower && ProcessInfo.processInfo.isLowPowerModeEnabled)
     }
 
     /// `NSVisualEffectView` ayarı; SwiftUI ve saf AppKit yüzeyleri aynı kodu kullanır.
@@ -104,7 +108,7 @@ struct GlassBackdropView: View {
 
     var body: some View {
         Group {
-            if reduceTransparency || lowPower {
+            if reduceTransparency || (lowPower && GlassBackdrop.solidInLowPower) {
                 solid
             } else {
                 ZStack {

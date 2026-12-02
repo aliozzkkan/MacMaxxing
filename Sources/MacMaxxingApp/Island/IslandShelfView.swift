@@ -31,9 +31,9 @@ struct IslandShelfView: View {
         .padding(IslandLayoutMetrics.outerPadding)
         .overlay {
             if dropTargeted, !model.shelfItems.isEmpty {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                RoundedRectangle(cornerRadius: IslandTheme.Radius.card, style: .continuous)
                     .strokeBorder(Color.accentColor, style: StrokeStyle(lineWidth: 2, dash: [7, 5]))
-                    .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.accentColor.opacity(0.1)))
+                    .background(RoundedRectangle(cornerRadius: IslandTheme.Radius.card, style: .continuous).fill(Color.accentColor.opacity(0.1)))
                     .padding(4)
                     .allowsHitTesting(false)
                     .transition(.opacity)
@@ -82,21 +82,14 @@ struct IslandShelfView: View {
     }
 
     private var emptyState: some View {
-        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
-        return HStack(spacing: 14) {
-            Image(systemName: "arrow.down.to.line.compact")
-                .font(.system(size: 26, weight: .medium))
-                .foregroundStyle(dropTargeted ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(WidgetInk.fg(0.45)))
-            VStack(alignment: .leading, spacing: 3) {
-                Text(verbatim: L10n.tr("Dosyaları buraya bırak"))
-                    .islandFont(IslandTheme.Typography.headlineRounded)
-                    .foregroundStyle(WidgetInk.fg(dropTargeted ? 0.95 : 0.72))
-                Text(verbatim: L10n.tr("Bırakılan dosyalar burada saklanır; sonra istediğin yere sürükleyebilirsin."))
-                    .islandFont(IslandTheme.Typography.detail)
-                    .foregroundStyle(WidgetInk.fg(0.42))
-                    .lineLimit(2)
-            }
-        }
+        let shape = RoundedRectangle(cornerRadius: IslandTheme.Radius.card, style: .continuous)
+        return IslandEmptyState(
+            symbol: "arrow.down.to.line.compact",
+            title: L10n.tr("Dosyaları buraya bırak"),
+            detail: L10n.tr("Bırakılan dosyalar burada saklanır; sonra istediğin yere sürükleyebilirsin."),
+            horizontal: true,
+            highlighted: dropTargeted
+        )
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(shape.fill(Color.accentColor.opacity(dropTargeted ? 0.14 : 0.03)))
         .overlay(
@@ -139,14 +132,16 @@ struct IslandShelfTile: View {
         .frame(maxWidth: .infinity)
         .frame(height: IslandLayoutMetrics.shelfRowHeight)
         .background(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
+            RoundedRectangle(cornerRadius: IslandTheme.Radius.tile, style: .continuous)
                 .fill(WidgetInk.fg(hovering ? 0.09 : 0))
         )
-        .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: IslandTheme.Radius.tile, style: .continuous))
         .onHover { hovering = $0 }
         .animation(IslandMotion.hover, value: hovering)
         .onTapGesture(count: 2) { model.open(item) }
         .onTapGesture { model.quickLook(item) }
+        .islandActivatable(cornerRadius: IslandTheme.Radius.tile) { model.quickLook(item) }
+        .accessibilityLabel(Text(verbatim: item.name))
         .onDrag { dragProvider() }
         .contextMenu { menu }
         .task(id: item.path) {
@@ -177,7 +172,7 @@ struct IslandShelfTile: View {
     }
 
     private var fileThumbnail: some View {
-        let shape = RoundedRectangle(cornerRadius: 10, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: IslandTheme.Radius.control, style: .continuous)
         return ZStack {
             if let thumbnail {
                 if thumbnail.isFileIcon {
@@ -214,7 +209,7 @@ struct IslandShelfTile: View {
 
     private func symbolTile(_ name: String) -> some View {
         ZStack {
-            RoundedRectangle(cornerRadius: 10, style: .continuous).fill(WidgetInk.fg(0.08))
+            RoundedRectangle(cornerRadius: IslandTheme.Radius.control, style: .continuous).fill(WidgetInk.fg(0.08))
             Image(systemName: name)
                 .font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(WidgetInk.fg(0.66))

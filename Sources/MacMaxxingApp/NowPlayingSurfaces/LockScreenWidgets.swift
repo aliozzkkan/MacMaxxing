@@ -544,7 +544,7 @@ struct LockScreenWidgetChipView: View {
 
     private var symbolColor: Color {
         switch chip.tint {
-        case .neutral: return Color.white.opacity(0.96)
+        case .neutral: return IslandTheme.Accent.onControl.opacity(0.96)
         case .good: return Color(red: 0.19, green: 0.82, blue: 0.45)
         case .warning: return Color(red: 1.0, green: 0.74, blue: 0.2)
         case .critical: return Color(red: 1.0, green: 0.31, blue: 0.29)

@@ -26,16 +26,10 @@ struct IslandLyricsView: View {
     private var content: some View {
         switch model.lyricsState {
         case .idle, .loading:
-            HStack(spacing: 8) {
-                ProgressView().controlSize(.small)
-                Text(verbatim: L10n.tr("Sözler yükleniyor"))
-                    .islandFont(IslandTheme.Typography.body)
-                    .foregroundStyle(IslandTheme.Text.secondary)
-            }
+            IslandLoadingPlaceholder(title: L10n.tr("Sözler yükleniyor"))
         case .content(.notFound):
-            Text(verbatim: L10n.tr("Söz bulunamadı"))
-                .islandFont(IslandTheme.Typography.body)
-                .foregroundStyle(IslandTheme.Text.secondary)
+            IslandEmptyState(symbol: "text.quote", title: L10n.tr("Söz bulunamadı"))
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .content(.plain(let lines)):
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 4) {

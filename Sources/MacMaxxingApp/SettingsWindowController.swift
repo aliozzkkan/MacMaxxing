@@ -239,6 +239,7 @@ struct SettingsPanelView: View {
     @State private var selectedSection: SettingsSection
     @State private var refreshIntervalSeconds: Int
     @State private var showsTopBarHandle: Bool
+    @AppStorage(IslandTextSize.defaultsKey) private var interfaceTextSize = IslandTextSize.normal.rawValue
     @AppStorage(IslandGesturePreferences.opensOnScrollKey) private var gestureOpensOnScroll = true
     @AppStorage(IslandGesturePreferences.switchesTabsKey) private var gestureSwitchesTabs = true
     @AppStorage(IslandGesturePreferences.skipsTracksKey) private var gestureSkipsTracks = true
@@ -969,6 +970,22 @@ struct SettingsPanelView: View {
 
             primarySettingsCard(title: L10n.tr("Liquid Glass"), systemImage: "sparkles") {
                 liquidGlassSettings
+            }
+
+            settingsCard(title: L10n.tr("Okunabilirlik"), systemImage: "textformat.size") {
+                settingRow(
+                    title: L10n.tr("Arayüz metin boyutu"),
+                    subtitle: L10n.tr("Ada ve çentik yüzeylerindeki yazıları büyütür veya küçültür; widget başlıkları sabit kalır")
+                ) {
+                    Picker(L10n.tr("Arayüz metin boyutu"), selection: $interfaceTextSize) {
+                        ForEach(IslandTextSize.allCases) { size in
+                            Text(verbatim: size.title).tag(size.rawValue)
+                        }
+                    }
+                    .labelsHidden()
+                    .pickerStyle(.segmented)
+                    .frame(width: 220)
+                }
             }
 
             primarySettingsCard(title: L10n.tr("Çentik özellikleri"), systemImage: "rectangle.topthird.inset.filled") {

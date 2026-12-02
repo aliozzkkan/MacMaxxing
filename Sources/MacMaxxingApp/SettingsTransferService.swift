@@ -27,7 +27,7 @@ enum SettingsTransferService {
         "liquidGlassPanelTheme", "liquidGlassTint", "islandHomeLayout",
         "liveActivitiesEnabled", "enabledLiveActivities", "disabledLiveActivities",
         "systemHUDEnabled", "floatingPlayerEnabled", "lockScreenPlayerEnabled", "lockScreenWidgets",
-        "audioReactiveWaveform",
+        "audioReactiveWaveform", "interfaceTextSize",
         packagePreferencesKey, packageSettingsKey
     ]
     private static let packagePreferencesKey = "packageWidgetPreferences"
@@ -144,6 +144,7 @@ enum SettingsTransferService {
         "disabledLiveActivities": .stringArray, "systemHUDEnabled": .bool,
         "floatingPlayerEnabled": .bool, "lockScreenPlayerEnabled": .bool,
         "lockScreenWidgets": .stringArray, "audioReactiveWaveform": .bool,
+        "interfaceTextSize": .string,
         packagePreferencesKey: .data, packageSettingsKey: .data
     ]
 

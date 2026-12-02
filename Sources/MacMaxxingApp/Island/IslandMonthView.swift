@@ -198,7 +198,7 @@ struct IslandMonthGridView: View {
     let weekdayLetters: [String]
     var onSelect: (Date) -> Void = { _ in }
 
-    private static let red = Color(red: 1.0, green: 0.27, blue: 0.23)
+    private static let red = IslandTheme.Accent.destructive
 
     var body: some View {
         VStack(spacing: 0) {

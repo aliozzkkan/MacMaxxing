@@ -25,7 +25,8 @@ public struct WidgetInkStyle: ShapeStyle {
     }
 
     public func resolve(in environment: EnvironmentValues) -> Color {
-        WidgetInk.color(darkAlpha, isLight: environment.widgetPanelIsLight)
+        let alpha = environment.colorSchemeContrast == .increased ? WidgetInk.increasedContrastAlpha(darkAlpha) : darkAlpha
+        return WidgetInk.color(alpha, isLight: environment.widgetPanelIsLight)
     }
 }
 
@@ -39,6 +40,16 @@ public enum WidgetInk {
         let x = min(max(x, 0), 1)
         if x < 0.2 { return x * 0.8 }
         return min(1, 0.16 + (x - 0.2) * 1.15)
+    }
+
+    /// Artırılmış Kontrast açıkken opaklığı yükseltir: ince çizgi ve dolgular (<0,2) belirgin bir
+    /// çizgi düzeyine (en çok 0,4), metin düzeyleri beyaza/tam mürekkebe doğru çekilir.
+    /// Standart kontrastta kullanılmaz; çıktı eskisiyle aynıdır.
+    public static func increasedContrastAlpha(_ x: Double) -> Double {
+        let x = min(max(x, 0), 1)
+        if x <= 0.001 { return 0 }
+        if x < 0.2 { return min(0.4, x * 2 + 0.1) }
+        return x + (1 - x) * 0.45
     }
 
     public static func color(_ x: Double, isLight: Bool) -> Color {

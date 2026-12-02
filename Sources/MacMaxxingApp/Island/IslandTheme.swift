@@ -52,10 +52,25 @@ enum IslandTheme {
         static let onControl = Color.white
         static let onControlDark = Color.black
 
-        /// Açık dolgulu kontrol (oynat düğmesi vb.) üstündeki ikon/yazı rengi: koyu panelde siyah, açık panelde beyaz.
-        static func onControlFill(panelIsLight: Bool) -> Color { panelIsLight ? onControl : onControlDark }
-        /// Koyu panelde beyaz, açık panelde siyah dolgu (oynat düğmesi arka planı).
-        static func controlFill(panelIsLight: Bool) -> Color { panelIsLight ? onControlDark : onControl }
+        /// Açık dolgulu kontrol (oynat düğmesi vb.) üstündeki ikon rengi: koyu panelde siyah, açık panelde beyaz.
+        static func onControlFill(panelIsLight: Bool) -> Color {
+            panelIsLight ? onControl.opacity(0.96) : onControlDark.opacity(0.88)
+        }
+        /// Düzenleme kipinde karonun üstüne inen perde.
+        static func scrim(panelIsLight: Bool) -> Color {
+            panelIsLight ? onControl.opacity(0.5) : onControlDark.opacity(0.42)
+        }
+        /// Karo üstü yuvarlak düğmenin dolgusu.
+        static func chipFill(panelIsLight: Bool) -> Color {
+            panelIsLight ? onControl.opacity(0.92) : onControlDark.opacity(0.55)
+        }
+    }
+
+    // MARK: Odak halkası (klavye)
+
+    enum Focus {
+        static let color = Color.accentColor
+        static let lineWidth: CGFloat = 2
     }
 
     // MARK: Boşluklar
@@ -114,7 +129,13 @@ enum IslandTheme {
         static let captionBold = TextStyle(size: 10.5, weight: .bold)
         static let microBold = TextStyle(size: 10, weight: .bold)
         static let microPlainStrong = TextStyle(size: 10, weight: .semibold)
+        /// Boş durum simgesi.
+        static let symbol = TextStyle(size: 20, weight: .semibold)
+        static let symbolMedium = TextStyle(size: 14, weight: .semibold)
+        static let symbolSmall = TextStyle(size: 16, weight: .regular)
+        static let symbolLarge = TextStyle(size: 26, weight: .medium)
         /// Küçük rozet / sayaç yazısı.
+        static let badgeRegular = TextStyle(size: 9.5, weight: .regular)
         static let badge = TextStyle(size: 9.5, weight: .bold)
     }
 
@@ -242,10 +263,19 @@ struct IslandButtonStyle: ButtonStyle {
     struct IslandButtonBody: View {
         let configuration: ButtonStyle.Configuration
         @State private var hovering = false
-        @Environment(\.accessibilityReduceMotion) private var reduceMotion
+        @Environment(\.isFocused) private var focused
 
         var body: some View {
             configuration.label
+                .overlay {
+                    if focused {
+                        RoundedRectangle(cornerRadius: IslandTheme.Radius.control, style: .continuous)
+                            .strokeBorder(IslandTheme.Focus.color, lineWidth: IslandTheme.Focus.lineWidth)
+                            .padding(-2)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    }
+                }
                 .opacity(configuration.isPressed ? 0.78 : (hovering ? 1 : 0.86))
                 .brightness(hovering && !configuration.isPressed ? 0.06 : 0)
                 .scaleEffect(configuration.isPressed ? 0.94 : 1)

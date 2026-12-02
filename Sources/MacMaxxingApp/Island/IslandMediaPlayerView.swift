@@ -314,7 +314,7 @@ struct IslandMediaPlayerView: View {
                     Circle().fill(WidgetInk.fg(0.94))
                     Image(systemName: isPlaying ? "pause.fill" : "play.fill")
                         .font(.system(size: playSize * 0.4, weight: .bold))
-                        .foregroundStyle(panelIsLight ? Color.white.opacity(0.96) : Color.black.opacity(0.88))
+                        .foregroundStyle(IslandTheme.Accent.onControlFill(panelIsLight: panelIsLight))
                         .offset(x: isPlaying ? 0 : 1)
                 }
                 .frame(width: playSize, height: playSize)
@@ -330,6 +330,7 @@ struct IslandMediaPlayerView: View {
         .overlay(alignment: .trailing) {
             if style == .home { outputButton }
         }
+        .accessibilitySortPriority(1)
     }
 
     /// Karıştır / tekrarla: açıkken kapak vurgusu ve altında nokta, kapalıyken sönük.
@@ -479,9 +480,13 @@ struct IslandMediaIdleView: View {
 struct IslandProgressBar: View {
     let fraction: Double
     let tint: Color
+    /// Erişilebilirlik değeri (varsayılan: oran yüzdesi). Oran gerçek değerle aynı değilse verilir.
+    var valueText: String?
     var enabled = true
     var onScrub: (Double) -> Void = { _ in }
     var onCommit: (Double) -> Void = { _ in }
+    /// Klavye ve VoiceOver ayarlama adımı (0…1 oranı).
+    static let adjustStep = 0.05
     @State private var hovering = false
     @State private var dragging = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -500,6 +505,14 @@ struct IslandProgressBar: View {
     static func seconds(fraction: Double, duration: TimeInterval) -> TimeInterval {
         guard duration > 0 else { return 0 }
         return min(max(fraction, 0), 1) * duration
+    }
+
+    private func adjust(_ delta: Double) -> KeyPress.Result {
+        guard enabled else { return .ignored }
+        let next = min(max(fraction + delta, 0), 1)
+        onScrub(next)
+        onCommit(next)
+        return .handled
     }
 
     var body: some View {
@@ -541,9 +554,21 @@ struct IslandProgressBar: View {
             .animation(IslandMotion.toggle, value: active)
         }
         .frame(height: 16)
+        .islandFocusRing(cornerRadius: IslandTheme.Radius.chip)
+        .focusable(enabled)
+        .focusEffectDisabled()
+        .onKeyPress(.leftArrow) { adjust(-Self.adjustStep) }
+        .onKeyPress(.rightArrow) { adjust(Self.adjustStep) }
         .accessibilityElement()
         .accessibilityLabel(L10n.tr("İlerleme"))
-        .accessibilityValue("\(Int((fraction * 100).rounded())) %")
+        .accessibilityValue(valueText ?? "\(Int((fraction * 100).rounded())) %")
+        .accessibilityAdjustableAction { direction in
+            switch direction {
+            case .increment: _ = adjust(Self.adjustStep)
+            case .decrement: _ = adjust(-Self.adjustStep)
+            @unknown default: break
+            }
+        }
     }
 }
 

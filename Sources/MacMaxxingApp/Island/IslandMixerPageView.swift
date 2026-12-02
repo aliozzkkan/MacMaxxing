@@ -42,6 +42,7 @@ struct IslandMediaPageSwitch: View {
                             .matchedGeometryEffect(id: "island-media-page-highlight", in: highlight)
                     }
                 }
+                .islandStateCue(selected, cornerRadius: (IslandLayoutMetrics.mediaSwitchHeight - 4) / 2)
                 .contentShape(Capsule())
         }
         .buttonStyle(IslandButtonStyle())
@@ -91,7 +92,7 @@ struct IslandMixerPageView: View {
             } else {
                 Text(verbatim: mixer.message)
                     .islandFont(IslandTheme.Typography.caption)
-                    .foregroundStyle(Color.orange)
+                    .foregroundStyle(IslandTheme.Accent.warning)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
@@ -128,16 +129,10 @@ struct IslandMixerPageView: View {
     }
 
     private var emptyState: some View {
-        VStack(spacing: 6) {
-            Image(systemName: "speaker.slash")
-                .font(.system(size: 20, weight: .semibold))
-                .foregroundStyle(IslandTheme.Text.tertiary)
-            Text(verbatim: L10n.tr("Ses bağlantısı olan uygulama bulunamadı. Bir uygulamada ses oynatın."))
-                .islandFont(IslandTheme.Typography.body)
-                .foregroundStyle(IslandTheme.Text.secondary)
-                .multilineTextAlignment(.center)
-                .lineLimit(2)
-        }
+        IslandEmptyState(
+            symbol: "speaker.slash",
+            title: L10n.tr("Ses bağlantısı olan uygulama bulunamadı. Bir uygulamada ses oynatın.")
+        )
     }
 }
 
@@ -157,7 +152,7 @@ private struct IslandMixerRow: View {
                 if MixerGain.isBoosted(app.volume) {
                     Text(verbatim: L10n.tr("yükseltildi"))
                         .islandFont(IslandTheme.Typography.caption)
-                        .foregroundStyle(Color.orange)
+                        .foregroundStyle(IslandTheme.Accent.warning)
                         .lineLimit(1)
                 }
             }
@@ -173,7 +168,8 @@ private struct IslandMixerRow: View {
             .accessibilityLabel(L10n.tr("Sesi aç / kapat"))
             .help(L10n.tr("Sesi aç / kapat"))
             IslandProgressBar(fraction: app.volume / MixerGain.maximum,
-                              tint: MixerGain.isBoosted(app.volume) ? Color.orange : WidgetInk.color(0.95, isLight: panelIsLight)) { value in
+                              tint: MixerGain.isBoosted(app.volume) ? IslandTheme.Accent.warning : WidgetInk.color(0.95, isLight: panelIsLight),
+                              valueText: "\(Int((app.volume * 100).rounded())) %") { value in
                 mixer.set(app.id, volume: MixerGain.snap(value * MixerGain.maximum))
             } onCommit: { value in
                 mixer.set(app.id, volume: MixerGain.snap(value * MixerGain.maximum))
@@ -187,6 +183,7 @@ private struct IslandMixerRow: View {
                     .accessibilityHidden(true)
             }
             .accessibilityLabel(app.name + L10n.tr(" ses seviyesi"))
+            .accessibilitySortPriority(1)
             Text(verbatim: "\(Int((app.volume * 100).rounded())) %")
                 .islandFont(IslandTheme.Typography.time)
                 .foregroundStyle(IslandTheme.Text.secondary)
@@ -206,7 +203,7 @@ private struct IslandMixerRow: View {
                 .accessibilityHidden(true)
         } else {
             Image(systemName: "app.dashed")
-                .font(.system(size: 16, weight: .regular))
+                .islandFont(IslandTheme.Typography.symbolSmall)
                 .foregroundStyle(IslandTheme.Text.tertiary)
                 .frame(width: 26, height: 26)
                 .accessibilityHidden(true)

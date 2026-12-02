@@ -166,7 +166,7 @@ struct IslandFocusTimerTile: View {
                     Circle().fill(WidgetInk.fg(0.94))
                     Image(systemName: model.primarySymbol)
                         .islandFont(IslandTheme.Typography.bodyBold)
-                        .foregroundStyle(panelIsLight ? Color.white.opacity(0.96) : Color.black.opacity(0.88))
+                        .foregroundStyle(IslandTheme.Accent.onControlFill(panelIsLight: panelIsLight))
                 }
                 .frame(width: 32, height: 32)
             }

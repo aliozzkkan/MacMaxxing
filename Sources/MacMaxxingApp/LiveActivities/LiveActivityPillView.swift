@@ -337,7 +337,7 @@ struct LiveActivityCondensedEar: View {
         .padding(.trailing, side == .leading ? Self.innerPadding : Self.outerPadding)
         .frame(width: metrics.earWidth, height: metrics.height)
         .background(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
+            RoundedRectangle(cornerRadius: IslandTheme.Radius.control, style: .continuous)
                 .fill(Color.white.opacity(highlighted ? 0.09 : 0))
                 .padding(.horizontal, 3)
                 .padding(.vertical, 5)
@@ -440,7 +440,7 @@ struct LiveActivityGlyphView: View {
                 .resizable()
                 .scaledToFill()
                 .frame(width: side, height: side)
-                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: IslandTheme.Radius.chip, style: .continuous))
         }
     }
 }

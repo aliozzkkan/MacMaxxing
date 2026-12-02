@@ -210,6 +210,7 @@ struct MacMaxxingNotchPanelView: View {
         // Açık panelde koyu dolgulu düz kart okunmaz; kartlar açık cam olur.
         .environment(\.widgetCardSurfaceStyle, (liquidGlass.minimalCardsActive || lightPanel) ? .glass : .solid)
         .environment(\.widgetPanelIsLight, lightPanel)
+        .islandThemed()
         .modifier(PanelLightSchemeModifier(isLight: lightPanel))
         .environment(\.widgetMediaArtworkTintEnabled, liquidGlass.mediaArtworkTintActive)
         .environment(\.widgetAudioLevels, { AudioLevelMonitor.shared.levels()?.map(Double.init) })

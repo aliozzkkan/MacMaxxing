@@ -28,7 +28,7 @@ struct IslandCalendarView: View {
         _quickAdd = StateObject(wrappedValue: quickAdd ?? QuickAddModel())
     }
 
-    private static let dayRed = Color(red: 1.0, green: 0.27, blue: 0.23)
+    private static let dayRed = IslandTheme.Accent.destructive
 
     private var isMonth: Bool { model.calendarMode == .month && model.calendar.status == .available }
 
@@ -218,7 +218,7 @@ struct IslandCalendarView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .frame(height: IslandLayoutMetrics.calendarRowHeight)
         .background(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
+            RoundedRectangle(cornerRadius: IslandTheme.Radius.control, style: .continuous)
                 .fill(WidgetInk.fg(entry.isOngoing ? 0.10 : 0.06))
         )
         .accessibilityElement(children: .contain)

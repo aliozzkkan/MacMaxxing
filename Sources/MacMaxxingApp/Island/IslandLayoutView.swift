@@ -47,6 +47,7 @@ struct IslandLayoutView<Widgets: View>: View {
                     .transition(.islandContent(reduceMotion: reduceMotion))
             }
             .frame(width: size.width, height: size.height, alignment: .top)
+            .accessibilitySortPriority(2)
         }
         .frame(width: size.width, height: size.height + connectorHeight, alignment: .top)
     }
