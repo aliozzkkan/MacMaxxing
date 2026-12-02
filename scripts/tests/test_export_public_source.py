@@ -38,6 +38,26 @@ class PublicExportTests(unittest.TestCase):
             self.assertNotIn("secrets.", (destination / ".github/workflows/ci.yml").read_text())
             with self.assertRaises(ValueError): module.export(root, destination)
 
+    def testInternalProcessDocsAreNeverExported(self):
+        for name in ["docs/superpowers/plans/plan.md", "docs/superpowers/specs/spec.md", "docs/launch/2026-10-06/kit.md",
+                     "docs/qa/RELEASE_KABUL_2026-10-07.md", "docs/qa/PERFORMANS_DENETIMI_2026-09-21.md",
+                     "docs/AUDIT_2026-09-11.md", "docs/gorsel-puanlama-2026-10-26.md"]:
+            with self.subTest(name=name):
+                self.assertFalse(module.publishable(name))
+
+    def testContributorDocsAndGitHubMetadataAreExported(self):
+        for name in ["CONTRIBUTING.md", "ARCHITECTURE.md", "CODE_OF_CONDUCT.md", "docs/TESTING.md",
+                     "docs/ENGINEERING_STANDARDS.en.md", ".github/CODEOWNERS", ".github/dependabot.yml",
+                     ".github/PULL_REQUEST_TEMPLATE.md", ".github/ISSUE_TEMPLATE/bug_report.md", ".swift-format"]:
+            with self.subTest(name=name):
+                self.assertTrue(module.publishable(name))
+        self.assertFalse(module.publishable(".github/workflows/ci.yml"), "the public CI is generated")
+
+    def testGeneratedPublicCIHasSplitJobs(self):
+        import yaml
+        jobs = yaml.safe_load(module.PUBLIC_CI)["jobs"]
+        self.assertEqual(list(jobs), ["lint", "build", "test", "package"])
+
     def testProviderSecretsAreDetected(self):
         for sample in ["GOCSPX-" + "A" * 28, "AIza" + "B" * 35, "xoxb-" + "1" * 12, "sk_live_" + "C" * 24, "sk-ant-" + "D" * 24]:
             with self.subTest(prefix=sample[:6]):

@@ -1,33 +1,28 @@
 ---
 name: Bug report
-about: MacMaxxing'de bozulan veya beklenmedik calisan bir seyi bildir
+about: Something in MacMaxxing is broken or behaves unexpectedly
 title: "[Bug]: "
 labels: bug
 ---
 
-## Sorun
+## What happened?
 
-Ne oldu?
+## What did you expect?
 
-## Beklenen davranis
-
-Ne olmasini bekliyordun?
-
-## Tekrar etme adimlari
+## Steps to reproduce
 
 1.
 2.
 3.
 
-## Ortam
+## Environment
 
-- macOS surumu:
-- Mac modeli:
-- Notch var mi:
-- MacMaxxing surumu:
+- macOS version:
+- Mac model (and whether it has a notch):
+- MacMaxxing version:
 
-## Ek bilgi
+## Additional information
 
-Ekran goruntusu, video veya log varsa ekle.
+Screenshots, screen recordings or logs help. Remove clipboard contents, keys, account details and personal file paths before attaching anything.
 
-Eklemeden önce pano içeriğini, anahtarları, hesap bilgilerini ve kişisel dosya yollarını kaldırın. Güvenlik açığı ayrıntılarını burada paylaşmayın; SECURITY.md adımlarını izleyin.
+Do not report security vulnerabilities here; follow `SECURITY.md` instead.

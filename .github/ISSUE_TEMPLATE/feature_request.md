@@ -1,22 +1,22 @@
 ---
 name: Feature request
-about: MacMaxxing icin yeni ozellik veya iyilestirme oner
+about: Suggest a new feature or an improvement
 title: "[Feature]: "
 labels: enhancement
 ---
 
-## Oneri
+## Proposal
 
-Ne eklenmeli veya iyilestirilmeli?
+What should be added or improved?
 
-## Neden faydali?
+## Why is it useful?
 
-Bu hangi problemi cozer?
+Which problem does it solve?
 
-## Beklenen deneyim
+## Expected experience
 
-Kullanici bunu nasil kullanmali?
+How should people use it?
 
-## Alternatifler
+## Alternatives
 
-Aklinda baska cozum varsa yaz.
+Other solutions you considered.
