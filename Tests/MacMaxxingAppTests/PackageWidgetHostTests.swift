@@ -81,7 +81,7 @@ final class PackageWidgetHostTests: LocalizedTestCase {
     }
 
     func testHostRuntimeReceivesWatchdogAndSuspendsForMemory() async {
-        let watchdog = WidgetMemoryWatchdog(sampler: GrowingSampler(), interval: .seconds(3600))
+        let watchdog = WidgetMemoryWatchdog(sampler: GrowingSampler(), strikesToBlame: 1, interval: .seconds(3600))
         let host = makeHost(memoryWatchdog: watchdog)
         let envelope = PackageWidgetTestFixture.envelope(script: "widget.setState({ step: \"started\" });")
         let page = PackageWidgetTestFixture.page(widgets: [instanceWidget])

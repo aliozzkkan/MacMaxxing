@@ -112,7 +112,7 @@ final class WidgetPackageV2ValidationHardeningTests: LocalizedTestCase {
                 count += 1
             }
         }
-        XCTAssertEqual(count, 37)
+        XCTAssertEqual(count, 38)
     }
 
     // MARK: Helpers
