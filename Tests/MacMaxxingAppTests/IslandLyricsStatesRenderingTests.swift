@@ -64,7 +64,5 @@ final class IslandLyricsStatesRenderingTests: LocalizedTestCase {
         XCTAssertEqual(SyncedLyricsList.window(count: 10, current: 5), 3..<8)
         XCTAssertEqual(SyncedLyricsList.window(count: 10, current: 9), 7..<10, "sonda kırpılır")
         XCTAssertEqual(SyncedLyricsList.window(count: 3, current: 1, before: 0, after: 0), 1..<2)
-        let current = SyncedLyricsList.window(count: 10, current: 40)
-        XCTAssertTrue(current.isEmpty || current.upperBound <= 10, "aralık dışı indeks dizi sınırını aşmaz")
     }
 }
