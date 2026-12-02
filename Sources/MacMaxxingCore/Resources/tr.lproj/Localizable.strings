@@ -398,6 +398,8 @@
 "Adaptör yetmiyor" = "Adaptör yetmiyor";
 /* Sources/MacMaxxingApp/Features/ActionRing/ActionRingSlots.swift, Sources/MacMaxxingApp/Features/MenuBarCenter/MenuBarCenterLayout.swift, Sources/MacMaxxingApp/LiveActivities/AgentDetailCard.swift */
 "Adayı aç" = "Adayı aç";
+/* Sources/MacMaxxingApp/IslandHideSettingsView.swift */
+"Adayı gizle" = "Adayı gizle";
 /* Sources/MacMaxxingApp/Features/MenuBarCenter/MenuBarCenterFeature.swift */
 "Adayı ⌥ basılıyken tıklayarak açabilirsin." = "Adayı ⌥ basılıyken tıklayarak açabilirsin.";
 /* Sources/MacMaxxingApp/Features/SelectionBar/SelectionBarLogic.swift */
@@ -692,7 +694,7 @@
 "Batarya alıyor: %1$@" = "Batarya alıyor: %1$@";
 /* Sources/MacMaxxingApp/Features/PaletteEmoji/EmojiPickerCategories.swift */
 "Bayraklar" = "Bayraklar";
-/* Sources/MacMaxxingApp/SettingsTransferService.swift */
+/* Sources/MacMaxxingApp/AppearancePresetsSettingsView.swift, Sources/MacMaxxingApp/SettingsTransferService.swift */
 "Bazı ayarlar atlandı" = "Bazı ayarlar atlandı";
 /* Sources/MacMaxxingApp/main.swift */
 "Bazı geçmiş kayıtları okunamadı" = "Bazı geçmiş kayıtları okunamadı";
@@ -700,6 +702,10 @@
 "Bazı şifreli öğeler okunamadı" = "Bazı şifreli öğeler okunamadı";
 /* Sources/MacMaxxingApp/Features/AgentApprovals/AgentApprovalsFeature.swift */
 "Bağla" = "Bağla";
+/* Sources/MacMaxxingApp/ContextProfilesSettingsView.swift */
+"Bağlam profilleri" = "Bağlam profilleri";
+/* Sources/MacMaxxingApp/ContextProfilesSettingsView.swift */
+"Bağlama göre görünümü değiştir" = "Bağlama göre görünümü değiştir";
 /* Sources/MacMaxxingApp/Features/AgentApprovals/AgentApprovalsFeature.swift */
 "Bağlanamadı: ayar dosyası değiştirilmedi." = "Bağlanamadı: ayar dosyası değiştirilmedi.";
 /* Sources/MacMaxxingApp/LiveActivities/ConnectivityActivities.swift */
@@ -816,6 +822,8 @@
 "Bekliyor" = "Bekliyor";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/FileShelfDetailView.swift */
 "Belge" = "Belge";
+/* Sources/MacMaxxingApp/ContextProfilesSettingsView.swift */
+"Belirli uygulamalar öndeyken" = "Belirli uygulamalar öndeyken";
 /* Sources/MacMaxxingApp/Features/MCPServer/MCPServerFeature.swift */
 "Belirteci yenile" = "Belirteci yenile";
 /* Sources/MacMaxxingApp/Features/MCPServer/MCPServerFeature.swift */
@@ -826,6 +834,8 @@
 "Bellek" = "Bellek";
 /* Sources/MacMaxxingApp/SystemHealthAlertMonitor.swift */
 "Bellek kullanımı yüksek" = "Bellek kullanımı yüksek";
+/* Sources/MacMaxxingApp/AppearancePreset.swift */
+"Berrak cam" = "Berrak cam";
 /* Sources/MacMaxxingWidgetRuntime/WidgetScriptDryRun.swift */
 "Betik bellek sınırını aştı" = "Betik bellek sınırını aştı";
 /* Sources/MacMaxxingCore/WidgetPlatform/Checks/WidgetCatalogChecks.swift */
@@ -876,6 +886,8 @@
 "Bilinmeyen işlem" = "Bilinmeyen işlem";
 /* Sources/MacMaxxingApp/SystemHealthDataReader.swift, Sources/MacMaxxingApp/WidgetPlatform/Capabilities/NetworkHealthCapability.swift, Sources/MacMaxxingApp/WidgetPlatform/Capabilities/WeatherCapability.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NowPlayingDetailView.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/PowerCenterDetailView.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemControlsDetailView.swift, Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
 "Bilinmiyor" = "Bilinmiyor";
+/* Sources/MacMaxxingApp/ContextProfilesSettingsView.swift */
+"Bir Odak modu açıkken" = "Bir Odak modu açıkken";
 /* Sources/MacMaxxingApp/Features/QuickTerminal/TerminalModels.swift */
 "Bir ad yazın." = "Bir ad yazın.";
 /* Sources/MacMaxxingApp/main.swift */
@@ -892,6 +904,8 @@
 "Bir geri çağrı süre sınırını aştı" = "Bir geri çağrı süre sınırını aştı";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Bir görseli Codex, Finder, Mail veya başka bir uygulamaya sürükleyebilirsin." = "Bir görseli Codex, Finder, Mail veya başka bir uygulamaya sürükleyebilirsin.";
+/* Sources/MacMaxxingApp/AppearancePresetsSettingsView.swift */
+"Bir görünüm setini dosyadan içe aktar; yalnızca bilinen görünüm değerleri alınır" = "Bir görünüm setini dosyadan içe aktar; yalnızca bilinen görünüm değerleri alınır";
 /* Sources/MacMaxxingApp/Features/QuickTerminal/TerminalModels.swift */
 "Bir komut yazın." = "Bir komut yazın.";
 /* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
@@ -1004,6 +1018,8 @@
 "Bu dil çifti için çeviri paketi indirilmeli. İndirme cihazda yapılır, metniniz gönderilmez." = "Bu dil çifti için çeviri paketi indirilmeli. İndirme cihazda yapılır, metniniz gönderilmez.";
 /* Sources/MacMaxxingApp/SettingsTransferService.swift */
 "Bu dosya geçerli bir MacMaxxing ayar yedeği değil." = "Bu dosya geçerli bir MacMaxxing ayar yedeği değil.";
+/* Sources/MacMaxxingApp/AppearancePresetsSettingsView.swift */
+"Bu dosya geçerli bir MacMaxxing görünüm seti değil." = "Bu dosya geçerli bir MacMaxxing görünüm seti değil.";
 /* Sources/MacMaxxingApp/Features/ShelfOCR/ShelfOCR.swift */
 "Bu dosyada okunabilir metin bulunamadı." = "Bu dosyada okunabilir metin bulunamadı.";
 /* Sources/MacMaxxingApp/Island/IslandScreenSettingsCards.swift */
@@ -1326,6 +1342,8 @@
 "Değer son yenilemede okunan seviyedir" = "Değer son yenilemede okunan seviyedir";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/PowerCenterDetailView.swift */
 "Değerler CPU yükünden tahmin edilir" = "Değerler CPU yükünden tahmin edilir";
+/* Sources/MacMaxxingApp/ContextProfilesSettingsView.swift */
+"Değişiklik yok" = "Değişiklik yok";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Değişiklikler anında uygulanır." = "Değişiklikler anında uygulanır.";
 /* Sources/MacMaxxingApp/Features/SelectionBar/QuickTranslate.swift */
@@ -1418,6 +1436,8 @@
 "Dosya şifreli saklanıyor. Başka bir uygulamada kullanmak için dışa aktar." = "Dosya şifreli saklanıyor. Başka bir uygulamada kullanmak için dışa aktar.";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SecureShelfDetailView.swift */
 "Dosya, metin veya bağlantı bırak." = "Dosya, metin veya bağlantı bırak.";
+/* Sources/MacMaxxingApp/AppearancePresetsSettingsView.swift */
+"Dosyadan içe aktar…" = "Dosyadan içe aktar…";
 /* Sources/MacMaxxingApp/Features/PaletteFiles/PaletteFilesFeature.swift */
 "Dosyalar" = "Dosyalar";
 /* Sources/MacMaxxingApp/Features/LocalNetworkSend/LocalSendViews.swift */
@@ -1434,6 +1454,8 @@
 "Dosyaların ve notların sana özel." = "Dosyaların ve notların sana özel.";
 /* Sources/MacMaxxingApp/Features/FloatingShelf/FileShelfRenameService.swift */
 "Dosyanın adı diskte de değişir. Uzantıyı yazmazsan korunur." = "Dosyanın adı diskte de değişir. Uzantıyı yazmazsan korunur.";
+/* Sources/MacMaxxingApp/AppearancePresetsSettingsView.swift */
+"Dosyaya aktar…" = "Dosyaya aktar…";
 /* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
 "Dosyayı kaydet" = "Dosyayı kaydet";
 /* Sources/MacMaxxingApp/Island/IslandShelfView.swift */
@@ -1488,6 +1510,8 @@
 "Düğme" = "Düğme";
 /* Sources/MacMaxxingApp/Features/FloatingShelf/DragShakeDetector.swift, Sources/MacMaxxingApp/WidgetPlatform/Capabilities/RemindersCapability.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemControlsDetailView.swift, Sources/SonyHeadphonesKit/SonyAdvancedProtocol.swift */
 "Düşük" = "Düşük";
+/* Sources/MacMaxxingApp/ContextProfilesSettingsView.swift */
+"Düşük Güç Modu açıkken" = "Düşük Güç Modu açıkken";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Düşük Güç Modu açıkken cam yerine düz siyah yüzey kullanır" = "Düşük Güç Modu açıkken cam yerine düz siyah yüzey kullanır";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
@@ -1940,6 +1964,8 @@
 "Görüntülü görüşme öncesi hızlı ayna" = "Görüntülü görüşme öncesi hızlı ayna";
 /* Sources/MacMaxxingApp/Island/IslandScreenSettingsCards.swift, Sources/MacMaxxingApp/OnboardingWindowController.swift, Sources/MacMaxxingApp/SettingsWindowController.swift, Sources/MacMaxxingApp/TeleprompterWindowController.swift, Sources/MacMaxxingApp/WidgetPlatform/PackageWidgetTile.swift */
 "Görünüm" = "Görünüm";
+/* Sources/MacMaxxingApp/AppearancePresetsSettingsView.swift */
+"Görünüm setleri" = "Görünüm setleri";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Görünüm ve widget düzenini başka bir Mac'e taşı" = "Görünüm ve widget düzenini başka bir Mac'e taşı";
 /* Sources/MacMaxxingApp/main.swift */
@@ -2084,6 +2110,10 @@
 "Harici disk göstergesi" = "Harici disk göstergesi";
 /* Sources/MacMaxxingApp/TeleprompterWindowController.swift */
 "Harici ekran" = "Harici ekran";
+/* Sources/MacMaxxingApp/ContextProfilesSettingsView.swift */
+"Harici ekran ana ekranken" = "Harici ekran ana ekranken";
+/* Sources/MacMaxxingApp/ContextProfilesSettingsView.swift */
+"Harici ekran bağlıyken" = "Harici ekran bağlıyken";
 /* Sources/MacMaxxingApp/Features/NotchNotifications/NotchNotificationsFeature.swift */
 "Hariç tutulan uygulamalar" = "Hariç tutulan uygulamalar";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SonyHeadphonesDetailView.swift */
@@ -2108,6 +2138,8 @@
 "Hazır" = "Hazır";
 /* Sources/MacMaxxingApp/AppearancePersonalizationViews.swift, Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Hazır renkler" = "Hazır renkler";
+/* Sources/MacMaxxingApp/AppearancePresetsSettingsView.swift */
+"Hazır set" = "Hazır set";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Hazır şablonda kutular sabit kalır; yalnızca içindeki widget değişir" = "Hazır şablonda kutular sabit kalır; yalnızca içindeki widget değişir";
 /* Sources/MacMaxxingApp/WidgetPlatform/WidgetLibraryCatalogActions.swift */
@@ -2378,7 +2410,7 @@
 "Kaydedilemedi" = "Kaydedilemedi";
 /* Sources/MacMaxxingApp/MirrorWindowController.swift */
 "Kaydediliyor" = "Kaydediliyor";
-/* Sources/MacMaxxingWidgetFoundation/ComponentKit/ComponentKitMediaParts.swift */
+/* Sources/MacMaxxingApp/AppearancePresetsSettingsView.swift, Sources/MacMaxxingWidgetFoundation/ComponentKit/ComponentKitMediaParts.swift */
 "Kaydet" = "Kaydet";
 /* Sources/MacMaxxingApp/main.swift */
 "Kaydetmeden kapat" = "Kaydetmeden kapat";
@@ -2444,12 +2476,16 @@
 "Kayıtlı metinleri düzenle" = "Kayıtlı metinleri düzenle";
 /* Sources/MacMaxxingApp/Features/AppUninstaller/AppUninstallerModels.swift */
 "Kayıtlı pencere durumu" = "Kayıtlı pencere durumu";
+/* Sources/MacMaxxingApp/AppearancePresetsSettingsView.swift */
+"Kayıtlı set sayısı sınıra ulaştı. Önce kullanmadığın bir seti sil." = "Kayıtlı set sayısı sınıra ulaştı. Önce kullanmadığın bir seti sil.";
 /* Sources/MacMaxxingCore/AppSettings.swift */
 "Kehribar" = "Kehribar";
 /* Sources/MacMaxxingCore/Teleprompter.swift */
 "Kelime Takibi" = "Kelime Takibi";
 /* Sources/MacMaxxingApp/Features/WindowSnap/WindowSnapFeature.swift */
 "Kenara sürükleyince yasla" = "Kenara sürükleyince yasla";
+/* Sources/MacMaxxingApp/AppearancePresetsSettingsView.swift */
+"Kendi setin" = "Kendi setin";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/DeviceBatteriesDetailView.swift */
 "Kesikli çizgi %20 düşük pil eşiğidir" = "Kesikli çizgi %20 düşük pil eşiğidir";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SecureShelfDetailView.swift */
@@ -2612,6 +2648,8 @@
 "Koyu dashboard katmanı" = "Koyu dashboard katmanı";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Koyu tema" = "Koyu tema";
+/* Sources/MacMaxxingApp/ContextProfilesSettingsView.swift */
+"Koşul seç" = "Koşul seç";
 /* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
 "Krediler" = "Krediler";
 /* Sources/MacMaxxingApp/SystemHealthDataReader.swift, Sources/MacMaxxingApp/WidgetPlatform/Capabilities/SystemHealthCapability.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift */
@@ -2640,6 +2678,10 @@
 "Kullanırken kontrol edilir" = "Kullanırken kontrol edilir";
 /* Sources/MacMaxxingApp/Dashboard/Editor/WidgetEditorPopup.swift */
 "Kur ve ekle" = "Kur ve ekle";
+/* Sources/MacMaxxingApp/ContextProfilesSettingsView.swift */
+"Kural ekle" = "Kural ekle";
+/* Sources/MacMaxxingApp/ContextProfilesSettingsView.swift */
+"Kuralı sil" = "Kuralı sil";
 /* Sources/MacMaxxingApp/PreferenceCollectionStore.swift */
 "Kurtarma kopyası oluşturulamadı. Özgün kayıt korunuyor; bu oturumdaki değişiklikler henüz kaydedilmedi." = "Kurtarma kopyası oluşturulamadı. Özgün kayıt korunuyor; bu oturumdaki değişiklikler henüz kaydedilmedi.";
 /* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
@@ -2732,6 +2774,8 @@
 "Liste bulunamadı: %1$@" = "Liste bulunamadı: %1$@";
 /* Sources/MacMaxxingApp/Island/IslandCalendarView.swift */
 "Liste görünümü" = "Liste görünümü";
+/* Sources/MacMaxxingApp/IslandHideSettingsView.swift */
+"Listedeki bir uygulama öndeyken ada tüm ekranlarda gizlenir; menü çubuğu simgesiyle yine açılabilir" = "Listedeki bir uygulama öndeyken ada tüm ekranlarda gizlenir; menü çubuğu simgesiyle yine açılabilir";
 /* Sources/MacMaxxingApp/Features/SelectionBar/SelectionBarFeature.swift */
 "Listeden çıkar" = "Listeden çıkar";
 /* Sources/MacMaxxingApp/Features/AppUninstaller/AppUninstallerView.swift */
@@ -2906,6 +2950,8 @@
 "Metni çıkar (OCR)" = "Metni çıkar (OCR)";
 /* Sources/MacMaxxingWidgetFoundation/ComponentKit/ComponentKitParts.swift */
 "Metrik" = "Metrik";
+/* Sources/MacMaxxingApp/AppearancePresetsSettingsView.swift */
+"Mevcut görünümü set olarak kaydet" = "Mevcut görünümü set olarak kaydet";
 /* Sources/MacMaxxingCore/AppSettings.swift */
 "Mevcut yumuşak omuzlu bağlantı." = "Mevcut yumuşak omuzlu bağlantı.";
 /* Sources/MacMaxxingApp/TeleprompterSpeechRecognizer.swift */
@@ -2948,6 +2994,8 @@
 "Mini" = "Mini";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Mini island içinde hangi veri görünsün" = "Mini island içinde hangi veri görünsün";
+/* Sources/MacMaxxingApp/AppearancePreset.swift */
+"Minimal" = "Minimal";
 /* Sources/MacMaxxingApp/FocusTimer/FocusTimerService.swift, Sources/MacMaxxingApp/LiveActivities/LiveActivityTimersSource.swift */
 "Mola bitti" = "Mola bitti";
 /* Sources/MacMaxxingApp/LiveActivities/LiveActivityTimersSource.swift */
@@ -2996,16 +3044,22 @@
 "OCR geçmişi" = "OCR geçmişi";
 /* Sources/MacMaxxingApp/FocusTimer/FocusTimerService.swift, Sources/MacMaxxingApp/NowPlayingSurfaces/LockScreenWidgets.swift, Sources/MacMaxxingApp/QuickSettings/QuickSettingsService.swift */
 "Odak" = "Odak";
+/* Sources/MacMaxxingApp/ContextProfilesSettingsView.swift */
+"Odak adı (boşsa herhangi bir odak)" = "Odak adı (boşsa herhangi bir odak)";
 /* Sources/MacMaxxingApp/QuickSettings/QuickSettingsService.swift */
 "Odak ayarlarını aç (macOS Odak'ı uygulamalardan açıp kapatmaya izin vermez)" = "Odak ayarlarını aç (macOS Odak'ı uygulamalardan açıp kapatmaya izin vermez)";
 /* Sources/MacMaxxingApp/SystemHUD/SystemHUDLogic.swift */
 "Odak açık" = "Odak açık";
 /* Sources/MacMaxxingApp/Features/NotchNotifications/NotchNotificationsFeature.swift */
 "Odak açıkken gösterme" = "Odak açıkken gösterme";
+/* Sources/MacMaxxingApp/ContextProfilesSettingsView.swift */
+"Odak durumu okunamıyor" = "Odak durumu okunamıyor";
 /* Sources/MacMaxxingApp/SystemHUD/SystemHUDOptionsSettings.swift */
 "Odak göstergesi" = "Odak göstergesi";
 /* Sources/MacMaxxingApp/SystemHUD/SystemHUDLogic.swift */
 "Odak kapalı" = "Odak kapalı";
+/* Sources/MacMaxxingApp/ContextProfilesSettingsView.swift */
+"Odak kuralları için macOS'ta Tam Disk Erişimi ya da Odak izni gerekebilir; o zamana kadar bu kurallar etkisiz kalır" = "Odak kuralları için macOS'ta Tam Disk Erişimi ya da Odak izni gerekebilir; o zamana kadar bu kurallar etkisiz kalır";
 /* Sources/MacMaxxingApp/NowPlayingSurfaces/LockScreenWidgets.swift */
 "Odak modunun durumu." = "Odak modunun durumu.";
 /* Sources/MacMaxxingApp/Features/MenuBarCenter/MenuBarCenterLayout.swift */
@@ -3318,6 +3372,8 @@
 "Pil dolu" = "Pil dolu";
 /* Sources/MacMaxxingCore/OfficialWidgetSnapshots.swift */
 "Pil düşük" = "Pil düşük";
+/* Sources/MacMaxxingApp/ContextProfilesSettingsView.swift */
+"Pil ile çalışırken" = "Pil ile çalışırken";
 /* Sources/MacMaxxingApp/LiveActivities/LiveActivitySystemAlertsSource.swift */
 "Pil kritik, yüzde %1$@. Şarja takın" = "Pil kritik, yüzde %1$@. Şarja takın";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/DeviceBatteriesDetailView.swift */
@@ -3330,6 +3386,8 @@
 "Pil yüzdesi" = "Pil yüzdesi";
 /* Sources/MacMaxxingApp/NowPlayingSurfaces/LockScreenWidgets.swift */
 "Pil yüzdesi ve şarj durumu." = "Pil yüzdesi ve şarj durumu.";
+/* Sources/MacMaxxingApp/ContextProfilesSettingsView.swift */
+"Pil, ekran, Odak veya öndeki uygulamaya göre bir görünüm seti kendiliğinden uygulanır; koşul bitince eski görünüme dönülür" = "Pil, ekran, Odak veya öndeki uygulamaya göre bir görünüm seti kendiliğinden uygulanır; koşul bitince eski görünüme dönülür";
 /* Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
 "Pil: %1$@" = "Pil: %1$@";
 /* Sources/MacMaxxingApp/Features/MenuBarCenter/MenuBarCenterView.swift */
@@ -3408,6 +3466,8 @@
 "Reddet" = "Reddet";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/RemindersDetailView.swift */
 "Reminders" = "Reminders";
+/* Sources/MacMaxxingApp/AppearancePresetsSettingsView.swift */
+"Renkler, cam ve yazı boyutu gibi görünüm ayarları bir sete kaydedilir" = "Renkler, cam ve yazı boyutu gibi görünüm ayarları bir sete kaydedilir";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Renkleri, cam ayarlarını, cam tonunu ve simgeleri uygulamanın ilk görünümüne döndürür" = "Renkleri, cam ayarlarını, cam tonunu ve simgeleri uygulamanın ilk görünümüne döndürür";
 /* Sources/MacMaxxingApp/WidgetPlatform/PackageConsentView.swift, Sources/MacMaxxingApp/WidgetPlatform/PackageUpdateAllView.swift */
@@ -3594,6 +3654,16 @@
 "Sessizlikten sonra otomatik bitir" = "Sessizlikten sonra otomatik bitir";
 /* Sources/MacMaxxingApp/Features/Dictation/DictationFeature.swift */
 "Sesten yazıya" = "Sesten yazıya";
+/* Sources/MacMaxxingApp/AppearancePresetsSettingsView.swift */
+"Set adı" = "Set adı";
+/* Sources/MacMaxxingApp/AppearancePresetsSettingsView.swift */
+"Set dosyası" = "Set dosyası";
+/* Sources/MacMaxxingApp/AppearancePresetsSettingsView.swift */
+"Set dışa aktarılamadı" = "Set dışa aktarılamadı";
+/* Sources/MacMaxxingApp/AppearancePresetsSettingsView.swift */
+"Set içe aktarılamadı" = "Set içe aktarılamadı";
+/* Sources/MacMaxxingApp/AppearancePresetsSettingsView.swift */
+"Set işlemleri" = "Set işlemleri";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SonyHeadphonesDetailView.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemControlsDetailView.swift */
 "Seviye" = "Seviye";
 /* Sources/MacMaxxingApp/Features/PaletteEmoji/EmojiPickerCategories.swift */
@@ -3644,7 +3714,7 @@
 "Seçtiğiniz dosyaları okuyabilir." = "Seçtiğiniz dosyaları okuyabilir.";
 /* Sources/MacMaxxingApp/Features/ScreenRecorder/ScreenRecorderFeature.swift, Sources/MacMaxxingApp/Features/XcodeBuilds/XcodeBuildsFeature.swift */
 "Seç…" = "Seç…";
-/* Sources/MacMaxxingApp/Features/ScreenRecorder/RecordingResultCard.swift, Sources/MacMaxxingApp/Features/SelectionBar/SelectionBarFeature.swift, Sources/MacMaxxingApp/ScreenshotShelfController.swift, Sources/MacMaxxingApp/SnippetController.swift, Sources/MacMaxxingApp/TeleprompterWindowController.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SecureShelfDetailView.swift */
+/* Sources/MacMaxxingApp/AppearancePresetsSettingsView.swift, Sources/MacMaxxingApp/Features/ScreenRecorder/RecordingResultCard.swift, Sources/MacMaxxingApp/Features/SelectionBar/SelectionBarFeature.swift, Sources/MacMaxxingApp/ScreenshotShelfController.swift, Sources/MacMaxxingApp/SnippetController.swift, Sources/MacMaxxingApp/TeleprompterWindowController.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SecureShelfDetailView.swift */
 "Sil" = "Sil";
 /* Sources/MacMaxxingApp/LiveActivities/AgentStepNarration.swift */
 "Siliyor" = "Siliyor";
@@ -3940,6 +4010,8 @@
 "Tam Ekran" = "Tam Ekran";
 /* Sources/MacMaxxingApp/Features/QuickTerminal/QuickTerminalSession.swift */
 "Tam ekran programlar desteklenmez; komut durduruldu." = "Tam ekran programlar desteklenmez; komut durduruldu.";
+/* Sources/MacMaxxingApp/IslandHideSettingsView.swift */
+"Tam ekran uygulamalarda gizle" = "Tam ekran uygulamalarda gizle";
 /* Sources/MacMaxxingApp/AppWindowChrome.swift, Sources/MacMaxxingApp/Features/AppUninstaller/AppUninstallerView.swift, Sources/MacMaxxingApp/Features/ScreenRecorder/ScreenRecorderAlerts.swift, Sources/MacMaxxingApp/InlineUpdateDriver.swift, Sources/MacMaxxingApp/PreferenceCollectionStore.swift, Sources/MacMaxxingApp/SecureShelfStore.swift, Sources/MacMaxxingApp/SettingsWindowController.swift, Sources/MacMaxxingApp/main.swift */
 "Tamam" = "Tamam";
 /* Sources/MacMaxxingApp/NativeAIUsageProviderParser.swift */
@@ -4122,7 +4194,7 @@
 "Uyanık tutmayı durdur" = "Uyanık tutmayı durdur";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Uyarılarda, karşılama turunda ve uygulama içi pencerelerde görünür. Uygulama Dock'ta görünmez; Finder'daki dosya simgesi değişmez." = "Uyarılarda, karşılama turunda ve uygulama içi pencerelerde görünür. Uygulama Dock'ta görünmez; Finder'daki dosya simgesi değişmez.";
-/* Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift, Sources/MacMaxxingApp/Features/SelectionBar/SelectionBarFeature.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
+/* Sources/MacMaxxingApp/AppearancePresetsSettingsView.swift, Sources/MacMaxxingApp/Dashboard/Editor/WidgetSizeSelector.swift, Sources/MacMaxxingApp/Features/SelectionBar/SelectionBarFeature.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/AwakeControlDetailView.swift */
 "Uygula" = "Uygula";
 /* Sources/MacMaxxingApp/Features/PaletteApps/PaletteAppsFeature.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/NowPlayingDetailView.swift */
 "Uygulama" = "Uygulama";
@@ -4140,7 +4212,7 @@
 "Uygulama desteği" = "Uygulama desteği";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Uygulama dili anında uygulanır" = "Uygulama dili anında uygulanır";
-/* Sources/MacMaxxingApp/Features/SelectionBar/SelectionBarFeature.swift, Sources/MacMaxxingWidgetFoundation/ComponentKit/ComponentKitInputParts.swift */
+/* Sources/MacMaxxingApp/Features/SelectionBar/SelectionBarFeature.swift, Sources/MacMaxxingApp/ProfileSettingsComponents.swift, Sources/MacMaxxingWidgetFoundation/ComponentKit/ComponentKitInputParts.swift */
 "Uygulama ekle" = "Uygulama ekle";
 /* Sources/MacMaxxingApp/Features/NotchNotifications/NotchNotificationsFeature.swift */
 "Uygulama ekle…" = "Uygulama ekle…";
@@ -4160,6 +4232,8 @@
 "Uygulama sesleri" = "Uygulama sesleri";
 /* Sources/MacMaxxingApp/ApplicationAudioMixer.swift */
 "Uygulama sesleri macOS 14.4 veya üzerini gerektirir." = "Uygulama sesleri macOS 14.4 veya üzerini gerektirir.";
+/* Sources/MacMaxxingApp/ProfileSettingsComponents.swift */
+"Uygulama seç…" = "Uygulama seç…";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Uygulama simgesi rengi" = "Uygulama simgesi rengi";
 /* Sources/MacMaxxingCore/PowerMetricsFormatter.swift */
@@ -4196,10 +4270,16 @@
 "Uygulamanın kendisi" = "Uygulamanın kendisi";
 /* Sources/MacMaxxingApp/main.swift */
 "Uygulamaya geç" = "Uygulamaya geç";
+/* Sources/MacMaxxingApp/ProfileSettingsComponents.swift */
+"Uygulamayı listeden çıkar" = "Uygulamayı listeden çıkar";
 /* Sources/MacMaxxingApp/Features/AppUninstaller/AppUninstallerFeature.swift */
 "Uygulamayı ve artıklarını Çöp Sepeti'ne taşı" = "Uygulamayı ve artıklarını Çöp Sepeti'ne taşı";
 /* Sources/MacMaxxingApp/Features/CallControls/CallControlCard.swift */
 "Uygulamayı öne getir" = "Uygulamayı öne getir";
+/* Sources/MacMaxxingApp/ContextProfilesSettingsView.swift */
+"Uygulanacak set" = "Uygulanacak set";
+/* Sources/MacMaxxingApp/AppearancePresetsSettingsView.swift */
+"Uygulanıyor" = "Uygulanıyor";
 /* Sources/MacMaxxingApp/FocusStatusReader.swift */
 "Uyku" = "Uyku";
 /* Sources/MacMaxxingApp/VideoDownloadService.swift */
@@ -4224,7 +4304,7 @@
 "VPN bağlı: %1$@" = "VPN bağlı: %1$@";
 /* Sources/MacMaxxingApp/SystemHUD/SystemHUDOptionsSettings.swift */
 "VPN göstergesi" = "VPN göstergesi";
-/* Sources/MacMaxxingApp/Features/SelectionBar/SelectionBarFeature.swift, Sources/MacMaxxingApp/Features/XcodeBuilds/XcodeBuildsFeature.swift */
+/* Sources/MacMaxxingApp/AppearancePreset.swift, Sources/MacMaxxingApp/Features/SelectionBar/SelectionBarFeature.swift, Sources/MacMaxxingApp/Features/XcodeBuilds/XcodeBuildsFeature.swift */
 "Varsayılan" = "Varsayılan";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Varsayılan boyuta dön" = "Varsayılan boyuta dön";
@@ -4672,7 +4752,7 @@
 "Yeni yetkiler" = "Yeni yetkiler";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Yeni çekimler sağ altta karar verene kadar yukarı doğru birikir" = "Yeni çekimler sağ altta karar verene kadar yukarı doğru birikir";
-/* Sources/MacMaxxingApp/Features/FloatingShelf/FileShelfRenameService.swift */
+/* Sources/MacMaxxingApp/AppearancePresetsSettingsView.swift, Sources/MacMaxxingApp/Features/FloatingShelf/FileShelfRenameService.swift */
 "Yeniden adlandır" = "Yeniden adlandır";
 /* Sources/MacMaxxingApp/Features/FloatingShelf/FileShelfRenameService.swift */
 "Yeniden adlandırılamadı" = "Yeniden adlandırılamadı";
@@ -4776,6 +4856,8 @@
 "Yüklü" = "Yüklü";
 /* Sources/MacMaxxingApp/Features/FloatingShelf/DragShakeDetector.swift, Sources/MacMaxxingApp/Features/ScreenRecorder/ScreenRecorderModels.swift, Sources/MacMaxxingApp/SystemHealthDataReader.swift, Sources/MacMaxxingApp/WidgetPlatform/Capabilities/RemindersCapability.swift, Sources/MacMaxxingApp/WidgetPlatform/Capabilities/SystemHealthCapability.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemControlsDetailView.swift, Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/SystemHealthDetailView.swift, Sources/SonyHeadphonesKit/SonyAdvancedProtocol.swift */
 "Yüksek" = "Yüksek";
+/* Sources/MacMaxxingApp/AppearancePreset.swift */
+"Yüksek kontrast" = "Yüksek kontrast";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
 "Yüksekliği değiştirmeden sağa ve sola piksel bazında genişletir" = "Yüksekliği değiştirmeden sağa ve sola piksel bazında genişletir";
 /* Sources/MacMaxxingApp/SettingsWindowController.swift */
@@ -5114,6 +5196,12 @@
 "Önceki uygulamaya düz metin ekle" = "Önceki uygulamaya düz metin ekle";
 /* Sources/MacMaxxingApp/WidgetPlatform/Capabilities/RemindersCapability.swift */
 "Öncelik yok" = "Öncelik yok";
+/* Sources/MacMaxxingApp/ContextProfilesSettingsView.swift */
+"Önceliği artır" = "Önceliği artır";
+/* Sources/MacMaxxingApp/ContextProfilesSettingsView.swift */
+"Önceliği azalt" = "Önceliği azalt";
+/* Sources/MacMaxxingApp/IslandHideSettingsView.swift */
+"Öndeki uygulama bir ekranı tam ekran kaplarken ada ve hap yalnızca o ekranda gizlenir" = "Öndeki uygulama bir ekranı tam ekran kaplarken ada ve hap yalnızca o ekranda gizlenir";
 /* Sources/MacMaxxingApp/WidgetPlatform/WidgetLibraryPackages.swift */
 "Önerilen" = "Önerilen";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/ScreenshotShelfDetailView.swift */
@@ -5172,6 +5260,8 @@
 "Üst şeridi siyahlaştır" = "Üst şeridi siyahlaştır";
 /* Sources/MacMaxxingCore/DashboardLayoutTemplate.swift */
 "Üstte büyük detaylar, altta hızlı durum kartları" = "Üstte büyük detaylar, altta hızlı durum kartları";
+/* Sources/MacMaxxingApp/ContextProfilesSettingsView.swift */
+"Üstteki kural önceliklidir. \"Değişiklik yok\" seçilen kural, altındaki kuralların uygulanmasını engeller." = "Üstteki kural önceliklidir. \"Değişiklik yok\" seçilen kural, altındaki kuralların uygulanmasını engeller.";
 /* Sources/MacMaxxingApp/ScreenshotAnnotationViews.swift */
 "Üzerine yaz" = "Üzerine yaz";
 /* Sources/MacMaxxingApp/WidgetPlatform/OfficialDetails/InternetHealthDetailView.swift */
@@ -5412,6 +5502,8 @@
 "Şimşek" = "Şimşek";
 /* Sources/MacMaxxingApp/Island/IslandHomeGridView.swift */
 "Şu an çalan bir şey yok" = "Şu an çalan bir şey yok";
+/* Sources/MacMaxxingApp/IslandHideSettingsView.swift */
+"Şu uygulamalar öndeyken gizle" = "Şu uygulamalar öndeyken gizle";
 /* Sources/MacMaxxingApp/Features/NotchNotifications/NotchNotificationCardView.swift, Sources/MacMaxxingApp/LiveActivities/AgentCardDetail.swift */
 "şimdi" = "şimdi";
 /* Sources/MacMaxxingApp/Features/FloatingShelf/FileShelfRenameService.swift */

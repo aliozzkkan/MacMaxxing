@@ -12,6 +12,24 @@ Bu dosya, yeni özellikleri ve kullanıcıya belirgin fayda sağlayan iyileştir
 
 ## Yeni özellikler ve iyileştirmeler
 
+### 2026-12-01 — Görünüm setleri, bağlam profilleri ve adayı gizleme
+
+- **Kısa tanıtım:** Ayarlar > Görünüm'de "Minimal", "Berrak cam" ve "Yüksek kontrast" gibi hazır görünüm setleri tek tıkla uygulanır; mevcut görünümü kendi setin olarak kaydedebilir, yeniden adlandırabilir, silebilir ve küçük bir dosya (.mxpreset) olarak başkasına verebilirsin. Set uygulanınca panel, ada, widgetlar, detay pencereleri ve oynatıcılar aynı görünümü kullanır.
+- **Durum:** Geliştirme sürümünde, henüz yayımlanmadı.
+- **Not:** İçe aktarılan dosyada yalnızca bilinen görünüm değerleri alınır, sayılar geçerli aralığa çekilir; düzen, widget ve hesap verisi bir sete girmez.
+
+### 2026-12-01 — Bağlama göre otomatik görünüm
+
+- **Kısa tanıtım:** Ayarlar > Davranış > Bağlam profilleri'nde pil ile çalışırken, Düşük Güç Modu'nda, harici ekran bağlıyken (ya da ana ekranken), bir Odak modu açıkken veya seçtiğin uygulamalar öndeyken hangi görünüm setinin uygulanacağını belirlersin; koşul bitince eski görünümüne dönülür. Kurallar yukarıdan aşağıya denenir, ilk eşleşen kazanır; "Değişiklik yok" seçilen kural altındakileri engeller.
+- **Durum:** Geliştirme sürümünde, henüz yayımlanmadı. Varsayılan kapalıdır.
+- **Not:** Sürekli yoklama yapılmaz; pil, ekran ve uygulama değişimi sistem bildirimleriyle izlenir. Odak durumu macOS'ta Tam Disk Erişimi ya da Odak izni gerektirebilir; okunamıyorsa Odak kuralları etkisiz kalır ve ayarlarda uyarı çıkar. Profil açıkken elle değiştirdiğin görünüm değerleri, profil bitince geri alınmaz.
+
+### 2026-12-01 — Tam ekran ve seçili uygulamalarda adayı gizle
+
+- **Kısa tanıtım:** Ayarlar > Davranış > Adayı gizle'den "Tam ekran uygulamalarda gizle" açılırsa bir uygulama ekranı tam ekran kapladığında ada, hap ve canlı aktivite yalnızca o ekranda gizlenir; "Şu uygulamalar öndeyken gizle" listesindeki uygulamalar öndeyken tüm ekranlarda gizlenir. Tam ekrandan çıkınca ya da başka uygulamaya geçince ada geri gelir.
+- **Durum:** Geliştirme sürümünde, henüz yayımlanmadı. İkisi de varsayılan olarak kapalıdır.
+- **Not:** Menü çubuğu simgesiyle ada yine elle açılabilir. Tam ekran algısı pencere boyutuna dayanır; menü çubuğunu hep gizleyen kullanıcılarda ekranı kaplayan büyütülmüş pencere de tam ekran sayılabilir.
+
 ### 2026-12-01 — Daha okunabilir ada: kontrast, metin boyutu ve klavye ile gezinme
 
 - **Kısa tanıtım:** macOS'ta "Kontrastı artır" açıkken ada ve çentik yüzeylerindeki çizgiler, ince yazılar ve ayırıcılar belirgin hâle gelir; seçili sekme ve açık/kapalı düğmeler "Renk olmadan ayırt et" açıkken bir çerçeveyle de gösterilir. Ayarlar > Görünüm > Okunabilirlik'ten "Arayüz metin boyutu" Küçük, Normal veya Büyük seçilebilir (Normal mevcut boyutlardır; widget başlıkları değişmez). Raf öğeleri, sekmeler, ses karıştırıcı satırları, takvim günleri ve oynatıcı denetimleri klavyeyle gezilebilir: odaktaki öğe belirgin bir halkayla gösterilir, Return veya Boşluk çalıştırır; ses ve ilerleme çubukları ok tuşlarıyla ve VoiceOver ile ayarlanır. Boş ve yükleniyor durumları (sözler, ses karıştırıcı, raf) aynı sade görünümü kullanır; "Hareketi azalt" açıkken yükleniyor parıltısı durağan kalır.
