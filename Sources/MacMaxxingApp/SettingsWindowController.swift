@@ -4,9 +4,7 @@ import MacMaxxingCore
 import SwiftUI
 
 enum SettingsEditingStateReloadPolicy {
-    static func requiresReset(current: AppSettings, incoming: AppSettings) -> Bool {
-        current != incoming
-    }
+    static func requiresReset(current: AppSettings, incoming: AppSettings) -> Bool { current != incoming }
 }
 
 enum SettingsWindowLayout {
@@ -572,9 +570,7 @@ struct SettingsPanelView: View {
                     Button(L10n.tr("Dışa aktar")) { SettingsTransferService.exportSettings() }
                     Button(L10n.tr("İçe aktar")) {
                         flushPendingSave()
-                        if SettingsTransferService.importSettings() {
-                            onSave(SettingsStore().load())
-                        }
+                        if SettingsTransferService.importSettings() { onSave(SettingsStore().load()) }
                     }
                 }
                 .buttonStyle(.bordered)
@@ -1049,7 +1045,6 @@ struct SettingsPanelView: View {
                             .frame(width: 46, alignment: .trailing)
                     }
                 }
-
 
                 settingRow(title: L10n.tr("Tüm widget detaylarının opaklığı"), subtitle: L10n.tr("Detay içeriklerini değiştirmeden bütün detay sayfası arka planlarını birlikte ayarlar")) {
                     HStack(spacing: 10) {

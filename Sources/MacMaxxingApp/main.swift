@@ -1211,24 +1211,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    private func updateCapsuleCustomization(_ s: AppSettings, on screen: NSScreen?) {
+        topBarHandleController?.updateCustomization(
+            offsetX: s.topCapsuleOffsetX, offsetY: s.topCapsuleOffsetY,
+            sizePercentage: s.topCapsuleSizePercentage, widthAdjustment: s.topCapsuleWidthAdjustment, on: screen)
+        persistentMediaPlayerController?.updateCustomization(
+            offsetX: s.topCapsuleOffsetX, offsetY: s.topCapsuleOffsetY,
+            sizePercentage: s.topCapsuleSizePercentage, widthAdjustment: s.topCapsuleWidthAdjustment,
+            mediaPlayerOpacity: s.mediaPlayerOpacity, on: screen)
+    }
+
     private func updateTopBarVisibility(on screen: NSScreen?) {
         topBarHandleController?.updatePlacement(for: screen)
         persistentMediaPlayerController?.updatePlacement(for: screen)
-        topBarHandleController?.updateCustomization(
-            offsetX: settings.topCapsuleOffsetX,
-            offsetY: settings.topCapsuleOffsetY,
-            sizePercentage: settings.topCapsuleSizePercentage,
-            widthAdjustment: settings.topCapsuleWidthAdjustment,
-            on: screen
-        )
-        persistentMediaPlayerController?.updateCustomization(
-            offsetX: settings.topCapsuleOffsetX,
-            offsetY: settings.topCapsuleOffsetY,
-            sizePercentage: settings.topCapsuleSizePercentage,
-            widthAdjustment: settings.topCapsuleWidthAdjustment,
-            mediaPlayerOpacity: settings.mediaPlayerOpacity,
-            on: screen
-        )
+        updateCapsuleCustomization(settings, on: screen)
         switch TopSurfacePolicy.normalSurface(
             keepsMediaPlayerVisible: settings.keepsMediaPlayerVisible,
             showsTopBarHandle: settings.showsTopBarHandle
@@ -2112,21 +2108,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func preview(settings newSettings: AppSettings) {
         notchPanelController.previewSettings(newSettings)
-        topBarHandleController?.updateCustomization(
-            offsetX: newSettings.topCapsuleOffsetX,
-            offsetY: newSettings.topCapsuleOffsetY,
-            sizePercentage: newSettings.topCapsuleSizePercentage,
-            widthAdjustment: newSettings.topCapsuleWidthAdjustment,
-            on: IslandScreenResolver.currentTarget()
-        )
-        persistentMediaPlayerController?.updateCustomization(
-            offsetX: newSettings.topCapsuleOffsetX,
-            offsetY: newSettings.topCapsuleOffsetY,
-            sizePercentage: newSettings.topCapsuleSizePercentage,
-            widthAdjustment: newSettings.topCapsuleWidthAdjustment,
-            mediaPlayerOpacity: newSettings.mediaPlayerOpacity,
-            on: IslandScreenResolver.currentTarget()
-        )
+        updateCapsuleCustomization(newSettings, on: IslandScreenResolver.currentTarget())
     }
 
     /// False when an added widget found no free cell (nothing changed).
