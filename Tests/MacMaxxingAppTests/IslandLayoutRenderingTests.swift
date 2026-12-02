@@ -404,10 +404,12 @@ final class IslandLayoutRenderingTests: LocalizedTestCase {
             // Yüksek eşik: kapak gölgesi ve ambiyans ışığı (düşük alfa) dış boşluğa taşabilir.
             let bounds = try XCTUnwrap(alphaBounds(bitmap, scale: 2, threshold: 0.5), "\(label)/\(scenario.name) boş")
             let pad = IslandLayoutMetrics.outerPadding
-            XCTAssertGreaterThanOrEqual(bounds.minX, pad - 2, "\(label)/\(scenario.name) soldan taşıyor")
-            XCTAssertLessThanOrEqual(bounds.maxX, size.width - pad + 2, "\(label)/\(scenario.name) sağdan taşıyor")
-            XCTAssertGreaterThanOrEqual(bounds.minY, connector + pad - 2, "\(label)/\(scenario.name) üstten taşıyor")
-            XCTAssertLessThanOrEqual(bounds.maxY, size.height - pad + 2, "\(label)/\(scenario.name) alttan taşıyor")
+            // Kapak ışığı (sabit 20 pt taşma payı) Geniş yoğunlukta da en çok Normal'deki kenar boşluğuna kadar uzanabilir.
+            let edge = min(pad, 20)
+            XCTAssertGreaterThanOrEqual(bounds.minX, edge - 2, "\(label)/\(scenario.name) soldan taşıyor")
+            XCTAssertLessThanOrEqual(bounds.maxX, size.width - edge + 2, "\(label)/\(scenario.name) sağdan taşıyor")
+            XCTAssertGreaterThanOrEqual(bounds.minY, connector + edge - 2, "\(label)/\(scenario.name) üstten taşıyor")
+            XCTAssertLessThanOrEqual(bounds.maxY, size.height - edge + 2, "\(label)/\(scenario.name) alttan taşıyor")
             // Büyük ölü alan yok: içerik, kullanılabilir yüksekliğin en az %55'ini kaplar.
             XCTAssertGreaterThanOrEqual(
                 bounds.height, (body.height - 2 * pad) * 0.55, "\(label)/\(scenario.name) içerik çok küçük kaldı"

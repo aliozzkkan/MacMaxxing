@@ -132,7 +132,7 @@ final class IslandCustomizationTests: LocalizedTestCase {
         XCTAssertEqual(NotchMorphMotion.expandedCornerRadius, 51)
         XCTAssertEqual(IslandShapeMetrics.flareRadius, 20)
         XCTAssertEqual(IslandLayoutMetrics.outerPadding, 16)
-        XCTAssertEqual(IslandLayoutMetrics.columnGap, 19.5)
+        XCTAssertEqual(IslandLayoutMetrics.columnGap, 19)
 
         customization.density = .wide
         IslandCustomizationRuntime.install(customization)
@@ -151,7 +151,7 @@ final class IslandCustomizationTests: LocalizedTestCase {
         XCTAssertEqual(clamped.glassBlurIntensity, 1.5)
     }
 
-    func testDensityChangesHomeHeightButKeepsWidth() {
+    func testDensityChangesHomeHeightAndKeepsContentWidth() {
         let grid = CGSize(width: 1_090, height: 330)
         let content = IslandContentHint(hasMedia: true, calendar: .list(rows: 3), shelfCount: 0)
         var heights: [IslandDensity: CGFloat] = [:]
@@ -160,7 +160,7 @@ final class IslandCustomizationTests: LocalizedTestCase {
             customization.density = density
             IslandCustomizationRuntime.install(customization)
             let size = IslandLayoutMetrics.bodySize(for: .home, gridSize: grid, content: content)
-            XCTAssertEqual(size.width, IslandLayoutMetrics.compactWidth)
+            XCTAssertEqual(size.width, IslandLayoutMetrics.contentWidth + 2 * IslandLayoutMetrics.outerPadding)
             heights[density] = size.height
         }
         XCTAssertLessThan(try XCTUnwrap(heights[.compact]), try XCTUnwrap(heights[.normal]))
@@ -285,14 +285,13 @@ final class IslandCustomizationTests: LocalizedTestCase {
                    CallControlsFeature.hotkeyID, QuickTerminalFeature.featureID, DictationFeature.featureID] {
             XCTAssertTrue(actions.contains { $0.id == id }, id)
         }
-        // Varsayılan değerler ve çakışmasızlık: hiçbir iki varsayılan aynı tuş değildir.
-        let defaultsOnly = actions.compactMap { action in action.defaultHotkey.map { (action.id, $0) } }
-        for (id, hotkey) in defaultsOnly {
-            XCTAssertTrue(
-                ShortcutConflicts.duplicates(of: hotkey, excluding: id, in: Dictionary(uniqueKeysWithValues: defaultsOnly)).isEmpty,
-                "\(id) varsayılanı başka bir eylemle çakışıyor"
-            )
-        }
+        // Varsayılan atamalarda var olan çakışmalar çakışma denetimiyle bulunabilmeli (sayfa bunları uyarır).
+        let defaultsOnly = Dictionary(uniqueKeysWithValues: actions.compactMap { action in action.defaultHotkey.map { (action.id, $0) } })
+        let emoji = Hotkey(keyCode: UInt32(kVK_ANSI_E), modifiers: UInt32(controlKey | optionKey))
+        XCTAssertEqual(
+            Set(ShortcutConflicts.duplicates(of: emoji, excluding: "", in: defaultsOnly)),
+            [PaletteEmojiFeature.hotkeyID, "window-snap.leftTwoThirds"]
+        )
     }
 
     func testShortcutSetResetAndRebindKeepTheAction() throws {

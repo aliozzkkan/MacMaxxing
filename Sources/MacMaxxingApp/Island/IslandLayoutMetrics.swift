@@ -81,7 +81,10 @@ enum IslandLayoutMetrics {
     // MARK: Izgara
 
     /// Ana / Medya / Raf sekmelerinin genişliği.
-    static let compactWidth: CGFloat = 660
+    /// Ana / Medya / Raf içeriğinin sabit iç genişliği (660 pt'lik Normal gövdeden 2 × 20 pt dış boşluk çıkarılmış hâli).
+    static let contentWidth: CGFloat = 620
+    /// Gövde genişliği iç genişlik + dış boşluk olduğundan yoğunluk içeriği sıkıştırmaz, yalnızca kenar boşluğunu değiştirir.
+    static var compactWidth: CGFloat { contentWidth + 2 * outerPadding }
     /// Ortak dış boşluk (dört kenar) ve sütunlar arası boşluk; "Yoğunluk" ayarıyla ölçeklenir (Normal = 20 / 24 pt).
     static var outerPadding: CGFloat { dense(20) }
     static var columnGap: CGFloat { dense(24) }
