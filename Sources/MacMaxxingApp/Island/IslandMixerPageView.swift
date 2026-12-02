@@ -30,7 +30,7 @@ struct IslandMediaPageSwitch: View {
             model.setMediaPage(page, reduceMotion: reduceMotion)
         } label: {
             Text(verbatim: page.title)
-                .font(IslandTheme.Typography.button)
+                .islandFont(IslandTheme.Typography.button)
                 .foregroundStyle(selected ? IslandTheme.Text.primary : IslandTheme.Text.secondary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.85)
@@ -84,13 +84,13 @@ struct IslandMixerPageView: View {
         HStack(spacing: IslandTheme.Spacing.s) {
             if mixer.message.isEmpty {
                 Text(verbatim: L10n.tr("Ses ayarlamak sistem ses kaydı izni gerektirir. Ses kaydedilmez. Ayarlar hatırlanır."))
-                    .font(IslandTheme.Typography.caption)
+                    .islandFont(IslandTheme.Typography.caption)
                     .foregroundStyle(IslandTheme.Text.tertiary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             } else {
                 Text(verbatim: mixer.message)
-                    .font(IslandTheme.Typography.caption)
+                    .islandFont(IslandTheme.Typography.caption)
                     .foregroundStyle(Color.orange)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
@@ -99,7 +99,7 @@ struct IslandMixerPageView: View {
             if mixer.hasRememberedLevels {
                 Button { mixer.resetRememberedLevels() } label: {
                     Text(verbatim: L10n.tr("Hatırlanan seviyeleri sıfırla"))
-                        .font(IslandTheme.Typography.caption)
+                        .islandFont(IslandTheme.Typography.caption)
                         .foregroundStyle(IslandTheme.Text.secondary)
                         .lineLimit(1)
                         .fixedSize()
@@ -113,7 +113,7 @@ struct IslandMixerPageView: View {
             if hasAdjustedApp {
                 Button { mixer.stopAll() } label: {
                     Text(verbatim: L10n.tr("Tümünü normale döndür"))
-                        .font(IslandTheme.Typography.caption)
+                        .islandFont(IslandTheme.Typography.caption)
                         .foregroundStyle(IslandTheme.Text.primary)
                         .lineLimit(1)
                         .fixedSize()
@@ -133,7 +133,7 @@ struct IslandMixerPageView: View {
                 .font(.system(size: 20, weight: .semibold))
                 .foregroundStyle(IslandTheme.Text.tertiary)
             Text(verbatim: L10n.tr("Ses bağlantısı olan uygulama bulunamadı. Bir uygulamada ses oynatın."))
-                .font(IslandTheme.Typography.body)
+                .islandFont(IslandTheme.Typography.body)
                 .foregroundStyle(IslandTheme.Text.secondary)
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
@@ -151,12 +151,12 @@ private struct IslandMixerRow: View {
             icon
             VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: app.name)
-                    .font(IslandTheme.Typography.bodyStrong)
+                    .islandFont(IslandTheme.Typography.bodyStrong)
                     .foregroundStyle(IslandTheme.Text.primary)
                     .lineLimit(1)
                 if MixerGain.isBoosted(app.volume) {
                     Text(verbatim: L10n.tr("yükseltildi"))
-                        .font(IslandTheme.Typography.caption)
+                        .islandFont(IslandTheme.Typography.caption)
                         .foregroundStyle(Color.orange)
                         .lineLimit(1)
                 }
@@ -164,7 +164,7 @@ private struct IslandMixerRow: View {
             .frame(width: 140, alignment: .leading)
             Button { mixer.set(app.id, volume: app.volume == 0 ? 1 : 0) } label: {
                 Image(systemName: app.volume == 0 ? "speaker.slash.fill" : "speaker.wave.2.fill")
-                    .font(.system(size: 12, weight: .semibold))
+                    .islandFont(IslandTheme.Typography.bodyStrong)
                     .foregroundStyle(app.volume == 0 ? IslandTheme.Text.tertiary : IslandTheme.Text.primary)
                     .frame(width: 26, height: 26)
                     .contentShape(Rectangle())
@@ -188,7 +188,7 @@ private struct IslandMixerRow: View {
             }
             .accessibilityLabel(app.name + L10n.tr(" ses seviyesi"))
             Text(verbatim: "\(Int((app.volume * 100).rounded())) %")
-                .font(IslandTheme.Typography.time)
+                .islandFont(IslandTheme.Typography.time)
                 .foregroundStyle(IslandTheme.Text.secondary)
                 .frame(width: 42, alignment: .trailing)
         }

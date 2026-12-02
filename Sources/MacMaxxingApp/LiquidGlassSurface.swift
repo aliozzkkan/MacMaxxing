@@ -27,15 +27,17 @@ final class NotchRevealModel: ObservableObject {
 }
 
 enum NotchMorphMotion {
-    static let openSpring = Animation.spring(response: 0.38, dampingFraction: 0.76)
-    static let closeSpring = Animation.spring(response: 0.27, dampingFraction: 0.96)
+    /// Hareketi azalt açıkken yaylar çok kısa bir yumuşak geçişe iner (çağıran unutamaz).
+    private static var reduced: Bool { NSWorkspace.shared.accessibilityDisplayShouldReduceMotion }
+    static var openSpring: Animation { reduced ? .easeOut(duration: 0.1) : .spring(response: 0.38, dampingFraction: 0.76) }
+    static var closeSpring: Animation { reduced ? .easeOut(duration: 0.1) : .spring(response: 0.27, dampingFraction: 0.96) }
     static let contentOpenDelay = 0.05
     static let contentCloseDuration = 0.16
     /// Kapanış yayının oturması için pencerenin gizlenmeden önce beklediği süre.
     static let collapseDuration = 0.34
     static let expandedCornerRadius: CGFloat = 34
     /// Ada düzeni: sekme çubuğu içerikten sonra gelir, kapanışta önce gider.
-    static let tabBarOpenSpring = Animation.spring(response: 0.32, dampingFraction: 0.8)
+    static var tabBarOpenSpring: Animation { reduced ? .easeOut(duration: 0.1) : .spring(response: 0.32, dampingFraction: 0.8) }
     static let tabBarOpenDelay = 0.12
     static let tabBarCloseDuration = 0.12
     /// Ada kapanırken yayın sekme çubuğundan sonra başlama gecikmesi.

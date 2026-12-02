@@ -365,7 +365,7 @@ struct LiveActivityCondensedTrailingView: View {
             LiveActivityWaveform(isPlaying: isPlaying, color: tint)
         case .symbol(let name):
             Image(systemName: name)
-                .font(.system(size: 13, weight: .semibold))
+                .islandFont(IslandTheme.Typography.headline)
                 .foregroundStyle(tint)
         case .twoLine(let top, let bottom):
             compact(bottom ?? top)
@@ -380,7 +380,7 @@ struct LiveActivityCondensedTrailingView: View {
 
     private func compact(_ value: String, monospaced: Bool = false) -> some View {
         Text(value)
-            .font(.system(size: 12, weight: .semibold, design: .rounded))
+            .islandFont(IslandTheme.Typography.label)
             .monospacedDigit()
             .foregroundStyle(tint)
             .lineLimit(1)
@@ -454,7 +454,7 @@ struct LiveActivityTrailingView: View {
         switch trailing {
         case .text(let value):
             Text(value)
-                .font(.system(size: 13, weight: .semibold, design: .rounded))
+                .islandFont(IslandTheme.Typography.headlineRounded)
                 .monospacedDigit()
                 .foregroundStyle(tint)
                 .lineLimit(1)
@@ -463,7 +463,7 @@ struct LiveActivityTrailingView: View {
             HStack(spacing: 5) {
                 if let label {
                     Text(label)
-                        .font(.system(size: 12, weight: .semibold, design: .rounded))
+                        .islandFont(IslandTheme.Typography.label)
                         .monospacedDigit()
                         .foregroundStyle(.white.opacity(0.9))
                         .lineLimit(1)
@@ -474,7 +474,7 @@ struct LiveActivityTrailingView: View {
         case .countdown(let date):
             TimelineView(.periodic(from: .now, by: 1)) { timeline in
                 Text(LiveActivityFormat.countdown(date.timeIntervalSince(timeline.date)))
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .islandFont(IslandTheme.Typography.headlineRounded)
                     .monospacedDigit()
                     .foregroundStyle(tint)
                     .lineLimit(1)
@@ -483,7 +483,7 @@ struct LiveActivityTrailingView: View {
         case .elapsed(let start):
             TimelineView(.periodic(from: .now, by: 1)) { timeline in
                 Text(LiveActivityFormat.elapsed(timeline.date.timeIntervalSince(start)))
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .islandFont(IslandTheme.Typography.headlineRounded)
                     .monospacedDigit()
                     .foregroundStyle(tint)
                     .lineLimit(1)
@@ -499,7 +499,7 @@ struct LiveActivityTrailingView: View {
             VStack(alignment: .trailing, spacing: 1) {
                 AgentChangeCountsText(added: added, removed: removed, prefix: tool, size: 10)
                 Text(target ?? tool)
-                    .font(.system(size: 12, weight: .semibold, design: .rounded))
+                    .islandFont(IslandTheme.Typography.label)
                     .foregroundStyle(tint)
                     .truncationMode(.middle)
             }
@@ -512,7 +512,7 @@ struct LiveActivityTrailingView: View {
                     .foregroundStyle(bottom == nil ? tint : .white.opacity(0.6))
                 if let bottom {
                     Text(bottom)
-                        .font(.system(size: 12, weight: .semibold, design: .rounded))
+                        .islandFont(IslandTheme.Typography.label)
                         .foregroundStyle(tint)
                         .truncationMode(.middle)
                 }

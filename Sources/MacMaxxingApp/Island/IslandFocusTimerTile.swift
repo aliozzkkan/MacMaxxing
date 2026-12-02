@@ -126,7 +126,7 @@ struct IslandFocusTimerTile: View {
     private var clock: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(verbatim: model.snapshot.phase.title)
-                .font(IslandTheme.Typography.caption)
+                .islandFont(IslandTheme.Typography.caption)
                 .foregroundStyle(model.snapshot.phase.tint)
                 .lineLimit(1)
             if model.snapshot.runState == .running {
@@ -137,7 +137,7 @@ struct IslandFocusTimerTile: View {
                 timeLabel(model.snapshot.remainingSeconds)
             }
             Text(verbatim: stateText)
-                .font(IslandTheme.Typography.caption)
+                .islandFont(IslandTheme.Typography.caption)
                 .foregroundStyle(IslandTheme.Text.tertiary)
                 .lineLimit(1)
         }
@@ -153,7 +153,7 @@ struct IslandFocusTimerTile: View {
 
     private func timeLabel(_ seconds: Int) -> some View {
         Text(verbatim: IslandFocusTimerTileModel.timeText(seconds))
-            .font(.system(size: 28, weight: .semibold, design: .rounded).monospacedDigit())
+            .islandFont(IslandTheme.Typography.numeral)
             .foregroundStyle(IslandTheme.Text.primary)
             .lineLimit(1)
             .minimumScaleFactor(0.7)
@@ -165,7 +165,7 @@ struct IslandFocusTimerTile: View {
                 ZStack {
                     Circle().fill(WidgetInk.fg(0.94))
                     Image(systemName: model.primarySymbol)
-                        .font(.system(size: 12, weight: .bold))
+                        .islandFont(IslandTheme.Typography.bodyBold)
                         .foregroundStyle(panelIsLight ? Color.white.opacity(0.96) : Color.black.opacity(0.88))
                 }
                 .frame(width: 32, height: 32)
@@ -181,7 +181,7 @@ struct IslandFocusTimerTile: View {
     private func roundButton(_ symbol: String, label: String, enabled: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol)
-                .font(.system(size: 11, weight: .semibold))
+                .islandFont(IslandTheme.Typography.smallStrong)
                 .foregroundStyle(enabled ? IslandTheme.Text.primary : IslandTheme.Text.tertiary)
                 .frame(width: 28, height: 28)
                 .background(Circle().fill(IslandTheme.Surface.fillStrong))
@@ -197,7 +197,7 @@ struct IslandFocusTimerTile: View {
             ForEach(IslandFocusTimerTileModel.presetMinutes, id: \.self) { minutes in
                 Button(action: { model.start(minutes: minutes) }) {
                     Text(verbatim: String(format: L10n.tr("%d dk"), minutes))
-                        .font(IslandTheme.Typography.caption.weight(.semibold))
+                        .islandFont(IslandTheme.Typography.captionStrong)
                         .foregroundStyle(IslandTheme.Text.primary)
                         .padding(.horizontal, 8)
                         .frame(height: 22)

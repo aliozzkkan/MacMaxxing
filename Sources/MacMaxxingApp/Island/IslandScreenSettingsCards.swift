@@ -112,7 +112,7 @@ struct IslandScreenSettingsCards: View {
                     }
                 ))
                 .toggleStyle(.switch)
-                .font(.system(size: 12, weight: .medium, design: .rounded))
+                .islandFont(IslandTheme.Typography.labelMedium)
                 .foregroundStyle(textColor)
                 .disabled(!hidden && !canHide)
                 .appInteractiveHover(scale: 1.006)
@@ -202,10 +202,10 @@ struct IslandScreenSettingsCards: View {
         HStack(alignment: .center, spacing: 14) {
             VStack(alignment: .leading, spacing: 3) {
                 Text(title)
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .islandFont(IslandTheme.Typography.headlineRounded)
                     .foregroundStyle(textColor)
                 Text(subtitle)
-                    .font(.system(size: 11, weight: .medium, design: .rounded))
+                    .islandFont(IslandTheme.Typography.detail)
                     .foregroundStyle(textColor.opacity(0.52))
                     .lineLimit(2)
             }

@@ -11,7 +11,7 @@ struct IslandQuickAddField: View {
     var body: some View {
         HStack(spacing: 5) {
             Image(systemName: "plus")
-                .font(.system(size: 9.5, weight: .bold))
+                .islandFont(IslandTheme.Typography.badge)
                 .foregroundStyle(IslandTheme.Text.secondary)
             TextField(
                 "", text: $quickAdd.text,
@@ -98,7 +98,7 @@ struct IslandQuickAddChip: View {
         if twoLines {
             HStack(spacing: 7) {
                 Image(systemName: symbol)
-                    .font(.system(size: 13, weight: .semibold))
+                    .islandFont(IslandTheme.Typography.headline)
                     .foregroundStyle(tint)
                     .frame(width: 16)
                 VStack(alignment: .leading, spacing: 1) {
@@ -108,7 +108,7 @@ struct IslandQuickAddChip: View {
                         .lineLimit(1)
                     if let detail, !detail.isEmpty {
                         Text(verbatim: detail)
-                            .font(.system(size: 10, weight: .medium, design: .rounded).monospacedDigit())
+                            .islandFont(IslandTheme.Typography.micro.digits)
                             .foregroundStyle(IslandTheme.Text.secondary)
                             .lineLimit(1)
                     }
@@ -118,7 +118,7 @@ struct IslandQuickAddChip: View {
         } else {
             HStack(spacing: 5) {
                 Image(systemName: symbol)
-                    .font(.system(size: 10.5, weight: .semibold))
+                    .islandFont(IslandTheme.Typography.captionStrong)
                     .foregroundStyle(tint)
                 Text(verbatim: title)
                     .font(.system(size: 10.5, weight: .semibold, design: .rounded))

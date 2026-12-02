@@ -151,12 +151,12 @@ struct AgentDetailCardView: View {
             .frame(width: 24, height: 24)
             VStack(alignment: .leading, spacing: 1) {
                 Text(detail.providerName)
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .islandFont(IslandTheme.Typography.headlineRounded)
                     .foregroundStyle(.white)
                     .lineLimit(1)
                 if let project = detail.project {
                     Text(project)
-                        .font(.system(size: 11, weight: .medium, design: .rounded))
+                        .islandFont(IslandTheme.Typography.detail)
                         .foregroundStyle(.white.opacity(0.58))
                         .lineLimit(1)
                         .truncationMode(.middle)
@@ -167,7 +167,7 @@ struct AgentDetailCardView: View {
                 statusBadge
                 if let elapsed = AgentCardFormat.elapsed(since: detail.startedAt, now: now) {
                     Text(elapsed)
-                        .font(.system(size: 11, weight: .semibold, design: .rounded))
+                        .islandFont(IslandTheme.Typography.detailStrong)
                         .monospacedDigit()
                         .foregroundStyle(.white.opacity(0.6))
                         .accessibilityLabel(L10n.tr("Süre: \(elapsed)"))
@@ -185,7 +185,7 @@ struct AgentDetailCardView: View {
         return HStack(spacing: 4) {
             Circle().fill(color).frame(width: 6, height: 6)
             Text(title)
-                .font(.system(size: 10, weight: .semibold, design: .rounded))
+                .islandFont(IslandTheme.Typography.microStrong)
                 .foregroundStyle(color)
                 .lineLimit(1)
         }
@@ -198,13 +198,13 @@ struct AgentDetailCardView: View {
     private func planView(_ plan: AgentPlan) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             HStack(spacing: 6) {
-                Image(systemName: "checklist").font(.system(size: 10, weight: .semibold)).foregroundStyle(tint)
+                Image(systemName: "checklist").islandFont(IslandTheme.Typography.microPlainStrong).foregroundStyle(tint)
                 Text(L10n.tr("Görev listesi"))
-                    .font(.system(size: 11, weight: .semibold, design: .rounded))
+                    .islandFont(IslandTheme.Typography.detailStrong)
                     .foregroundStyle(.white.opacity(0.7))
                 Spacer(minLength: 4)
                 Text(L10n.tr("\(plan.done)/\(plan.total) tamamlandı"))
-                    .font(.system(size: 11, weight: .semibold, design: .rounded))
+                    .islandFont(IslandTheme.Typography.detailStrong)
                     .monospacedDigit()
                     .foregroundStyle(.white.opacity(0.85))
                     .lineLimit(1)
@@ -225,7 +225,7 @@ struct AgentDetailCardView: View {
     private var summaryView: some View {
         HStack(spacing: 6) {
             Text(detail.summary ?? "")
-                .font(.system(size: 11, weight: .medium, design: .rounded))
+                .islandFont(IslandTheme.Typography.detail)
                 .foregroundStyle(.white.opacity(0.6))
                 .lineLimit(1)
                 .truncationMode(.tail)
@@ -240,17 +240,17 @@ struct AgentDetailCardView: View {
     private func approvalBlock(_ approval: AgentApprovalPrompt) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                Image(systemName: "hand.raised.fill").font(.system(size: 11, weight: .semibold)).foregroundStyle(.orange)
+                Image(systemName: "hand.raised.fill").islandFont(IslandTheme.Typography.smallStrong).foregroundStyle(.orange)
                 // A short sentence for what is asked; the exact command or path follows in full below.
                 Text(AgentNarration.approvalSentence(tool: approval.tool, target: nil))
-                    .font(.system(size: 12, weight: .semibold, design: .rounded))
+                    .islandFont(IslandTheme.Typography.label)
                     .foregroundStyle(.white.opacity(0.92))
                     .lineLimit(1)
                     .truncationMode(.tail)
                 Spacer(minLength: 4)
                 if approval.queued > 0 {
                     Text(L10n.tr("+\(approval.queued) sırada"))
-                        .font(.system(size: 10, weight: .semibold, design: .rounded))
+                        .islandFont(IslandTheme.Typography.microStrong)
                         .foregroundStyle(.orange)
                         .lineLimit(1)
                         .fixedSize()
@@ -281,7 +281,7 @@ struct AgentDetailCardView: View {
     private func decisionButton(_ title: String, allow: Bool, id: String) -> some View {
         Button { onDecision(id, allow) } label: {
             Text(title)
-                .font(.system(size: 12, weight: .semibold, design: .rounded))
+                .islandFont(IslandTheme.Typography.label)
                 .foregroundStyle(allow ? Color.black.opacity(0.85) : .white.opacity(0.92))
                 .frame(maxWidth: .infinity).frame(height: 28)
                 .background(Capsule().fill(allow ? Self.working : Color.white.opacity(0.14)))
@@ -293,18 +293,18 @@ struct AgentDetailCardView: View {
     private func rowView(_ row: AgentCardRow) -> some View {
         HStack(spacing: 6) {
             Image(systemName: AgentCardFormat.symbol(forTool: row.tool))
-                .font(.system(size: 10, weight: .semibold))
+                .islandFont(IslandTheme.Typography.microPlainStrong)
                 .foregroundStyle(.white.opacity(0.45))
                 .frame(width: 16)
             Text(row.title)
-                .font(.system(size: 12, weight: .medium, design: .rounded))
+                .islandFont(IslandTheme.Typography.labelMedium)
                 .foregroundStyle(.white.opacity(0.68))
                 .lineLimit(1)
                 .truncationMode(.middle)
                 .frame(maxWidth: .infinity, alignment: .leading)
             if row.count > 1 {
                 Text("×\(row.count)")
-                    .font(.system(size: 10, weight: .semibold, design: .rounded))
+                    .islandFont(IslandTheme.Typography.microStrong)
                     .monospacedDigit()
                     .foregroundStyle(.white.opacity(0.45))
                     .fixedSize()
@@ -325,7 +325,7 @@ struct AgentDetailCardView: View {
                     Image(nsImage: image).resizable().frame(width: 16, height: 16)
                 }
                 Text(title)
-                    .font(.system(size: 12, weight: .semibold, design: .rounded))
+                    .islandFont(IslandTheme.Typography.label)
                     .foregroundStyle(.white.opacity(0.92))
                     .lineLimit(1)
             }

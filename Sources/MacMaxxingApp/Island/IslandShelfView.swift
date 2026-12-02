@@ -39,7 +39,7 @@ struct IslandShelfView: View {
                     .transition(.opacity)
             }
         }
-        .animation(.easeOut(duration: 0.15), value: dropTargeted)
+        .animation(IslandMotion.quick, value: dropTargeted)
     }
 
     /// Başlık satırı; az önce eklenen dosyalar için eylem şeridi aynı satırın üstünde belirir.
@@ -58,23 +58,23 @@ struct IslandShelfView: View {
             }
         }
         .frame(height: IslandLayoutMetrics.shelfHeaderHeight)
-        .animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: showsStrip)
+        .animation(IslandMotion.fade, value: showsStrip)
     }
 
     private var headerContent: some View {
         HStack(spacing: 8) {
             Text(verbatim: L10n.tr("Raf"))
-                .font(.system(size: 14, weight: .bold, design: .rounded))
+                .islandFont(IslandTheme.Typography.display)
                 .foregroundStyle(WidgetInk.fg(0.92))
             if !model.shelfItems.isEmpty {
                 Text(verbatim: "\(model.shelfItems.count)")
-                    .font(.system(size: 12, weight: .semibold, design: .rounded).monospacedDigit())
+                    .islandFont(IslandTheme.Typography.label.digits)
                     .foregroundStyle(WidgetInk.fg(0.42))
             }
             Spacer(minLength: 0)
             if let label = model.shelfJobLabel {
                 Text(verbatim: label)
-                    .font(.system(size: 11, weight: .medium, design: .rounded))
+                    .islandFont(IslandTheme.Typography.detail)
                     .foregroundStyle(WidgetInk.fg(0.55))
             }
         }
@@ -89,10 +89,10 @@ struct IslandShelfView: View {
                 .foregroundStyle(dropTargeted ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(WidgetInk.fg(0.45)))
             VStack(alignment: .leading, spacing: 3) {
                 Text(verbatim: L10n.tr("Dosyaları buraya bırak"))
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .islandFont(IslandTheme.Typography.headlineRounded)
                     .foregroundStyle(WidgetInk.fg(dropTargeted ? 0.95 : 0.72))
                 Text(verbatim: L10n.tr("Bırakılan dosyalar burada saklanır; sonra istediğin yere sürükleyebilirsin."))
-                    .font(.system(size: 11, weight: .medium, design: .rounded))
+                    .islandFont(IslandTheme.Typography.detail)
                     .foregroundStyle(WidgetInk.fg(0.42))
                     .lineLimit(2)
             }
@@ -106,7 +106,7 @@ struct IslandShelfView: View {
             )
         )
         .scaleEffect(dropTargeted ? 1.015 : 1)
-        .animation(.spring(response: 0.28, dampingFraction: 0.8), value: dropTargeted)
+        .animation(IslandMotion.dropTarget, value: dropTargeted)
         .accessibilityElement(children: .combine)
     }
 }
@@ -144,7 +144,7 @@ struct IslandShelfTile: View {
         )
         .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .onHover { hovering = $0 }
-        .animation(.easeOut(duration: 0.12), value: hovering)
+        .animation(IslandMotion.hover, value: hovering)
         .onTapGesture(count: 2) { model.open(item) }
         .onTapGesture { model.quickLook(item) }
         .onDrag { dragProvider() }
@@ -153,9 +153,9 @@ struct IslandShelfTile: View {
             guard item.kind == .file else { return }
             if thumbnail == nil { isMissing = false }
             if let loaded = await IslandShelfThumbnailLoader.load(path: item.path) {
-                withAnimation(.easeOut(duration: 0.2)) { thumbnail = loaded }
+                withAnimation(IslandMotion.fade) { thumbnail = loaded }
             } else {
-                withAnimation(.easeOut(duration: 0.2)) { isMissing = true }
+                withAnimation(IslandMotion.fade) { isMissing = true }
             }
         }
         .help(isMissing ? L10n.tr("Dosya bulunamadı") : (item.kind == .file ? item.path : item.name))

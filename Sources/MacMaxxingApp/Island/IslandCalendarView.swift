@@ -80,7 +80,7 @@ struct IslandCalendarView: View {
             } else if model.selectedDay != nil {
                 Button(action: { model.showCalendarToday() }) {
                     Text(verbatim: L10n.tr("Bugün"))
-                        .font(.system(size: 10.5, weight: .semibold))
+                        .islandFont(IslandTheme.Typography.captionStrong)
                         .foregroundStyle(IslandTheme.Text.secondary)
                         .padding(.horizontal, 7)
                         .frame(height: 18)
@@ -109,7 +109,7 @@ struct IslandCalendarView: View {
             Text(verbatim: weekday).foregroundStyle(Self.dayRed)
             Text(verbatim: number).foregroundStyle(IslandTheme.Text.primary)
         }
-        .font(.system(size: 14, weight: .bold, design: .rounded))
+        .islandFont(IslandTheme.Typography.display)
         .accessibilityElement(children: .combine)
     }
 
@@ -128,7 +128,7 @@ struct IslandCalendarView: View {
     private func iconButton(_ symbol: String, label: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol)
-                .font(.system(size: 10.5, weight: .semibold))
+                .islandFont(IslandTheme.Typography.captionStrong)
                 .foregroundStyle(IslandTheme.Text.secondary)
                 .frame(width: 20, height: 20)
                 .contentShape(Rectangle())
@@ -202,11 +202,11 @@ struct IslandCalendarView: View {
                 .frame(width: 3.5, height: 22)
             VStack(alignment: .leading, spacing: 1) {
                 Text(verbatim: entry.title)
-                    .font(.system(size: 12, weight: .semibold, design: .rounded))
+                    .islandFont(IslandTheme.Typography.label)
                     .foregroundStyle(IslandTheme.Text.primary)
                     .lineLimit(1)
                 Text(verbatim: entry.timeText)
-                    .font(.system(size: 10, weight: .medium, design: .rounded).monospacedDigit())
+                    .islandFont(IslandTheme.Typography.micro.digits)
                     .foregroundStyle(entry.isOngoing ? WidgetInk.fg(0.78) : IslandTheme.Text.secondary)
                     .lineLimit(1)
             }
@@ -227,7 +227,7 @@ struct IslandCalendarView: View {
     private func joinButton(_ url: URL, title: String) -> some View {
         Button(action: { NSWorkspace.shared.open(url) }) {
             Text(verbatim: L10n.tr("Katıl"))
-                .font(.system(size: 10.5, weight: .bold))
+                .islandFont(IslandTheme.Typography.captionBold)
                 .foregroundStyle(.white)
                 .padding(.horizontal, 9)
                 .frame(height: 20)
@@ -241,9 +241,9 @@ struct IslandCalendarView: View {
     private func quietRow(symbol: String, text: String) -> some View {
         HStack(spacing: 8) {
             Image(systemName: symbol)
-                .font(.system(size: 13, weight: .medium))
+                .islandFont(IslandTheme.Typography.headlineMedium)
             Text(verbatim: text)
-                .font(.system(size: 12, weight: .medium, design: .rounded))
+                .islandFont(IslandTheme.Typography.labelMedium)
                 .lineLimit(2)
         }
         .foregroundStyle(IslandTheme.Text.tertiary)
@@ -254,16 +254,16 @@ struct IslandCalendarView: View {
         VStack(alignment: .leading, spacing: 9) {
             HStack(spacing: 8) {
                 Image(systemName: "calendar")
-                    .font(.system(size: 13, weight: .medium))
+                    .islandFont(IslandTheme.Typography.headlineMedium)
                 Text(verbatim: L10n.tr("Takvim erişimi kapalı"))
-                    .font(.system(size: 12, weight: .medium, design: .rounded))
+                    .islandFont(IslandTheme.Typography.labelMedium)
                     .lineLimit(2)
             }
             .foregroundStyle(IslandTheme.Text.tertiary)
 
             Button(action: { model.requestCalendarAccess() }) {
                 Text(verbatim: L10n.tr("Takvime erişim ver"))
-                    .font(.system(size: 12, weight: .semibold, design: .rounded))
+                    .islandFont(IslandTheme.Typography.label)
                     .foregroundStyle(WidgetInk.fg(0.88))
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)

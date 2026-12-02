@@ -60,7 +60,7 @@ struct IslandQuickSettingsTile: View {
     private var noticeView: some View {
         if let notice = model.notice {
             Text(verbatim: notice)
-                .font(IslandTheme.Typography.caption)
+                .islandFont(IslandTheme.Typography.caption)
                 .foregroundStyle(IslandTheme.Text.secondary)
                 .lineLimit(1)
                 .padding(.bottom, 2)
@@ -81,7 +81,7 @@ struct IslandQuickSettingsTile: View {
                 }
                 .frame(width: diameter, height: diameter)
                 Text(verbatim: QuickSettingsLabels.title(kind))
-                    .font(IslandTheme.Typography.caption)
+                    .islandFont(IslandTheme.Typography.caption)
                     .foregroundStyle(IslandTheme.Text.primary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)

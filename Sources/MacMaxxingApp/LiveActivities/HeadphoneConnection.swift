@@ -172,7 +172,7 @@ struct HeadphoneCardContent: View {
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(tint)
             Text(detail.name)
-                .font(.system(size: 13, weight: .semibold, design: .rounded))
+                .islandFont(IslandTheme.Typography.headlineRounded)
                 .foregroundStyle(.white.opacity(0.95))
                 .lineLimit(1)
                 .truncationMode(.tail)
@@ -197,11 +197,11 @@ struct HeadphoneCardContent: View {
             ZStack {
                 LiveActivityRing(progress: progress, tint: ringTint, diameter: Self.ringDiameter)
                 Text("\(ring.percent)")
-                    .font(.system(size: 12, weight: .semibold, design: .rounded))
+                    .islandFont(IslandTheme.Typography.label)
                     .foregroundStyle(.white.opacity(0.95))
             }
             Text(HeadphoneConnection.label(for: ring.part))
-                .font(.system(size: 10, weight: .medium, design: .rounded))
+                .islandFont(IslandTheme.Typography.micro)
                 .foregroundStyle(.white.opacity(0.6))
         }
         .accessibilityElement(children: .ignore)

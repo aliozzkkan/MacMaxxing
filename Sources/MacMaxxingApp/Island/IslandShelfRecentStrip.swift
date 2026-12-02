@@ -17,7 +17,7 @@ struct IslandShelfRecentStrip: View {
                     Text(verbatim: "· \(items.count)").monospacedDigit()
                 }
             }
-            .font(.system(size: 11, weight: .semibold, design: .rounded))
+            .islandFont(IslandTheme.Typography.detailStrong)
             .foregroundStyle(IslandTheme.Text.secondary)
             .lineLimit(1)
             .fixedSize()
@@ -27,8 +27,8 @@ struct IslandShelfRecentStrip: View {
                     model.dismissRecentShelf()
                 } label: {
                     HStack(spacing: 4) {
-                        Image(systemName: action.symbol).font(.system(size: 10, weight: .semibold))
-                        Text(verbatim: action.stripTitle).font(.system(size: 11, weight: .semibold))
+                        Image(systemName: action.symbol).islandFont(IslandTheme.Typography.microPlainStrong)
+                        Text(verbatim: action.stripTitle).islandFont(IslandTheme.Typography.smallStrong)
                     }
                     .foregroundStyle(IslandTheme.Text.primary)
                     .lineLimit(1)
@@ -47,7 +47,7 @@ struct IslandShelfRecentStrip: View {
                 model.dismissRecentShelf()
             } label: {
                 Image(systemName: "xmark")
-                    .font(.system(size: 10, weight: .bold))
+                    .islandFont(IslandTheme.Typography.microBold)
                     .foregroundStyle(IslandTheme.Text.secondary)
                     .frame(width: 24, height: 24)
                     .contentShape(Circle())

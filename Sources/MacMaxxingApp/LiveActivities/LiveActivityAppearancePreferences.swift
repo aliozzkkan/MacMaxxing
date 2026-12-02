@@ -120,17 +120,17 @@ struct LiveActivityAppearanceSettings: View {
         HStack(alignment: .center, spacing: 14) {
             VStack(alignment: .leading, spacing: 3) {
                 Text(title)
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .islandFont(IslandTheme.Typography.headlineRounded)
                     .foregroundStyle(textColor)
                 Text(subtitle)
-                    .font(.system(size: 11, weight: .medium, design: .rounded))
+                    .islandFont(IslandTheme.Typography.detail)
                     .foregroundStyle(textColor.opacity(0.6))
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 12)
             control().frame(width: 180)
             Text(value)
-                .font(.system(size: 12, weight: .semibold, design: .rounded))
+                .islandFont(IslandTheme.Typography.label)
                 .monospacedDigit()
                 .foregroundStyle(textColor.opacity(0.8))
                 .frame(width: 48, alignment: .trailing)

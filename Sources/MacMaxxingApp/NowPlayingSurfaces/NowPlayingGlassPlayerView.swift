@@ -100,11 +100,11 @@ struct NowPlayingGlassPlayerView: View {
             artworkView(side: 56, radius: IslandTheme.Radius.artwork)
             VStack(alignment: .leading, spacing: 2) {
                 Text(snapshot?.title ?? "")
-                    .font(IslandTheme.Typography.title())
+                    .islandFont(IslandTheme.Typography.title())
                     .foregroundStyle(IslandTheme.Text.primary)
                     .lineLimit(1)
                 Text(subtitle)
-                    .font(IslandTheme.Typography.secondary())
+                    .islandFont(IslandTheme.Typography.secondary())
                     .foregroundStyle(IslandTheme.Text.secondary)
                     .lineLimit(1)
             }
@@ -193,7 +193,7 @@ struct NowPlayingGlassPlayerView: View {
     private var lyricsSection: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(L10n.tr("Sözler"))
-                .font(IslandTheme.Typography.caption)
+                .islandFont(IslandTheme.Typography.caption)
                 .foregroundStyle(IslandTheme.Text.tertiary)
                 .frame(maxWidth: .infinity, alignment: .leading)
             lyricsBody
@@ -208,13 +208,13 @@ struct NowPlayingGlassPlayerView: View {
             HStack(spacing: 8) {
                 ProgressView().controlSize(.small)
                 Text(L10n.tr("Sözler yükleniyor"))
-                    .font(IslandTheme.Typography.body)
+                    .islandFont(IslandTheme.Typography.body)
                     .foregroundStyle(IslandTheme.Text.secondary)
             }
             .frame(maxWidth: .infinity, minHeight: 56, alignment: .center)
         case .content(.notFound):
             Text(L10n.tr("Söz bulunamadı"))
-                .font(IslandTheme.Typography.body)
+                .islandFont(IslandTheme.Typography.body)
                 .foregroundStyle(IslandTheme.Text.secondary)
                 .frame(maxWidth: .infinity, minHeight: 56, alignment: .center)
         case .content(.plain(let lines)):
@@ -222,7 +222,7 @@ struct NowPlayingGlassPlayerView: View {
                 VStack(alignment: .leading, spacing: 3) {
                     ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
                         Text(verbatim: line.isEmpty ? " " : line)
-                            .font(IslandTheme.Typography.body)
+                            .islandFont(IslandTheme.Typography.body)
                             .foregroundStyle(IslandTheme.Text.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -245,13 +245,13 @@ struct NowPlayingGlassPlayerView: View {
     private var queueSection: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(L10n.tr("Sıradakiler"))
-                .font(IslandTheme.Typography.caption)
+                .islandFont(IslandTheme.Typography.caption)
                 .foregroundStyle(IslandTheme.Text.tertiary)
                 .frame(maxWidth: .infinity, alignment: .leading)
             let items = Array((snapshot?.queueItems ?? []).prefix(3))
             if items.isEmpty {
                 Text(L10n.tr("Sırada parça yok"))
-                    .font(IslandTheme.Typography.body)
+                    .islandFont(IslandTheme.Typography.body)
                     .foregroundStyle(IslandTheme.Text.secondary)
                     .frame(maxWidth: .infinity, minHeight: 56, alignment: .center)
             } else {
@@ -269,12 +269,12 @@ struct NowPlayingGlassPlayerView: View {
                             }
                         VStack(alignment: .leading, spacing: 0) {
                             Text(item.title)
-                                .font(IslandTheme.Typography.bodyStrong)
+                                .islandFont(IslandTheme.Typography.bodyStrong)
                                 .foregroundStyle(IslandTheme.Text.primary)
                                 .lineLimit(1)
                             if let artist = item.artist, !artist.isEmpty {
                                 Text(artist)
-                                    .font(IslandTheme.Typography.caption)
+                                    .islandFont(IslandTheme.Typography.caption)
                                     .foregroundStyle(IslandTheme.Text.secondary)
                                     .lineLimit(1)
                             }
@@ -400,7 +400,7 @@ struct NowPlayingScrubber: View {
             Text(Self.format(duration))
                 .frame(width: 34, alignment: .trailing)
         }
-        .font(IslandTheme.Typography.time)
+        .islandFont(IslandTheme.Typography.time)
         .foregroundStyle(IslandTheme.Text.tertiary)
     }
 

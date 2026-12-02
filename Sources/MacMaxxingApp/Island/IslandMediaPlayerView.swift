@@ -83,13 +83,13 @@ struct IslandMediaPlayerView: View {
                 HStack(alignment: .top, spacing: IslandTheme.Spacing.s) {
                     VStack(alignment: .leading, spacing: IslandTheme.Spacing.xs) {
                         Text(verbatim: snapshot.title ?? snapshot.appName ?? L10n.tr("Çalan medya"))
-                            .font(IslandTheme.Typography.title(large: large))
+                            .islandFont(IslandTheme.Typography.title(large: large))
                             .foregroundStyle(IslandTheme.Text.primary)
                             .lineLimit(1)
                         HStack(spacing: 0) {
                             if let artist = snapshot.artist ?? snapshot.albumTitle {
                                 Text(verbatim: artist)
-                                    .font(IslandTheme.Typography.secondary(large: large))
+                                    .islandFont(IslandTheme.Typography.secondary(large: large))
                                     .foregroundStyle(IslandTheme.Text.secondary)
                                     .lineLimit(1)
                             }
@@ -116,7 +116,7 @@ struct IslandMediaPlayerView: View {
             }
             .frame(height: artworkSize)
         }
-        .animation(reduceMotion ? nil : IslandTheme.Motion.trackChange, value: trackKey)
+        .animation(IslandMotion.trackChange, value: trackKey)
         .background(alignment: .leading) { ambientGlow }
     }
 
@@ -149,7 +149,7 @@ struct IslandMediaPlayerView: View {
             .padding(EdgeInsets(top: -Self.glowBleed, leading: -Self.glowBleed, bottom: -Self.glowBleed, trailing: 0))
             .allowsHitTesting(false)
             .accessibilityHidden(true)
-            .animation(reduceMotion ? nil : IslandTheme.Motion.trackChange, value: artworkID)
+            .animation(IslandMotion.trackChange, value: artworkID)
         }
     }
 
@@ -180,7 +180,7 @@ struct IslandMediaPlayerView: View {
         .overlay(shape.strokeBorder(WidgetInk.fg(0.14), lineWidth: 0.5))
         .shadow(color: .black.opacity(0.26), radius: 6, x: 0, y: 3)
         .opacity(isPlaying ? 1 : 0.72)
-        .animation(reduceMotion ? nil : IslandTheme.Motion.trackChange, value: artworkID)
+        .animation(IslandMotion.trackChange, value: artworkID)
         .accessibilityHidden(true)
     }
 
@@ -223,7 +223,7 @@ struct IslandMediaPlayerView: View {
             favoriteButton
             Button(action: { model.setLyricsEnabled(!model.lyricsEnabled) }) {
                 Image(systemName: model.lyricsEnabled ? "quote.bubble.fill" : "quote.bubble")
-                    .font(.system(size: 13, weight: .semibold))
+                    .islandFont(IslandTheme.Typography.headline)
                     .foregroundStyle(model.lyricsEnabled ? AnyShapeStyle(accent) : AnyShapeStyle(WidgetInk.fg(0.78)))
                     .frame(width: 26, height: 26)
                     .contentShape(Rectangle())
@@ -243,7 +243,7 @@ struct IslandMediaPlayerView: View {
             let liked = snapshot?.isFavorite == true
             Button(action: { model.toggleFavorite() }) {
                 Image(systemName: liked ? "heart.fill" : "heart")
-                    .font(.system(size: 13, weight: .semibold))
+                    .islandFont(IslandTheme.Typography.headline)
                     .foregroundStyle(liked ? AnyShapeStyle(Color(red: 1, green: 0.32, blue: 0.42)) : AnyShapeStyle(WidgetInk.fg(0.78)))
                     .frame(width: 26, height: 26)
                     .contentShape(Rectangle())
@@ -285,7 +285,7 @@ struct IslandMediaPlayerView: View {
                 Text(verbatim: duration > 0 ? "-" + Self.format(max(0, duration - shown * duration)) : "–:––")
                     .frame(minWidth: 34, alignment: .trailing)
             }
-            .font(IslandTheme.Typography.time)
+            .islandFont(IslandTheme.Typography.time)
             .foregroundStyle(IslandTheme.Text.secondary)
         }
     }
@@ -337,7 +337,7 @@ struct IslandMediaPlayerView: View {
         Button(action: action) {
             VStack(spacing: 2) {
                 Image(systemName: symbol)
-                    .font(.system(size: 13, weight: .semibold))
+                    .islandFont(IslandTheme.Typography.headline)
                     .foregroundStyle(active ? AnyShapeStyle(accent) : AnyShapeStyle(WidgetInk.fg(0.55)))
                 Circle().fill(active ? accent : .clear).frame(width: 3, height: 3)
             }
@@ -381,7 +381,7 @@ struct IslandMediaIdleView: View {
             artwork(size: min(artworkSize, 36))
                 .islandStagger(0, trigger: model.openCount)
             Text(verbatim: L10n.tr("Müzik çalmıyor"))
-                .font(IslandTheme.Typography.headline)
+                .islandFont(IslandTheme.Typography.headline)
                 .foregroundStyle(IslandTheme.Text.primary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
@@ -395,13 +395,13 @@ struct IslandMediaIdleView: View {
                 .islandStagger(0, trigger: model.openCount)
             VStack(alignment: .leading, spacing: 3) {
                 Text(verbatim: L10n.tr("Müzik çalmıyor"))
-                    .font(IslandTheme.Typography.title(large: large))
+                    .islandFont(IslandTheme.Typography.title(large: large))
                     .foregroundStyle(IslandTheme.Text.primary)
                     .lineLimit(1)
                     .fixedSize()
                 if action == .labelled {
                     Text(verbatim: L10n.tr("Çalmaya başlayınca burada görünür."))
-                        .font(IslandTheme.Typography.secondary(large: large))
+                        .islandFont(IslandTheme.Typography.secondary(large: large))
                         .foregroundStyle(IslandTheme.Text.secondary)
                         .lineLimit(1)
                         .fixedSize()
@@ -448,7 +448,7 @@ struct IslandMediaIdleView: View {
         case .labelled:
             Button(action: { model.openMusicApp() }) {
                 Label(L10n.tr("Müzik'i aç"), systemImage: "play.fill")
-                    .font(IslandTheme.Typography.button)
+                    .islandFont(IslandTheme.Typography.button)
                     .foregroundStyle(IslandTheme.Text.primary)
                     .labelStyle(.titleAndIcon)
                     .lineLimit(1)
@@ -462,7 +462,7 @@ struct IslandMediaIdleView: View {
         case .icon:
             Button(action: { model.openMusicApp() }) {
                 Image(systemName: "play.fill")
-                    .font(.system(size: 12, weight: .bold))
+                    .islandFont(IslandTheme.Typography.bodyBold)
                     .foregroundStyle(IslandTheme.Text.primary)
                     .frame(width: 34, height: 34)
                     .overlay(Circle().strokeBorder(IslandTheme.Surface.outline, lineWidth: 0.75))
@@ -538,7 +538,7 @@ struct IslandProgressBar: View {
                     }
             )
             .onHover { hovering = $0 }
-            .animation(reduceMotion ? nil : .easeOut(duration: 0.14), value: active)
+            .animation(IslandMotion.toggle, value: active)
         }
         .frame(height: 16)
         .accessibilityElement()
@@ -577,13 +577,13 @@ struct IslandOutputDevicePicker: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(verbatim: L10n.tr("Ses çıkışı"))
-                .font(IslandTheme.Typography.caption)
+                .islandFont(IslandTheme.Typography.caption)
                 .foregroundStyle(IslandTheme.Text.secondary)
                 .padding(.horizontal, 10)
                 .padding(.vertical, 4)
             if devices.isEmpty {
                 Text(verbatim: L10n.tr("Çıkış aygıtı bulunamadı"))
-                    .font(IslandTheme.Typography.body)
+                    .islandFont(IslandTheme.Typography.body)
                     .foregroundStyle(IslandTheme.Text.secondary)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 6)
@@ -600,7 +600,7 @@ struct IslandOutputDevicePicker: View {
                             .opacity(device.uid == currentUID ? 1 : 0)
                             .frame(width: 14)
                         Text(verbatim: device.name)
-                            .font(IslandTheme.Typography.body)
+                            .islandFont(IslandTheme.Typography.body)
                             .lineLimit(1)
                         Spacer(minLength: 0)
                     }

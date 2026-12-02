@@ -1,3 +1,4 @@
+import MacMaxxingCore
 import MacMaxxingWidgetFoundation
 import SwiftUI
 
@@ -29,9 +30,32 @@ enum IslandTheme {
     // MARK: Köşe yarıçapları
 
     enum Radius {
-        static let artwork: CGFloat = 14
+        /// Küçük etiket / kapak köşesi.
+        static let chip: CGFloat = 6
         static let small: CGFloat = 8
         static let control: CGFloat = 10
+        static let tile: CGFloat = 12
+        static let artwork: CGFloat = 14
+        static let card: CGFloat = 16
+        /// Büyük kart / bildirim yüzeyi.
+        static let sheet: CGFloat = 22
+    }
+
+    // MARK: Anlamsal renkler
+
+    enum Accent {
+        /// Uyarı / yükseltilmiş değer (ör. 100% üstü ses).
+        static let warning = Color.orange
+        /// Yıkıcı veya "bugün" vurgusu (takvim kırmızısı).
+        static let destructive = Color(red: 1.0, green: 0.27, blue: 0.23)
+        /// Seçili / etkin kontrolün üstündeki yazı rengi.
+        static let onControl = Color.white
+        static let onControlDark = Color.black
+
+        /// Açık dolgulu kontrol (oynat düğmesi vb.) üstündeki ikon/yazı rengi: koyu panelde siyah, açık panelde beyaz.
+        static func onControlFill(panelIsLight: Bool) -> Color { panelIsLight ? onControl : onControlDark }
+        /// Koyu panelde beyaz, açık panelde siyah dolgu (oynat düğmesi arka planı).
+        static func controlFill(panelIsLight: Bool) -> Color { panelIsLight ? onControlDark : onControl }
     }
 
     // MARK: Boşluklar
@@ -45,27 +69,135 @@ enum IslandTheme {
         static let l: CGFloat = 16
     }
 
-    // MARK: Yazı ölçeği (SF Pro, varsayılan tasarım)
+    // MARK: Yazı ölçeği (SF Pro; `islandFont` kullanıcının metin boyutu ayarıyla ölçekler)
+
+    /// Ölçeklenebilir yazı tanımı. Boyut `Arayüz metin boyutu` ayarıyla çarpılır.
+    struct TextStyle: Sendable {
+        let size: CGFloat
+        let weight: Font.Weight
+        var design: Font.Design = .default
+        var monospacedDigits = false
+
+        /// Aynı stil, sabit genişlikli rakamlarla.
+        var digits: TextStyle { TextStyle(size: size, weight: weight, design: design, monospacedDigits: true) }
+
+        func font(scale: CGFloat = 1) -> Font {
+            let base = Font.system(size: (size * scale * 2).rounded() / 2, weight: weight, design: design)
+            return monospacedDigits ? base.monospacedDigit() : base
+        }
+    }
 
     enum Typography {
-        static func title(large: Bool = false) -> Font { .system(size: large ? 19 : 16, weight: .semibold) }
-        static func secondary(large: Bool = false) -> Font { .system(size: large ? 14 : 13, weight: .regular) }
-        static let headline = Font.system(size: 13, weight: .semibold)
-        static let body = Font.system(size: 12, weight: .regular)
-        static let bodyStrong = Font.system(size: 12, weight: .semibold)
-        static let caption = Font.system(size: 10.5, weight: .regular)
-        static let time = Font.system(size: 10.5, weight: .medium).monospacedDigit()
-        static let button = Font.system(size: 12, weight: .semibold)
+        static func title(large: Bool = false) -> TextStyle { .init(size: large ? 19 : 16, weight: .semibold) }
+        static func secondary(large: Bool = false) -> TextStyle { .init(size: large ? 14 : 13, weight: .regular) }
+        /// Büyük yuvarlak başlık (raf başlığı, takvim ayı).
+        static let display = TextStyle(size: 14, weight: .bold, design: .rounded)
+        /// Odak sayacı gibi büyük rakamlar.
+        static let numeral = TextStyle(size: 28, weight: .semibold, design: .rounded, monospacedDigits: true)
+        static let headline = TextStyle(size: 13, weight: .semibold)
+        static let headlineRounded = TextStyle(size: 13, weight: .semibold, design: .rounded)
+        static let body = TextStyle(size: 12, weight: .regular)
+        static let bodyStrong = TextStyle(size: 12, weight: .semibold)
+        static let label = TextStyle(size: 12, weight: .semibold, design: .rounded)
+        static let labelMedium = TextStyle(size: 12, weight: .medium, design: .rounded)
+        static let detail = TextStyle(size: 11, weight: .medium, design: .rounded)
+        static let detailStrong = TextStyle(size: 11, weight: .semibold, design: .rounded)
+        static let micro = TextStyle(size: 10, weight: .medium, design: .rounded)
+        static let microStrong = TextStyle(size: 10, weight: .semibold, design: .rounded)
+        static let caption = TextStyle(size: 10.5, weight: .regular)
+        static let captionStrong = TextStyle(size: 10.5, weight: .semibold)
+        static let time = TextStyle(size: 10.5, weight: .medium, monospacedDigits: true)
+        static let button = TextStyle(size: 12, weight: .semibold)
+        static let headlineMedium = TextStyle(size: 13, weight: .medium)
+        static let bodyBold = TextStyle(size: 12, weight: .bold)
+        static let smallStrong = TextStyle(size: 11, weight: .semibold)
+        static let captionBold = TextStyle(size: 10.5, weight: .bold)
+        static let microBold = TextStyle(size: 10, weight: .bold)
+        static let microPlainStrong = TextStyle(size: 10, weight: .semibold)
+        /// Küçük rozet / sayaç yazısı.
+        static let badge = TextStyle(size: 9.5, weight: .bold)
     }
 
     // MARK: Hareket
 
     enum Motion {
-        static let trackChange = Animation.easeInOut(duration: 0.3)
-        static let press = Animation.spring(response: 0.25, dampingFraction: 0.62)
+        static var trackChange: Animation? { IslandMotion.trackChange }
+        static var press: Animation? { IslandMotion.press }
         /// Açılışta öğeler arasındaki gecikme (saniye).
         static let staggerStep: Double = 0.035
         static let staggerBase: Double = 0.06
+    }
+}
+
+// MARK: - Metin boyutu
+
+/// Kullanıcının "Arayüz metin boyutu" tercihi. Varsayılan `normal` mevcut boyutlardır.
+enum IslandTextSize: String, CaseIterable, Identifiable {
+    case small, normal, large
+
+    static let defaultsKey = "interfaceTextSize"
+
+    var id: String { rawValue }
+
+    var scale: CGFloat {
+        switch self {
+        case .small: return 0.9
+        case .normal: return 1
+        case .large: return 1.14
+        }
+    }
+
+    var title: String {
+        switch self {
+        case .small: return L10n.tr("Küçük")
+        case .normal: return L10n.tr("Normal")
+        case .large: return L10n.tr("Büyük")
+        }
+    }
+
+    static func stored(in defaults: UserDefaults = .standard) -> IslandTextSize {
+        defaults.string(forKey: defaultsKey).flatMap(IslandTextSize.init(rawValue:)) ?? .normal
+    }
+}
+
+private struct IslandTextScaleKey: EnvironmentKey {
+    static let defaultValue: CGFloat = 1
+}
+
+extension EnvironmentValues {
+    var islandTextScale: CGFloat {
+        get { self[IslandTextScaleKey.self] }
+        set { self[IslandTextScaleKey.self] = newValue }
+    }
+}
+
+private struct IslandFontModifier: ViewModifier {
+    let style: IslandTheme.TextStyle
+    @Environment(\.islandTextScale) private var scale
+
+    func body(content: Content) -> some View {
+        content.font(style.font(scale: scale))
+    }
+}
+
+/// Ada köküne uygulanır: kullanıcı metin boyutunu ortama yazar (değişince canlı güncellenir).
+private struct IslandThemed: ViewModifier {
+    @AppStorage(IslandTextSize.defaultsKey) private var rawSize = IslandTextSize.normal.rawValue
+
+    func body(content: Content) -> some View {
+        content.environment(\.islandTextScale, (IslandTextSize(rawValue: rawSize) ?? .normal).scale)
+    }
+}
+
+extension View {
+    /// Ada tipografisi: `IslandTheme.Typography` jetonu kullanıcının metin boyutuyla ölçeklenir.
+    func islandFont(_ style: IslandTheme.TextStyle) -> some View {
+        modifier(IslandFontModifier(style: style))
+    }
+
+    /// Ada ve dashboard köklerinde bir kez çağrılır (metin boyutu ortamı).
+    func islandThemed() -> some View {
+        modifier(IslandThemed())
     }
 }
 
@@ -89,7 +221,7 @@ private struct IslandStagger: ViewModifier {
                 withTransaction(transaction) { shown = false }
                 let delay = IslandTheme.Motion.staggerBase + Double(index) * IslandTheme.Motion.staggerStep
                 DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
-                    withAnimation(.spring(response: 0.38, dampingFraction: 0.86)) { shown = true }
+                    withAnimation(IslandMotion.reveal) { shown = true }
                 }
             }
     }
@@ -117,8 +249,8 @@ struct IslandButtonStyle: ButtonStyle {
                 .opacity(configuration.isPressed ? 0.78 : (hovering ? 1 : 0.86))
                 .brightness(hovering && !configuration.isPressed ? 0.06 : 0)
                 .scaleEffect(configuration.isPressed ? 0.94 : 1)
-                .animation(reduceMotion ? nil : IslandTheme.Motion.press, value: configuration.isPressed)
-                .animation(.easeOut(duration: 0.12), value: hovering)
+                .animation(IslandMotion.press, value: configuration.isPressed)
+                .animation(IslandMotion.hover, value: hovering)
                 .onHover { hovering = $0 }
         }
     }

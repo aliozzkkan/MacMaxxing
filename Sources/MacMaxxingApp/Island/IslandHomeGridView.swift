@@ -29,7 +29,7 @@ struct IslandHomeGridView: View {
     private var rowWidth: CGFloat { IslandLayoutMetrics.compactWidth - 2 * IslandLayoutMetrics.outerPadding }
     private var rowHeight: CGFloat { layout.contentHeight(model.contentHint) }
     private var frames: [CGRect] { editing ? layout.editFrames(width: rowWidth) : layout.frames(width: rowWidth) }
-    private var animation: Animation? { reduceMotion ? nil : .spring(response: 0.34, dampingFraction: 0.86) }
+    private var animation: Animation? { IslandMotion.layout }
 
     var body: some View {
         let frames = frames
@@ -155,7 +155,7 @@ struct IslandHomeGridView: View {
     private func chip(_ symbol: String, label: String, enabled: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol)
-                .font(.system(size: 9.5, weight: .bold))
+                .islandFont(IslandTheme.Typography.badge)
                 .foregroundStyle(enabled ? IslandTheme.Text.primary : IslandTheme.Text.tertiary)
                 .frame(width: 22, height: 22)
                 .background(Circle().fill(panelIsLight ? Color.white.opacity(0.92) : Color.black.opacity(0.55)))
@@ -212,12 +212,12 @@ struct IslandHomeGridView: View {
     private func addLabels(alignment: HorizontalAlignment) -> some View {
         VStack(alignment: alignment, spacing: 1) {
             Text(verbatim: L10n.tr("Widget ekle"))
-                .font(IslandTheme.Typography.bodyStrong)
+                .islandFont(IslandTheme.Typography.bodyStrong)
                 .foregroundStyle(IslandTheme.Text.primary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
             Text(verbatim: Self.freeSlotsLabel(layout.freeUnits))
-                .font(IslandTheme.Typography.caption)
+                .islandFont(IslandTheme.Typography.caption)
                 .foregroundStyle(IslandTheme.Text.secondary)
                 .lineLimit(1)
         }
@@ -245,9 +245,9 @@ struct IslandHomeGridView: View {
                 Button(action: { showsPicker = false }) {
                     HStack(spacing: 4) {
                         Image(systemName: "chevron.left")
-                            .font(.system(size: 9.5, weight: .bold))
+                            .islandFont(IslandTheme.Typography.badge)
                         Text(verbatim: L10n.tr("Widget ekle"))
-                            .font(.system(size: 10.5, weight: .bold))
+                            .islandFont(IslandTheme.Typography.captionBold)
                             .lineLimit(1)
                     }
                     .foregroundStyle(IslandTheme.Text.primary)
@@ -257,19 +257,19 @@ struct IslandHomeGridView: View {
                 .buttonStyle(IslandButtonStyle())
                 .accessibilityLabel(Text(verbatim: L10n.tr("Geri")))
                 Text(verbatim: L10n.tr("Eklemek için bir widget'a tıkla"))
-                    .font(IslandTheme.Typography.caption)
+                    .islandFont(IslandTheme.Typography.caption)
                     .foregroundStyle(IslandTheme.Text.secondary)
                     .lineLimit(1)
             } else {
                 Text(verbatim: Self.editingHint(for: layout))
-                    .font(IslandTheme.Typography.caption)
+                    .islandFont(IslandTheme.Typography.caption)
                     .foregroundStyle(layout.canAddItem ? IslandTheme.Text.tertiary : IslandTheme.Text.secondary)
                     .lineLimit(1)
             }
             Spacer(minLength: 0)
             Button(action: { model.endEditingHome() }) {
                 Text(verbatim: L10n.tr("Bitti"))
-                    .font(.system(size: 10.5, weight: .bold))
+                    .islandFont(IslandTheme.Typography.captionBold)
                     .foregroundStyle(IslandTheme.Text.primary)
                     .padding(.horizontal, 10)
                     .frame(height: 18)
@@ -344,13 +344,13 @@ struct IslandHomeCompactPlayer: View {
                 artwork
                 VStack(alignment: .leading, spacing: 1) {
                     Text(verbatim: snapshot?.title ?? L10n.tr("Şu an çalan bir şey yok"))
-                        .font(IslandTheme.Typography.bodyStrong)
+                        .islandFont(IslandTheme.Typography.bodyStrong)
                         .foregroundStyle(IslandTheme.Text.primary)
                         .lineLimit(2)
                         .fixedSize(horizontal: false, vertical: true)
                     if let artist = snapshot?.artist ?? snapshot?.albumTitle {
                         Text(verbatim: artist)
-                            .font(IslandTheme.Typography.caption)
+                            .islandFont(IslandTheme.Typography.caption)
                             .foregroundStyle(IslandTheme.Text.secondary)
                             .lineLimit(1)
                     }
@@ -388,7 +388,7 @@ struct IslandHomeCompactPlayer: View {
                 ZStack {
                     Circle().fill(WidgetInk.fg(0.94))
                     Image(systemName: isPlaying ? "pause.fill" : "play.fill")
-                        .font(.system(size: 12, weight: .bold))
+                        .islandFont(IslandTheme.Typography.bodyBold)
                         .foregroundStyle(panelIsLight ? Color.white.opacity(0.96) : Color.black.opacity(0.88))
                         .offset(x: isPlaying ? 0 : 1)
                 }
@@ -547,7 +547,7 @@ struct IslandHomePicker: View {
         Group {
             if itemCount == 0 {
                 Text(verbatim: L10n.tr("Eklenecek başka widget yok"))
-                    .font(IslandTheme.Typography.body)
+                    .islandFont(IslandTheme.Typography.body)
                     .foregroundStyle(IslandTheme.Text.secondary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
             } else {
@@ -604,18 +604,18 @@ struct IslandHomePicker: View {
     private func label(title: String, symbol: String, trailing: String) -> some View {
         HStack(spacing: 7) {
             Image(systemName: symbol)
-                .font(.system(size: 13, weight: .medium))
+                .islandFont(IslandTheme.Typography.headlineMedium)
                 .foregroundStyle(IslandTheme.Text.secondary)
                 .frame(width: 18)
             Text(verbatim: title)
-                .font(IslandTheme.Typography.bodyStrong)
+                .islandFont(IslandTheme.Typography.bodyStrong)
                 .foregroundStyle(IslandTheme.Text.primary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.82)
                 .truncationMode(.tail)
             Spacer(minLength: 0)
             Image(systemName: trailing)
-                .font(.system(size: 10, weight: .bold))
+                .islandFont(IslandTheme.Typography.microBold)
                 .foregroundStyle(IslandTheme.Text.tertiary)
         }
         .padding(.horizontal, 10)

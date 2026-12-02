@@ -20,7 +20,7 @@ struct AgentProviderToggles: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(L10n.tr("İzlenen ajanlar"))
-                .font(.system(size: 11, weight: .semibold, design: .rounded))
+                .islandFont(IslandTheme.Typography.detailStrong)
                 .foregroundStyle(textColor.opacity(0.65))
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 130), alignment: .leading)], alignment: .leading, spacing: 6) {
                 ForEach(AgentProvider.allCases, id: \.self) { provider in
@@ -33,7 +33,7 @@ struct AgentProviderToggles: View {
                     ))
                     .toggleStyle(.switch)
                     .controlSize(.small)
-                    .font(.system(size: 12, weight: .medium, design: .rounded))
+                    .islandFont(IslandTheme.Typography.labelMedium)
                     .foregroundStyle(textColor)
                     .appInteractiveHover(scale: 1.006)
                 }
@@ -44,10 +44,10 @@ struct AgentProviderToggles: View {
             )) {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(L10n.tr("Ajanın açıklamalarını göster"))
-                        .font(.system(size: 12, weight: .medium, design: .rounded))
+                        .islandFont(IslandTheme.Typography.labelMedium)
                         .foregroundStyle(textColor)
                     Text(L10n.tr("Ajanın kendi yazdığı kısa notlar (ör. \u{201C}Testleri çalıştırıyor\u{201D}). Komutların ve dosyaların içeriği hiçbir zaman gösterilmez."))
-                        .font(.system(size: 10, weight: .medium, design: .rounded))
+                        .islandFont(IslandTheme.Typography.micro)
                         .foregroundStyle(textColor.opacity(0.55))
                         .fixedSize(horizontal: false, vertical: true)
                 }

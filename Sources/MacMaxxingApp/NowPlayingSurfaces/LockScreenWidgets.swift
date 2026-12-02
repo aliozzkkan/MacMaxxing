@@ -497,15 +497,15 @@ struct LockScreenWidgetChipView: View {
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 4) {
                     Image(systemName: chip.symbol)
-                        .font(.system(size: 11, weight: .semibold))
+                        .islandFont(IslandTheme.Typography.smallStrong)
                         .foregroundStyle(symbolColor)
                     Text(verbatim: chip.title)
-                        .font(IslandTheme.Typography.caption)
+                        .islandFont(IslandTheme.Typography.caption)
                         .foregroundStyle(IslandTheme.Text.secondary)
                         .lineLimit(1)
                 }
                 Text(verbatim: chip.value)
-                    .font(IslandTheme.Typography.bodyStrong)
+                    .islandFont(IslandTheme.Typography.bodyStrong)
                     .foregroundStyle(IslandTheme.Text.primary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)

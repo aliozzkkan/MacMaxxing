@@ -34,7 +34,7 @@ struct LiveActivitySideBySideToggle: View {
             set: { isOn = $0; preferences.isEnabled = $0 }
         ))
         .toggleStyle(.switch)
-        .font(.system(size: 12, weight: .medium, design: .rounded))
+        .islandFont(IslandTheme.Typography.labelMedium)
         .foregroundStyle(textColor)
         .appInteractiveHover(scale: 1.006)
     }

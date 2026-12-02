@@ -54,7 +54,7 @@ struct IslandMediaTabView: View {
     private var queueList: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(verbatim: L10n.tr("Sıradakiler"))
-                .font(IslandTheme.Typography.headline)
+                .islandFont(IslandTheme.Typography.headline)
                 .foregroundStyle(IslandTheme.Text.primary)
                 .frame(height: 16)
             ScrollView(.vertical, showsIndicators: false) {
@@ -90,12 +90,12 @@ struct IslandQueueRow: View {
                 artwork
                 VStack(alignment: .leading, spacing: 1) {
                     Text(verbatim: item.title)
-                        .font(IslandTheme.Typography.bodyStrong)
+                        .islandFont(IslandTheme.Typography.bodyStrong)
                         .foregroundStyle(IslandTheme.Text.primary)
                         .lineLimit(1)
                     if let artist = item.artist {
                         Text(verbatim: artist)
-                            .font(IslandTheme.Typography.caption)
+                            .islandFont(IslandTheme.Typography.caption)
                             .foregroundStyle(IslandTheme.Text.secondary)
                             .lineLimit(1)
                     }
@@ -103,7 +103,7 @@ struct IslandQueueRow: View {
                 Spacer(minLength: 0)
                 if let duration = Self.durationText(item.duration) {
                     Text(verbatim: duration)
-                        .font(IslandTheme.Typography.time)
+                        .islandFont(IslandTheme.Typography.time)
                         .foregroundStyle(IslandTheme.Text.tertiary)
                         .lineLimit(1)
                         .fixedSize()
@@ -134,7 +134,7 @@ struct IslandQueueRow: View {
                 ZStack {
                     Rectangle().fill(IslandTheme.Surface.fill)
                     Image(systemName: isPlayable && hovering ? "play.fill" : "music.note")
-                        .font(.system(size: 11, weight: .semibold))
+                        .islandFont(IslandTheme.Typography.smallStrong)
                         .foregroundStyle(IslandTheme.Text.tertiary)
                 }
             }

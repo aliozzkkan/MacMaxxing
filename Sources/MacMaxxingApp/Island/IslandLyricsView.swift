@@ -13,7 +13,7 @@ struct IslandLyricsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(verbatim: L10n.tr("Sözler"))
-                .font(IslandTheme.Typography.headline)
+                .islandFont(IslandTheme.Typography.headline)
                 .foregroundStyle(IslandTheme.Text.primary)
                 .frame(height: 16)
             content
@@ -29,19 +29,19 @@ struct IslandLyricsView: View {
             HStack(spacing: 8) {
                 ProgressView().controlSize(.small)
                 Text(verbatim: L10n.tr("Sözler yükleniyor"))
-                    .font(IslandTheme.Typography.body)
+                    .islandFont(IslandTheme.Typography.body)
                     .foregroundStyle(IslandTheme.Text.secondary)
             }
         case .content(.notFound):
             Text(verbatim: L10n.tr("Söz bulunamadı"))
-                .font(IslandTheme.Typography.body)
+                .islandFont(IslandTheme.Typography.body)
                 .foregroundStyle(IslandTheme.Text.secondary)
         case .content(.plain(let lines)):
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 4) {
                     ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
                         Text(verbatim: line.isEmpty ? " " : line)
-                            .font(IslandTheme.Typography.body)
+                            .islandFont(IslandTheme.Typography.body)
                             .foregroundStyle(IslandTheme.Text.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -105,6 +105,6 @@ struct SyncedLyricsList: View {
                 startPoint: .top, endPoint: .bottom
             )
         )
-        .animation(reduceMotion ? nil : .easeInOut(duration: 0.3), value: currentIndex)
+        .animation(IslandMotion.trackChange, value: currentIndex)
     }
 }
