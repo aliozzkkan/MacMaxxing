@@ -22,6 +22,7 @@ final class ScreenRecorderSettingsModel: ObservableObject {
     @Published private(set) var hotkey: Hotkey?
     @Published var hotkeyFailed = false
     var onHotkeyChanged: () -> Void = {}
+    private var shortcutObserver: ShortcutChangeObserver?
 
     let store: FeatureDefaults
 
@@ -33,6 +34,11 @@ final class ScreenRecorderSettingsModel: ObservableObject {
         folder = store.string("folder").map { URL(fileURLWithPath: $0, isDirectory: true) }
             ?? ScreenRecordingFileNamer.defaultDirectory
         hotkey = store.value(Self.hotkeyKey, as: StoredHotkey.self)?.hotkey
+        shortcutObserver = ShortcutChangeObserver(ids: [ScreenRecorderFeature.featureID]) { [weak self] in
+            guard let self else { return }
+            self.hotkey = self.store.value(Self.hotkeyKey, as: StoredHotkey.self)?.hotkey
+            self.onHotkeyChanged()
+        }
     }
 
     func setHotkey(_ value: Hotkey?) {

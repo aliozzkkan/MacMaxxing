@@ -13,12 +13,18 @@ final class ActionRingSettingsModel: ObservableObject {
     let store: ActionRingStore
     var commands: () -> [PaletteCommand] = { [] }
     var onHotkeyChanged: () -> Void = {}
+    private var shortcutObserver: ShortcutChangeObserver?
 
     init(store: ActionRingStore) {
         self.store = store
         hotkey = store.hotkey
         slotIDs = store.slotIDs
         pinOnTap = store.pinOnTap
+        shortcutObserver = ShortcutChangeObserver(ids: [ActionRingFeature.hotkeyID]) { [weak self] in
+            guard let self else { return }
+            self.hotkey = self.store.hotkey
+            self.onHotkeyChanged()
+        }
     }
 
     func reload() {

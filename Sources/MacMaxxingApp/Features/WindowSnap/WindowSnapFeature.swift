@@ -20,10 +20,17 @@ final class WindowSnapSettingsModel: ObservableObject {
     let store: FeatureDefaults
     var onHotkeysChanged: () -> Void = {}
     var onDragChanged: () -> Void = {}
+    private var shortcutObserver: ShortcutChangeObserver?
 
     init(store: FeatureDefaults) {
         self.store = store
+        WindowSnapHotkeys.migrateLegacyDefaults(store: store)
         reload()
+        shortcutObserver = ShortcutChangeObserver(matching: { $0.hasPrefix("window-snap.") }) { [weak self] in
+            guard let self else { return }
+            self.reload()
+            self.onHotkeysChanged()
+        }
     }
 
     func reload() {

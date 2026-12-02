@@ -22,6 +22,7 @@ final class DictationSettingsModel: ObservableObject {
     @Published var hotkeyFailed = false
     @Published private(set) var languages: [DictationLanguageOption] = []
     var onHotkeyChanged: () -> Void = {}
+    private var shortcutObserver: ShortcutChangeObserver?
 
     init(store: FeatureDefaults) {
         self.store = store
@@ -34,6 +35,17 @@ final class DictationSettingsModel: ObservableObject {
         hotkey = store.contains(Self.hotkeyKey)
             ? store.value(Self.hotkeyKey, as: StoredHotkey.self)?.hotkey
             : Self.defaultHotkey
+        shortcutObserver = ShortcutChangeObserver(ids: [DictationFeature.featureID]) { [weak self] in
+            self?.reloadHotkeyFromStore()
+        }
+    }
+
+    /// Kısayollar sayfasında değiştirilen değeri depodan okur (tek doğruluk kaynağı).
+    func reloadHotkeyFromStore() {
+        hotkey = store.contains(Self.hotkeyKey)
+            ? store.value(Self.hotkeyKey, as: StoredHotkey.self)?.hotkey
+            : Self.defaultHotkey
+        onHotkeyChanged()
     }
 
     func setHotkey(_ value: Hotkey?) {

@@ -1,5 +1,6 @@
 import AppKit
 import Carbon
+import Combine
 import MacMaxxingCore
 
 /// Uygulamanın tüm genel kısayollarının tek listesi. Her giriş, `GlobalHotkeyCenter` kimliğini, kaydın
@@ -32,6 +33,22 @@ struct ShortcutAction: Identifiable, Equatable {
 @MainActor
 enum ShortcutRegistry {
     static let paletteID = CommandPaletteController.hotkeyID
+
+    /// `set` ve `reset` bir kaydı değiştirdiğinde yayınlanır; `userInfo["id"]` eylem kimliğidir.
+    /// Kısayol sayfası dışında kayıtlı özellikler ve ayar kartları bunu dinleyip depodan yeniden okur.
+    static let didChangeNotification = Notification.Name("MacMaxxing.ShortcutRegistry.didChange")
+
+    static var changes: NotificationCenter.Publisher {
+        NotificationCenter.default.publisher(for: didChangeNotification)
+    }
+
+    static func changedID(_ notification: Notification) -> String? {
+        notification.userInfo?["id"] as? String
+    }
+
+    private static func announce(_ id: String) {
+        NotificationCenter.default.post(name: didChangeNotification, object: nil, userInfo: ["id": id])
+    }
 
     static func actions() -> [ShortcutAction] {
         var list: [ShortcutAction] = [
@@ -106,6 +123,7 @@ enum ShortcutRegistry {
             return CommandPaletteHotkeyModel.shared.hotkey
         case .stored(let featureID, let key):
             let store = FeatureDefaults(featureID: featureID, defaults: defaults)
+            if featureID == "window-snap" { WindowSnapHotkeys.migrateLegacyDefaults(store: store) }
             if let stored: StoredHotkey = store.value(key) { return stored.hotkey }
             return action.defaultHotkey
         case .plain(let featureID, let key, let clearedKey):
@@ -124,6 +142,7 @@ enum ShortcutRegistry {
         switch action.storage {
         case .palette:
             CommandPaletteHotkeyModel.shared.set(hotkey)
+            announce(action.id)
             return hotkey == nil ? .cleared : .applied
         case .stored(let featureID, let key):
             FeatureDefaults(featureID: featureID, defaults: defaults).setValue(StoredHotkey(hotkey: hotkey), for: key)
@@ -132,13 +151,16 @@ enum ShortcutRegistry {
             if let clearedKey { store.set(hotkey == nil, for: clearedKey) }
             store.setValue(hotkey, for: key)
         }
-        return center.rebind(id: action.id, to: hotkey)
+        let result = center.rebind(id: action.id, to: hotkey)
+        announce(action.id)
+        return result
     }
 
     static func reset(_ action: ShortcutAction, defaults: UserDefaults = .standard, center: GlobalHotkeyCenter = .shared) {
         switch action.storage {
         case .palette:
             CommandPaletteHotkeyModel.shared.reset()
+            announce(action.id)
             return
         case .stored(let featureID, let key):
             FeatureDefaults(featureID: featureID, defaults: defaults).remove(key)
@@ -148,6 +170,24 @@ enum ShortcutRegistry {
             if let clearedKey { store.remove(clearedKey) }
         }
         _ = center.rebind(id: action.id, to: action.defaultHotkey)
+        announce(action.id)
+    }
+}
+
+/// Bir özelliğin kendi kısayol kimliklerindeki kayıt değişikliklerini dinler (tek doğruluk kaynağı depodur).
+@MainActor
+final class ShortcutChangeObserver {
+    private var subscription: AnyCancellable?
+
+    init(matching: @escaping @Sendable (String) -> Bool, handler: @escaping @MainActor () -> Void) {
+        subscription = ShortcutRegistry.changes.sink { note in
+            guard let id = note.userInfo?["id"] as? String, matching(id) else { return }
+            MainActor.assumeIsolated { handler() }
+        }
+    }
+
+    convenience init(ids: Set<String>, handler: @escaping @MainActor () -> Void) {
+        self.init(matching: { ids.contains($0) }, handler: handler)
     }
 }
 

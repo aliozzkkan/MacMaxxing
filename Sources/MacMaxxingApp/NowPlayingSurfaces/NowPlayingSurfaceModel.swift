@@ -23,6 +23,8 @@ final class NowPlayingSurfaceModel: ObservableObject {
     @Published private(set) var snapshot: NowPlayingSnapshot?
     @Published private(set) var artwork: NSImage?
     @Published var size: FloatingPlayerSize
+    /// Yüzeyin bulunduğu ekran için seçilmiş cam türü (`nil` = standart oynatıcı camı).
+    @Published var displayGlassMaterial: LiquidGlassMaterial?
     /// Geniş boyuttaki söz görünümü; önbellek ve istekler adayla paylaşılır.
     let lyrics: LyricsLoader
     /// `snapshot` en son ne zaman alındı (çalma konumunu ilerletmek için).
@@ -79,6 +81,37 @@ final class NowPlayingSurfaceModel: ObservableObject {
 /// Pencerenin arkasını bulanıklaştıran gerçek cam. Üst katmanlarda opaklık/bulanıklık/grup olmamalı.
 struct NowPlayingGlassBackground: View {
     let cornerRadius: CGFloat
+    /// Ekran başına cam türü; `nil` standart cam.
+    var displayMaterial: LiquidGlassMaterial?
 
-    var body: some View { GlassBackdropView(role: .rounded(cornerRadius: cornerRadius)) }
+    var body: some View {
+        switch NowPlayingGlassVariant.resolve(displayMaterial: displayMaterial) {
+        case .standard:
+            GlassBackdropView(role: .rounded(cornerRadius: cornerRadius))
+        case .clear:
+            GlassBackdropView(role: .thin)
+                .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+        case .solid:
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous).fill(GlassBackdrop.solidColor(isLight: false))
+        }
+    }
+}
+
+/// Oynatıcı yüzeylerinde ekran başına cam türünün karşılığı.
+enum NowPlayingGlassVariant: Equatable {
+    case standard, clear, solid
+
+    static func resolve(displayMaterial: LiquidGlassMaterial?) -> NowPlayingGlassVariant {
+        switch displayMaterial {
+        case nil, .deep?: return .standard
+        case .clear?: return .clear
+        case .solid?: return .solid
+        }
+    }
+
+    /// Ekranın cam türü (Ayarlar > Ekranlar); ekran bilinmiyorsa `nil`.
+    @MainActor
+    static func displayMaterial(on screen: NSScreen?, preferences: IslandScreenPreferences = .shared) -> LiquidGlassMaterial? {
+        screen.flatMap { preferences.settings(for: IslandScreenResolver.displayID(of: $0)).glassMaterial }
+    }
 }

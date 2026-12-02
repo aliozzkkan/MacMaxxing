@@ -219,6 +219,30 @@ enum WindowSnapZones {
 enum WindowSnapHotkeys {
     private static let mods = UInt32(controlKey | optionKey)
     private static let withCommand = UInt32(controlKey | optionKey | cmdKey)
+    /// Üçte bir ve üçte iki yerleşimleri ⌃⌥⇧ kullanır; ⌃⌥D/E/T sırasıyla dikte, emoji seçici ve hızlı terminalin varsayılanıdır.
+    private static let withShift = UInt32(controlKey | optionKey | shiftKey)
+
+    /// Eski varsayılanlar (⌃⌥ + tuş); yalnızca taşıma için tutulur.
+    static let legacyDefaults: [WindowSnapAction: Hotkey] = [
+        .leftThird: Hotkey(keyCode: UInt32(kVK_ANSI_D), modifiers: mods),
+        .centerThird: Hotkey(keyCode: UInt32(kVK_ANSI_F), modifiers: mods),
+        .rightThird: Hotkey(keyCode: UInt32(kVK_ANSI_G), modifiers: mods),
+        .leftTwoThirds: Hotkey(keyCode: UInt32(kVK_ANSI_E), modifiers: mods),
+        .rightTwoThirds: Hotkey(keyCode: UInt32(kVK_ANSI_T), modifiers: mods)
+    ]
+
+    static let migrationFlagKey = "hotkeyDefaultsMigrated.v1"
+
+    /// Kaydı eski varsayılana eşit olanları (kullanıcı özelleştirmemiş) siler; böylece yeni varsayılan geçerli olur.
+    /// Özelleştirilmiş değerlere dokunmaz. Bir kez çalışır.
+    static func migrateLegacyDefaults(store: FeatureDefaults) {
+        guard !store.bool(migrationFlagKey) else { return }
+        for (action, legacy) in legacyDefaults {
+            let key = "hotkey.\(action.rawValue)"
+            if let stored: StoredHotkey = store.value(key), stored.hotkey == legacy { store.remove(key) }
+        }
+        store.set(true, for: migrationFlagKey)
+    }
 
     static let defaults: [WindowSnapAction: Hotkey] = [
         .leftHalf: Hotkey(keyCode: UInt32(kVK_LeftArrow), modifiers: mods),
@@ -229,11 +253,11 @@ enum WindowSnapHotkeys {
         .topRightQuarter: Hotkey(keyCode: UInt32(kVK_ANSI_I), modifiers: mods),
         .bottomLeftQuarter: Hotkey(keyCode: UInt32(kVK_ANSI_J), modifiers: mods),
         .bottomRightQuarter: Hotkey(keyCode: UInt32(kVK_ANSI_K), modifiers: mods),
-        .leftThird: Hotkey(keyCode: UInt32(kVK_ANSI_D), modifiers: mods),
-        .centerThird: Hotkey(keyCode: UInt32(kVK_ANSI_F), modifiers: mods),
-        .rightThird: Hotkey(keyCode: UInt32(kVK_ANSI_G), modifiers: mods),
-        .leftTwoThirds: Hotkey(keyCode: UInt32(kVK_ANSI_E), modifiers: mods),
-        .rightTwoThirds: Hotkey(keyCode: UInt32(kVK_ANSI_T), modifiers: mods),
+        .leftThird: Hotkey(keyCode: UInt32(kVK_ANSI_D), modifiers: withShift),
+        .centerThird: Hotkey(keyCode: UInt32(kVK_ANSI_F), modifiers: withShift),
+        .rightThird: Hotkey(keyCode: UInt32(kVK_ANSI_G), modifiers: withShift),
+        .leftTwoThirds: Hotkey(keyCode: UInt32(kVK_ANSI_E), modifiers: withShift),
+        .rightTwoThirds: Hotkey(keyCode: UInt32(kVK_ANSI_T), modifiers: withShift),
         .maximize: Hotkey(keyCode: UInt32(kVK_Return), modifiers: mods),
         .center: Hotkey(keyCode: UInt32(kVK_ANSI_C), modifiers: mods),
         .restore: Hotkey(keyCode: UInt32(kVK_Delete), modifiers: mods),

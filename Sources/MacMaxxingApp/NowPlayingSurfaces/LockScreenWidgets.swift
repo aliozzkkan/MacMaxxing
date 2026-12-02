@@ -609,5 +609,6 @@ struct LockScreenPlayerRootView: View {
             }
         }
         .frame(width: size.width, height: size.height, alignment: .top)
+        .islandThemed(maxScale: NowPlayingSurfaceTextScale.maxScale)
     }
 }

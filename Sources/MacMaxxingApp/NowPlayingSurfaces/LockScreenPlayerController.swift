@@ -133,6 +133,11 @@ final class LockScreenPlayerController {
         }
     }
 
+    /// Panelin oturduğu ekran (kilit ekranı paneli ekran çerçevesinden konumlanır).
+    private func screen(matching frame: CGRect) -> NSScreen? {
+        NSScreen.screens.first { $0.frame.contains(CGPoint(x: frame.midX, y: frame.midY)) } ?? NSScreen.main
+    }
+
     private func panelFrame(size: CGSize) -> CGRect? {
         guard let screen = screenFrame() else { return nil }
         return CGRect(x: screen.midX - size.width / 2, y: screen.minY + 140, width: size.width, height: size.height)
@@ -171,6 +176,7 @@ final class LockScreenPlayerController {
         hosting.frame = NSRect(origin: .zero, size: size)
         panel.contentView = hosting
         panel.setFrame(frame, display: false)
+        model.displayGlassMaterial = NowPlayingGlassVariant.displayMaterial(on: screen(matching: frame))
         panel.orderFrontRegardless()
 
         guard let session = SkyLightSpaceSession(functions: functions, windowNumber: panel.windowNumber) else {

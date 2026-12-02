@@ -12,6 +12,7 @@ final class FloatingPlayerController {
     private let visibleFrames: () -> [CGRect]
     private var panel: NSPanel?
     private var moveObserver: NSObjectProtocol?
+    private var screenPreferencesObserver: NSObjectProtocol?
     private(set) var isEnabled = false
 
     init(
@@ -107,10 +108,23 @@ final class FloatingPlayerController {
             MainActor.assumeIsolated {
                 guard let self, let panel = self.panel, panel.isVisible else { return }
                 self.store.origin = panel.frame.origin
+                self.refreshDisplayGlass()
             }
         }
+        screenPreferencesObserver = NotificationCenter.default.addObserver(
+            forName: IslandScreenPreferences.didChange, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.refreshDisplayGlass() }
+        }
         self.panel = panel
+        refreshDisplayGlass()
         return panel
+    }
+
+    /// Penceredeki ekranın cam türünü modele yazar (ekran değişince ve tercih değişince).
+    func refreshDisplayGlass() {
+        let material = NowPlayingGlassVariant.displayMaterial(on: panel?.screen)
+        if model.displayGlassMaterial != material { model.displayGlassMaterial = material }
     }
 }
 
@@ -128,5 +142,6 @@ private struct FloatingPlayerRootView: View {
             isInteractive: true,
             onSelectSize: onSelectSize
         )
+        .islandThemed(maxScale: NowPlayingSurfaceTextScale.maxScale)
     }
 }

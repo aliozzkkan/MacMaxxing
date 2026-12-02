@@ -285,13 +285,18 @@ final class IslandCustomizationTests: LocalizedTestCase {
                    CallControlsFeature.hotkeyID, QuickTerminalFeature.featureID, DictationFeature.featureID] {
             XCTAssertTrue(actions.contains { $0.id == id }, id)
         }
-        // Varsayılan atamalarda var olan çakışmalar çakışma denetimiyle bulunabilmeli (sayfa bunları uyarır).
+        // Hiçbir varsayılan kısayol başka bir eylemle aynı olmamalı.
+        var seen: [String: String] = [:]
+        for action in actions {
+            guard let hotkey = action.defaultHotkey else { continue }
+            let signature = "\(hotkey.keyCode)-\(hotkey.modifiers)"
+            XCTAssertNil(seen[signature], "\(action.id) varsayılanı \(seen[signature] ?? "") ile çakışıyor (\(hotkey.displayString))")
+            seen[signature] = action.id
+            XCTAssertNil(ShortcutConflicts.systemShortcut(matching: hotkey), "\(action.id) varsayılanı sistem kısayolu")
+        }
+        let emoji = PaletteEmojiFeature.defaultHotkey
         let defaultsOnly = Dictionary(uniqueKeysWithValues: actions.compactMap { action in action.defaultHotkey.map { (action.id, $0) } })
-        let emoji = Hotkey(keyCode: UInt32(kVK_ANSI_E), modifiers: UInt32(controlKey | optionKey))
-        XCTAssertEqual(
-            Set(ShortcutConflicts.duplicates(of: emoji, excluding: "", in: defaultsOnly)),
-            [PaletteEmojiFeature.hotkeyID, "window-snap.leftTwoThirds"]
-        )
+        XCTAssertEqual(ShortcutConflicts.duplicates(of: emoji, excluding: "", in: defaultsOnly), [PaletteEmojiFeature.hotkeyID])
     }
 
     func testShortcutSetResetAndRebindKeepTheAction() throws {
@@ -387,5 +392,64 @@ final class IslandCustomizationTests: LocalizedTestCase {
         XCTAssertEqual(LiquidGlassPanelBackground.tint(.deep, isLight: false), Color.black.opacity(0.7))
         XCTAssertEqual(LiquidGlassPanelBackground.tint(.deep, isLight: false, intensity: 0), Color.black.opacity(0))
         XCTAssertEqual(LiquidGlassPanelBackground.tint(.deep, isLight: false, intensity: 1.5), Color.black.opacity(1))
+    }
+
+    func testWindowSnapLegacyThirdsDefaultsMigrateOnlyWhenUncustomized() {
+        let defaults = InMemoryTestDefaults(suiteName: UUID().uuidString)!
+        let store = FeatureDefaults(featureID: "window-snap", defaults: defaults)
+        let legacy = WindowSnapHotkeys.legacyDefaults
+        store.setValue(StoredHotkey(hotkey: legacy[.leftThird]), for: "hotkey.leftThird")
+        let custom = Hotkey(keyCode: UInt32(kVK_ANSI_Q), modifiers: UInt32(controlKey))
+        store.setValue(StoredHotkey(hotkey: custom), for: "hotkey.rightThird")
+        store.setValue(StoredHotkey(hotkey: nil), for: "hotkey.leftTwoThirds")
+
+        WindowSnapHotkeys.migrateLegacyDefaults(store: store)
+        XCTAssertFalse(store.contains("hotkey.leftThird"))
+        XCTAssertEqual((store.value("hotkey.rightThird") as StoredHotkey?)?.hotkey, custom)
+        XCTAssertTrue(store.contains("hotkey.leftTwoThirds"), "bilerek temizlenen kayıt korunur")
+
+        let action = ShortcutRegistry.actions().first { $0.id == WindowSnapFeature.hotkeyID(.leftThird) }!
+        XCTAssertEqual(ShortcutRegistry.current(action, defaults: defaults), WindowSnapHotkeys.defaults[.leftThird])
+        XCTAssertNotEqual(WindowSnapHotkeys.defaults[.leftThird], legacy[.leftThird])
+
+        // Bir kez çalışır: sonradan eski değeri bilerek seçen kullanıcıya dokunulmaz.
+        store.setValue(StoredHotkey(hotkey: legacy[.leftThird]), for: "hotkey.leftThird")
+        WindowSnapHotkeys.migrateLegacyDefaults(store: store)
+        XCTAssertTrue(store.contains("hotkey.leftThird"))
+    }
+
+    func testShortcutsPageChangesReachFeatureModelsImmediately() throws {
+        let defaults = InMemoryTestDefaults(suiteName: UUID().uuidString)!
+        let center = GlobalHotkeyCenter(registrar: NoopHotkeyRegistrar())
+        let model = DictationSettingsModel(store: FeatureDefaults(featureID: DictationFeature.featureID, defaults: defaults))
+        var rebinds = 0
+        model.onHotkeyChanged = { rebinds += 1 }
+        XCTAssertEqual(model.hotkey, DictationSettingsModel.defaultHotkey)
+
+        let action = try XCTUnwrap(ShortcutRegistry.actions().first { $0.id == DictationFeature.featureID })
+        let replacement = Hotkey(keyCode: UInt32(kVK_ANSI_Y), modifiers: UInt32(controlKey | optionKey))
+        ShortcutRegistry.set(replacement, for: action, defaults: defaults, center: center)
+        XCTAssertEqual(model.hotkey, replacement)
+        XCTAssertEqual(rebinds, 1)
+
+        ShortcutRegistry.set(nil, for: action, defaults: defaults, center: center)
+        XCTAssertNil(model.hotkey)
+        ShortcutRegistry.reset(action, defaults: defaults, center: center)
+        XCTAssertEqual(model.hotkey, DictationSettingsModel.defaultHotkey)
+
+        // Başka bir eylemin değişikliği bu modeli etkilemez.
+        let before = rebinds
+        let ring = try XCTUnwrap(ShortcutRegistry.actions().first { $0.id == ActionRingFeature.hotkeyID })
+        ShortcutRegistry.set(replacement, for: ring, defaults: defaults, center: center)
+        XCTAssertEqual(rebinds, before)
+    }
+
+    func testWindowSnapModelFollowsShortcutRegistryChanges() throws {
+        let defaults = InMemoryTestDefaults(suiteName: UUID().uuidString)!
+        let model = WindowSnapSettingsModel(store: FeatureDefaults(featureID: "window-snap", defaults: defaults))
+        let action = try XCTUnwrap(ShortcutRegistry.actions().first { $0.id == WindowSnapFeature.hotkeyID(.center) })
+        let replacement = Hotkey(keyCode: UInt32(kVK_ANSI_Y), modifiers: UInt32(controlKey | optionKey))
+        ShortcutRegistry.set(replacement, for: action, defaults: defaults, center: GlobalHotkeyCenter(registrar: NoopHotkeyRegistrar()))
+        XCTAssertEqual(model.hotkeys[.center], replacement)
     }
 }

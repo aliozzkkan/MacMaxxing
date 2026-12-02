@@ -154,6 +154,7 @@ struct LiveActivityPillView: View {
             onHover: { model.isHovering = $0 },
             onHoverSide: { if model.hoveredSide != $0 { model.hoveredSide = $0 } }
         )
+        .islandThemed(maxScale: NowPlayingSurfaceTextScale.maxScale)
     }
 }
 

@@ -19,7 +19,7 @@ struct NowPlayingGlassPlayerView: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            NowPlayingGlassBackground(cornerRadius: Self.cornerRadius)
+            NowPlayingGlassBackground(cornerRadius: Self.cornerRadius, displayMaterial: model.displayGlassMaterial)
             Color.black.opacity(0.22)
             content
         }
@@ -42,7 +42,7 @@ struct NowPlayingGlassPlayerView: View {
     }
 
     @ViewBuilder
-    private var content: some View {
+    var content: some View {
         switch size {
         case .mini: miniContent
         case .player: playerContent

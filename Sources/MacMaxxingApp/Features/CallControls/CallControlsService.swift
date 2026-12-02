@@ -16,6 +16,7 @@ final class CallControlsSettingsModel: ObservableObject {
     @Published var hotkeyFailed = false
     var onChanged: () -> Void = {}
     var onHotkeyChanged: () -> Void = {}
+    private var shortcutObserver: ShortcutChangeObserver?
 
     let store: FeatureDefaults
 
@@ -26,6 +27,11 @@ final class CallControlsSettingsModel: ObservableObject {
         autoUnmute = store.bool("autoUnmute", default: true)
         remindWhenMuted = store.bool("remindWhenMuted", default: true)
         hotkey = store.value(Self.hotkeyKey, as: StoredHotkey.self)?.hotkey
+        shortcutObserver = ShortcutChangeObserver(ids: [CallControlsFeature.hotkeyID]) { [weak self] in
+            guard let self else { return }
+            self.hotkey = self.store.value(Self.hotkeyKey, as: StoredHotkey.self)?.hotkey
+            self.onHotkeyChanged()
+        }
     }
 
     func isEnabled(_ appID: String) -> Bool { enabledApps.contains(appID) }

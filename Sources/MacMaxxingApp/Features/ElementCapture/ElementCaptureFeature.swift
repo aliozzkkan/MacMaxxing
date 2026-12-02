@@ -14,10 +14,16 @@ final class ElementCaptureSettingsModel: ObservableObject {
 
     let store: FeatureDefaults
     var onHotkeyChanged: () -> Void = {}
+    private var shortcutObserver: ShortcutChangeObserver?
 
     init(store: FeatureDefaults) {
         self.store = store
         reload()
+        shortcutObserver = ShortcutChangeObserver(ids: [ElementCaptureFeature.hotkeyID]) { [weak self] in
+            guard let self else { return }
+            self.hotkey = (self.store.value("hotkey") as StoredHotkey?)?.hotkey
+            self.onHotkeyChanged()
+        }
     }
 
     func reload() {

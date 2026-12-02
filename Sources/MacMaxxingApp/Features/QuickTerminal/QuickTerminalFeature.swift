@@ -147,7 +147,13 @@ private struct QuickTerminalSettingsView: View {
                 Button(L10n.tr("Geçmişi temizle"), action: onClearHistory)
             }
         }
+        .onReceive(ShortcutRegistry.changes) { note in
+            if ShortcutRegistry.changedID(note) == QuickTerminalFeature.featureID {
+                hotkey = QuickTerminalFeature.hotkey(in: store)
+            }
+        }
         .onChange(of: hotkey) { _, value in
+            guard value != QuickTerminalFeature.hotkey(in: store) else { return }
             store.setValue(value, for: QuickTerminalFeature.hotkeyKey)
             store.set(value == nil, for: QuickTerminalFeature.hotkeyClearedKey)
             onHotkeyChange()

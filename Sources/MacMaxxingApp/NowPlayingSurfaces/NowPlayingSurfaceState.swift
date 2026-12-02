@@ -138,3 +138,8 @@ enum FloatingPlayerPlacement {
         return result
     }
 }
+
+/// Yüzen ve kilit ekranı oynatıcısı sabit pencere boyutundadır; "Arayüz metin boyutu" bu üst sınıra kadar uygulanır.
+enum NowPlayingSurfaceTextScale {
+    static let maxScale: CGFloat = IslandTextSize.large.scale
+}

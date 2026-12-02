@@ -114,7 +114,13 @@ private struct MenuBarCenterSettingsView: View {
         .onChange(of: click) { _, value in settings.clickAction = value }
         .onChange(of: preset) { _, value in settings.preset = value }
         .onChange(of: custom) { _, value in settings.customTiles = value }
+        .onReceive(ShortcutRegistry.changes) { note in
+            if ShortcutRegistry.changedID(note) == MenuBarCenterFeature.featureID {
+                hotkey = settings.store.value(MenuBarCenterSettings.hotkeyKey, as: Hotkey.self)
+            }
+        }
         .onChange(of: hotkey) { _, value in
+            guard value != settings.store.value(MenuBarCenterSettings.hotkeyKey, as: Hotkey.self) else { return }
             settings.store.setValue(value, for: MenuBarCenterSettings.hotkeyKey)
             onHotkeyChange()
         }

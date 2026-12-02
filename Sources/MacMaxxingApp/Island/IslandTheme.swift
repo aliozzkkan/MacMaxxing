@@ -176,6 +176,13 @@ enum IslandTextSize: String, CaseIterable, Identifiable {
         }
     }
 
+    /// Kayıtlı değerden ölçek; `maxScale` sabit boyutlu yüzeylerde taşmayı önler.
+    static func scale(forRawValue raw: String?, maxScale: CGFloat? = nil) -> CGFloat {
+        let value = (raw.flatMap(IslandTextSize.init(rawValue:)) ?? .normal).scale
+        guard let maxScale else { return value }
+        return min(value, maxScale)
+    }
+
     static func stored(in defaults: UserDefaults = .standard) -> IslandTextSize {
         defaults.string(forKey: defaultsKey).flatMap(IslandTextSize.init(rawValue:)) ?? .normal
     }
@@ -204,10 +211,12 @@ private struct IslandFontModifier: ViewModifier {
 /// Ada köküne uygulanır: kullanıcı metin boyutunu ortama yazar (değişince canlı güncellenir).
 private struct IslandThemed: ViewModifier {
     @AppStorage(IslandTextSize.defaultsKey) private var rawSize = IslandTextSize.normal.rawValue
+    /// Sabit boyutlu pencereler için üst sınır; `nil` sınırsız.
+    var maxScale: CGFloat?
 
     func body(content: Content) -> some View {
         content
-            .environment(\.islandTextScale, (IslandTextSize(rawValue: rawSize) ?? .normal).scale)
+            .environment(\.islandTextScale, IslandTextSize.scale(forRawValue: rawSize, maxScale: maxScale))
             .modifier(IslandAccentProvider())
     }
 }
@@ -221,6 +230,11 @@ extension View {
     /// Ada ve dashboard köklerinde bir kez çağrılır (metin boyutu ortamı).
     func islandThemed() -> some View {
         modifier(IslandThemed())
+    }
+
+    /// Sabit pencere boyutlu yüzeyler (yüzen oynatıcı, kilit ekranı, canlı etkinlik hapı): ölçek `maxScale` ile sınırlanır.
+    func islandThemed(maxScale: CGFloat) -> some View {
+        modifier(IslandThemed(maxScale: maxScale))
     }
 }
 

@@ -116,7 +116,13 @@ private struct FloatingShelfSettingsView: View {
             store.set(value.rawValue, for: FloatingShelfFeature.sensitivityKey)
             onSensitivityChange()
         }
+        .onReceive(ShortcutRegistry.changes) { note in
+            if ShortcutRegistry.changedID(note) == FloatingShelfFeature.featureID {
+                hotkey = store.value(FloatingShelfFeature.hotkeyKey, as: Hotkey.self)
+            }
+        }
         .onChange(of: hotkey) { _, value in
+            guard value != store.value(FloatingShelfFeature.hotkeyKey, as: Hotkey.self) else { return }
             store.setValue(value, for: FloatingShelfFeature.hotkeyKey)
             onHotkeyChange()
         }

@@ -159,5 +159,8 @@ private struct EmojiSettingsView: View {
             }
         }
         .onAppear { recentCount = feature.recents.count; hotkey = feature.pickerHotkey }
+        .onReceive(ShortcutRegistry.changes) { note in
+            if ShortcutRegistry.changedID(note) == PaletteEmojiFeature.hotkeyID { hotkey = feature.pickerHotkey }
+        }
     }
 }

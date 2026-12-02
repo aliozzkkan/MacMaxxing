@@ -229,7 +229,13 @@ private struct MenuBarOrganizerSettingsView: View {
         .onChange(of: autoCollapse) { _, value in store.set(value, for: MenuBarOrganizerFeature.autoCollapseKey); onChange() }
         .onChange(of: hover) { _, value in store.set(value, for: MenuBarOrganizerFeature.hoverKey); onChange() }
         .onChange(of: startHidden) { _, value in store.set(value, for: MenuBarOrganizerFeature.startHiddenKey) }
+        .onReceive(ShortcutRegistry.changes) { note in
+            if ShortcutRegistry.changedID(note) == MenuBarOrganizerFeature.featureID {
+                hotkey = store.value(MenuBarOrganizerFeature.hotkeyKey, as: Hotkey.self)
+            }
+        }
         .onChange(of: hotkey) { _, value in
+            guard value != store.value(MenuBarOrganizerFeature.hotkeyKey, as: Hotkey.self) else { return }
             store.setValue(value, for: MenuBarOrganizerFeature.hotkeyKey)
             onHotkeyChange()
         }
