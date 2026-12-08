@@ -22,7 +22,8 @@ final class WidgetDeveloperSession: ObservableObject {
     private let makeWatcher: WatcherFactory
     private var watcher: WidgetFolderWatcher?
     private var generation = 0
-    private var reloadRunning = false
+    /// The run in progress; a `reload()` that arrives meanwhile queues one more pass and awaits it.
+    private var reloadTask: Task<Void, Never>?
     private var reloadQueued = false
 
     static let folderLabel = WidgetPackageID(rawValue: "developer")
@@ -76,19 +77,26 @@ final class WidgetDeveloperSession: ObservableObject {
         generation += 1
     }
 
-    /// Check, then install and restart. Overlapping change bursts are coalesced into one more run.
+    /// Check, then install and restart. Overlapping change bursts are coalesced into one more run,
+    /// and every caller returns only after the run that covers its request has finished.
     func reload() async {
         guard let folder = attachedFolder, isEnabled() else { return }
-        if reloadRunning {
+        if let running = reloadTask {
             reloadQueued = true
+            await running.value
             return
         }
-        reloadRunning = true
-        defer { reloadRunning = false }
-        repeat {
-            reloadQueued = false
-            await runOnce(folder: folder, generation: generation)
-        } while reloadQueued && attachedFolder == folder
+        let task = Task { @MainActor [weak self] in
+            guard let self else { return }
+            repeat {
+                self.reloadQueued = false
+                await self.runOnce(folder: folder, generation: self.generation)
+            } while self.reloadQueued && self.attachedFolder == folder
+            // Cleared here, with no suspension after the last check, so no request slips in unseen.
+            self.reloadTask = nil
+        }
+        reloadTask = task
+        await task.value
     }
 
     private func runOnce(folder: URL, generation startedIn: Int) async {

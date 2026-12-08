@@ -166,10 +166,10 @@ HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTIO
 CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE
 OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-## Sparkle 2.9.6
+## Sparkle 2.10.1
 
 Güncellemeler için kullanılan Sparkle sürümü `Package.resolved` içinde sabittir.
-Kaynak: https://github.com/sparkle-project/Sparkle/tree/2.9.6
+Kaynak: https://github.com/sparkle-project/Sparkle/tree/2.10.1
 
 Ana lisans ve Sparkle içindeki ek bileşen bildirimlerinin tam kopyası
 [docs/licenses/Sparkle-LICENSE.txt](docs/licenses/Sparkle-LICENSE.txt) dosyasındadır.

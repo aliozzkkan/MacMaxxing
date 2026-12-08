@@ -12,7 +12,7 @@ available_identities="$(security find-identity -v -p codesigning 2>/dev/null)"
 for existing_app in "/Applications/MacMaxxing.app" "${1:-}"; do
     [[ -n "$existing_app" && -d "$existing_app" ]] || continue
     authority="$(codesign -dvv "$existing_app" 2>&1 | sed -n 's/^Authority=//p' | head -n 1)"
-    if [[ -n "$authority" ]] && printf '%s\n' "$available_identities" | grep -Fq "\"$authority\""; then
+    if [[ -n "$authority" ]] && grep -Fq "\"$authority\"" <<<"$available_identities"; then
         printf '%s\n' "$authority"
         exit 0
     fi

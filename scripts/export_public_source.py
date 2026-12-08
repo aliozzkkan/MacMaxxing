@@ -37,7 +37,7 @@ SELECT_XCODE = """      # Developed with Xcode 27; prefer it, otherwise use the 
           echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
           "$xcode/Contents/Developer/usr/bin/xcodebuild" -version
       - name: Cache SwiftPM and build products
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             .build
@@ -67,7 +67,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-""" + CHECKOUT + """      - run: shellcheck --severity=warning scripts/*.sh
+""" + CHECKOUT + """      # ShellCheck does not understand zsh, so the zsh catalog helpers are skipped.
+      - run: |
+          mapfile -t scripts < <(grep -L '^#!/bin/zsh' scripts/*.sh)
+          shellcheck --severity=warning "${scripts[@]}"
       - run: python3 scripts/check_swift_quality.py
       - run: python3 -m unittest discover -s scripts/tests
       - run: python3 scripts/extract_localizations.py --check

@@ -88,6 +88,7 @@ $RESOURCE_ACCESS_ENTITLEMENTS
 $NETWORK_GUARD_ENTITLEMENTS
 </dict></plist>
 EOF
+# shellcheck disable=SC2054 # the commas belong to one codesign option value
 ARGS=(--force --sign "$SIGN_IDENTITY" --entitlements "$ENTITLEMENTS" --preserve-metadata=identifier,requirements,flags,runtime)
 if [[ "$SIGN_IDENTITY" == Developer\ ID\ Application:* ]]; then ARGS+=(--timestamp); fi
 codesign "${ARGS[@]}" "$APP_PATH"

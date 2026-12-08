@@ -23,7 +23,8 @@ if [[ ! -x "$BIN_DIR/MacMaxxingNetworkGuard" ]]; then skip "MacMaxxingNetworkGua
 TEAM_ID="$(codesign -dv "$APP_PATH" 2>&1 | sed -n 's/^TeamIdentifier=//p' || true)"
 if [[ -z "$TEAM_ID" || "$TEAM_ID" == "not set" ]]; then skip "takım kimliği"; fi
 
-if ! APP_PROFILE="$(python3 "$ROOT_DIR/scripts/find_network_guard_profile.py" app "$TEAM_ID" "$SIGN_IDENTITY")"; then
+# The app profile only has to exist here; the app bundle itself is signed by the caller.
+if ! python3 "$ROOT_DIR/scripts/find_network_guard_profile.py" app "$TEAM_ID" "$SIGN_IDENTITY" >/dev/null; then
     skip "uygulama (system extension + ağ uzantısı) profili"
 fi
 if ! EXTENSION_PROFILE="$(python3 "$ROOT_DIR/scripts/find_network_guard_profile.py" extension "$TEAM_ID" "$SIGN_IDENTITY")"; then

@@ -18,7 +18,7 @@ while IFS= read -r path; do targets+=("$path"); done < <(
     # Only Mach-O files carry code signature flags; skip helper scripts such as the perl adapter.
     find "$APP_DIR/Contents/Resources/MediaRemoteAdapter" -type f -perm -u+x 2>/dev/null |
         while IFS= read -r candidate; do
-            if file -b "$candidate" | grep -q 'Mach-O'; then printf '%s\n' "$candidate"; fi
+            if grep -q 'Mach-O' <<<"$(file -b "$candidate")"; then printf '%s\n' "$candidate"; fi
         done
 )
 targets+=("$APP_DIR")

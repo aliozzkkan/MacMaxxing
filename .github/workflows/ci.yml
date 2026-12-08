@@ -13,7 +13,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - run: shellcheck --severity=warning scripts/*.sh
+      # ShellCheck does not understand zsh, so the zsh catalog helpers are skipped.
+      - run: |
+          mapfile -t scripts < <(grep -L '^#!/bin/zsh' scripts/*.sh)
+          shellcheck --severity=warning "${scripts[@]}"
       - run: python3 scripts/check_swift_quality.py
       - run: python3 -m unittest discover -s scripts/tests
       - run: python3 scripts/extract_localizations.py --check
@@ -35,7 +38,7 @@ jobs:
           echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
           "$xcode/Contents/Developer/usr/bin/xcodebuild" -version
       - name: Cache SwiftPM and build products
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             .build
@@ -65,7 +68,7 @@ jobs:
           echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
           "$xcode/Contents/Developer/usr/bin/xcodebuild" -version
       - name: Cache SwiftPM and build products
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             .build
@@ -91,7 +94,7 @@ jobs:
           echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
           "$xcode/Contents/Developer/usr/bin/xcodebuild" -version
       - name: Cache SwiftPM and build products
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             .build

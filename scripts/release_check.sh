@@ -89,7 +89,7 @@ if [[ ! -f "$FRAMEWORKS_DIR/Sparkle.framework/Sparkle" ]]; then
     exit 1
 fi
 
-if ! otool -L "$APP_DIR/Contents/MacOS/MacMaxxing" | grep -q '@rpath/Sparkle.framework'; then
+if ! grep -q '@rpath/Sparkle.framework' <<<"$(otool -L "$APP_DIR/Contents/MacOS/MacMaxxing")"; then
     echo "MacMaxxing executable is not linked to embedded Sparkle" >&2
     exit 1
 fi
