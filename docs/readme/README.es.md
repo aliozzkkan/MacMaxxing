@@ -41,6 +41,8 @@ brew install --cask aliozzkkan/tap/macmaxxing
 
 **DMG** — descarga la [última versión](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.3), ábrela y arrastra **MacMaxxing.app** a **Aplicaciones**. Las versiones están firmadas con Developer ID y notarizadas por Apple; la app se actualiza con Sparkle.
 
+> **Versión estable y `main`:** la versión estable es la **2.0.3** (etiqueta [`v2.0.3`](https://github.com/aliozzkkan/MacMaxxing/tree/v2.0.3)). `main` es la rama de desarrollo: ya incluye cambios que aún no se han publicado y que no se han probado todos en hardware real. Para compilar la app publicada desde el código fuente, usa `v2.0.3`.
+
 <details>
 <summary>Actualizar una instalación existente de Homebrew</summary>
 

@@ -41,6 +41,8 @@ brew install --cask aliozzkkan/tap/macmaxxing
 
 **DMG** — [son sürümü](https://github.com/aliozzkkan/homebrew-tap/releases/tag/v2.0.3) indir, aç ve **MacMaxxing.app** dosyasını **Uygulamalar** klasörüne sürükle. Sürümler Developer ID ile imzalı ve Apple noter onaylıdır; uygulama Sparkle ile kendini günceller.
 
+> **Kararlı sürüm ve `main`:** Kararlı sürüm **2.0.3**’tür (etiket [`v2.0.3`](https://github.com/aliozzkkan/MacMaxxing/tree/v2.0.3)). `main` geliştirme dalıdır; henüz yayınlanmamış ve hepsi gerçek cihazda denenmemiş değişiklikler içerir. Yayındaki uygulamayı kaynaktan derlemek için `v2.0.3` etiketini kullanın.
+
 <details>
 <summary>Mevcut Homebrew kurulumunu güncelleme</summary>
 
