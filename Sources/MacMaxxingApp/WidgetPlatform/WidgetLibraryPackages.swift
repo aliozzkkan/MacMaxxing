@@ -113,6 +113,7 @@ struct WidgetLibraryPackageItem: Equatable, Identifiable {
         catalog: WidgetCatalogSnapshot? = nil,
         offers: [WidgetUpdateOffer] = [],
         hostVersion: String = WidgetPackageStore.currentHostVersion,
+        languages: [String] = PackageWidgetLocale.currentLanguages,
         revocation: (WidgetPackageID, String) -> WidgetRevocation? = { _, _ in nil }
     ) -> [WidgetLibraryPackageItem] {
         var newest: [WidgetPackageID: WidgetCatalogEntry] = [:]
@@ -131,7 +132,7 @@ struct WidgetLibraryPackageItem: Equatable, Identifiable {
             return WidgetLibraryPackageItem(
                 manifest: manifest,
                 origin: record.origin,
-                presentation: PackageWidgetLocale.presentation(of: record.envelope),
+                presentation: PackageWidgetLocale.presentation(of: record.envelope, languages: languages),
                 catalogEntry: entry,
                 isOfficial: record.isTrustedOfficial
                     || (record.origin != .developer && entry?.isOfficial == true),
@@ -142,6 +143,7 @@ struct WidgetLibraryPackageItem: Equatable, Identifiable {
             )
         }
         let installedIDs = Set(records.map(\.envelope.manifest.id))
+        let embeddedByID = Dictionary(migrationSet.map { ($0.manifest.id, $0) }, uniquingKeysWith: { first, _ in first })
         let fromCatalog = newest.values
             .filter { !installedIDs.contains($0.id) }
             .map { entry -> WidgetLibraryPackageItem in
@@ -151,9 +153,13 @@ struct WidgetLibraryPackageItem: Equatable, Identifiable {
                 } else if VersionComparator.is(entry.minimumHostVersion, newerThan: hostVersion) {
                     unavailable = .hostUpdateRequired(["MacMaxxing \(entry.minimumHostVersion)"])
                 }
+                let manifest = Self.manifest(for: entry)
                 return WidgetLibraryPackageItem(
-                    manifest: Self.manifest(for: entry),
+                    manifest: manifest,
                     origin: entry.isOfficial ? .official : .community,
+                    presentation: Self.catalogPresentation(
+                        manifest.presentation, embedded: embeddedByID[entry.id], languages: languages
+                    ),
                     isInstalled: false,
                     catalogEntry: entry,
                     isOfficial: entry.isOfficial,
@@ -166,11 +172,36 @@ struct WidgetLibraryPackageItem: Equatable, Identifiable {
                 WidgetLibraryPackageItem(
                     manifest: $0.manifest,
                     origin: .bundled,
-                    presentation: PackageWidgetLocale.presentation(of: $0),
+                    presentation: PackageWidgetLocale.presentation(of: $0, languages: languages),
                     isInstalled: false
                 )
             }
         return installed + fromCatalog + addable
+    }
+
+    /// A catalog entry carries one title and summary, written in the author's language. When the app
+    /// ships the same package (every official one is in the migration set), its translation for the
+    /// selected language replaces them; a key the package does not translate keeps the catalog text.
+    static func catalogPresentation(
+        _ base: WidgetPackagePresentation,
+        embedded: WidgetPackageEnvelope?,
+        languages: [String]
+    ) -> WidgetPackagePresentation {
+        guard let embedded, !embedded.locales.isEmpty else { return base }
+        let locale = PackageWidgetLocale.select(from: embedded.locales, languages: languages)
+        func text(_ key: String, fallback: String) -> String {
+            guard let value = locale[key]?.trimmingCharacters(in: .whitespacesAndNewlines), !value.isEmpty else { return fallback }
+            return value
+        }
+        return WidgetPackagePresentation(
+            title: text(PackageWidgetLocale.titleKey, fallback: base.title),
+            summary: text(PackageWidgetLocale.summaryKey, fallback: base.summary),
+            category: base.category,
+            systemImageName: base.systemImageName,
+            defaultSize: base.defaultSize,
+            allowedSizes: base.allowedSizes,
+            accentHex: base.accentHex
+        )
     }
 
     /// A stand-in manifest for a package that is only known from its signed catalog entry. It is never

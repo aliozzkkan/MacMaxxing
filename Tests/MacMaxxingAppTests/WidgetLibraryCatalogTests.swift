@@ -118,7 +118,41 @@ final class WidgetLibraryCatalogTests: LocalizedTestCase {
         XCTAssertTrue(item.isOfficial)
         XCTAssertFalse(item.isCommunity)
         XCTAssertNil(item.unavailable)
-        XCTAssertEqual(item.presentation.title, entry.title)
+        XCTAssertEqual(
+            item.presentation.title, PackageWidgetLocale.presentation(of: embedded).title,
+            "the embedded copy translates the catalog title"
+        )
+    }
+
+    func testCatalogEntryUsesTheEmbeddedPackageTranslation() throws {
+        let entry = try publish("app.macmaxxing.catalog-translated", "1.0.0", official: true)
+        let fixture = PackageWidgetTestFixture.envelope(id: entry.id)
+        let embedded = WidgetPackageEnvelope(
+            manifest: fixture.manifest, views: fixture.views, script: fixture.script,
+            locales: [
+                "en": ["widget.title": "Archive Opener", "widget.summary": "Opens ZIP and RAR archives."],
+                "tr": ["widget.title": "Arşiv Aç", "widget.summary": "ZIP ve RAR arşivlerini açar."],
+                "de": ["widget.title": "Archiv öffnen"]
+            ]
+        )
+        func item(_ languages: [String]) throws -> WidgetLibraryPackageItem {
+            try XCTUnwrap(WidgetLibraryPackageItem.items(
+                from: [], migrationSet: [embedded], catalog: snapshot([entry]), hostVersion: "1.2.0", languages: languages
+            ).first)
+        }
+        let english = try item(["en-US"])
+        XCTAssertTrue(english.isCatalogInstall, "the catalog entry still drives the card")
+        XCTAssertEqual(english.presentation.title, "Archive Opener")
+        XCTAssertEqual(english.presentation.summary, "Opens ZIP and RAR archives.")
+        XCTAssertEqual(try item(["tr"]).presentation.title, "Arşiv Aç")
+        let german = try item(["de"])
+        XCTAssertEqual(german.presentation.title, "Archiv öffnen")
+        XCTAssertEqual(german.presentation.summary, entry.summary, "an untranslated key keeps the catalog text")
+        let community = try publish("com.example.catalog-untranslated", "1.0.0")
+        let plain = try XCTUnwrap(WidgetLibraryPackageItem.items(
+            from: [], migrationSet: [], catalog: snapshot([community]), hostVersion: "1.2.0", languages: ["en"]
+        ).first)
+        XCTAssertEqual(plain.presentation.title, community.title, "no embedded copy: the catalog text as published")
     }
 
     func testCommunityEntryShowsNoticeAndSourceLink() throws {
