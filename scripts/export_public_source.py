@@ -72,10 +72,6 @@ jobs:
           mapfile -t scripts < <(grep -L '^#!/bin/zsh' scripts/*.sh)
           shellcheck --severity=warning "${scripts[@]}"
       - run: python3 scripts/check_swift_quality.py
-      - run: python3 -m unittest discover -s scripts/tests
-      - run: python3 scripts/extract_localizations.py --check
-      - run: python3 scripts/check_localization_coverage.py
-      - run: python3 scripts/check_localizations.py --strict
   build:
     runs-on: macos-26
     timeout-minutes: 60
@@ -90,7 +86,14 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 60
     steps:
-""" + CHECKOUT + SELECT_XCODE + """      - run: swift test
+""" + CHECKOUT + SELECT_XCODE + """      # These helpers call macOS tools (plutil, xcrun), so they run here rather than on Linux.
+      - name: Python helper tests and localization catalogs
+        run: |
+          python3 -m unittest discover -s scripts/tests
+          python3 scripts/extract_localizations.py --check
+          python3 scripts/check_localization_coverage.py
+          python3 scripts/check_localizations.py --strict
+      - run: swift test
   package:
     needs: test
     runs-on: macos-26

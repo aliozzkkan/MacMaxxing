@@ -268,12 +268,14 @@ final class FileShelfImageToolsTests: LocalizedTestCase {
 
     func testNewerDropRestartsTheTimer() async throws {
         let model = makeModel()
-        model.recentShelfDuration = .milliseconds(150)
+        // Wide margins (±800 ms) so a slow CI runner oversleeping cannot flip the outcome:
+        // the first timer would fire at 2.0 s, the restarted one at 3.2 s; we look at 2.4 s.
+        model.recentShelfDuration = .seconds(2)
         model.setShelfItems([item("a.png"), item("b.png")])
         model.noteDroppedShelfFiles([URL(fileURLWithPath: "/Users/test/a.png")])
-        try await Task.sleep(for: .milliseconds(100))
+        try await Task.sleep(for: .milliseconds(1200))
         model.noteDroppedShelfFiles([URL(fileURLWithPath: "/Users/test/b.png")])
-        try await Task.sleep(for: .milliseconds(100))
+        try await Task.sleep(for: .milliseconds(1200))
         XCTAssertEqual(model.recentShelfItems.map(\.name), ["b.png"], "the first timer must not close the second strip")
     }
 }
