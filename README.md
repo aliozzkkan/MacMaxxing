@@ -21,9 +21,9 @@ AI usage, power and system health — one glance away at the top of your screen.
 
 <br />
 
-<img src="docs/readme/images/1.1.7/01-dashboard.png" width="860" alt="MacMaxxing dashboard with AI Usage Center, System Health, Current Power, Media, Clipboard History and Internet Health widgets" />
+<img src="docs/readme/images/2.0/01-island-home.png" width="860" alt="The MacMaxxing 2.0 notch island in Liquid Glass, showing the Power Center, Keep Awake and System Health widgets" />
 
-<sub>Screenshots show the 1.1.x interface (2.0 uses the new Liquid Glass look) as native SwiftUI renders with invented sample data — nothing in these images was read from a real Mac.</sub>
+<sub>The top image is MacMaxxing 2.0 captured on a real Mac with a fresh profile; readings are live system values. The feature images below show the 1.1.x interface as native SwiftUI renders with invented sample data.</sub>
 
 </div>
 
@@ -113,6 +113,16 @@ brew upgrade --cask --greedy aliozzkkan/tap/macmaxxing
 <sub>Screenshots are native SwiftUI renders of the 1.1.x interface with invented sample data; 2.0 uses the new Liquid Glass look by default. App names, quotas and readings in them are illustrative, not measurements.</sub>
 
 ## What's new in 2.0
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><img src="docs/readme/images/2.0/02-island-media.png" width="100%" alt="Media tab with the player and per-app audio" /><p align="center"><b>Media</b></p></td>
+    <td width="33%" valign="top"><img src="docs/readme/images/2.0/03-island-shelf.png" width="100%" alt="Shelf tab for dropped files" /><p align="center"><b>Shelf</b></p></td>
+    <td width="33%" valign="top"><img src="docs/readme/images/2.0/04-command-palette.png" width="100%" alt="Command palette (Control + Option + Space)" /><p align="center"><b>Command palette</b></p></td>
+  </tr>
+</table>
+
+<sub>Real captures of 2.0 on a Mac with a fresh profile. The glass refracts whatever sits behind it; here, a test backdrop.</sub>
 
 - **Liquid Glass look, on by default.** The panel grows out of the notch with a springy motion and uses macOS glass. The notch opens as a compact island with Home, Media, Shelf and Widgets tabs and a Home screen you can customize.
 - **Live activities at the notch.** Now playing, charging, Bluetooth battery, upcoming meetings, AI limits, downloads and timers show up in a small strip on both sides of the notch, and volume and brightness changes appear as an indicator that grows from it.

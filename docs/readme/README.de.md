@@ -21,9 +21,9 @@ KI-Nutzung, Energie und Systemzustand — nur einen Blick entfernt am oberen Bil
 
 <br />
 
-<img src="images/1.1.7/01-dashboard.png" width="860" alt="MacMaxxing-Dashboard mit den Widgets AI Usage Center, System Health, Energie, Medien, Zwischenablageverlauf und Internet Health" />
+<img src="images/2.0/01-island-home.png" width="860" alt="Die Notch-Insel von MacMaxxing 2.0 im Liquid-Glass-Look mit den Widgets Energie, Wach bleiben und System Health" />
 
-<sub>Die Bilder zeigen die Oberfläche von 1.1.x (2.0 nutzt den neuen Liquid-Glass-Look) als native SwiftUI-Renderings mit erfundenen Beispieldaten — nichts in diesen Bildern stammt von einem echten Mac. Die Oberfläche ist auf Englisch.</sub>
+<sub>Das obere Bild zeigt MacMaxxing 2.0, aufgenommen auf einem echten Mac mit frischem Profil; die Werte sind live gemessen. Die Funktionsbilder darunter zeigen die Oberfläche von 1.1.x als native SwiftUI-Renderings mit erfundenen Beispieldaten. Die Oberfläche ist auf Englisch.</sub>
 
 </div>
 
@@ -113,6 +113,16 @@ brew upgrade --cask --greedy aliozzkkan/tap/macmaxxing
 <sub>Die Screenshots sind native SwiftUI-Renderings der Oberfläche von 1.1.x mit erfundenen Beispieldaten; 2.0 verwendet standardmäßig den neuen Liquid-Glass-Look. App-Namen, Kontingente und Werte sind illustrativ, keine Messungen.</sub>
 
 ## Neu in 2.0
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><img src="images/2.0/02-island-media.png" width="100%" alt="Medien-Tab mit Player und Lautstärke pro App" /><p align="center"><b>Medien</b></p></td>
+    <td width="33%" valign="top"><img src="images/2.0/03-island-shelf.png" width="100%" alt="Ablage-Tab für abgelegte Dateien" /><p align="center"><b>Ablage</b></p></td>
+    <td width="33%" valign="top"><img src="images/2.0/04-command-palette.png" width="100%" alt="Befehlspalette (Control + Option + Leertaste)" /><p align="center"><b>Befehlspalette</b></p></td>
+  </tr>
+</table>
+
+<sub>Echte Aufnahmen von 2.0 auf einem Mac mit frischem Profil. Das Glas bricht, was dahinter liegt; hier ein Testhintergrund.</sub>
 
 - **Liquid-Glass-Look, standardmäßig aktiv.** Das Panel wächst federnd aus der Notch und nutzt das macOS-Glas. Die Notch öffnet sich als kompakte Insel mit den Tabs Home, Medien, Ablage und Widgets sowie einem anpassbaren Home-Bildschirm.
 - **Live-Aktivitäten an der Notch.** Aktuelle Wiedergabe, Laden, Bluetooth-Akku, anstehende Termine, KI-Limits, Downloads und Timer erscheinen in einem kleinen Streifen links und rechts der Notch; Lautstärke- und Helligkeitsänderungen zeigt eine Anzeige, die aus der Notch wächst.

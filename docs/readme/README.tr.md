@@ -21,9 +21,9 @@ AI kullanımı, güç ve sistem sağlığı — ekranının üst kenarında, bir
 
 <br />
 
-<img src="images/1.1.7/01-dashboard.png" width="860" alt="AI Kullanım Merkezi, Sistem Sağlığı, Güç, Medya, Pano Geçmişi ve İnternet Sağlığı widgetlarıyla MacMaxxing dashboard’u" />
+<img src="images/2.0/01-island-home.png" width="860" alt="Liquid Glass görünümüyle MacMaxxing 2.0 çentik adası: Güç Merkezi, Uyanık Tut ve Sistem Sağlığı widgetları" />
 
-<sub>Görseller 1.1.x arayüzünü gösterir (2.0 yeni Liquid Glass görünümünü kullanır); örnek verilerle oluşturulmuş yerel SwiftUI görüntüleridir — görsellerdeki hiçbir bilgi gerçek bir Mac’ten okunmadı. Arayüz İngilizcedir.</sub>
+<sub>En üstteki görsel, MacMaxxing 2.0’ın gerçek bir Mac’te temiz bir profille yakalanmış hâlidir; değerler canlı sistem ölçümleridir. Aşağıdaki özellik görselleri 1.1.x arayüzünü, uydurma örnek verilerle oluşturulmuş yerel SwiftUI görüntüleri olarak gösterir. Arayüz İngilizcedir.</sub>
 
 </div>
 
@@ -113,6 +113,16 @@ brew upgrade --cask --greedy aliozzkkan/tap/macmaxxing
 <sub>Ekran görüntüleri, 1.1.x arayüzünün örnek verilerle oluşturulmuş yerel SwiftUI görüntüleridir; 2.0 varsayılan olarak yeni Liquid Glass görünümünü kullanır. Uygulama adları, kotalar ve değerler temsilîdir; ölçüm değildir.</sub>
 
 ## 2.0’daki yenilikler
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><img src="images/2.0/02-island-media.png" width="100%" alt="Oynatıcı ve uygulama başına sesle Medya sekmesi" /><p align="center"><b>Medya</b></p></td>
+    <td width="33%" valign="top"><img src="images/2.0/03-island-shelf.png" width="100%" alt="Bırakılan dosyalar için Raf sekmesi" /><p align="center"><b>Raf</b></p></td>
+    <td width="33%" valign="top"><img src="images/2.0/04-command-palette.png" width="100%" alt="Komut paleti (Control + Option + Space)" /><p align="center"><b>Komut paleti</b></p></td>
+  </tr>
+</table>
+
+<sub>2.0’ın temiz profilli bir Mac’te gerçek yakalamaları. Cam, arkasındaki her şeyi kırar; burada bir test arka planı var.</sub>
 
 - **Liquid Glass görünüm, varsayılan olarak açık.** Panel çentikten yaylı bir hareketle büyür ve macOS’in camını kullanır. Çentik; Ana, Medya, Raf ve Widgetlar sekmeleri ile kişiselleştirilebilir bir Ana ekranı olan kompakt bir adaya dönüşür.
 - **Çentikte canlı aktiviteler.** Çalan şarkı, şarj, Bluetooth pili, yaklaşan toplantılar, AI limitleri, indirmeler ve zamanlayıcılar çentiğin iki yanındaki küçük bir şeritte görünür; ses ve parlaklık değişimi çentikten büyüyen bir göstergeyle gösterilir.

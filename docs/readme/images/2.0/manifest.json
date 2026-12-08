@@ -1,0 +1,41 @@
+{
+  "generator": "Real-screen capture (screencapture -R) of a debug build of main (385f5ad) on macOS 27, Apple Silicon, with an isolated home folder and preferences domain, English UI, dark theme, over a synthetic test backdrop.",
+  "images": [
+    {
+      "file": "01-island-home.png",
+      "pixels": {
+        "width": 1540,
+        "height": 500
+      },
+      "shows": "Notch island, Home tab: Power Center, Keep Awake, System Health",
+      "sample_data": "Fresh profile; no user data. Power, battery, CPU, memory, GPU and disk figures are live readings of the capture Mac."
+    },
+    {
+      "file": "02-island-media.png",
+      "pixels": {
+        "width": 1540,
+        "height": 460
+      },
+      "shows": "Notch island, Media tab (nothing playing)",
+      "sample_data": "Fresh profile; no user data. Power, battery, CPU, memory, GPU and disk figures are live readings of the capture Mac."
+    },
+    {
+      "file": "03-island-shelf.png",
+      "pixels": {
+        "width": 1540,
+        "height": 500
+      },
+      "shows": "Notch island, Shelf tab (empty)",
+      "sample_data": "Fresh profile; no user data. Power, battery, CPU, memory, GPU and disk figures are live readings of the capture Mac."
+    },
+    {
+      "file": "04-command-palette.png",
+      "pixels": {
+        "width": 1320,
+        "height": 1080
+      },
+      "shows": "Command palette",
+      "sample_data": "Fresh profile; no user data. Power, battery, CPU, memory, GPU and disk figures are live readings of the capture Mac."
+    }
+  ]
+}

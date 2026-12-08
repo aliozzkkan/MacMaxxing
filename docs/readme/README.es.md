@@ -21,9 +21,9 @@ uso de IA, energía y estado del sistema — a un vistazo, en la parte superior 
 
 <br />
 
-<img src="images/1.1.7/01-dashboard.png" width="860" alt="Panel de MacMaxxing con los widgets AI Usage Center, System Health, Energía, Multimedia, Historial del portapapeles e Internet Health" />
+<img src="images/2.0/01-island-home.png" width="860" alt="La isla del notch de MacMaxxing 2.0 con aspecto Liquid Glass y los widgets Energía, Mantener activo y System Health" />
 
-<sub>Las imágenes muestran la interfaz 1.x (la 2.0 usa el nuevo aspecto Liquid Glass) como renders nativos de SwiftUI con datos de ejemplo inventados — nada de estas imágenes procede de un Mac real. La interfaz está en inglés.</sub>
+<sub>La imagen superior es MacMaxxing 2.0 capturado en un Mac real con un perfil nuevo; los valores son mediciones en vivo. Las imágenes de funciones de abajo muestran la interfaz 1.1.x como renders nativos de SwiftUI con datos de ejemplo inventados. La interfaz está en inglés.</sub>
 
 </div>
 
@@ -113,6 +113,16 @@ brew upgrade --cask --greedy aliozzkkan/tap/macmaxxing
 <sub>Las capturas son renders nativos de SwiftUI de la interfaz 1.1.x con datos de ejemplo inventados; la 2.0 usa por defecto el nuevo aspecto Liquid Glass. Los nombres de apps, cuotas y valores son ilustrativos, no mediciones.</sub>
 
 ## Novedades de la 2.0
+
+<table>
+  <tr>
+    <td width="33%" valign="top"><img src="images/2.0/02-island-media.png" width="100%" alt="Pestaña Multimedia con el reproductor y el audio por app" /><p align="center"><b>Multimedia</b></p></td>
+    <td width="33%" valign="top"><img src="images/2.0/03-island-shelf.png" width="100%" alt="Pestaña Estante para archivos soltados" /><p align="center"><b>Estante</b></p></td>
+    <td width="33%" valign="top"><img src="images/2.0/04-command-palette.png" width="100%" alt="Paleta de comandos (Control + Opción + Espacio)" /><p align="center"><b>Paleta de comandos</b></p></td>
+  </tr>
+</table>
+
+<sub>Capturas reales de la 2.0 en un Mac con un perfil nuevo. El cristal refracta lo que hay detrás; aquí, un fondo de prueba.</sub>
 
 - **Aspecto Liquid Glass, activado por defecto.** El panel crece desde el notch con un movimiento elástico y usa el cristal de macOS. El notch se abre como una isla compacta con las pestañas Inicio, Multimedia, Estante y Widgets, y una pantalla de inicio personalizable.
 - **Actividades en vivo en el notch.** Reproducción actual, carga, batería Bluetooth, próximas reuniones, límites de IA, descargas y temporizadores aparecen en una pequeña franja a ambos lados del notch; los cambios de volumen y brillo se muestran con un indicador que crece desde él.
