@@ -1,5 +1,17 @@
 import Foundation
 
+/// A package's own translation of its title and summary for one language, as the catalog carries it.
+/// Either part may be missing when the package translates only the other.
+public struct WidgetCatalogLocalizedText: Codable, Equatable, Sendable {
+    public let title: String?
+    public let summary: String?
+
+    public init(title: String?, summary: String?) {
+        self.title = title
+        self.summary = summary
+    }
+}
+
 public struct WidgetCatalogEntry: Codable, Equatable, Sendable, Identifiable {
     public let id: WidgetPackageID
     public let version: String
@@ -22,13 +34,18 @@ public struct WidgetCatalogEntry: Codable, Equatable, Sendable, Identifiable {
     /// size -> path
     public let previewPaths: [String: String]
     public let publishedAt: Date
+    /// locale -> the package's translated title and summary (`widget.title` / `widget.summary` in its
+    /// `locales`). Optional and omitted when empty, so indexes written before it decode unchanged and
+    /// older apps, whose decoder ignores unknown keys, still read indexes that carry it.
+    public let localizedText: [String: WidgetCatalogLocalizedText]?
 
     public init(
         id: WidgetPackageID, version: String, packagePath: String, sha256: String, byteCount: Int,
         minimumHostVersion: String, title: String, summary: String, category: String, systemImageName: String,
         author: WidgetPackageAuthor, githubLogin: String, isOfficial: Bool, sourceURL: URL,
         capabilities: [String], networkHosts: [String], releaseNotes: [String: String],
-        previewPaths: [String: String], publishedAt: Date
+        previewPaths: [String: String], publishedAt: Date,
+        localizedText: [String: WidgetCatalogLocalizedText]? = nil
     ) {
         self.id = id
         self.version = version
@@ -49,6 +66,7 @@ public struct WidgetCatalogEntry: Codable, Equatable, Sendable, Identifiable {
         self.releaseNotes = releaseNotes
         self.previewPaths = previewPaths
         self.publishedAt = publishedAt
+        self.localizedText = localizedText
     }
 
     /// Resolves `packagePath` against the catalog base. The result must stay on the base's https host under `packages/`.

@@ -158,7 +158,8 @@ struct WidgetLibraryPackageItem: Equatable, Identifiable {
                     manifest: manifest,
                     origin: entry.isOfficial ? .official : .community,
                     presentation: Self.catalogPresentation(
-                        manifest.presentation, embedded: embeddedByID[entry.id], languages: languages
+                        manifest.presentation, embedded: embeddedByID[entry.id],
+                        catalogText: entry.localizedText, languages: languages
                     ),
                     isInstalled: false,
                     catalogEntry: entry,
@@ -179,16 +180,30 @@ struct WidgetLibraryPackageItem: Equatable, Identifiable {
         return installed + fromCatalog + addable
     }
 
-    /// A catalog entry carries one title and summary, written in the author's language. When the app
+    /// A catalog entry's `title` and `summary` are written in the author's language. When the app
     /// ships the same package (every official one is in the migration set), its translation for the
-    /// selected language replaces them; a key the package does not translate keeps the catalog text.
+    /// selected language replaces them. Otherwise the entry's own `localizedText` (taken from the
+    /// package's `locales` when the catalog was built) does. A key without a translation keeps the
+    /// catalog text.
     static func catalogPresentation(
         _ base: WidgetPackagePresentation,
         embedded: WidgetPackageEnvelope?,
+        catalogText: [String: WidgetCatalogLocalizedText]? = nil,
         languages: [String]
     ) -> WidgetPackagePresentation {
-        guard let embedded, !embedded.locales.isEmpty else { return base }
-        let locale = PackageWidgetLocale.select(from: embedded.locales, languages: languages)
+        let locales: [String: [String: String]]
+        if let embedded {
+            locales = embedded.locales
+        } else {
+            locales = (catalogText ?? [:]).mapValues { text in
+                var texts: [String: String] = [:]
+                texts[PackageWidgetLocale.titleKey] = text.title
+                texts[PackageWidgetLocale.summaryKey] = text.summary
+                return texts
+            }
+        }
+        guard !locales.isEmpty else { return base }
+        let locale = PackageWidgetLocale.select(from: locales, languages: languages)
         func text(_ key: String, fallback: String) -> String {
             guard let value = locale[key]?.trimmingCharacters(in: .whitespacesAndNewlines), !value.isEmpty else { return fallback }
             return value

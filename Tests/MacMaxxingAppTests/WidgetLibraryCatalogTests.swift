@@ -155,6 +155,64 @@ final class WidgetLibraryCatalogTests: LocalizedTestCase {
         XCTAssertEqual(plain.presentation.title, community.title, "no embedded copy: the catalog text as published")
     }
 
+    private func translated(
+        _ entry: WidgetCatalogEntry, _ text: [String: WidgetCatalogLocalizedText]
+    ) -> WidgetCatalogEntry {
+        WidgetCatalogEntry(
+            id: entry.id, version: entry.version, packagePath: entry.packagePath, sha256: entry.sha256,
+            byteCount: entry.byteCount, minimumHostVersion: entry.minimumHostVersion, title: entry.title,
+            summary: entry.summary, category: entry.category, systemImageName: entry.systemImageName,
+            author: entry.author, githubLogin: entry.githubLogin, isOfficial: entry.isOfficial,
+            sourceURL: entry.sourceURL, capabilities: entry.capabilities, networkHosts: entry.networkHosts,
+            releaseNotes: entry.releaseNotes, previewPaths: entry.previewPaths, publishedAt: entry.publishedAt,
+            localizedText: text
+        )
+    }
+
+    func testCommunityEntryUsesTheCatalogTranslationWithoutAnEmbeddedCopy() throws {
+        let entry = translated(try publish("com.example.catalog-localized", "1.0.0"), [
+            "en": WidgetCatalogLocalizedText(title: "Archive Opener", summary: "Opens ZIP and RAR archives."),
+            "tr": WidgetCatalogLocalizedText(title: "Arşiv Aç", summary: "ZIP ve RAR arşivlerini açar."),
+            "de": WidgetCatalogLocalizedText(title: "Archiv öffnen", summary: nil)
+        ])
+        func item(_ languages: [String]) throws -> WidgetLibraryPackageItem {
+            try XCTUnwrap(WidgetLibraryPackageItem.items(
+                from: [], migrationSet: [], catalog: snapshot([entry]), hostVersion: "1.2.0", languages: languages
+            ).first)
+        }
+        let english = try item(["en-US"])
+        XCTAssertTrue(english.isCatalogInstall)
+        XCTAssertTrue(english.isCommunity)
+        XCTAssertEqual(english.presentation.title, "Archive Opener")
+        XCTAssertEqual(english.presentation.summary, "Opens ZIP and RAR archives.")
+        XCTAssertEqual(try item(["tr-TR"]).presentation.summary, "ZIP ve RAR arşivlerini açar.")
+        let german = try item(["de"])
+        XCTAssertEqual(german.presentation.title, "Archiv öffnen")
+        XCTAssertEqual(german.presentation.summary, entry.summary, "an untranslated key keeps the catalog text")
+        XCTAssertEqual(try item(["fr"]).presentation.title, "Archive Opener", "an unlisted language falls back to en")
+        XCTAssertEqual(english.manifest.presentation.title, entry.title, "only the card text is translated")
+    }
+
+    func testEmbeddedTranslationWinsOverTheCatalogTranslation() throws {
+        let entry = translated(try publish("app.macmaxxing.catalog-both", "1.0.0", official: true), [
+            "en": WidgetCatalogLocalizedText(title: "Catalog Title", summary: "Catalog summary."),
+            "tr": WidgetCatalogLocalizedText(title: "Katalog Başlığı", summary: "Katalog özeti.")
+        ])
+        let fixture = PackageWidgetTestFixture.envelope(id: entry.id)
+        let embedded = WidgetPackageEnvelope(
+            manifest: fixture.manifest, views: fixture.views, script: fixture.script,
+            locales: ["tr": ["widget.title": "Gömülü Başlık"]]
+        )
+        let item = try XCTUnwrap(WidgetLibraryPackageItem.items(
+            from: [], migrationSet: [embedded], catalog: snapshot([entry]), hostVersion: "1.2.0", languages: ["tr"]
+        ).first)
+        XCTAssertEqual(item.presentation.title, "Gömülü Başlık")
+        XCTAssertEqual(
+            item.presentation.summary, entry.summary,
+            "with an embedded copy its translation decides, as before; the catalog text is not mixed in"
+        )
+    }
+
     func testCommunityEntryShowsNoticeAndSourceLink() throws {
         let entry = try publish("com.example.catalog-community", "1.0.0", capabilities: ["test.clock"], hosts: ["api.example.com"])
         let item = try XCTUnwrap(WidgetLibraryPackageItem.items(from: [], catalog: snapshot([entry]), hostVersion: "1.2.0").first)

@@ -105,7 +105,8 @@ public enum CatalogSiteBuilder {
                 networkHosts: manifest.allowedNetworkHosts.sorted(),
                 releaseNotes: source.releaseNotes,
                 previewPaths: previewPaths,
-                publishedAt: previousEntry?.publishedAt ?? now
+                publishedAt: previousEntry?.publishedAt ?? now,
+                localizedText: localizedText(from: source.envelope.locales)
             ))
         }
         entries.sort { $0.id.rawValue < $1.id.rawValue }
@@ -155,6 +156,27 @@ public enum CatalogSiteBuilder {
     }
 
     // MARK: Helpers
+
+    /// Locale keys a package sets to translate its manifest title and summary.
+    static let localizedTitleKey = "widget.title"
+    static let localizedSummaryKey = "widget.summary"
+
+    /// The `widget.title` / `widget.summary` translations of a package's `locales`. Blank values are
+    /// left out, a language with neither is skipped, and nil (no key in the index) when none is set.
+    static func localizedText(from locales: [String: [String: String]]) -> [String: WidgetCatalogLocalizedText]? {
+        func text(_ value: String?) -> String? {
+            guard let trimmed = value?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty else { return nil }
+            return trimmed
+        }
+        var result: [String: WidgetCatalogLocalizedText] = [:]
+        for (language, texts) in locales {
+            let title = text(texts[localizedTitleKey])
+            let summary = text(texts[localizedSummaryKey])
+            guard title != nil || summary != nil else { continue }
+            result[language] = WidgetCatalogLocalizedText(title: title, summary: summary)
+        }
+        return result.isEmpty ? nil : result
+    }
 
     private static func encoder() -> JSONEncoder {
         let encoder = JSONEncoder()

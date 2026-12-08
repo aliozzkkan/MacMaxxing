@@ -151,4 +151,51 @@ final class CatalogSiteBuilderTests: LocalizedTestCase {
         XCTAssertEqual(list.sequence, 3)
         XCTAssertNotNil(list.revocation(for: WidgetPackageID(rawValue: "community.example.clock"), version: "1.0.0"))
     }
+
+    // MARK: localizedText
+
+    func testSiteIndexCarriesThePackageTitleAndSummaryTranslations() throws {
+        let key = Curve25519.Signing.PrivateKey()
+        let packages = try makePackages { directory in
+            let locales = directory.appendingPathComponent("locales")
+            try #"{ "widget.title": "Uhr", "widget.summary": "  " }"#
+                .write(to: locales.appendingPathComponent("de.json"), atomically: true, encoding: .utf8)
+            try #"{ "other.key": "x" }"#
+                .write(to: locales.appendingPathComponent("fr.json"), atomically: true, encoding: .utf8)
+        }
+        let site = try build(packages: packages, key: key)
+        let publicKey = key.publicKey.rawRepresentation
+        let verifier = CatalogVerifier(trusted: [CatalogTrust.keyID(for: publicKey): publicKey], lastSequence: 0)
+        let verified = try verifier.verifiedIndex(
+            data: Data(contentsOf: site.appendingPathComponent("index.json")),
+            signatureBase64: Data(contentsOf: site.appendingPathComponent("index.json.sig"))
+        )
+        let text = try XCTUnwrap(verified.packages.first?.localizedText)
+        XCTAssertEqual(text["en"], WidgetCatalogLocalizedText(title: "Clock", summary: "Shows the time."))
+        XCTAssertEqual(text["tr"], WidgetCatalogLocalizedText(title: "Saat", summary: "Saati gösterir."))
+        XCTAssertEqual(text["de"], WidgetCatalogLocalizedText(title: "Uhr", summary: nil), "a blank value is left out")
+        XCTAssertNil(text["fr"], "a language that translates neither key is skipped")
+    }
+
+    func testSiteIndexOmitsLocalizedTextWhenThePackageTranslatesNothing() throws {
+        let packages = try makePackages { directory in
+            let locales = directory.appendingPathComponent("locales")
+            for language in ["en", "tr"] {
+                try #"{ "other.key": "x" }"#
+                    .write(to: locales.appendingPathComponent("\(language).json"), atomically: true, encoding: .utf8)
+            }
+        }
+        let site = try build(packages: packages, key: Curve25519.Signing.PrivateKey())
+        let raw = try String(contentsOf: site.appendingPathComponent("index.json"), encoding: .utf8)
+        XCTAssertFalse(raw.contains("localizedText"), "no key: the index bytes match what an older builder wrote")
+        XCTAssertNil(try index(of: site).packages.first?.localizedText)
+    }
+
+    func testLocalizedTextReadsOnlyTheTitleAndSummaryKeys() {
+        XCTAssertNil(CatalogSiteBuilder.localizedText(from: [:]))
+        XCTAssertEqual(
+            CatalogSiteBuilder.localizedText(from: ["ja": ["widget.summary": " 時刻を表示 ", "label.x": "y"]]),
+            ["ja": WidgetCatalogLocalizedText(title: nil, summary: "時刻を表示")]
+        )
+    }
 }
