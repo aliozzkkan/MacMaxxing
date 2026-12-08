@@ -117,12 +117,12 @@ brew upgrade --cask --greedy aliozzkkan/tap/macmaxxing
 <table>
   <tr>
     <td width="33%" valign="top"><img src="images/2.0/02-island-media.png" width="100%" alt="Onglet Médias avec le lecteur et le volume par app" /><p align="center"><b>Médias</b></p></td>
-    <td width="33%" valign="top"><img src="images/2.0/03-island-shelf.png" width="100%" alt="Onglet Étagère pour les fichiers déposés" /><p align="center"><b>Étagère</b></p></td>
+    <td width="33%" valign="top"><img src="images/2.0/03-island-widgets.png" width="100%" alt="Onglet Widgets avec Médias, System Health, Minuteur de concentration, Historique du presse-papiers, Énergie et Rester éveillé" /><p align="center"><b>Widgets</b></p></td>
     <td width="33%" valign="top"><img src="images/2.0/04-command-palette.png" width="100%" alt="Palette de commandes (Contrôle + Option + Espace)" /><p align="center"><b>Palette de commandes</b></p></td>
   </tr>
 </table>
 
-<sub>Captures réelles de la 2.0 sur un Mac avec un profil neuf. Le verre réfracte ce qui se trouve derrière ; ici, un fond de test.</sub>
+<sub>Captures réelles de la 2.0 sur un Mac avec un profil neuf, devant un fond de test. Le morceau et les entrées du presse-papiers sont des exemples inventés ; les valeurs d’énergie et système sont mesurées en direct.</sub>
 
 - **Style Liquid Glass, activé par défaut.** Le panneau jaillit de l’encoche avec un mouvement souple et utilise le verre de macOS. L’encoche s’ouvre en îlot compact avec les onglets Accueil, Médias, Étagère et Widgets, et un écran d’accueil personnalisable.
 - **Activités en direct à l’encoche.** Lecture en cours, charge, batterie Bluetooth, réunions à venir, limites d’IA, téléchargements et minuteurs apparaissent dans une petite bande de chaque côté de l’encoche ; les changements de volume et de luminosité s’affichent via un indicateur qui en sort.

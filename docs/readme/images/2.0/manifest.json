@@ -8,25 +8,25 @@
         "height": 500
       },
       "shows": "Notch island, Home tab: Power Center, Keep Awake, System Health",
-      "sample_data": "Fresh profile; no user data. Power, battery, CPU, memory, GPU and disk figures are live readings of the capture Mac."
+      "sample_data": "Fresh profile; no user data. The track (\"Midnight Drive\" by \"Neon Horizon\") and clipboard entries are invented samples; power, battery, CPU, memory, GPU and disk figures are live readings of the capture Mac."
     },
     {
       "file": "02-island-media.png",
       "pixels": {
-        "width": 1540,
-        "height": 460
-      },
-      "shows": "Notch island, Media tab (nothing playing)",
-      "sample_data": "Fresh profile; no user data. Power, battery, CPU, memory, GPU and disk figures are live readings of the capture Mac."
-    },
-    {
-      "file": "03-island-shelf.png",
-      "pixels": {
-        "width": 1540,
+        "width": 1660,
         "height": 500
       },
-      "shows": "Notch island, Shelf tab (empty)",
-      "sample_data": "Fresh profile; no user data. Power, battery, CPU, memory, GPU and disk figures are live readings of the capture Mac."
+      "shows": "Notch island, Media tab with an invented sample track",
+      "sample_data": "Fresh profile; no user data. The track (\"Midnight Drive\" by \"Neon Horizon\") and clipboard entries are invented samples; power, battery, CPU, memory, GPU and disk figures are live readings of the capture Mac."
+    },
+    {
+      "file": "03-island-widgets.png",
+      "pixels": {
+        "width": 1660,
+        "height": 660
+      },
+      "shows": "Notch island, Widgets tab: Media, System Health, Focus Timer, Clipboard History, Power Center, Keep Awake",
+      "sample_data": "Fresh profile; no user data. The track (\"Midnight Drive\" by \"Neon Horizon\") and clipboard entries are invented samples; power, battery, CPU, memory, GPU and disk figures are live readings of the capture Mac."
     },
     {
       "file": "04-command-palette.png",
@@ -35,7 +35,7 @@
         "height": 1080
       },
       "shows": "Command palette",
-      "sample_data": "Fresh profile; no user data. Power, battery, CPU, memory, GPU and disk figures are live readings of the capture Mac."
+      "sample_data": "Fresh profile; no user data. The track (\"Midnight Drive\" by \"Neon Horizon\") and clipboard entries are invented samples; power, battery, CPU, memory, GPU and disk figures are live readings of the capture Mac."
     }
   ]
 }

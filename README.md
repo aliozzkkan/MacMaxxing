@@ -117,12 +117,12 @@ brew upgrade --cask --greedy aliozzkkan/tap/macmaxxing
 <table>
   <tr>
     <td width="33%" valign="top"><img src="docs/readme/images/2.0/02-island-media.png" width="100%" alt="Media tab with the player and per-app audio" /><p align="center"><b>Media</b></p></td>
-    <td width="33%" valign="top"><img src="docs/readme/images/2.0/03-island-shelf.png" width="100%" alt="Shelf tab for dropped files" /><p align="center"><b>Shelf</b></p></td>
+    <td width="33%" valign="top"><img src="docs/readme/images/2.0/03-island-widgets.png" width="100%" alt="Widgets tab with Media, System Health, Focus Timer, Clipboard History, Power Center and Keep Awake" /><p align="center"><b>Widgets</b></p></td>
     <td width="33%" valign="top"><img src="docs/readme/images/2.0/04-command-palette.png" width="100%" alt="Command palette (Control + Option + Space)" /><p align="center"><b>Command palette</b></p></td>
   </tr>
 </table>
 
-<sub>Real captures of 2.0 on a Mac with a fresh profile. The glass refracts whatever sits behind it; here, a test backdrop.</sub>
+<sub>Real captures of 2.0 on a Mac with a fresh profile, over a test backdrop. The song and clipboard entries are invented samples; power and system values are live readings.</sub>
 
 - **Liquid Glass look, on by default.** The panel grows out of the notch with a springy motion and uses macOS glass. The notch opens as a compact island with Home, Media, Shelf and Widgets tabs and a Home screen you can customize.
 - **Live activities at the notch.** Now playing, charging, Bluetooth battery, upcoming meetings, AI limits, downloads and timers show up in a small strip on both sides of the notch, and volume and brightness changes appear as an indicator that grows from it.

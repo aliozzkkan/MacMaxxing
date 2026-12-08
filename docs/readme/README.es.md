@@ -117,12 +117,12 @@ brew upgrade --cask --greedy aliozzkkan/tap/macmaxxing
 <table>
   <tr>
     <td width="33%" valign="top"><img src="images/2.0/02-island-media.png" width="100%" alt="Pestaña Multimedia con el reproductor y el audio por app" /><p align="center"><b>Multimedia</b></p></td>
-    <td width="33%" valign="top"><img src="images/2.0/03-island-shelf.png" width="100%" alt="Pestaña Estante para archivos soltados" /><p align="center"><b>Estante</b></p></td>
+    <td width="33%" valign="top"><img src="images/2.0/03-island-widgets.png" width="100%" alt="Pestaña Widgets con Multimedia, System Health, Temporizador de enfoque, Historial del portapapeles, Energía y Mantener activo" /><p align="center"><b>Widgets</b></p></td>
     <td width="33%" valign="top"><img src="images/2.0/04-command-palette.png" width="100%" alt="Paleta de comandos (Control + Opción + Espacio)" /><p align="center"><b>Paleta de comandos</b></p></td>
   </tr>
 </table>
 
-<sub>Capturas reales de la 2.0 en un Mac con un perfil nuevo. El cristal refracta lo que hay detrás; aquí, un fondo de prueba.</sub>
+<sub>Capturas reales de la 2.0 en un Mac con un perfil nuevo, sobre un fondo de prueba. La canción y las entradas del portapapeles son ejemplos inventados; los valores de energía y sistema son mediciones en vivo.</sub>
 
 - **Aspecto Liquid Glass, activado por defecto.** El panel crece desde el notch con un movimiento elástico y usa el cristal de macOS. El notch se abre como una isla compacta con las pestañas Inicio, Multimedia, Estante y Widgets, y una pantalla de inicio personalizable.
 - **Actividades en vivo en el notch.** Reproducción actual, carga, batería Bluetooth, próximas reuniones, límites de IA, descargas y temporizadores aparecen en una pequeña franja a ambos lados del notch; los cambios de volumen y brillo se muestran con un indicador que crece desde él.

@@ -117,12 +117,12 @@ brew upgrade --cask --greedy aliozzkkan/tap/macmaxxing
 <table>
   <tr>
     <td width="33%" valign="top"><img src="images/2.0/02-island-media.png" width="100%" alt="Oynatıcı ve uygulama başına sesle Medya sekmesi" /><p align="center"><b>Medya</b></p></td>
-    <td width="33%" valign="top"><img src="images/2.0/03-island-shelf.png" width="100%" alt="Bırakılan dosyalar için Raf sekmesi" /><p align="center"><b>Raf</b></p></td>
+    <td width="33%" valign="top"><img src="images/2.0/03-island-widgets.png" width="100%" alt="Medya, Sistem Sağlığı, Odak Zamanlayıcı, Pano Geçmişi, Güç Merkezi ve Uyanık Tut ile Widgets sekmesi" /><p align="center"><b>Widget’lar</b></p></td>
     <td width="33%" valign="top"><img src="images/2.0/04-command-palette.png" width="100%" alt="Komut paleti (Control + Option + Space)" /><p align="center"><b>Komut paleti</b></p></td>
   </tr>
 </table>
 
-<sub>2.0’ın temiz profilli bir Mac’te gerçek yakalamaları. Cam, arkasındaki her şeyi kırar; burada bir test arka planı var.</sub>
+<sub>2.0’ın temiz profilli bir Mac’te, test arka planı üzerinde gerçek yakalamaları. Şarkı ve pano kayıtları uydurma örneklerdir; güç ve sistem değerleri canlı ölçümdür.</sub>
 
 - **Liquid Glass görünüm, varsayılan olarak açık.** Panel çentikten yaylı bir hareketle büyür ve macOS’in camını kullanır. Çentik; Ana, Medya, Raf ve Widgetlar sekmeleri ile kişiselleştirilebilir bir Ana ekranı olan kompakt bir adaya dönüşür.
 - **Çentikte canlı aktiviteler.** Çalan şarkı, şarj, Bluetooth pili, yaklaşan toplantılar, AI limitleri, indirmeler ve zamanlayıcılar çentiğin iki yanındaki küçük bir şeritte görünür; ses ve parlaklık değişimi çentikten büyüyen bir göstergeyle gösterilir.

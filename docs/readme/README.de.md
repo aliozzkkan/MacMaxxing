@@ -117,12 +117,12 @@ brew upgrade --cask --greedy aliozzkkan/tap/macmaxxing
 <table>
   <tr>
     <td width="33%" valign="top"><img src="images/2.0/02-island-media.png" width="100%" alt="Medien-Tab mit Player und Lautstärke pro App" /><p align="center"><b>Medien</b></p></td>
-    <td width="33%" valign="top"><img src="images/2.0/03-island-shelf.png" width="100%" alt="Ablage-Tab für abgelegte Dateien" /><p align="center"><b>Ablage</b></p></td>
+    <td width="33%" valign="top"><img src="images/2.0/03-island-widgets.png" width="100%" alt="Widgets-Tab mit Medien, System Health, Fokus-Timer, Zwischenablageverlauf, Energie und Wach bleiben" /><p align="center"><b>Widgets</b></p></td>
     <td width="33%" valign="top"><img src="images/2.0/04-command-palette.png" width="100%" alt="Befehlspalette (Control + Option + Leertaste)" /><p align="center"><b>Befehlspalette</b></p></td>
   </tr>
 </table>
 
-<sub>Echte Aufnahmen von 2.0 auf einem Mac mit frischem Profil. Das Glas bricht, was dahinter liegt; hier ein Testhintergrund.</sub>
+<sub>Echte Aufnahmen von 2.0 auf einem Mac mit frischem Profil vor einem Testhintergrund. Song und Zwischenablage-Einträge sind erfundene Beispiele; Energie- und Systemwerte sind live gemessen.</sub>
 
 - **Liquid-Glass-Look, standardmäßig aktiv.** Das Panel wächst federnd aus der Notch und nutzt das macOS-Glas. Die Notch öffnet sich als kompakte Insel mit den Tabs Home, Medien, Ablage und Widgets sowie einem anpassbaren Home-Bildschirm.
 - **Live-Aktivitäten an der Notch.** Aktuelle Wiedergabe, Laden, Bluetooth-Akku, anstehende Termine, KI-Limits, Downloads und Timer erscheinen in einem kleinen Streifen links und rechts der Notch; Lautstärke- und Helligkeitsänderungen zeigt eine Anzeige, die aus der Notch wächst.
