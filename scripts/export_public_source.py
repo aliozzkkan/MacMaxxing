@@ -89,6 +89,7 @@ jobs:
 """ + CHECKOUT + SELECT_XCODE + """      # These helpers call macOS tools (plutil, xcrun), so they run here rather than on Linux.
       - name: Python helper tests and localization catalogs
         run: |
+          python3 -m pip install --user --break-system-packages pyyaml
           python3 -m unittest discover -s scripts/tests
           python3 scripts/extract_localizations.py --check
           python3 scripts/check_localization_coverage.py
