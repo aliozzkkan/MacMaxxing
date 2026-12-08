@@ -76,9 +76,13 @@ final class ClipboardHistoryCapabilityTests: XCTestCase {
 
         await registry.unbind(instance)  // the last Clipboard History widget was removed
         let before = service.pollCount
-        try await Task.sleep(nanoseconds: 150_000_000)
+        // Wait for a poll rather than a fixed 150 ms: a busy CI runner can go longer without one.
+        let deadline = Date().addingTimeInterval(5)
+        while service.pollCount <= before, Date() < deadline {
+            try await Task.sleep(nanoseconds: 20_000_000)
+        }
         XCTAssertTrue(capability.isPolling, "the command palette still needs capture")
-        XCTAssertGreaterThan(service.pollCount, before)
+        XCTAssertGreaterThan(service.pollCount, before, "capture keeps polling after the widget is gone")
 
         await registry.release(name, forHostFeature: FamilyTwoCapabilities.commandPaletteFeature)
         XCTAssertFalse(capability.isPolling, "the last consumer is gone")
